@@ -1,95 +1,95 @@
 {
- "asOf": "2026-11-30T21:13:20+00:00",
- "tradingDay": "2026-11-27",
+ "asOf": "2026-12-07T21:13:20+00:00",
+ "tradingDay": "2026-12-04",
  "source": "Alpha Vantage",
  "quotes": {
   "SPY": {
-   "price": 728.32,
-   "open": 725.86,
-   "high": 729.15,
-   "low": 719.61,
-   "prevClose": 716.7,
-   "changePct": 1.6213
+   "price": 728.08,
+   "open": 734.11,
+   "high": 736.2,
+   "low": 725.665,
+   "prevClose": 739.18,
+   "changePct": -1.5017
   },
   "QQQ": {
-   "price": 650.99,
-   "open": 645.72,
-   "high": 651.34,
-   "low": 636.72,
-   "prevClose": 633.93,
-   "changePct": 2.6911
+   "price": 654.41,
+   "open": 660.76,
+   "high": 663.93,
+   "low": 652.0605,
+   "prevClose": 672.16,
+   "changePct": -2.6407
   },
   "NVDA": {
-   "price": 150.49,
-   "open": 151.895,
-   "high": 151.98,
-   "low": 145.39,
-   "prevClose": 149.3,
-   "changePct": 0.7971
+   "price": 138.81,
+   "open": 140.05,
+   "high": 141.18,
+   "low": 136.51,
+   "prevClose": 150.57,
+   "changePct": -7.8103
   },
   "TSLA": {
-   "price": 400.0,
-   "open": 391.34,
-   "high": 401.18,
-   "low": 384.66,
-   "prevClose": 380.14,
-   "changePct": 5.2244
+   "price": 410.65,
+   "open": 420.305,
+   "high": 424.57,
+   "low": 408.35,
+   "prevClose": 424.76,
+   "changePct": -3.3219
   },
   "AAPL": {
-   "price": 358.54,
-   "open": 358.21,
-   "high": 359.5,
-   "low": 355.64,
-   "prevClose": 355.58,
-   "changePct": 0.8324
+   "price": 345.87,
+   "open": 349.76,
+   "high": 350.9199,
+   "low": 344.27,
+   "prevClose": 346.85,
+   "changePct": -0.2825
   },
   "MSTR": {
-   "price": 81.62,
-   "open": 84.455,
-   "high": 84.674,
-   "low": 78.84,
-   "prevClose": 79.96,
-   "changePct": 2.076
+   "price": 64.4,
+   "open": 70.32,
+   "high": 70.86,
+   "low": 63.5301,
+   "prevClose": 70.96,
+   "changePct": -9.2446
   },
   "COIN": {
-   "price": 107.04,
-   "open": 108.53,
-   "high": 108.9,
-   "low": 104.42,
-   "prevClose": 103.72,
-   "changePct": 3.2009
+   "price": 91.32,
+   "open": 95.4,
+   "high": 98.08,
+   "low": 90.67,
+   "prevClose": 97.38,
+   "changePct": -6.223
   },
   "MARA": {
-   "price": 5.59,
-   "open": 5.68,
-   "high": 5.688,
-   "low": 5.31,
-   "prevClose": 5.42,
-   "changePct": 3.1365
+   "price": 5.075,
+   "open": 5.65,
+   "high": 5.7,
+   "low": 5.07,
+   "prevClose": 5.82,
+   "changePct": -12.8007
   },
   "GLD": {
-   "price": 334.4,
-   "open": 333.22,
-   "high": 334.44,
-   "low": 331.25,
-   "prevClose": 327.45,
-   "changePct": 2.1225
+   "price": 346.91,
+   "open": 340.45,
+   "high": 347.2,
+   "low": 340.01,
+   "prevClose": 342.82,
+   "changePct": 1.193
   },
   "UUP": {
-   "price": 29.72,
-   "open": 29.68,
-   "high": 29.72,
-   "low": 29.665,
-   "prevClose": 29.6,
-   "changePct": 0.4054
+   "price": 30.01,
+   "open": 30.01,
+   "high": 30.01,
+   "low": 29.955,
+   "prevClose": 30.04,
+   "changePct": -0.0999
   },
   "XLP": {
-   "price": 92.68,
-   "open": 92.01,
-   "high": 92.74,
-   "low": 91.95,
-   "prevClose": 92.3,
-   "changePct": 0.4117
+   "price": 92.62,
+   "open": 92.65,
+   "high": 93.75,
+   "low": 92.31,
+   "prevClose": 91.7,
+   "changePct": 1.0033
   }
  }
 }
