@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="shz-build" content="2026-12-29-signup-ai-prompt-v13">
+<meta name="shz-build" content="2026-12-29-ai-prompt-journal-visible-v14">
 <title>SwineHeadz Trading Factory — Live Crypto Charts, Liquidity Levels + News Wire</title>
 <meta name="description" content="🏭 SwineHeadz Trading Factory — every tool, one roof. Live BTC/ETH/SOL and TradFi charts, yellow-glow liquidity levels, Tetris block candles for members, and the News Wire. Install free on phone or desktop. Education only, not financial advice, DYOR.">
 <meta name="theme-color" content="#000000">
@@ -581,7 +581,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <footer>
 <span class="fname fd">🐷 <span class="gold">SwineHeadz</span> Trading Factory</span>
 <p class="guestLine" id="footerLine">You're viewing charts + news only, normal candles. Sign up free to unlock 🧱 Tetris candles, save your work, open your desk, and unlock the teasers.</p>
-<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-signup-ai-prompt-v13 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
+<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-ai-prompt-journal-visible-v14 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
 </footer>
 </main>
 
@@ -637,7 +637,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <div id="toast" role="status"></div>
 
 <script>
-const SHZ_BUILD="2026-12-29-signup-ai-prompt-v13";
+const SHZ_BUILD="2026-12-29-ai-prompt-journal-visible-v14";
 try{if(location.protocol.startsWith("http")){fetch(location.pathname+"?cb="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="shz-build" content="([^"]+)"/);if(m&&m[1]!==SHZ_BUILD&&!sessionStorage.getItem("shz_reloaded_"+m[1])){sessionStorage.setItem("shz_reloaded_"+m[1],"1");location.replace(location.pathname+"?v="+encodeURIComponent(m[1])+location.hash)}}).catch(()=>{})}}catch(e){}
 const MEMBER="https://muse.ai/s/shz-terminal-xrz6xi9zhxct31/qhI7Pip4z1EzI2SnB1RfKaLnyOI_u9c-UsuGSDAuNwo";
 let feed=null,sym="BTC",tf="240",showRSI=true,showLiq=true,showBlue=true,tool="cursor",liqWin=null;
@@ -1365,13 +1365,18 @@ function renderJournal(){
    <button class="jdBtn gold wide">🧱 Create account journal</button></form>
   </section>
 
-  <section class="jdPanel" style="margin-top:0;margin-bottom:18px"><h3>🤖 My AI assistant</h3>
-  <p class="dim">Your choice, your account — no keys, nothing sent automatically. Copy your journal summary, open your assistant, paste it in.</p>
-  <div class="jdForm"><label>Assistant<select id="jdAiChoice">${Object.entries(JD_AI).map(([k,v])=>`<option value="${k}" ${(journalDesk.aiAssistant||"none")===k?"selected":""}>${v.label}</option>`).join("")}</select></label>
-  <label>Export<textarea id="jdAiSummary" rows="4" readonly>${jdEsc(jdSummary())}</textarea></label></div>
-  <div class="jdBar" style="margin-bottom:0"><button class="jdBtn teal" id="jdAiCopy">📋 Copy journal summary + prompt</button>
-  <button class="jdBtn" id="jdAiDownload">⬇️ Download .md</button><button class="jdBtn pink" id="jdAiOnboardBtn">🤖 AI setup prompt</button>
-  ${JD_AI[journalDesk.aiAssistant||"none"]?.url?`<a class="jdBtn gold" style="text-decoration:none" target="_blank" rel="noopener" href="${JD_AI[journalDesk.aiAssistant].url}">Open ${JD_AI[journalDesk.aiAssistant].label} ↗</a>`:`<span class="stamp">Pick an assistant to get its open link.</span>`}</div></section>
+  <section class="jdPanel" id="jdAiPanel" style="margin-top:0;margin-bottom:18px"><h3>🤖 My AI assistant — setup prompt</h3>
+  <p class="dim"><b>Already signed in? Start here.</b> Pick your AI + platform, copy the prompt below, open your assistant and paste it in. It teaches your AI the Factory, Journal Desk, The Pen and the house rules. Your choice, your account — no keys, nothing sent automatically.</p>
+  <div class="jdForm"><label>Assistant<select id="jdAiChoice">${Object.entries(JD_AI).map(([k,v])=>`<option value="${k}" ${(journalDesk.aiAssistant||"claude")===k?"selected":""}>${v.label}</option>`).join("")}</select></label>
+  <label>My platform<select id="jdAiPlatform">${Object.keys(JD_PLATFORMS).map(x=>`<option ${(journalDesk.aiOnboardPlatform||(sel?jdPlatformOf(sel):"Bitfunded"))===x?"selected":""}>${x}</option>`).join("")}</select></label>
+  <label class="wide">🤖 AI setup prompt — copy + paste into your AI<textarea id="jdAiPrompt" rows="9" readonly>${jdEsc(jdOnboardPrompt(journalDesk.aiOnboardPlatform||(sel?jdPlatformOf(sel):"Bitfunded")))}</textarea></label>
+  <label class="wide">Journal summary export<textarea id="jdAiSummary" rows="4" readonly>${jdEsc(jdSummary())}</textarea></label></div>
+  <div class="jdBar"><button class="jdBtn gold" id="jdAiPromptCopy">📋 Copy AI prompt</button>
+  <button class="jdBtn pink" id="jdAiPromptOpen">🚀 Copy + open my AI ↗</button>
+  <button class="jdBtn" id="jdAiOnboardBtn">🤖 Full-screen setup</button></div>
+  <div class="jdBar" style="margin-bottom:0"><button class="jdBtn teal" id="jdAiCopy">📋 Copy journal summary</button>
+  <button class="jdBtn" id="jdAiDownload">⬇️ Download .md</button>
+  ${JD_AI[journalDesk.aiAssistant||"claude"]?.url?`<a class="jdBtn gold" style="text-decoration:none" target="_blank" rel="noopener" href="${JD_AI[journalDesk.aiAssistant||"claude"].url}">Open ${JD_AI[journalDesk.aiAssistant||"claude"].label} ↗</a>`:""}</div></section>
   ${accts.length?`<div class="jdCards">${accts.map(card).join("")}</div>`:`<div class="jdEmpty"><div style="font-size:48px">🧱📓</div><h3 class="fd">Your desk starts blank</h3><p>Screenshot your Bitfunded (or other platform) account status and tap 📸 Add account by screenshot — OCR fills name, balance, phase + target. Confirm, give it one theme/job, then log trades with stops.</p></div>`}
   ${detail}
   <p class="stamp" style="margin-top:16px">⚠ Not financial advice — education only, DYOR. This journal records your trades; it never places them.</p></div>`;
@@ -1380,6 +1385,13 @@ function renderJournal(){
  $("jdAiCopy").onclick=async()=>{const t=jdSummary();try{await navigator.clipboard.writeText(t);showToast("📋 Journal summary copied — paste it into your AI")}
   catch(e){const ta=$("jdAiSummary");ta.focus();ta.select();document.execCommand("copy");showToast("📋 Journal summary copied")}};
  $("jdAiOnboardBtn").onclick=()=>jdShowAiOnboard();
+ $("jdAiPlatform").onchange=e=>{journalDesk.aiOnboardPlatform=e.target.value;$("jdAiPrompt").value=jdOnboardPrompt(e.target.value);persistUserData()};
+ const jdCopyAiPrompt=async()=>{if(!journalDesk.aiAssistant||journalDesk.aiAssistant==="none")journalDesk.aiAssistant=$("jdAiChoice").value==="none"?"claude":$("jdAiChoice").value;
+  journalDesk.aiOnboardPlatform=$("jdAiPlatform").value;persistUserData();
+  try{await navigator.clipboard.writeText($("jdAiPrompt").value)}catch(e){const ta=$("jdAiPrompt");ta.focus();ta.select();document.execCommand("copy")}
+  showToast("📋 AI prompt copied — paste it into "+JD_AI[journalDesk.aiAssistant].label)};
+ $("jdAiPromptCopy").onclick=jdCopyAiPrompt;
+ $("jdAiPromptOpen").onclick=async()=>{await jdCopyAiPrompt();window.open(JD_AI[journalDesk.aiAssistant].url,"_blank","noopener")};
  $("jdAiDownload").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([jdSummary()],{type:"text/markdown"}));
   a.download="swineheadz-journal-summary.md";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);showToast("⬇️ Journal summary downloaded")};
  document.querySelectorAll("[data-jdacct]").forEach(b=>b.onclick=()=>{journalDesk.selectedId=b.dataset.jdacct;jdSave()});
