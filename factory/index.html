@@ -68,6 +68,11 @@ h2{font-size:24px;font-weight:900;margin:0}
 .chip.zm{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;font-weight:800;min-height:44px;min-width:44px;border-radius:8px;padding:6px 10px}
 .chip.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:800}
 .chip:disabled{opacity:.35;cursor:not-allowed}
+.chip.liqToggle{font-family:Archivo,system-ui,sans-serif;font-size:18px;font-weight:900;min-height:52px;padding:8px 18px;border-radius:999px;border:2px solid var(--pink);background:#1a0510;color:#ffb3d1;letter-spacing:.02em;box-shadow:0 0 0 1px rgba(255,46,136,.35)}
+.chip.liqToggle.on{background:linear-gradient(90deg,var(--pink),var(--accent));color:#fff;border-color:var(--gold);box-shadow:0 0 18px rgba(255,46,136,.85),0 0 6px rgba(232,179,60,.8)}
+.chip.liqToggle:not(.on){opacity:.75}
+.bigTop .chip.liqToggle{position:sticky;left:0;z-index:3;font-size:15px;min-height:40px;padding:6px 14px}
+#chartView .chip.liqToggle{font-size:18px;min-height:52px;padding:8px 18px}
 .controls select{font-family:Archivo,system-ui,sans-serif;background:var(--surface);color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:10px 20px;font-size:18px;font-weight:900;min-height:56px}
 .clock{font-family:"JetBrains Mono",ui-monospace,monospace;color:var(--gold);font-weight:800;font-size:12px}
 .stamp{font-family:"JetBrains Mono",ui-monospace,monospace;color:var(--dim);font-size:12px;margin:6px 0}
@@ -483,11 +488,13 @@ function controls(el,big){const c=chartEntry();el.innerHTML="";
  const sel=document.createElement("select");sel.setAttribute("aria-label","Ticker picker");
  (feed?.market?.quotes||[]).forEach(q=>{const o=document.createElement("option");o.value=q.symbol;o.textContent=q.symbol+(q.kind?" · "+q.kind:"");if(q.symbol===sym)o.selected=true;sel.appendChild(o)});
  sel.onchange=()=>{sym=sel.value;resetView();draft=null;render()};el.appendChild(sel);
+ const liqBtn=chip(showLiq?"💧 LIQUIDITY ON":"💧 LIQUIDITY OFF",showLiq,()=>{showLiq=!showLiq;render()},"Toggle liquidity levels on the chart","liqToggle");
+ liqBtn.setAttribute("aria-pressed",showLiq?"true":"false");liqBtn.setAttribute("aria-label","Liquidity toggle, currently "+(showLiq?"on":"off"));el.appendChild(liqBtn);
  const clock=document.createElement("span");clock.className="chip clock";clock.textContent="🕐 —";el.appendChild(clock);
  TFS.forEach(([k,t])=>{const avail=!!c&&(!!c.series[k]||["240","480","4320","10080","43200"].includes(k));
   const b=chip(t+(avail&&!c.series[k]?"*":""),k===tf,()=>{if(!avail)return;tf=k;resetView();render()},avail?(c.series[k]?"snapshot series":"aggregated from snapshot series"):"unavailable in snapshot","tf");
   if(!avail)b.disabled=true;el.appendChild(b)});
- [["RSI 14",showRSI,()=>showRSI=!showRSI],["🔵 Blue Dot",showBlue,()=>showBlue=!showBlue],["LIQ",showLiq,()=>showLiq=!showLiq]]
+ [["RSI 14",showRSI,()=>showRSI=!showRSI],["🔵 Blue Dot",showBlue,()=>showBlue=!showBlue]]
   .forEach(([t,on,fn])=>el.appendChild(chip(t,on,()=>{fn();render()},null,"tog")));
  if(big){bigTools();return}
  [["cursor","↖ Cursor"],["crosshair","✛ Crosshair"],["trendline","╱ Trendline"],["level","─ Level"],["zone","▭ Zone"],["measure","📏 Measure"]]
