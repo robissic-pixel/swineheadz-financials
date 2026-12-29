@@ -91,9 +91,23 @@ footer{margin-top:40px;border-top:1px solid var(--border);padding-top:16px;font-
 footer .fname{font-size:18px;font-weight:900;color:var(--text)}
 footer .guestLine{margin-top:4px;font-weight:700;color:var(--gold)}
 footer .src{margin-top:4px;font-size:12px;line-height:1.6}
-.big{position:fixed;inset:0;background:#000;z-index:70;display:none;flex-direction:column;padding:10px;height:100dvh}
-.big.open{display:flex}.big canvas{flex:1;width:100%;background:#050505;border:1px solid var(--border);border-radius:12px;touch-action:none}
-.big .sym2,.big .price2{font-size:24px}
+.big{position:fixed;inset:0;background:#000;z-index:70;display:none;flex-direction:column;padding:0;height:100dvh;width:100dvw}
+.big.open{display:flex}
+.bigTop{min-height:48px;max-height:88px;display:flex;align-items:center;gap:8px;padding:4px 8px;border-bottom:1px solid var(--border);overflow:hidden}
+.bigTop .sym2,.bigTop .price2{font-size:22px;line-height:1;white-space:nowrap}
+.bigTop #bohlc{margin:0;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}
+.bigTop .controls{flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding-bottom:2px;scrollbar-width:none}
+.bigTop .controls::-webkit-scrollbar{display:none}
+.bigTop .chip,.bigTop .controls select{flex:0 0 auto;min-height:32px;padding:4px 9px}
+.bigBody{flex:1;min-height:0;display:flex}
+.bigTools{width:56px;flex:0 0 56px;display:flex;flex-direction:column;gap:4px;padding:6px 4px;border-right:1px solid var(--border);overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.bigTools::-webkit-scrollbar{display:none}
+.bigTools .chip{width:48px;min-height:40px;padding:4px 2px;border-radius:10px;font-size:10px;line-height:1.15;white-space:normal}
+.big canvas{flex:1;min-width:0;width:100%;height:100%;background:#050505;border:0;border-radius:0;touch-action:none;cursor:grab}
+.big canvas:active{cursor:grabbing}
+canvas#chart{cursor:grab}canvas#chart:active{cursor:grabbing}
+@media(min-width:1024px){.bigTools{width:64px;flex-basis:64px}.bigTools .chip{width:56px}}
+@media(max-width:640px){.bigTop #bohlc{display:none}.bigTop .sym2,.bigTop .price2{font-size:19px}.bigTop{gap:5px;padding:4px 6px}}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:flex-end;justify-content:center;z-index:90;padding:12px;overflow-y:auto}
 @media(min-width:640px){.modal{align-items:center;padding:20px}}
 .modal.open{display:flex}
@@ -199,10 +213,11 @@ footer .src{margin-top:4px;font-size:12px;line-height:1.6}
 </main>
 
 <div class="big" id="big" role="dialog" aria-modal="true" aria-label="Supercharts, big view">
-<div class="head"><div><span class="sym2 fd" id="bsym">BTC</span> <span class="price2 fd" id="bprice">—</span><div id="bohlc" class="stamp">—</div></div>
+<div class="bigTop"><span class="sym2 fd" id="bsym">BTC</span> <span class="price2 fd" id="bprice">—</span><div id="bohlc" class="stamp">—</div>
 <div class="controls" id="bcontrols"></div>
-<button class="pill fd" id="exitBig" style="background:var(--accent);color:#fff;border-color:var(--accent);font-weight:900">✕ Exit big chart</button></div>
-<canvas id="bchart"></canvas></div>
+<button class="pill fd" id="exitBig" style="background:var(--accent);color:#fff;border-color:var(--accent);font-weight:900;padding:6px 12px;min-height:36px;white-space:nowrap">✕ Exit</button></div>
+<div class="bigBody"><div class="bigTools" id="btools" aria-label="Chart tools"></div>
+<canvas id="bchart"></canvas></div></div>
 
 <div class="modal" id="modal"><div class="box" role="dialog" aria-modal="true" aria-label="Members only">
 <button class="x fd" id="closeModal" aria-label="Close members-only popup">✕</button>
@@ -273,7 +288,7 @@ function blueDots(rows){const lows=[],highs=[];
    if(c[2]>sw.price&&c[4]<sw.price){out.push({i:j,dir:-1});sw.used=true;break}
    if(c[4]>sw.price)sw.used=true}}
  return out}
-function resetView(){view={n:110,end:null,yOff:0,yScale:1}}
+function resetView(){view={n:innerWidth<640?70:110,end:null,endF:null,yOff:0,yScale:1}}
 function chip(t,on,fn,title){const b=document.createElement("button");b.className="chip"+(on?" on":"");b.textContent=t;if(title)b.title=title;b.onclick=fn;return b}
 function controls(el,big){const c=chartEntry();el.innerHTML="";
  const sel=document.createElement("select");sel.setAttribute("aria-label","Ticker picker");
@@ -285,6 +300,7 @@ function controls(el,big){const c=chartEntry();el.innerHTML="";
   if(!avail)b.disabled=true;el.appendChild(b)});
  [["RSI 14",showRSI,()=>showRSI=!showRSI],["🔵 Blue Dot",showBlue,()=>showBlue=!showBlue],["LIQ",showLiq,()=>showLiq=!showLiq]]
   .forEach(([t,on,fn])=>el.appendChild(chip(t,on,()=>{fn();render()})));
+ if(big){bigTools();return}
  [["cursor","↖ Cursor"],["crosshair","✛ Crosshair"],["trendline","╱ Trendline"],["level","─ Level"],["zone","▭ Zone"],["measure","📏 Measure"]]
   .forEach(([t,label])=>el.appendChild(chip(label,tool===t,()=>{tool=t;draft=null;render()})));
  el.appendChild(chip("◀",false,()=>shift(10),"shift left"));
@@ -297,8 +313,20 @@ function controls(el,big){const c=chartEntry();el.innerHTML="";
  el.appendChild(chip("💾 Save",false,()=>openModal("Saving drawings is free with email signup in the member app. Guests draw session-only — nothing is saved on this front door.")));
  if(!big)el.appendChild(chip("⛶ BIG CHART",false,()=>{$("big").classList.add("open");render()}));
  el.appendChild(chip("↻ Refresh",false,()=>pull(true)))}
+function bigTools(){const el=$("btools");if(!el)return;el.innerHTML="";
+ [["cursor","↖\nCursor"],["crosshair","✛\nCross"],["trendline","╱\nTrend"],["level","─\nLevel"],["zone","▭\nZone"],["measure","📏\nMeas."]]
+  .forEach(([t,label])=>{const b=chip(label,tool===t,()=>{tool=t;draft=null;render()});b.title=label.replace("\n"," ");el.appendChild(b)});
+ el.appendChild(chip("◀",false,()=>shift(10),"shift left — older"));
+ el.appendChild(chip("▶",false,()=>shift(-10),"shift right — newer"));
+ el.appendChild(chip("＋",false,()=>zoom(0.8),"zoom in"));
+ el.appendChild(chip("－",false,()=>zoom(1.25),"zoom out"));
+ el.appendChild(chip("Fit",false,()=>{resetView();render()}));
+ el.appendChild(chip("↩ Undo",false,()=>{(drawings[sym]||[]).pop();render()}));
+ el.appendChild(chip("Clear",false,()=>{drawings[sym]=[];draft=null;render()}));
+ el.appendChild(chip("💾 Save",false,()=>openModal("Saving drawings is free with email signup in the member app. Guests draw session-only — nothing is saved on this front door.")));
+ el.appendChild(chip("↻",false,()=>pull(true),"Refresh"))}
 function shift(d){const s=series();if(!s)return;const end=view.end??s.rows.length;
- view.end=Math.max(view.n,Math.min(s.rows.length,end-d));if(view.end>=s.rows.length)view.end=null;drawAll()}
+ view.end=Math.max(view.n,Math.min(s.rows.length,end-d));view.endF=view.end;if(view.end>=s.rows.length){view.end=null;view.endF=null}drawAll()}
 function zoom(f,anchorIdx){const s=series();if(!s)return;const old=view.n;
  view.n=Math.max(15,Math.min(s.rows.length,Math.round(view.n*f)));
  if(anchorIdx!=null){const end=view.end??s.rows.length,start=end-old;
@@ -308,7 +336,7 @@ function zoom(f,anchorIdx){const s=series();if(!s)return;const old=view.n;
 function geom(cv){const s=series();if(!s||!cv.clientWidth)return null;
  const W=cv.clientWidth,H=cv.clientHeight,padR=78,padL=8,padT=16;
  const rsiH=showRSI?Math.min(110,H*.2):0,volH=42,mainH=H-padT-rsiH-volH-24;
- const rows=s.rows,end=view.end??rows.length,start=Math.max(0,end-view.n),vis=rows.slice(start,end);
+ const rows=s.rows,endF=view.endF??view.end??rows.length,end=Math.max(view.n,Math.min(rows.length,Math.round(endF))),start=Math.max(0,end-view.n),vis=rows.slice(start,end);
  if(!vis.length)return null;
  let hi=Math.max(...vis.map(r=>r[2])),lo=Math.min(...vis.map(r=>r[3]));
  const liq=feed.market.liquidity.find(l=>l.symbol===sym);let lv=[];
@@ -488,53 +516,66 @@ function snapPoint(cv,px,py){const g=geom(cv);if(!g)return null;
  let p=g.invY(py),best=12; // magnet snap to OHLC within 12px
  [r[1],r[2],r[3],r[4]].forEach(v=>{const d=Math.abs(g.Y(v)-py);if(d<best){best=d;p=v}});
  return{t:r[0],p}}
-function interact(cv){const ptrs=new Map();let drag=null,pinch=null,lastTap=0;
+let rafPending=false;
+function drawSoon(){if(rafPending)return;rafPending=true;requestAnimationFrame(()=>{rafPending=false;drawAll()})}
+function interact(cv){const ptrs=new Map();let drag=null,pinch=null,lastTap=0,momentum=null;
  cv.style.touchAction="none";
- cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);
-  ptrs.set(e.pointerId,{x:e.offsetX,y:e.offsetY});
+ const pos=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+ const endF=rows=>view.endF??view.end??rows.length;
+ const setEnd=(rows,v)=>{v=Math.max(view.n,Math.min(rows.length,v));view.endF=v;view.end=v>=rows.length?null:Math.round(v)};
+ cv.addEventListener("pointerdown",e=>{try{cv.setPointerCapture(e.pointerId)}catch(_){}
+  if(momentum){cancelAnimationFrame(momentum);momentum=null}
+  const p=pos(e);ptrs.set(e.pointerId,p);
   const now=Date.now();
-  if(ptrs.size===1&&now-lastTap<320){resetView();drawAll();lastTap=0;return}
+  if(ptrs.size===1&&now-lastTap<320&&tool==="cursor"){resetView();drawAll();lastTap=0;return}
   lastTap=now;
   if(ptrs.size===2){const[a,b]=[...ptrs.values()];
-   pinch={d:Math.hypot(a.x-b.x,a.y-b.y),mx:(a.x+b.x)/2,n:view.n,end:view.end};drag=null;return}
-  if(tool!=="cursor"&&tool!=="crosshair"){const pt=snapPoint(cv,e.offsetX,e.offsetY);if(!pt)return;
+   pinch={d:Math.hypot(a.x-b.x,a.y-b.y),mx:(a.x+b.x)/2,n:view.n,end:endF(series()?.rows||[])};drag=null;return}
+  if(tool!=="cursor"&&tool!=="crosshair"){const pt=snapPoint(cv,p.x,p.y);if(!pt)return;
    if(tool==="level"){(drawings[sym]=drawings[sym]||[]).push({type:"level",pts:[pt]});drawAll()}
    else draft={type:tool,pts:[pt,pt]};return}
-  drag={x:e.offsetX,y:e.offsetY,end:view.end,yOff:view.yOff,yScale:view.yScale,axis:null,
-   priceAxis:e.offsetX>cv.clientWidth-78}});
- cv.addEventListener("pointermove",e=>{hover={cv,x:e.offsetX,y:e.offsetY};
-  if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,{x:e.offsetX,y:e.offsetY});
+  const s=series();
+  drag={x:p.x,y:p.y,end:s?endF(s.rows):0,yOff:view.yOff,yScale:view.yScale,
+   priceAxis:p.x>cv.clientWidth-80,vx:0,lastX:p.x,lastT:now,moved:false}});
+ cv.addEventListener("pointermove",e=>{const p=pos(e);hover={cv,x:p.x,y:p.y};
+  if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,p);
   if(pinch&&ptrs.size===2){const[a,b]=[...ptrs.values()];
    const d=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,g=geom(cv);if(!g)return;
-   const anchor=g.invX(mx);view.n=Math.max(15,Math.min(g.rows.length,Math.round(pinch.n*pinch.d/Math.max(d,1))));
-   // pan with midpoint slide
-   const per=(cv.clientWidth-86)/view.n,shift=Math.round((mx-pinch.mx)/per);
-   let end=(pinch.end??g.rows.length)-shift;
-   // keep anchor roughly under fingers
-   end=Math.max(view.n,Math.min(g.rows.length,end));
-   view.end=end>=g.rows.length?null:end;drawAll();return}
-  if(draft){const pt=snapPoint(cv,e.offsetX,e.offsetY);if(pt)draft.pts[1]=pt;drawAll();return}
-  if(drag){const g=geom(cv);if(!g)return;const dx=e.offsetX-drag.x,dy=e.offsetY-drag.y;
+   view.n=Math.max(15,Math.min(g.rows.length,Math.round(pinch.n*pinch.d/Math.max(d,1))));
+   const per=(cv.clientWidth-86)/view.n;
+   setEnd(g.rows,pinch.end-(mx-pinch.mx)/per);
+   drawSoon();return}
+  if(draft){const pt=snapPoint(cv,p.x,p.y);if(pt)draft.pts[1]=pt;drawSoon();return}
+  if(drag){const g=geom(cv);if(!g)return;const dx=p.x-drag.x,dy=p.y-drag.y;
+   const now=performance.now(),dt=Math.max(1,now-drag.lastT);
+   drag.vx=0.7*drag.vx+0.3*((p.x-drag.lastX)/dt*1000);drag.lastX=p.x;drag.lastT=now;
+   if(Math.hypot(dx,dy)>3)drag.moved=true;
    if(drag.priceAxis){view.yScale=Math.max(.25,Math.min(6,drag.yScale*Math.exp(-dy/120)))}
-   else{if(!drag.axis&&Math.hypot(dx,dy)>6)drag.axis=Math.abs(dx)>=Math.abs(dy)?"x":"y";
-    if(drag.axis==="x"){const per=(cv.clientWidth-86)/view.n;
-     let end=(drag.end??g.rows.length)-Math.round(dx/per);
-     end=Math.max(view.n,Math.min(g.rows.length,end));view.end=end>=g.rows.length?null:end}
-    else if(drag.axis==="y"){view.yOff=drag.yOff+dy/g.mainH*(g.hi-g.lo)}}
-   drawAll();return}
-  drawAll()});
+   else{
+    // both axes together: drag right = older history, drag left = newer; vertical shifts price
+    const per=(cv.clientWidth-86)/view.n;
+    setEnd(g.rows,drag.end-dx/per);
+    view.yOff=drag.yOff+dy/g.mainH*(g.hi-g.lo)}
+   drawSoon();return}
+  drawSoon()});
  const up=e=>{ptrs.delete(e.pointerId);
   if(pinch&&ptrs.size<2){pinch=null;
-   const rest=[...ptrs.values()][0];
-   if(rest)drag={x:rest.x,y:rest.y,end:view.end,yOff:view.yOff,yScale:view.yScale,axis:"x",priceAxis:false}}
+   const rest=[...ptrs.values()][0],s=series();
+   if(rest&&s)drag={x:rest.x,y:rest.y,end:endF(s.rows),yOff:view.yOff,yScale:view.yScale,priceAxis:false,vx:0,lastX:rest.x,lastT:performance.now(),moved:true}}
   if(draft&&ptrs.size===0){(drawings[sym]=drawings[sym]||[]).push(draft);draft=null;drawAll()}
-  if(ptrs.size===0)drag=null};
+  if(ptrs.size===0){
+   if(drag&&drag.moved&&!drag.priceAxis&&Math.abs(drag.vx)>120){
+    let v=drag.vx;const step=()=>{const s=series();if(!s||Math.abs(v)<30){momentum=null;return}
+     const per=(cv.clientWidth-86)/view.n;
+     setEnd(s.rows,endF(s.rows)-(v/60)/per);drawAll();v*=0.92;momentum=requestAnimationFrame(step)};
+    momentum=requestAnimationFrame(step)}
+   drag=null}};
  cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
- cv.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"){hover=null;drawAll()}});
- cv.addEventListener("wheel",e=>{e.preventDefault();const g=geom(cv);if(!g)return;
+ cv.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"&&ptrs.size===0){hover=null;drawSoon()}});
+ cv.addEventListener("wheel",e=>{e.preventDefault();const g=geom(cv);if(!g)return;const p=pos(e);
   if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){shift(e.deltaX>0?-5:5);return}
   if(e.shiftKey){shift(e.deltaY>0?-5:5);return}
-  zoom(e.deltaY>0?1.15:.87,g.invX(e.offsetX))},{passive:false});
+  zoom(e.deltaY>0?1.15:.87,g.invX(p.x))},{passive:false});
  cv.addEventListener("dblclick",()=>{resetView();drawAll()})}
 interact($("chart"));interact($("bchart"));
 addEventListener("resize",drawAll);
