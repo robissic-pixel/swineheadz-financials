@@ -342,6 +342,9 @@ body:has(#chartView.on) .topNav button.on{background:linear-gradient(135deg,#f4f
 .big .chip.liqToggle.on{background:linear-gradient(90deg,#555,#f2f2f2);color:#000;border-color:#fff;box-shadow:0 0 14px rgba(255,255,255,.45)}
 .big canvas{background:#000}
 #exitBig{background:#f2f2f2!important;color:#000!important;border-color:#fff!important}
+/* Solid black chart + liquidity surfaces (Robissic Dec 29); slick greys/whites elsewhere */
+#chartView #chartCard,#chartView #liqCard{background:#000}
+#chartView canvas#chart,.big,.big canvas{background:#000}
 </style></head><body>
 <div class="tapeWrap" aria-label="Ticker tape"><div class="tapeTrack" id="tape">Loading snapshot…</div></div>
 <main>
@@ -433,7 +436,7 @@ body:has(#chartView.on) .topNav button.on{background:linear-gradient(135deg,#f4f
 <canvas id="chart"></canvas>
 <div class="stamp">Drag pan (axis-lock) · pinch zooms at fingers + slide pans · wheel zoom · double-tap reset · price-axis drag zooms price · drawings session-only, Save = free signup · * = aggregated timeframe · snapshot 15 min, page re-pulls 60s</div>
 </section></div>
-<div style="margin-top:16px"><section class="panel content" aria-label="Liquidity levels"><div id="liq">—</div></section></div>
+<div style="margin-top:16px"><section class="panel content" id="liqCard" aria-label="Liquidity levels"><div id="liq">—</div></section></div>
 </section>
 
 <section id="newsView" class="view" aria-label="News">
