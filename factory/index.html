@@ -274,13 +274,16 @@ h2{text-shadow:2px 2px 0 rgba(255,46,136,.45)}
 @media(max-width:820px){.liqCols{grid-template-columns:1fr}.liqWins{margin-left:0}}
 .liqCol h3{font-size:clamp(20px,2.2vw,26px);margin:0 0 8px;color:#f5b301}
 .liqCol h3 span{color:#a9a9b8;font-size:.82em}
-.liqRow{display:grid;grid-template-columns:118px 86px 1fr 74px;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #26262e;font-family:"JetBrains Mono",monospace}
+.liqRow{display:grid;grid-template-columns:118px 86px 1fr 104px 64px;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #26262e;font-family:"JetBrains Mono",monospace}
 .liqRow .lp{color:#f5b301;font-size:21px;font-weight:800}
 .liqRow .ld{color:#a9a9b8;font-size:17px;text-align:right}
 .liqRow .ls{color:#c9c9d6;font-size:16px;text-align:right;line-height:1.25}
+.liqRow .la{color:#fff;font-size:18px;font-weight:800;text-align:right;line-height:1.2}
+.liqRow .la small{display:block;color:#8b8b98;font-size:11px;font-weight:700;letter-spacing:.06em}
+.liqTot{color:#fff;font-size:.92em;white-space:nowrap}
 .liqBar{height:18px;border-radius:999px;background:#000;overflow:hidden}
 .liqBar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#ffe9a8,#f5b301);box-shadow:0 0 12px rgba(245,179,1,.55)}
-@media(max-width:560px){.liqRow{grid-template-columns:96px 70px 1fr 58px;gap:8px}.liqRow .lp{font-size:17px}.liqRow .ld{font-size:14px}}
+@media(max-width:560px){.liqRow{grid-template-columns:88px 62px 1fr 76px 48px;gap:7px}.liqRow .lp{font-size:16px}.liqRow .ld{font-size:13px}.liqRow .la{font-size:14px}.liqRow .ls{font-size:13px}}
 .liqMeta{font-family:"JetBrains Mono",monospace;font-size:clamp(16px,1.8vw,21px);color:#a9a9b8;margin-top:22px;line-height:1.55}
 .liqMeta b{color:var(--text)} .liqMeta .g{color:#f5b301;font-weight:800}
 .liqNote{color:#a9a9b8;font-size:16px;line-height:1.55;margin-top:12px;max-width:1100px}
@@ -448,7 +451,7 @@ h2{text-shadow:2px 2px 0 rgba(255,46,136,.45)}
 
 <script>
 const MEMBER="https://muse.ai/s/shz-terminal-xrz6xi9zhxct31/qhI7Pip4z1EzI2SnB1RfKaLnyOI_u9c-UsuGSDAuNwo";
-let feed=null,sym="BTC",tf="240",showRSI=true,showLiq=false,showBlue=true,tool="cursor",liqWin=null; // liqWin: panel window chip override, null = follow chart timeframe
+let feed=null,sym="BTC",tf="240",showRSI=true,showLiq=true,showBlue=true,tool="cursor",liqWin=null; // liqWin: panel window chip override, null = follow chart timeframe
 let view={n:110,end:null,endF:null,yOff:0,yScale:1},hover=null,draft=null,selected=null,extendMode="right"; // trendline extend default right, finite short reach past anchor (Robissic Dec 29) // selected drawing (cursor tool: click to select, drag to move/edit, Delete removes)
 const drawings={}; // session only, per symbol
 const $=id=>document.getElementById(id);
@@ -465,6 +468,12 @@ document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>showView(b.dat
 addEventListener("hashchange",routeFromHash);
 const fmt=v=>v==null||!isFinite(v)?"—":(Math.abs(v)<1?Number(v).toPrecision(4):Number(v).toLocaleString("en-US",{maximumFractionDigits:Math.abs(v)<100?3:2}));
 const money=v=>v==null?"—":"$"+fmt(v);
+const fmtUsd=v=>v==null||!isFinite(v)?"—":Math.abs(v)>=1e9?"$"+(v/1e9).toFixed(2)+"B":Math.abs(v)>=1e6?"$"+(v/1e6).toFixed(v>=1e7?1:2)+"M":Math.abs(v)>=1e3?"$"+Math.round(v/1e3)+"K":"$"+Math.round(v);
+// LIQ glow color by amount: low blue -> green -> gold -> orange -> hot pink (higher = brighter)
+const LIQ_STOPS=[[0,[77,163,255]],[.35,[46,230,168]],[.6,[245,179,1]],[.82,[240,82,46]],[1,[255,46,136]]];
+const liqRGB=st=>{st=Math.max(0,Math.min(1,st||0));for(let i=1;i<LIQ_STOPS.length;i++){const[a,ca]=LIQ_STOPS[i-1],[b,cb]=LIQ_STOPS[i];
+ if(st<=b){const t=(st-a)/Math.max(1e-9,b-a);return ca.map((v,k)=>Math.round(v+(cb[k]-v)*t))}}return LIQ_STOPS.at(-1)[1]};
+const liqCol=(st,a)=>{const c=liqRGB(st);return `rgba(${c[0]},${c[1]},${c[2]},${a})`};
 const ct=t=>new Date(t).toLocaleString("en-US",{timeZone:"America/Chicago",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+" CT";
 const TFS=[["15","15m"],["60","1H"],["240","4H"],["480","8H"],["1440","1D"],["4320","3D"],["10080","1W"],["43200","1M"]];
 function quote(){return feed?.market?.quotes?.find(q=>q.symbol===sym)}
@@ -572,10 +581,10 @@ const liqWindowLabel=()=>liqWin||(tf==="15"||tf==="60"?"12H":tf==="240"||tf==="4
 function derivedLiq(rows,price){if(!rows?.length||!price)return[];
  const sample=rows.slice(-720);let lo=Math.min(...sample.map(r=>r[3])),hi=Math.max(...sample.map(r=>r[2]));
  if(!(hi>lo))return[];const B=56,w=new Array(B).fill(0);
- sample.forEach(r=>{const i=Math.max(0,Math.min(B-1,Math.floor((r[4]-lo)/(hi-lo)*B)));w[i]+=(r[5]||1)});
+ sample.forEach(r=>{const i=Math.max(0,Math.min(B-1,Math.floor((r[4]-lo)/(hi-lo)*B)));w[i]+=(r[5]||0)*r[4]});const totDV=w.reduce((a,b)=>a+b,0);
  const sm=w.map((v,i)=>(w[i-1]||0)+v*2+(w[i+1]||0));const mx=Math.max(...sm)||1;
  const peaks=[];for(let i=0;i<B;i++){if(sm[i]>= (sm[i-1]||0)&&sm[i]>=(sm[i+1]||0)&&sm[i]>mx*.18)
-  peaks.push({price:lo+(i+.5)/B*(hi-lo),strength:Math.max(.15,Math.min(1,sm[i]/mx))})}
+  peaks.push({price:lo+(i+.5)/B*(hi-lo),strength:Math.max(.15,Math.min(1,sm[i]/mx)),estUsd:totDV?Math.round(totDV*sm[i]/sm.reduce((a,b)=>a+b,0)):null})}
  const pick=arr=>{const out=[];for(const l of arr){if(out.every(o=>Math.abs(o.price-l.price)/price>.006))out.push(l);if(out.length>=5)break}return out};
  const above=pick(peaks.filter(l=>l.price>price*1.001).sort((a,b)=>a.price-b.price));
  const below=pick(peaks.filter(l=>l.price<price*.999).sort((a,b)=>b.price-a.price));
@@ -698,6 +707,11 @@ function draw(cv){const g=geom(cv);if(!g)return;
   const t=+tf>=1440?d.toLocaleDateString("en-US",{timeZone:"America/Chicago",month:"short",day:"numeric"})
    :d.toLocaleTimeString("en-US",{timeZone:"America/Chicago",hour:"numeric",minute:"2-digit"});
   x.fillText(t,g.X(start+i)-18,g.padT+g.mainH+g.volH+16)});
+ // Light LIQ glow behind candles (Robissic Dec 29: subtle highlight, chart visible)
+ if(showLiq)g.lv.forEach(l=>{const y=g.Y(l.price),st=Math.max(0,Math.min(1,l.strength||0)),bh=10+16*st;
+  const gr=x.createLinearGradient(0,y-bh/2,0,y+bh/2);
+  gr.addColorStop(0,liqCol(st,0));gr.addColorStop(.5,liqCol(st,.05+.13*st));gr.addColorStop(1,liqCol(st,0));
+  x.fillStyle=gr;x.fillRect(g.padL,y-bh/2,g.W-g.padL-g.padR,bh)});
  const vmax=Math.max(...vis.map(r=>r[5]||0))||1;
  vis.forEach((r,i)=>{const up=r[4]>=r[1],col=up?"#2ee6a8":"#ff4d5e",px=g.X(start+i);
   x.strokeStyle=col;x.fillStyle=col;
@@ -712,12 +726,13 @@ function draw(cv){const g=geom(cv);if(!g)return;
    x.beginPath();x.arc(g.X(d.i),y,4.5,0,7);x.fill();
    x.strokeStyle="#bfdbfe";x.stroke()})}
  // LIQ bars live in the panel below only (Robissic Dec 29: bars on chart
- // hide the candles). Toggle ON = thin gold lines only, off by default.
+ // hide the candles). Light glow band + thin dashed line, on by default, toggle off anytime.
  if(showLiq)g.lv.forEach(l=>{const y=g.Y(l.price),st=Math.max(0,Math.min(1,l.strength||0));
-  x.save();x.globalAlpha=.25+.45*st;x.strokeStyle="#f5b301";x.lineWidth=1;
+  x.save();x.globalAlpha=.35+.55*st;x.strokeStyle=liqCol(st,1);x.lineWidth=1+st;
+  x.shadowColor=liqCol(st,.95);x.shadowBlur=4+14*st;
   x.setLineDash([6,5]);x.beginPath();x.moveTo(g.padL,y);x.lineTo(g.W-g.padR,y);x.stroke();x.setLineDash([]);
-  x.font="bold 10px 'JetBrains Mono',monospace";x.globalAlpha=.85;x.fillStyle="#f5b301";
-  x.fillText(fmt(l.price)+" · "+Math.round(st*100)+"%",g.padL+4,y-3);x.restore();
+  x.shadowBlur=6*st;x.font="bold 10px 'JetBrains Mono',monospace";x.globalAlpha=.75+.25*st;x.fillStyle=liqCol(st,1);
+  x.fillText(fmt(l.price)+" · "+Math.round(st*100)+"%"+(l.estUsd?" · ~"+fmtUsd(l.estUsd):""),g.padL+4,y-3);x.restore();
   x.font="11px 'JetBrains Mono',monospace"});
  const q=quote();
  (drawings[sym]||[]).forEach(d=>drawShape(x,g,d,q));
@@ -829,28 +844,29 @@ window.__fdAuth={currentUser,openAuth,logout,submitAuth};
 
 function renderLiqPanel(q,s){
  const liq=feed.market.liquidity.find(l=>l.symbol===sym),win=liqWindowLabel();
- let above=[],below=[],price=q?.price,asOf=feed.generatedAt,perp=null,derived=false;
+ let above=[],below=[],price=q?.price,asOf=feed.generatedAt,perp=null,derived=false,estBasis=null;
  if(liq){const w=liq.windows.find(w=>w.label===win)||liq.windows[0];
-  above=w?.above||[];below=w?.below||[];price=liq.price;asOf=liq.asOf;perp=liq.perp}
+  above=w?.above||[];below=w?.below||[];price=liq.price;asOf=liq.asOf;perp=liq.perp;estBasis=w?.estBasis}
  else{derived=true;const dl=derivedLiq(s?.rows,q?.price);
   above=dl.filter(l=>l.distPct>=0).sort((a,b)=>a.price-b.price);
   below=dl.filter(l=>l.distPct<0).sort((a,b)=>b.price-a.price)}
  const all=[...above,...below];
  const near=all.length?all.reduce((a,b)=>Math.abs(b.distPct)<Math.abs(a.distPct)?b:a):null;
+ const totAbove=above.reduce((a,l)=>a+(l.estUsd||0),0),totBelow=below.reduce((a,l)=>a+(l.estUsd||0),0);
  const row=l=>{const pct=Math.round((l.strength||0)*100);
-  return `<div class="liqRow"><span class="lp">${money(Math.round(l.price*100)/100)}</span><span class="ld">${l.distPct>=0?"+":""}${l.distPct.toFixed(2)}%</span><span class="liqBar"><i style="width:${Math.max(4,pct)}%"></i></span><span class="ls">${pct}%${Math.abs(l.distPct)>=5?` ·<br>5%+ ✓`:""}</span></div>`};
+  return `<div class="liqRow"><span class="lp">${money(Math.round(l.price*100)/100)}</span><span class="ld">${l.distPct>=0?"+":""}${l.distPct.toFixed(2)}%</span><span class="liqBar"><i style="width:${Math.max(4,pct)}%"></i></span><span class="la">${fmtUsd(l.estUsd)}<small>EST.</small></span><span class="ls">${pct}%${Math.abs(l.distPct)>=5?` ·<br>5%+ ✓`:""}</span></div>`};
  $("liq").innerHTML=`<div class="liqPanel">
   <div class="liqHead"><h2 class="fd">Liquidity levels <span class="lsym">${sym}</span></h2><span class="liqEst">ESTIMATED CLUSTERS</span>
    <div class="liqWins">${["12H","24H","3D","1W","1M"].map(w=>`<button class="liqWin${w===win?" on":""}" data-liqwin="${w}" aria-pressed="${w===win}">${w}</button>`).join("")}
    <button class="liqToggleBig${showLiq?"":" off"}" id="liqPanelToggle" aria-pressed="${showLiq}" aria-label="Liquidity on chart, currently ${showLiq?"on":"off"}">LIQUIDITY ${showLiq?"ON":"OFF"}<span class="sw"></span></button></div></div>
-  ${near?`<p class="liqMagnet">Nearest magnet: <b>${money(Math.round(near.price))} (${near.distPct>=0?"+":""}${near.distPct.toFixed(2)}% ${near.distPct>=0?"above":"below"})</b> — ${near.distPct>=0?"shorts get squeezed there first; fuel for a leg up.":"longs get flushed there first; fuel for a leg down."}</p>`:`<p class="liqMagnet">No estimated clusters for ${sym} in the ${win} window.</p>`}
+  ${near?`<p class="liqMagnet">Nearest magnet: <b>${money(Math.round(near.price))} (${near.distPct>=0?"+":""}${near.distPct.toFixed(2)}% ${near.distPct>=0?"above":"below"}) · ~${fmtUsd(near.estUsd)} est.</b> — ${near.distPct>=0?"shorts get squeezed there first; fuel for a leg up.":"longs get flushed there first; fuel for a leg down."}</p>`:`<p class="liqMagnet">No estimated clusters for ${sym} in the ${win} window.</p>`}
   <div class="liqScale"><span>Weak cluster</span><span class="grad"></span><span>Strongest magnet</span></div>
   <div class="liqCols">
-   <div class="liqCol"><h3>Short liquidations above <span>· upside fuel</span></h3>${above.map(row).join("")||'<p class="dim">None above in this window.</p>'}</div>
-   <div class="liqCol"><h3>Long liquidations below <span>· downside fuel</span></h3>${below.map(row).join("")||'<p class="dim">None below in this window.</p>'}</div>
+   <div class="liqCol"><h3>Short liquidations above <span>· upside fuel</span> <span class="liqTot">~${fmtUsd(totAbove)} shown</span></h3>${above.map(row).join("")||'<p class="dim">None above in this window.</p>'}</div>
+   <div class="liqCol"><h3>Long liquidations below <span>· downside fuel</span> <span class="liqTot">~${fmtUsd(totBelow)} shown</span></h3>${below.map(row).join("")||'<p class="dim">None below in this window.</p>'}</div>
   </div>
   <div class="liqMeta">Price <b>${money(price)}</b>${perp?`&nbsp;&nbsp; Kraken Futures open interest <span class="g">$${fmt(perp.openInterestUsd/1e6)}M</span>&nbsp;&nbsp; Perp 24h volume <span class="g">$${fmt(perp.vol24hUsd/1e6)}M</span>`:""}<br>as of ${ct(asOf)} · window ${win}${derived?" · volume-profile derived (TradFi lane)":""}</div>
-  <p class="liqNote">Estimated clusters: Kraken candle dollar-volume treated as leveraged positions opened at each candle's typical price (10x/25x/50x/100x tiers), kept only while price hasn't traded through them. Zones, not exact orders — not CoinGlass exchange data. Strength = cluster size vs the biggest in this window. Context for the map, never a trigger — the 5% filter still decides.</p>
+  <p class="liqNote">Estimated clusters: Kraken candle dollar-volume treated as leveraged positions opened at each candle's typical price (10x/25x/50x/100x tiers), kept only while price hasn't traded through them. Zones, not exact orders — not CoinGlass exchange data. ${derived?"Dollar amounts are each cluster\u2019s share of sampled candle dollar-volume (derived TradFi lane, no open-interest feed).":estBasis==="kraken-futures-open-interest"?"Dollar amounts scale each cluster\u2019s weight to Kraken Futures open interest, so shown levels together stay within that OI — an estimate of liquidation size at the level, not exact orders.":"Dollar amounts are the model\u2019s candle dollar-volume assigned to each cluster (no open-interest feed for this ticker)."} Strength = cluster size vs the biggest in this window. Context for the map, never a trigger — the 5% filter still decides.</p>
  </div>`;
  document.querySelectorAll("[data-liqwin]").forEach(b=>b.onclick=()=>{liqWin=b.dataset.liqwin;render()});
  const tg=$("liqPanelToggle");if(tg)tg.onclick=()=>{showLiq=!showLiq;render()}}
