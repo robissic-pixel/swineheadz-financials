@@ -296,6 +296,52 @@ h2{text-shadow:2px 2px 0 rgba(255,46,136,.45)}
 .liqMeta{font-family:"JetBrains Mono",monospace;font-size:clamp(16px,1.8vw,21px);color:#a9a9b8;margin-top:22px;line-height:1.55}
 .liqMeta b{color:var(--text)} .liqMeta .g{color:#f5b301;font-weight:800}
 .liqNote{color:#a9a9b8;font-size:16px;line-height:1.55;margin-top:12px;max-width:1100px}
+
+/* Chart room monochrome: sleek black + pure grey (Robissic Dec 29). Home/News keep brand color. */
+body:has(#chartView.on){background:radial-gradient(900px 520px at 50% -10%,rgba(255,255,255,.10),transparent 62%),#000}
+body:has(#chartView.on)::before{background:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px}
+body:has(#chartView.on) .topNav{background:linear-gradient(#050505,#050505) padding-box,linear-gradient(90deg,#3a3a3a,#8a8a8a,#f2f2f2,#555) border-box;box-shadow:0 0 24px rgba(255,255,255,.14),0 10px 30px rgba(0,0,0,.7)}
+body:has(#chartView.on) .topNav button.on{background:linear-gradient(135deg,#f4f4f4,#9a9a9a);color:#000;box-shadow:0 0 18px rgba(255,255,255,.35)}
+#chartView{--accent:#f2f2f2;--pink:#bdbdbd;--gold:#e8e8e8;--green:#f2f2f2;--red:#8a8a8a;--text:#f4f4f4;--dim:#a8a8a8;--border:#333;--surface:#050505;--surface2:#141414}
+#chartView h2,#chartView .chartHero h2{text-shadow:none;color:#f4f4f4}
+#chartView .accent,#chartView .price2,#chartView .eyebrow{color:#f2f2f2}
+#chartView .panel{background:linear-gradient(160deg,#111,#030303 68%) padding-box,linear-gradient(135deg,#4a4a4a,#d9d9d9,#333) border-box;box-shadow:0 14px 36px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.10)}
+#chartView .panel:hover{box-shadow:0 20px 44px rgba(0,0,0,.75),0 0 24px rgba(255,255,255,.16)}
+#chartView .pill.goldBtn{background:linear-gradient(135deg,#fff,#a8a8a8);color:#000;border-color:#e8e8e8;box-shadow:0 0 18px rgba(255,255,255,.28)}
+#chartView .controls select{background:#0a0a0a;color:#f2f2f2;border-color:#777}
+#chartView .chip{background:#101010;color:#d8d8d8;border-color:#3a3a3a}
+#chartView .chip:hover{border-color:#aaa;color:#fff}
+#chartView .chip.on{background:#f2f2f2;color:#000;border-color:#fff;box-shadow:0 0 12px rgba(255,255,255,.28)}
+#chartView .chip.tool.on{outline:2px solid #fff;background:#262626;color:#fff}
+#chartView .chip.clock{color:#e8e8e8}
+#chartView .chip.liqToggle{border-color:#777;background:#111;color:#d8d8d8}
+#chartView .chip.liqToggle.on{background:linear-gradient(90deg,#555,#f2f2f2);color:#000;border-color:#fff;box-shadow:0 0 14px rgba(255,255,255,.45)}
+#chartView canvas#chart{background:#000;border-color:#333;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04),0 0 28px rgba(255,255,255,.07)}
+#chartView .stamp,#chartView .hl{color:#a8a8a8}
+#chartView .liqHead h2 .lsym,#chartView .liqMagnet b,#chartView .liqCol h3,#chartView .liqRow .lp,#chartView .liqEqLbl b,#chartView .liqMeta .g{color:#f2f2f2}
+#chartView .liqEst,#chartView .liqWin.on,#chartView .liqToggleBig{background:linear-gradient(135deg,#fff,#a8a8a8);color:#000}
+#chartView .liqWin{background:#171717;color:#9a9a9a}
+#chartView .liqToggleBig .sw{background:#000}#chartView .liqToggleBig .sw::after{background:#fff}
+#chartView .liqToggleBig.off{background:#262626;color:#aaa}#chartView .liqToggleBig.off .sw::after{background:#888}
+#chartView .liqScale,#chartView .liqCol h3 span,#chartView .liqRow .ld,#chartView .liqRow .ls,#chartView .liqEqLbl,#chartView .liqMeta,#chartView .liqNote{color:#a8a8a8}
+#chartView .liqScale .grad{background:linear-gradient(90deg,#2b2b2b,#777,#fff);box-shadow:0 0 12px rgba(255,255,255,.28)}
+#chartView .liqRow{border-bottom-color:#2b2b2b}
+#chartView .liqBar{background:#050505;border:1px solid #262626}
+#chartView .liqBar i{background:linear-gradient(90deg,#3a3a3a,#9a9a9a,#fff);box-shadow:0 0 12px rgba(255,255,255,.45)}
+#chartView .liqEq{border-bottom-color:#333}
+#chartView #liq .lvl{animation:none}
+/* Big chart: same monochrome room */
+.big{background:#000}.bigTop,.bigTools{background:#050505;border-color:#333}
+.big .sym2{color:#f4f4f4}.big .price2{color:#f2f2f2}.big .stamp{color:#a8a8a8}
+.big .controls select{background:#0a0a0a;color:#f2f2f2;border-color:#777}
+.big .chip{background:#101010;color:#d8d8d8;border-color:#3a3a3a}
+.big .chip.on{background:#f2f2f2;color:#000;border-color:#fff}
+.big .chip.tool.on{outline:2px solid #fff;background:#262626;color:#fff}
+.big .chip.clock{color:#e8e8e8}
+.big .chip.liqToggle{border-color:#777;background:#111;color:#d8d8d8}
+.big .chip.liqToggle.on{background:linear-gradient(90deg,#555,#f2f2f2);color:#000;border-color:#fff;box-shadow:0 0 14px rgba(255,255,255,.45)}
+.big canvas{background:#000}
+#exitBig{background:#f2f2f2!important;color:#000!important;border-color:#fff!important}
 </style></head><body>
 <div class="tapeWrap" aria-label="Ticker tape"><div class="tapeTrack" id="tape">Loading snapshot…</div></div>
 <main>
@@ -478,8 +524,8 @@ addEventListener("hashchange",routeFromHash);
 const fmt=v=>v==null||!isFinite(v)?"—":(Math.abs(v)<1?Number(v).toPrecision(4):Number(v).toLocaleString("en-US",{maximumFractionDigits:Math.abs(v)<100?3:2}));
 const money=v=>v==null?"—":"$"+fmt(v);
 const fmtUsd=v=>v==null||!isFinite(v)?"—":Math.abs(v)>=1e9?"$"+(v/1e9).toFixed(2)+"B":Math.abs(v)>=1e6?"$"+(v/1e6).toFixed(v>=1e7?1:2)+"M":Math.abs(v)>=1e3?"$"+Math.round(v/1e3)+"K":"$"+Math.round(v);
-// LIQ glow color by amount: low blue -> green -> gold -> orange -> hot pink (higher = brighter)
-const LIQ_STOPS=[[0,[77,163,255]],[.35,[46,230,168]],[.6,[245,179,1]],[.82,[240,82,46]],[1,[255,46,136]]];
+// LIQ glow color by amount: pure greys, dark grey -> white (higher amount = brighter; Robissic Dec 29)
+const LIQ_STOPS=[[0,[72,72,72]],[.35,[112,112,112]],[.6,[160,160,160]],[.82,[214,214,214]],[1,[255,255,255]]];
 const liqRGB=st=>{st=Math.max(0,Math.min(1,st||0));for(let i=1;i<LIQ_STOPS.length;i++){const[a,ca]=LIQ_STOPS[i-1],[b,cb]=LIQ_STOPS[i];
  if(st<=b){const t=(st-a)/Math.max(1e-9,b-a);return ca.map((v,k)=>Math.round(v+(cb[k]-v)*t))}}return LIQ_STOPS.at(-1)[1]};
 const liqCol=(st,a)=>{const c=liqRGB(st);return `rgba(${c[0]},${c[1]},${c[2]},${a})`};
@@ -680,9 +726,9 @@ function rayEnds(g,a,b,mode,d){ // FINITE trendline extension (Robissic Dec 29: 
  return[[p1[0]+t0*vx,p1[1]+t0*vy],[p1[0]+t1*vx,p1[1]+t1*vy]]}
 function drawShape(x,g,d,q){const rows=g.rows;
  const P=pt=>{const i=idxAtTime(rows,pt.t);return[g.X(i),g.Y(pt.p)]};
- const isSel=d===selected;x.strokeStyle=isSel?"#ffffff":"#f5b301";x.fillStyle="#f5b301";x.lineWidth=isSel?3:1.8;
+ const isSel=d===selected;x.strokeStyle=isSel?"#ffffff":"#d8d8d8";x.fillStyle="#e8e8e8";x.lineWidth=isSel?3:1.8;
  const badge=(px,py,txt)=>{x.font="bold 11px 'JetBrains Mono',monospace";const w=x.measureText(txt).width+10;
-  x.fillRect(px,py-9,w,18);x.fillStyle="#000";x.fillText(txt,px+5,py+4);x.fillStyle="#f5b301";x.font="11px 'JetBrains Mono',monospace"};
+  x.fillRect(px,py-9,w,18);x.fillStyle="#000";x.fillText(txt,px+5,py+4);x.fillStyle="#e8e8e8";x.font="11px 'JetBrains Mono',monospace"};
  const pct=p=>q?((p/q.price-1)*100):0;
  if(d.type==="level"){const y=g.Y(d.pts[0].p);x.beginPath();x.moveTo(g.padL,y);x.lineTo(g.W-g.padR,y);x.stroke();
   const pc=pct(d.pts[0].p);badge(g.padL+6,y-12,fmt(d.pts[0].p)+" · "+(pc>=0?"+":"")+pc.toFixed(2)+"%"+(Math.abs(pc)>=5?" · 5% CLUB":""))}
@@ -697,8 +743,8 @@ function drawShape(x,g,d,q){const rows=g.rows;
   if(d.type==="trendline"&&(d.extend||"right")!=="off"){const m=d.extend||"right";
    const tips=[];if(m==="right"||m==="both")tips.push(e2);if(m==="left"||m==="both")tips.push(e1);
    tips.forEach(p=>{x.beginPath();x.arc(p[0],p[1],isSel?9:7,0,7);
-    x.fillStyle="#000";x.fill();x.strokeStyle=isSel?"#ffffff":"#f5b301";x.lineWidth=2.5;x.stroke();
-    x.fillStyle="#f5b301";x.font="bold 10px Archivo,sans-serif";x.textAlign="center";
+    x.fillStyle="#000";x.fill();x.strokeStyle=isSel?"#ffffff":"#d8d8d8";x.lineWidth=2.5;x.stroke();
+    x.fillStyle="#f2f2f2";x.font="bold 10px Archivo,sans-serif";x.textAlign="center";
     x.fillText("↔",p[0],p[1]+3.5);x.textAlign="left"})}
   if(d.type==="measure"){const pc=(d.pts[1].p/d.pts[0].p-1)*100;
    badge(Math.min(a[0],b[0]),Math.min(a[1],b[1])-14,fmt(d.pts[0].p)+" → "+fmt(d.pts[1].p)+" · "+(pc>=0?"+":"")+pc.toFixed(2)+"%"+(Math.abs(pc)>=5?" · 5% CLUB":""))}}
@@ -731,18 +777,18 @@ function draw(cv){const g=geom(cv);if(!g)return;
      const py=y+Math.sin(now/300+i*1.7)*5;x.globalAlpha=.35+.6*Math.abs(Math.sin(now/420+i));
      x.beginPath();x.arc(px,py,1.4,0,7);x.fill()}x.restore()}})}
  const vmax=Math.max(...vis.map(r=>r[5]||0))||1;
- vis.forEach((r,i)=>{const up=r[4]>=r[1],col=up?"#2ee6a8":"#ff4d5e",px=g.X(start+i);
+ vis.forEach((r,i)=>{const up=r[4]>=r[1],col=up?"#f4f4f4":"#666666",px=g.X(start+i);
   x.strokeStyle=col;x.fillStyle=col;
   x.beginPath();x.moveTo(px,g.Y(r[2]));x.lineTo(px,g.Y(r[3]));x.stroke();
   const y1=g.Y(Math.max(r[1],r[4])),y2=g.Y(Math.min(r[1],r[4]));
   x.fillRect(px-bw/2,y1,bw,Math.max(1,y2-y1));
   x.globalAlpha=.45;const vh=(r[5]||0)/vmax*g.volH;
   x.fillRect(px-bw/2,g.padT+g.mainH+g.volH-vh,bw,vh);x.globalAlpha=1});
- if(showBlue){x.fillStyle="#4da3ff";blueDots(rows).forEach(d=>{
+ if(showBlue){x.fillStyle="#ffffff";blueDots(rows).forEach(d=>{
    if(d.i<start||d.i>=g.end)return;const r=rows[d.i];
    const y=d.dir>0?g.Y(r[3])+10:g.Y(r[2])-10;
    x.beginPath();x.arc(g.X(d.i),y,4.5,0,7);x.fill();
-   x.strokeStyle="#bfdbfe";x.stroke()})}
+   x.strokeStyle="#8a8a8a";x.stroke()})}
  // LIQ bars live in the panel below only (Robissic Dec 29: bars on chart
  // hide the candles). Light glow band + thin dashed line, on by default, toggle off anytime.
  if(showLiq)g.lv.forEach(l=>{const y=g.Y(l.price),st=Math.max(0,Math.min(1,l.strength||0));
@@ -755,17 +801,17 @@ function draw(cv){const g=geom(cv);if(!g)return;
  const q=quote();
  (drawings[sym]||[]).forEach(d=>drawShape(x,g,d,q));
  if(draft)drawShape(x,g,draft,q);
- if(q){const y=g.Y(q.price);x.strokeStyle="#f5b301";x.setLineDash([3,3]);
+ if(q){const y=g.Y(q.price);x.strokeStyle="#f2f2f2";x.setLineDash([3,3]);
   x.beginPath();x.moveTo(g.padL,y);x.lineTo(g.W-g.padR,y);x.stroke();x.setLineDash([]);
-  x.fillStyle="#f5b301";x.fillRect(g.W-g.padR+2,y-9,g.padR-4,18);
+  x.fillStyle="#f2f2f2";x.fillRect(g.W-g.padR+2,y-9,g.padR-4,18);
   x.fillStyle="#000";x.font="bold 11px 'JetBrains Mono',monospace";x.fillText(fmt(q.price),g.W-g.padR+6,y+4);x.font="11px 'JetBrains Mono',monospace"}
  if(showRSI){const all=rsi(rows.map(r=>r[4])).slice(start,g.end),top=g.padT+g.mainH+g.volH+18;
   x.strokeStyle="#333";[30,50,70].forEach(v=>{const y=top+g.rsiH-(v/100)*g.rsiH;
    x.beginPath();x.moveTo(g.padL,y);x.lineTo(g.W-g.padR,y);x.stroke();x.fillStyle="#888";x.fillText(v,g.W-g.padR+6,y+4)});
-  x.strokeStyle="#c084fc";x.lineWidth=1.6;x.beginPath();let st=false;
+  x.strokeStyle="#d8d8d8";x.lineWidth=1.6;x.beginPath();let st=false;
   all.forEach((v,i)=>{if(v==null)return;const px=g.X(start+i),py=top+g.rsiH-(v/100)*g.rsiH;
    st?x.lineTo(px,py):x.moveTo(px,py);st=true});x.stroke();x.lineWidth=1;
-  const last=[...all].reverse().find(v=>v!=null);x.fillStyle="#c084fc";
+  const last=[...all].reverse().find(v=>v!=null);x.fillStyle="#d8d8d8";
   x.fillText("RSI 14 "+(last?last.toFixed(1):"—"),g.padL+4,top+12)}
  if(hover&&hover.cv===cv){const i=Math.max(0,Math.min(rows.length-1,Math.round(g.invX(hover.x)))),r=rows[i];
   x.strokeStyle="#666";x.setLineDash([4,4]);
