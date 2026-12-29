@@ -302,7 +302,7 @@ body:has(#chartView.on){background:radial-gradient(900px 520px at 50% -10%,rgba(
 body:has(#chartView.on)::before{background:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px}
 body:has(#chartView.on) .topNav{background:linear-gradient(#050505,#050505) padding-box,linear-gradient(90deg,#3a3a3a,#8a8a8a,#f2f2f2,#555) border-box;box-shadow:0 0 24px rgba(255,255,255,.14),0 10px 30px rgba(0,0,0,.7)}
 body:has(#chartView.on) .topNav button.on{background:linear-gradient(135deg,#f4f4f4,#9a9a9a);color:#000;box-shadow:0 0 18px rgba(255,255,255,.35)}
-#chartView{--accent:#f2f2f2;--pink:#bdbdbd;--gold:#e8e8e8;--green:#f2f2f2;--red:#8a8a8a;--text:#f4f4f4;--dim:#a8a8a8;--border:#333;--surface:#050505;--surface2:#141414}
+#chartView{--accent:#f2f2f2;--pink:#bdbdbd;--gold:#e8e8e8;--green:#2ee6a8;--red:#ff4d5e;--text:#f4f4f4;--dim:#a8a8a8;--border:#333;--surface:#050505;--surface2:#141414}
 #chartView h2,#chartView .chartHero h2{text-shadow:none;color:#f4f4f4}
 #chartView .accent,#chartView .price2,#chartView .eyebrow{color:#f2f2f2}
 #chartView .panel{background:linear-gradient(160deg,#111,#030303 68%) padding-box,linear-gradient(135deg,#4a4a4a,#d9d9d9,#333) border-box;box-shadow:0 14px 36px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.10)}
@@ -777,7 +777,7 @@ function draw(cv){const g=geom(cv);if(!g)return;
      const py=y+Math.sin(now/300+i*1.7)*5;x.globalAlpha=.35+.6*Math.abs(Math.sin(now/420+i));
      x.beginPath();x.arc(px,py,1.4,0,7);x.fill()}x.restore()}})}
  const vmax=Math.max(...vis.map(r=>r[5]||0))||1;
- vis.forEach((r,i)=>{const up=r[4]>=r[1],col=up?"#f4f4f4":"#666666",px=g.X(start+i);
+ vis.forEach((r,i)=>{const up=r[4]>=r[1],col=up?"#2ee6a8":"#ff4d5e",px=g.X(start+i);
   x.strokeStyle=col;x.fillStyle=col;
   x.beginPath();x.moveTo(px,g.Y(r[2]));x.lineTo(px,g.Y(r[3]));x.stroke();
   const y1=g.Y(Math.max(r[1],r[4])),y2=g.Y(Math.min(r[1],r[4]));
