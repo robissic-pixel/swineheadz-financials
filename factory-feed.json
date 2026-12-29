@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T21:46:37.718780-06:00",
+ "generatedAt": "2026-12-28T21:47:35.172327-06:00",
  "generatedAtTZ": "America/Chicago",
  "source": "SwineHeadz Factory feed — education only, not financial advice, DYOR",
  "slop": {
@@ -98,17 +98,17 @@
   }
  ],
  "market": {
-  "asOf": "2026-12-29T03:46:37.807639Z",
+  "asOf": "2026-12-29T03:47:35.283185Z",
   "quotes": [
    {
     "symbol": "BTC",
     "kind": "crypto",
-    "price": 49138.87,
+    "price": 49087,
     "open": 48964.52,
     "high": 49222.97,
     "low": 48636.41,
-    "changePct": 0.356,
-    "asOf": "2026-12-29T03:46:37.807639Z",
+    "changePct": 0.25,
+    "asOf": "2026-12-29T03:47:35.283185Z",
     "source": "Coinbase"
    },
    {
@@ -119,84 +119,84 @@
     "high": 1585.5,
     "low": 1562.72,
     "changePct": 0.598,
-    "asOf": "2026-12-29T03:46:37.807639Z",
+    "asOf": "2026-12-29T03:47:35.283185Z",
     "source": "Coinbase"
    },
    {
     "symbol": "SOL",
     "kind": "crypto",
-    "price": 60.33,
+    "price": 60.36,
     "open": 60.05,
     "high": 60.4,
     "low": 59.56,
-    "changePct": 0.466,
-    "asOf": "2026-12-29T03:46:37.807639Z",
+    "changePct": 0.516,
+    "asOf": "2026-12-29T03:47:35.283185Z",
     "source": "Coinbase"
    },
    {
     "symbol": "ZEC",
     "kind": "crypto",
-    "price": 828.53,
+    "price": 827.34,
     "open": 817.19,
     "high": 828.69,
     "low": 810.53,
-    "changePct": 1.388,
-    "asOf": "2026-12-29T03:46:37.807639Z",
+    "changePct": 1.242,
+    "asOf": "2026-12-29T03:47:35.283185Z",
     "source": "Coinbase"
    },
    {
     "symbol": "LINK",
     "kind": "crypto",
-    "price": 7.708,
+    "price": 7.709,
     "open": 7.58,
-    "high": 7.708,
+    "high": 7.715,
     "low": 7.49,
-    "changePct": 1.689,
-    "asOf": "2026-12-29T03:46:37.807639Z",
+    "changePct": 1.702,
+    "asOf": "2026-12-29T03:47:35.283185Z",
     "source": "Coinbase"
    },
    {
     "symbol": "HYPE",
     "kind": "crypto",
-    "price": 69.18,
+    "price": 69.06,
     "open": 68.9,
     "high": 69.42,
     "low": 68.71,
-    "changePct": 0.406,
-    "asOf": "2026-12-29T03:46:37.807639Z",
+    "changePct": 0.232,
+    "asOf": "2026-12-29T03:47:35.283185Z",
     "source": "Coinbase"
    },
    {
     "symbol": "SUI",
     "kind": "crypto",
-    "price": 0.5649,
+    "price": 0.5641,
     "open": 0.5557,
-    "high": 0.5651,
+    "high": 0.566,
     "low": 0.551,
-    "changePct": 1.656,
-    "asOf": "2026-12-29T03:46:37.807639Z",
+    "changePct": 1.512,
+    "asOf": "2026-12-29T03:47:35.283185Z",
     "source": "Coinbase"
    },
    {
     "symbol": "DOGE",
     "kind": "crypto",
-    "price": 0.04784,
+    "price": 0.04777,
     "open": 0.04748,
     "high": 0.04784,
     "low": 0.04708,
-    "changePct": 0.758,
-    "asOf": "2026-12-29T03:46:37.807639Z",
+    "changePct": 0.611,
+    "asOf": "2026-12-29T03:47:35.283185Z",
     "source": "Coinbase"
    },
    {
     "symbol": "ADA",
     "kind": "crypto",
-    "price": 0.12525,
+    "price": 0.12542,
     "open": 0.12343,
-    "high": 0.12528,
+    "high": 0.12566,
     "low": 0.12261,
-    "changePct": 1.475,
-    "asOf": "2026-12-29T03:46:37.807639Z",
+    "changePct": 1.612,
+    "asOf": "2026-12-29T03:47:35.283185Z",
     "source": "Coinbase"
    },
    {
@@ -207,7 +207,7 @@
     "high": 0.7736,
     "low": 0.7631,
     "changePct": 0.013,
-    "asOf": "2026-12-29T03:46:37.807639Z",
+    "asOf": "2026-12-29T03:47:35.283185Z",
     "source": "Coinbase"
    },
    {
@@ -218,18 +218,18 @@
     "high": 2.2662,
     "low": 2.1796,
     "changePct": 2.585,
-    "asOf": "2026-12-29T03:46:37.807639Z",
+    "asOf": "2026-12-29T03:47:35.283185Z",
     "source": "Coinbase"
    },
    {
     "symbol": "LTC",
     "kind": "crypto",
-    "price": 40.066,
+    "price": 40.075,
     "open": 39.808,
-    "high": 40.087,
+    "high": 40.075,
     "low": 39.49,
-    "changePct": 0.648,
-    "asOf": "2026-12-29T03:46:37.807639Z",
+    "changePct": 0.671,
+    "asOf": "2026-12-29T03:47:35.283185Z",
     "source": "Coinbase"
    }
   ],
@@ -2154,8 +2154,8 @@
      "o": 48968.4,
      "h": 49229.9,
      "l": 48643.4,
-     "c": 49083.7,
-     "v": 388.32062158
+     "c": 49079.6,
+     "v": 388.3790634
     }
    ]
   },
@@ -2495,6 +2495,3902 @@
     "category": "crypto",
     "url": "https://decrypt.co/385032/the-year-in-gaming-2026-ai-changes-the-game",
     "publishedAt": "2026-12-27T18:01:03Z"
+   }
+  ],
+  "liquidity": [
+   {
+    "symbol": "BTC",
+    "asOf": "2026-12-29T03:47:35.283185Z",
+    "price": 49079.6,
+    "windows": [
+     {
+      "label": "12H",
+      "above": [
+       {
+        "price": 49466.598,
+        "distPct": 0.7885,
+        "strength": 1.0
+       },
+       {
+        "price": 50326.042,
+        "distPct": 2.5396,
+        "strength": 0.8
+       },
+       {
+        "price": 52648.49,
+        "distPct": 7.2716,
+        "strength": 0.1
+       },
+       {
+        "price": 53408.429,
+        "distPct": 8.82,
+        "strength": 0.51
+       }
+      ],
+      "below": [
+       {
+        "price": 48105.027,
+        "distPct": -1.9857,
+        "strength": 1.0
+       },
+       {
+        "price": 47230.589,
+        "distPct": -3.7674,
+        "strength": 0.88
+       },
+       {
+        "price": 46576.031,
+        "distPct": -5.101,
+        "strength": 0.22
+       },
+       {
+        "price": 44159.983,
+        "distPct": -10.0238,
+        "strength": 0.43
+       }
+      ]
+     },
+     {
+      "label": "24H",
+      "above": [
+       {
+        "price": 49844.765,
+        "distPct": 1.559,
+        "strength": 1.0
+       },
+       {
+        "price": 50472.763,
+        "distPct": 2.8386,
+        "strength": 0.51
+       },
+       {
+        "price": 52179.377,
+        "distPct": 6.3158,
+        "strength": 0.19
+       },
+       {
+        "price": 52890.076,
+        "distPct": 7.7639,
+        "strength": 0.5
+       },
+       {
+        "price": 53408.429,
+        "distPct": 8.82,
+        "strength": 0.36
+       }
+      ],
+      "below": [
+       {
+        "price": 48094.173,
+        "distPct": -2.0078,
+        "strength": 0.92
+       },
+       {
+        "price": 47231.767,
+        "distPct": -3.765,
+        "strength": 1.0
+       },
+       {
+        "price": 46547.879,
+        "distPct": -5.1584,
+        "strength": 0.76
+       },
+       {
+        "price": 44138.447,
+        "distPct": -10.0676,
+        "strength": 0.63
+       },
+       {
+        "price": 43535.216,
+        "distPct": -11.2967,
+        "strength": 0.08
+       }
+      ]
+     },
+     {
+      "label": "3D",
+      "above": [
+       {
+        "price": 49458.542,
+        "distPct": 0.7721,
+        "strength": 0.57
+       },
+       {
+        "price": 50160.8,
+        "distPct": 2.203,
+        "strength": 0.68
+       },
+       {
+        "price": 51020.29,
+        "distPct": 3.9542,
+        "strength": 1.0
+       },
+       {
+        "price": 51694.853,
+        "distPct": 5.3286,
+        "strength": 0.28
+       },
+       {
+        "price": 52940.74,
+        "distPct": 7.8671,
+        "strength": 0.24
+       },
+       {
+        "price": 53730.023,
+        "distPct": 9.4753,
+        "strength": 0.39
+       }
+      ],
+      "below": [
+       {
+        "price": 48100.955,
+        "distPct": -1.994,
+        "strength": 0.34
+       },
+       {
+        "price": 47420.39,
+        "distPct": -3.3807,
+        "strength": 1.0
+       },
+       {
+        "price": 46850.318,
+        "distPct": -4.5422,
+        "strength": 0.46
+       },
+       {
+        "price": 45366.539,
+        "distPct": -7.5654,
+        "strength": 0.14
+       },
+       {
+        "price": 44833.082,
+        "distPct": -8.6523,
+        "strength": 0.42
+       },
+       {
+        "price": 44159.845,
+        "distPct": -10.024,
+        "strength": 0.34
+       }
+      ]
+     },
+     {
+      "label": "1W",
+      "above": [
+       {
+        "price": 49316.274,
+        "distPct": 0.4822,
+        "strength": 0.42
+       },
+       {
+        "price": 50317.774,
+        "distPct": 2.5228,
+        "strength": 0.48
+       },
+       {
+        "price": 51038.369,
+        "distPct": 3.991,
+        "strength": 0.93
+       },
+       {
+        "price": 51914.344,
+        "distPct": 5.7758,
+        "strength": 1.0
+       },
+       {
+        "price": 53226.578,
+        "distPct": 8.4495,
+        "strength": 0.44
+       },
+       {
+        "price": 53905.93,
+        "distPct": 9.8337,
+        "strength": 0.38
+       }
+      ],
+      "below": [
+       {
+        "price": 47394.745,
+        "distPct": -3.4329,
+        "strength": 0.74
+       },
+       {
+        "price": 46728.549,
+        "distPct": -4.7903,
+        "strength": 0.36
+       },
+       {
+        "price": 45888.284,
+        "distPct": -6.5023,
+        "strength": 1.0
+       },
+       {
+        "price": 45330.047,
+        "distPct": -7.6397,
+        "strength": 0.35
+       },
+       {
+        "price": 44488.477,
+        "distPct": -9.3544,
+        "strength": 0.67
+       },
+       {
+        "price": 43324.195,
+        "distPct": -11.7267,
+        "strength": 0.5
+       }
+      ]
+     },
+     {
+      "label": "1M",
+      "above": [
+       {
+        "price": 51038.369,
+        "distPct": 3.991,
+        "strength": 0.33
+       },
+       {
+        "price": 51889.72,
+        "distPct": 5.7256,
+        "strength": 1.0
+       },
+       {
+        "price": 53283.593,
+        "distPct": 8.5657,
+        "strength": 0.45
+       },
+       {
+        "price": 53970.749,
+        "distPct": 9.9657,
+        "strength": 0.36
+       },
+       {
+        "price": 54772.542,
+        "distPct": 11.5994,
+        "strength": 0.41
+       },
+       {
+        "price": 55640.044,
+        "distPct": 13.3669,
+        "strength": 0.58
+       }
+      ],
+      "below": [
+       {
+        "price": 47394.745,
+        "distPct": -3.4329,
+        "strength": 0.67
+       },
+       {
+        "price": 45888.284,
+        "distPct": -6.5023,
+        "strength": 0.9
+       },
+       {
+        "price": 43295.736,
+        "distPct": -11.7847,
+        "strength": 0.89
+       },
+       {
+        "price": 42077.218,
+        "distPct": -14.2674,
+        "strength": 0.88
+       },
+       {
+        "price": 41520.558,
+        "distPct": -15.4016,
+        "strength": 0.7
+       },
+       {
+        "price": 40722.14,
+        "distPct": -17.0284,
+        "strength": 1.0
+       }
+      ]
+     }
+    ],
+    "perp": {
+     "openInterestUsd": 133323792.04,
+     "vol24hUsd": 401801233.71,
+     "markPrice": 49073.005
+    }
+   },
+   {
+    "symbol": "ETH",
+    "asOf": "2026-12-29T03:47:35.283185Z",
+    "price": 1581.83,
+    "windows": [
+     {
+      "label": "12H",
+      "above": [
+       {
+        "price": 1600.0432,
+        "distPct": 1.1514,
+        "strength": 1.0
+       },
+       {
+        "price": 1616.6885,
+        "distPct": 2.2037,
+        "strength": 0.38
+       },
+       {
+        "price": 1683.032,
+        "distPct": 6.3978,
+        "strength": 0.32
+       },
+       {
+        "price": 1716.1291,
+        "distPct": 8.4901,
+        "strength": 0.27
+       }
+      ],
+      "below": [
+       {
+        "price": 1545.075,
+        "distPct": -2.3236,
+        "strength": 0.62
+       },
+       {
+        "price": 1516.7716,
+        "distPct": -4.1129,
+        "strength": 1.0
+       },
+       {
+        "price": 1489.0051,
+        "distPct": -5.8682,
+        "strength": 0.55
+       },
+       {
+        "price": 1432.8068,
+        "distPct": -9.4209,
+        "strength": 0.22
+       },
+       {
+        "price": 1405.7426,
+        "distPct": -11.1319,
+        "strength": 0.29
+       }
+      ]
+     },
+     {
+      "label": "24H",
+      "above": [
+       {
+        "price": 1594.0311,
+        "distPct": 0.7713,
+        "strength": 1.0
+       },
+       {
+        "price": 1611.3051,
+        "distPct": 1.8634,
+        "strength": 0.24
+       },
+       {
+        "price": 1631.528,
+        "distPct": 3.1418,
+        "strength": 0.18
+       },
+       {
+        "price": 1677.0692,
+        "distPct": 6.0208,
+        "strength": 0.55
+       },
+       {
+        "price": 1695.2037,
+        "distPct": 7.1673,
+        "strength": 0.13
+       },
+       {
+        "price": 1716.1291,
+        "distPct": 8.4901,
+        "strength": 0.14
+       }
+      ],
+      "below": [
+       {
+        "price": 1545.075,
+        "distPct": -2.3236,
+        "strength": 0.36
+       },
+       {
+        "price": 1517.0609,
+        "distPct": -4.0946,
+        "strength": 1.0
+       },
+       {
+        "price": 1483.188,
+        "distPct": -6.2359,
+        "strength": 0.87
+       },
+       {
+        "price": 1432.8068,
+        "distPct": -9.4209,
+        "strength": 0.13
+       },
+       {
+        "price": 1400.2171,
+        "distPct": -11.4812,
+        "strength": 0.51
+       }
+      ]
+     },
+     {
+      "label": "3D",
+      "above": [
+       {
+        "price": 1588.6868,
+        "distPct": 0.4335,
+        "strength": 0.69
+       },
+       {
+        "price": 1615.3683,
+        "distPct": 2.1202,
+        "strength": 0.35
+       },
+       {
+        "price": 1634.1013,
+        "distPct": 3.3045,
+        "strength": 1.0
+       },
+       {
+        "price": 1664.474,
+        "distPct": 5.2246,
+        "strength": 0.34
+       },
+       {
+        "price": 1720.7115,
+        "distPct": 8.7798,
+        "strength": 0.33
+       },
+       {
+        "price": 1738.086,
+        "distPct": 9.8782,
+        "strength": 0.26
+       }
+      ],
+      "below": [
+       {
+        "price": 1543.7539,
+        "distPct": -2.4071,
+        "strength": 0.18
+       },
+       {
+        "price": 1516.9569,
+        "distPct": -4.1011,
+        "strength": 1.0
+       },
+       {
+        "price": 1478.0172,
+        "distPct": -6.5628,
+        "strength": 0.52
+       },
+       {
+        "price": 1450.9507,
+        "distPct": -8.2739,
+        "strength": 0.31
+       },
+       {
+        "price": 1434.3234,
+        "distPct": -9.3251,
+        "strength": 0.56
+       },
+       {
+        "price": 1402.1714,
+        "distPct": -11.3576,
+        "strength": 0.33
+       }
+      ]
+     },
+     {
+      "label": "1W",
+      "above": [
+       {
+        "price": 1594.4674,
+        "distPct": 0.7989,
+        "strength": 0.42
+       },
+       {
+        "price": 1612.8038,
+        "distPct": 1.9581,
+        "strength": 0.18
+       },
+       {
+        "price": 1633.471,
+        "distPct": 3.2646,
+        "strength": 1.0
+       },
+       {
+        "price": 1660.6342,
+        "distPct": 4.9818,
+        "strength": 0.54
+       },
+       {
+        "price": 1690.4482,
+        "distPct": 6.8666,
+        "strength": 0.29
+       },
+       {
+        "price": 1720.791,
+        "distPct": 8.7848,
+        "strength": 0.29
+       }
+      ],
+      "below": [
+       {
+        "price": 1511.412,
+        "distPct": -4.4517,
+        "strength": 1.0
+       },
+       {
+        "price": 1479.7196,
+        "distPct": -6.4552,
+        "strength": 0.92
+       },
+       {
+        "price": 1456.3068,
+        "distPct": -7.9353,
+        "strength": 0.33
+       },
+       {
+        "price": 1434.8685,
+        "distPct": -9.2906,
+        "strength": 0.69
+       },
+       {
+        "price": 1411.758,
+        "distPct": -10.7516,
+        "strength": 0.54
+       },
+       {
+        "price": 1385.4948,
+        "distPct": -12.4119,
+        "strength": 0.33
+       }
+      ]
+     },
+     {
+      "label": "1M",
+      "above": [
+       {
+        "price": 1633.4234,
+        "distPct": 3.2616,
+        "strength": 1.0
+       },
+       {
+        "price": 1671.762,
+        "distPct": 5.6853,
+        "strength": 0.82
+       },
+       {
+        "price": 1688.9063,
+        "distPct": 6.7691,
+        "strength": 0.55
+       },
+       {
+        "price": 1705.8792,
+        "distPct": 7.8421,
+        "strength": 0.65
+       },
+       {
+        "price": 1726.9517,
+        "distPct": 9.1743,
+        "strength": 0.8
+       },
+       {
+        "price": 1749.2104,
+        "distPct": 10.5814,
+        "strength": 0.35
+       }
+      ],
+      "below": [
+       {
+        "price": 1511.412,
+        "distPct": -4.4517,
+        "strength": 0.84
+       },
+       {
+        "price": 1479.7196,
+        "distPct": -6.4552,
+        "strength": 0.77
+       },
+       {
+        "price": 1440.8947,
+        "distPct": -8.9096,
+        "strength": 0.82
+       },
+       {
+        "price": 1411.2947,
+        "distPct": -10.7809,
+        "strength": 1.0
+       },
+       {
+        "price": 1300.9153,
+        "distPct": -17.7588,
+        "strength": 0.73
+       },
+       {
+        "price": 1273.3812,
+        "distPct": -19.4995,
+        "strength": 0.8
+       }
+      ]
+     }
+    ],
+    "perp": {
+     "openInterestUsd": 39631177.83,
+     "vol24hUsd": 154460707.78,
+     "markPrice": 1581.9716
+    }
+   },
+   {
+    "symbol": "SOL",
+    "asOf": "2026-12-29T03:47:35.283185Z",
+    "price": 60.26,
+    "windows": [
+     {
+      "label": "12H",
+      "above": [
+       {
+        "price": 60.999754,
+        "distPct": 1.2276,
+        "strength": 1.0
+       },
+       {
+        "price": 62.014025,
+        "distPct": 2.9108,
+        "strength": 0.71
+       },
+       {
+        "price": 64.502422,
+        "distPct": 7.0402,
+        "strength": 0.32
+       },
+       {
+        "price": 65.371731,
+        "distPct": 8.4828,
+        "strength": 0.52
+       }
+      ],
+      "below": [
+       {
+        "price": 58.854438,
+        "distPct": -2.3325,
+        "strength": 0.89
+       },
+       {
+        "price": 57.784918,
+        "distPct": -4.1073,
+        "strength": 1.0
+       },
+       {
+        "price": 56.971132,
+        "distPct": -5.4578,
+        "strength": 0.65
+       },
+       {
+        "price": 54.578523,
+        "distPct": -9.4283,
+        "strength": 0.41
+       },
+       {
+        "price": 53.786421,
+        "distPct": -10.7427,
+        "strength": 0.35
+       }
+      ]
+     },
+     {
+      "label": "24H",
+      "above": [
+       {
+        "price": 60.543317,
+        "distPct": 0.4702,
+        "strength": 0.79
+       },
+       {
+        "price": 61.178648,
+        "distPct": 1.5245,
+        "strength": 1.0
+       },
+       {
+        "price": 62.014025,
+        "distPct": 2.9108,
+        "strength": 0.46
+       },
+       {
+        "price": 63.480459,
+        "distPct": 5.3443,
+        "strength": 0.18
+       },
+       {
+        "price": 64.334525,
+        "distPct": 6.7616,
+        "strength": 0.44
+       },
+       {
+        "price": 65.371731,
+        "distPct": 8.4828,
+        "strength": 0.34
+       }
+      ],
+      "below": [
+       {
+        "price": 58.854438,
+        "distPct": -2.3325,
+        "strength": 0.63
+       },
+       {
+        "price": 57.785365,
+        "distPct": -4.1066,
+        "strength": 1.0
+       },
+       {
+        "price": 56.958082,
+        "distPct": -5.4795,
+        "strength": 0.8
+       },
+       {
+        "price": 56.1084,
+        "distPct": -6.8895,
+        "strength": 0.17
+       },
+       {
+        "price": 54.578523,
+        "distPct": -9.4283,
+        "strength": 0.29
+       },
+       {
+        "price": 53.798219,
+        "distPct": -10.7232,
+        "strength": 0.51
+       }
+      ]
+     },
+     {
+      "label": "3D",
+      "above": [
+       {
+        "price": 60.75514,
+        "distPct": 0.8217,
+        "strength": 0.56
+       },
+       {
+        "price": 61.779576,
+        "distPct": 2.5217,
+        "strength": 1.0
+       },
+       {
+        "price": 62.418799,
+        "distPct": 3.5825,
+        "strength": 0.42
+       },
+       {
+        "price": 64.357144,
+        "distPct": 6.7991,
+        "strength": 0.27
+       },
+       {
+        "price": 65.192947,
+        "distPct": 8.1861,
+        "strength": 0.51
+       },
+       {
+        "price": 66.062517,
+        "distPct": 9.6291,
+        "strength": 0.14
+       }
+      ],
+      "below": [
+       {
+        "price": 58.789693,
+        "distPct": -2.4399,
+        "strength": 0.43
+       },
+       {
+        "price": 57.562912,
+        "distPct": -4.4758,
+        "strength": 1.0
+       },
+       {
+        "price": 56.928766,
+        "distPct": -5.5281,
+        "strength": 0.48
+       },
+       {
+        "price": 54.435794,
+        "distPct": -9.6651,
+        "strength": 0.49
+       },
+       {
+        "price": 53.771111,
+        "distPct": -10.7682,
+        "strength": 0.28
+       }
+      ]
+     },
+     {
+      "label": "1W",
+      "above": [
+       {
+        "price": 61.101115,
+        "distPct": 1.3958,
+        "strength": 0.4
+       },
+       {
+        "price": 61.882097,
+        "distPct": 2.6918,
+        "strength": 0.55
+       },
+       {
+        "price": 62.635724,
+        "distPct": 3.9425,
+        "strength": 0.6
+       },
+       {
+        "price": 63.484335,
+        "distPct": 5.3507,
+        "strength": 1.0
+       },
+       {
+        "price": 64.375601,
+        "distPct": 6.8297,
+        "strength": 0.41
+       },
+       {
+        "price": 65.609759,
+        "distPct": 8.8778,
+        "strength": 0.63
+       }
+      ],
+      "below": [
+       {
+        "price": 57.821325,
+        "distPct": -4.0469,
+        "strength": 1.0
+       },
+       {
+        "price": 56.49923,
+        "distPct": -6.2409,
+        "strength": 0.99
+       },
+       {
+        "price": 55.444318,
+        "distPct": -7.9915,
+        "strength": 0.88
+       },
+       {
+        "price": 54.792967,
+        "distPct": -9.0724,
+        "strength": 0.97
+       },
+       {
+        "price": 53.593948,
+        "distPct": -11.0622,
+        "strength": 0.42
+       },
+       {
+        "price": 52.331128,
+        "distPct": -13.1578,
+        "strength": 0.4
+       }
+      ]
+     },
+     {
+      "label": "1M",
+      "above": [
+       {
+        "price": 62.815898,
+        "distPct": 4.2415,
+        "strength": 1.0
+       },
+       {
+        "price": 63.476626,
+        "distPct": 5.3379,
+        "strength": 0.75
+       },
+       {
+        "price": 64.334205,
+        "distPct": 6.761,
+        "strength": 0.78
+       },
+       {
+        "price": 65.409911,
+        "distPct": 8.5462,
+        "strength": 0.76
+       },
+       {
+        "price": 67.443553,
+        "distPct": 11.9209,
+        "strength": 0.78
+       },
+       {
+        "price": 70.947009,
+        "distPct": 17.7348,
+        "strength": 0.88
+       }
+      ],
+      "below": [
+       {
+        "price": 56.141528,
+        "distPct": -6.8345,
+        "strength": 0.44
+       },
+       {
+        "price": 55.462697,
+        "distPct": -7.961,
+        "strength": 0.53
+       },
+       {
+        "price": 54.78545,
+        "distPct": -9.0849,
+        "strength": 0.8
+       },
+       {
+        "price": 53.769754,
+        "distPct": -10.7704,
+        "strength": 0.75
+       },
+       {
+        "price": 52.534563,
+        "distPct": -12.8202,
+        "strength": 1.0
+       },
+       {
+        "price": 50.766139,
+        "distPct": -15.7548,
+        "strength": 0.75
+       }
+      ]
+     }
+    ],
+    "perp": {
+     "openInterestUsd": 22179319.1,
+     "vol24hUsd": 29800039.14,
+     "markPrice": 60.244204
+    }
+   },
+   {
+    "symbol": "ZEC",
+    "asOf": "2026-12-29T03:47:35.283185Z",
+    "price": 824.5,
+    "windows": [
+     {
+      "label": "12H",
+      "above": [
+       {
+        "price": 834.19804,
+        "distPct": 1.1762,
+        "strength": 0.72
+       },
+       {
+        "price": 843.06039,
+        "distPct": 2.2511,
+        "strength": 1.0
+       },
+       {
+        "price": 854.17297,
+        "distPct": 3.5989,
+        "strength": 0.25
+       },
+       {
+        "price": 865.4534,
+        "distPct": 4.9671,
+        "strength": 0.19
+       },
+       {
+        "price": 878.23616,
+        "distPct": 6.5174,
+        "strength": 0.27
+       },
+       {
+        "price": 888.5432,
+        "distPct": 7.7675,
+        "strength": 0.37
+       }
+      ],
+      "below": [
+       {
+        "price": 810.12321,
+        "distPct": -1.7437,
+        "strength": 0.45
+       },
+       {
+        "price": 799.2219,
+        "distPct": -3.0659,
+        "strength": 0.72
+       },
+       {
+        "price": 784.886,
+        "distPct": -4.8046,
+        "strength": 1.0
+       },
+       {
+        "price": 765.14556,
+        "distPct": -7.1988,
+        "strength": 0.53
+       },
+       {
+        "price": 740.92678,
+        "distPct": -10.1362,
+        "strength": 0.49
+       },
+       {
+        "price": 722.08083,
+        "distPct": -12.422,
+        "strength": 0.26
+       }
+      ]
+     },
+     {
+      "label": "24H",
+      "above": [
+       {
+        "price": 834.19804,
+        "distPct": 1.1762,
+        "strength": 0.56
+       },
+       {
+        "price": 843.05452,
+        "distPct": 2.2504,
+        "strength": 1.0
+       },
+       {
+        "price": 853.84507,
+        "distPct": 3.5591,
+        "strength": 0.39
+       },
+       {
+        "price": 865.49089,
+        "distPct": 4.9716,
+        "strength": 0.16
+       },
+       {
+        "price": 878.23616,
+        "distPct": 6.5174,
+        "strength": 0.21
+       },
+       {
+        "price": 888.5432,
+        "distPct": 7.7675,
+        "strength": 0.29
+       }
+      ],
+      "below": [
+       {
+        "price": 810.12321,
+        "distPct": -1.7437,
+        "strength": 0.3
+       },
+       {
+        "price": 791.22821,
+        "distPct": -4.0354,
+        "strength": 0.49
+       },
+       {
+        "price": 776.23893,
+        "distPct": -5.8534,
+        "strength": 1.0
+       },
+       {
+        "price": 761.72717,
+        "distPct": -7.6134,
+        "strength": 0.85
+       },
+       {
+        "price": 744.89456,
+        "distPct": -9.655,
+        "strength": 0.53
+       },
+       {
+        "price": 718.58026,
+        "distPct": -12.8465,
+        "strength": 0.35
+       }
+      ]
+     },
+     {
+      "label": "3D",
+      "above": [
+       {
+        "price": 837.05744,
+        "distPct": 1.523,
+        "strength": 1.0
+       },
+       {
+        "price": 856.7323,
+        "distPct": 3.9093,
+        "strength": 0.49
+       },
+       {
+        "price": 874.19365,
+        "distPct": 6.0271,
+        "strength": 0.58
+       },
+       {
+        "price": 888.08048,
+        "distPct": 7.7114,
+        "strength": 0.23
+       },
+       {
+        "price": 901.41184,
+        "distPct": 9.3283,
+        "strength": 0.18
+       }
+      ],
+      "below": [
+       {
+        "price": 808.11475,
+        "distPct": -1.9873,
+        "strength": 0.46
+       },
+       {
+        "price": 794.30617,
+        "distPct": -3.6621,
+        "strength": 0.6
+       },
+       {
+        "price": 779.53727,
+        "distPct": -5.4533,
+        "strength": 0.64
+       },
+       {
+        "price": 762.15746,
+        "distPct": -7.5613,
+        "strength": 0.78
+       },
+       {
+        "price": 729.72936,
+        "distPct": -11.4943,
+        "strength": 1.0
+       },
+       {
+        "price": 718.46073,
+        "distPct": -12.861,
+        "strength": 0.46
+       }
+      ]
+     },
+     {
+      "label": "1W",
+      "above": [
+       {
+        "price": 829.73572,
+        "distPct": 0.635,
+        "strength": 0.72
+       },
+       {
+        "price": 850.81937,
+        "distPct": 3.1922,
+        "strength": 1.0
+       },
+       {
+        "price": 860.78027,
+        "distPct": 4.4003,
+        "strength": 0.35
+       },
+       {
+        "price": 873.74789,
+        "distPct": 5.9731,
+        "strength": 0.73
+       },
+       {
+        "price": 885.98684,
+        "distPct": 7.4575,
+        "strength": 0.4
+       },
+       {
+        "price": 894.81859,
+        "distPct": 8.5286,
+        "strength": 0.43
+       }
+      ],
+      "below": [
+       {
+        "price": 761.27723,
+        "distPct": -7.668,
+        "strength": 0.38
+       },
+       {
+        "price": 738.77112,
+        "distPct": -10.3977,
+        "strength": 1.0
+       },
+       {
+        "price": 729.67086,
+        "distPct": -11.5014,
+        "strength": 0.35
+       },
+       {
+        "price": 720.85419,
+        "distPct": -12.5707,
+        "strength": 0.36
+       },
+       {
+        "price": 697.54556,
+        "distPct": -15.3977,
+        "strength": 0.92
+       },
+       {
+        "price": 678.47927,
+        "distPct": -17.7102,
+        "strength": 0.62
+       }
+      ]
+     },
+     {
+      "label": "1M",
+      "above": [
+       {
+        "price": 854.4998,
+        "distPct": 3.6385,
+        "strength": 0.37
+       },
+       {
+        "price": 868.78889,
+        "distPct": 5.3716,
+        "strength": 0.38
+       },
+       {
+        "price": 879.47472,
+        "distPct": 6.6676,
+        "strength": 1.0
+       },
+       {
+        "price": 932.56944,
+        "distPct": 13.1073,
+        "strength": 0.53
+       },
+       {
+        "price": 949.05888,
+        "distPct": 15.1072,
+        "strength": 0.62
+       },
+       {
+        "price": 985.0766,
+        "distPct": 19.4756,
+        "strength": 0.31
+       }
+      ],
+      "below": [
+       {
+        "price": 761.27723,
+        "distPct": -7.668,
+        "strength": 0.38
+       },
+       {
+        "price": 738.77112,
+        "distPct": -10.3977,
+        "strength": 1.0
+       },
+       {
+        "price": 729.67086,
+        "distPct": -11.5014,
+        "strength": 0.35
+       },
+       {
+        "price": 720.85419,
+        "distPct": -12.5707,
+        "strength": 0.36
+       },
+       {
+        "price": 697.54556,
+        "distPct": -15.3977,
+        "strength": 0.92
+       },
+       {
+        "price": 678.47927,
+        "distPct": -17.7102,
+        "strength": 0.62
+       }
+      ]
+     }
+    ],
+    "perp": {
+     "openInterestUsd": 10012922.95,
+     "vol24hUsd": 31925482.58,
+     "markPrice": 825.15834
+    }
+   },
+   {
+    "symbol": "LINK",
+    "asOf": "2026-12-29T03:47:35.283185Z",
+    "price": 7.69943,
+    "windows": [
+     {
+      "label": "12H",
+      "above": [
+       {
+        "price": 7.7331539,
+        "distPct": 0.438,
+        "strength": 1.0
+       },
+       {
+        "price": 7.81427,
+        "distPct": 1.4915,
+        "strength": 0.56
+       },
+       {
+        "price": 7.9627892,
+        "distPct": 3.4205,
+        "strength": 0.09
+       },
+       {
+        "price": 8.1093618,
+        "distPct": 5.3242,
+        "strength": 0.58
+       },
+       {
+        "price": 8.2411738,
+        "distPct": 7.0362,
+        "strength": 0.33
+       }
+      ],
+      "below": [
+       {
+        "price": 7.4901407,
+        "distPct": -2.7182,
+        "strength": 0.22
+       },
+       {
+        "price": 7.4077788,
+        "distPct": -3.788,
+        "strength": 0.93
+       },
+       {
+        "price": 7.3040775,
+        "distPct": -5.1348,
+        "strength": 1.0
+       },
+       {
+        "price": 7.1960228,
+        "distPct": -6.5382,
+        "strength": 0.86
+       },
+       {
+        "price": 6.8700727,
+        "distPct": -10.7717,
+        "strength": 0.43
+       },
+       {
+        "price": 6.7670289,
+        "distPct": -12.11,
+        "strength": 0.5
+       }
+      ]
+     },
+     {
+      "label": "24H",
+      "above": [
+       {
+        "price": 7.7298904,
+        "distPct": 0.3956,
+        "strength": 1.0
+       },
+       {
+        "price": 7.833529,
+        "distPct": 1.7417,
+        "strength": 0.15
+       },
+       {
+        "price": 8.1332295,
+        "distPct": 5.6342,
+        "strength": 0.51
+       },
+       {
+        "price": 8.2405585,
+        "distPct": 7.0282,
+        "strength": 0.09
+       }
+      ],
+      "below": [
+       {
+        "price": 7.4077788,
+        "distPct": -3.788,
+        "strength": 0.26
+       },
+       {
+        "price": 7.326284,
+        "distPct": -4.8464,
+        "strength": 0.92
+       },
+       {
+        "price": 7.1922325,
+        "distPct": -6.5875,
+        "strength": 1.0
+       },
+       {
+        "price": 6.8708835,
+        "distPct": -10.7611,
+        "strength": 0.14
+       },
+       {
+        "price": 6.7889064,
+        "distPct": -11.8259,
+        "strength": 0.6
+       }
+      ]
+     },
+     {
+      "label": "3D",
+      "above": [
+       {
+        "price": 7.7553241,
+        "distPct": 0.726,
+        "strength": 0.93
+       },
+       {
+        "price": 7.9724559,
+        "distPct": 3.5461,
+        "strength": 1.0
+       },
+       {
+        "price": 8.0806943,
+        "distPct": 4.9519,
+        "strength": 0.83
+       },
+       {
+        "price": 8.2026094,
+        "distPct": 6.5353,
+        "strength": 0.23
+       },
+       {
+        "price": 8.3847542,
+        "distPct": 8.901,
+        "strength": 0.46
+       },
+       {
+        "price": 8.5121355,
+        "distPct": 10.5554,
+        "strength": 0.33
+       }
+      ],
+      "below": [
+       {
+        "price": 7.349097,
+        "distPct": -4.5501,
+        "strength": 0.78
+       },
+       {
+        "price": 7.1954258,
+        "distPct": -6.546,
+        "strength": 1.0
+       },
+       {
+        "price": 7.0933207,
+        "distPct": -7.8721,
+        "strength": 0.58
+       },
+       {
+        "price": 7.0014824,
+        "distPct": -9.0649,
+        "strength": 0.47
+       },
+       {
+        "price": 6.8703579,
+        "distPct": -10.768,
+        "strength": 0.2
+       },
+       {
+        "price": 6.7881965,
+        "distPct": -11.8351,
+        "strength": 0.52
+       }
+      ]
+     },
+     {
+      "label": "1W",
+      "above": [
+       {
+        "price": 7.7872535,
+        "distPct": 1.1406,
+        "strength": 0.17
+       },
+       {
+        "price": 7.8874402,
+        "distPct": 2.4419,
+        "strength": 0.19
+       },
+       {
+        "price": 8.0278302,
+        "distPct": 4.2653,
+        "strength": 0.32
+       },
+       {
+        "price": 8.1394713,
+        "distPct": 5.7152,
+        "strength": 1.0
+       },
+       {
+        "price": 8.2789783,
+        "distPct": 7.5272,
+        "strength": 0.27
+       },
+       {
+        "price": 8.5673955,
+        "distPct": 11.2731,
+        "strength": 0.47
+       }
+      ],
+      "below": [
+       {
+        "price": 7.4984669,
+        "distPct": -2.6101,
+        "strength": 0.11
+       },
+       {
+        "price": 7.3862388,
+        "distPct": -4.0677,
+        "strength": 0.53
+       },
+       {
+        "price": 7.2774661,
+        "distPct": -5.4805,
+        "strength": 0.74
+       },
+       {
+        "price": 7.1464696,
+        "distPct": -7.1818,
+        "strength": 1.0
+       },
+       {
+        "price": 7.0506588,
+        "distPct": -8.4262,
+        "strength": 0.24
+       },
+       {
+        "price": 6.8428249,
+        "distPct": -11.1256,
+        "strength": 0.21
+       }
+      ]
+     },
+     {
+      "label": "1M",
+      "above": [
+       {
+        "price": 8.1356831,
+        "distPct": 5.666,
+        "strength": 1.0
+       },
+       {
+        "price": 8.2515021,
+        "distPct": 7.1703,
+        "strength": 0.22
+       },
+       {
+        "price": 8.3340491,
+        "distPct": 8.2424,
+        "strength": 0.62
+       },
+       {
+        "price": 8.5662507,
+        "distPct": 11.2582,
+        "strength": 0.44
+       },
+       {
+        "price": 8.7094669,
+        "distPct": 13.1183,
+        "strength": 0.3
+       },
+       {
+        "price": 8.9805418,
+        "distPct": 16.639,
+        "strength": 0.25
+       }
+      ],
+      "below": [
+       {
+        "price": 7.3897203,
+        "distPct": -4.0225,
+        "strength": 1.0
+       },
+       {
+        "price": 7.2548909,
+        "distPct": -5.7737,
+        "strength": 0.92
+       },
+       {
+        "price": 7.1662866,
+        "distPct": -6.9245,
+        "strength": 0.87
+       },
+       {
+        "price": 6.8901851,
+        "distPct": -10.5105,
+        "strength": 0.58
+       },
+       {
+        "price": 6.6818495,
+        "distPct": -13.2163,
+        "strength": 0.78
+       },
+       {
+        "price": 6.5721928,
+        "distPct": -14.6405,
+        "strength": 0.77
+       }
+      ]
+     }
+    ],
+    "perp": {
+     "openInterestUsd": 2862635.03,
+     "vol24hUsd": 2043648.73,
+     "markPrice": 7.69737
+    }
+   },
+   {
+    "symbol": "HYPE",
+    "asOf": "2026-12-29T03:47:35.283185Z",
+    "price": 69.07,
+    "windows": [
+     {
+      "label": "12H",
+      "above": [
+       {
+        "price": 69.655873,
+        "distPct": 0.8482,
+        "strength": 0.55
+       },
+       {
+        "price": 70.389741,
+        "distPct": 1.9107,
+        "strength": 1.0
+       },
+       {
+        "price": 71.701245,
+        "distPct": 3.8095,
+        "strength": 0.33
+       },
+       {
+        "price": 74.053817,
+        "distPct": 7.2156,
+        "strength": 0.3
+       },
+       {
+        "price": 75.419239,
+        "distPct": 9.1925,
+        "strength": 0.26
+       }
+      ],
+      "below": [
+       {
+        "price": 67.938393,
+        "distPct": -1.6383,
+        "strength": 0.44
+       },
+       {
+        "price": 66.718944,
+        "distPct": -3.4039,
+        "strength": 1.0
+       },
+       {
+        "price": 65.509647,
+        "distPct": -5.1547,
+        "strength": 0.65
+       },
+       {
+        "price": 62.892602,
+        "distPct": -8.9437,
+        "strength": 0.28
+       },
+       {
+        "price": 61.851318,
+        "distPct": -10.4513,
+        "strength": 0.4
+       }
+      ]
+     },
+     {
+      "label": "24H",
+      "above": [
+       {
+        "price": 69.469334,
+        "distPct": 0.5782,
+        "strength": 0.09
+       },
+       {
+        "price": 70.350339,
+        "distPct": 1.8537,
+        "strength": 1.0
+       },
+       {
+        "price": 71.313691,
+        "distPct": 3.2484,
+        "strength": 0.24
+       },
+       {
+        "price": 73.99218,
+        "distPct": 7.1264,
+        "strength": 0.4
+       },
+       {
+        "price": 75.419239,
+        "distPct": 9.1925,
+        "strength": 0.12
+       }
+      ],
+      "below": [
+       {
+        "price": 67.438789,
+        "distPct": -2.3617,
+        "strength": 0.27
+       },
+       {
+        "price": 66.697896,
+        "distPct": -3.4343,
+        "strength": 1.0
+       },
+       {
+        "price": 65.508723,
+        "distPct": -5.156,
+        "strength": 0.69
+       },
+       {
+        "price": 62.62636,
+        "distPct": -9.3291,
+        "strength": 0.17
+       },
+       {
+        "price": 61.873126,
+        "distPct": -10.4197,
+        "strength": 0.38
+       }
+      ]
+     },
+     {
+      "label": "3D",
+      "above": [
+       {
+        "price": 70.575066,
+        "distPct": 2.179,
+        "strength": 0.87
+       },
+       {
+        "price": 71.588885,
+        "distPct": 3.6469,
+        "strength": 1.0
+       },
+       {
+        "price": 72.3461,
+        "distPct": 4.7432,
+        "strength": 0.51
+       },
+       {
+        "price": 73.910933,
+        "distPct": 7.0087,
+        "strength": 0.34
+       },
+       {
+        "price": 75.421695,
+        "distPct": 9.196,
+        "strength": 0.49
+       },
+       {
+        "price": 76.159928,
+        "distPct": 10.2648,
+        "strength": 0.35
+       }
+      ],
+      "below": [
+       {
+        "price": 67.752128,
+        "distPct": -1.908,
+        "strength": 0.1
+       },
+       {
+        "price": 66.730464,
+        "distPct": -3.3872,
+        "strength": 1.0
+       },
+       {
+        "price": 65.323277,
+        "distPct": -5.4245,
+        "strength": 0.33
+       },
+       {
+        "price": 63.764706,
+        "distPct": -7.681,
+        "strength": 0.2
+       },
+       {
+        "price": 62.868404,
+        "distPct": -8.9787,
+        "strength": 0.45
+       },
+       {
+        "price": 61.664089,
+        "distPct": -10.7223,
+        "strength": 0.19
+       }
+      ]
+     },
+     {
+      "label": "1W",
+      "above": [
+       {
+        "price": 70.7951,
+        "distPct": 2.4976,
+        "strength": 0.42
+       },
+       {
+        "price": 71.625054,
+        "distPct": 3.6992,
+        "strength": 1.0
+       },
+       {
+        "price": 72.853406,
+        "distPct": 5.4776,
+        "strength": 0.35
+       },
+       {
+        "price": 74.02406,
+        "distPct": 7.1725,
+        "strength": 0.44
+       },
+       {
+        "price": 75.386058,
+        "distPct": 9.1444,
+        "strength": 0.5
+       },
+       {
+        "price": 76.117004,
+        "distPct": 10.2027,
+        "strength": 0.26
+       }
+      ],
+      "below": [
+       {
+        "price": 66.715209,
+        "distPct": -3.4093,
+        "strength": 1.0
+       },
+       {
+        "price": 65.560239,
+        "distPct": -5.0815,
+        "strength": 0.45
+       },
+       {
+        "price": 64.049389,
+        "distPct": -7.2689,
+        "strength": 0.42
+       },
+       {
+        "price": 62.923562,
+        "distPct": -8.8989,
+        "strength": 0.57
+       },
+       {
+        "price": 61.847498,
+        "distPct": -10.4568,
+        "strength": 0.74
+       },
+       {
+        "price": 60.821367,
+        "distPct": -11.9424,
+        "strength": 0.11
+       }
+      ]
+     },
+     {
+      "label": "1M",
+      "above": [
+       {
+        "price": 70.7951,
+        "distPct": 2.4976,
+        "strength": 0.28
+       },
+       {
+        "price": 71.599649,
+        "distPct": 3.6624,
+        "strength": 1.0
+       },
+       {
+        "price": 72.781843,
+        "distPct": 5.374,
+        "strength": 0.89
+       },
+       {
+        "price": 74.026062,
+        "distPct": 7.1754,
+        "strength": 0.38
+       },
+       {
+        "price": 75.3765,
+        "distPct": 9.1306,
+        "strength": 0.39
+       },
+       {
+        "price": 76.41677,
+        "distPct": 10.6367,
+        "strength": 0.2
+       }
+      ],
+      "below": [
+       {
+        "price": 66.715209,
+        "distPct": -3.4093,
+        "strength": 0.87
+       },
+       {
+        "price": 62.924391,
+        "distPct": -8.8977,
+        "strength": 0.68
+       },
+       {
+        "price": 61.843405,
+        "distPct": -10.4627,
+        "strength": 0.71
+       },
+       {
+        "price": 60.451586,
+        "distPct": -12.4778,
+        "strength": 0.78
+       },
+       {
+        "price": 57.522239,
+        "distPct": -16.7189,
+        "strength": 0.64
+       },
+       {
+        "price": 56.58656,
+        "distPct": -18.0736,
+        "strength": 1.0
+       }
+      ]
+     }
+    ],
+    "perp": {
+     "openInterestUsd": 15580557.47,
+     "vol24hUsd": 12440165.34,
+     "markPrice": 69.056684
+    }
+   },
+   {
+    "symbol": "SUI",
+    "asOf": "2026-12-29T03:47:35.283185Z",
+    "price": 0.5645,
+    "windows": [
+     {
+      "label": "12H",
+      "above": [
+       {
+        "price": 0.5669071,
+        "distPct": 0.4264,
+        "strength": 0.94
+       },
+       {
+        "price": 0.57338398,
+        "distPct": 1.5738,
+        "strength": 1.0
+       },
+       {
+        "price": 0.58428917,
+        "distPct": 3.5056,
+        "strength": 0.55
+       },
+       {
+        "price": 0.59440048,
+        "distPct": 5.2968,
+        "strength": 0.65
+       },
+       {
+        "price": 0.6030752,
+        "distPct": 6.8335,
+        "strength": 0.39
+       },
+       {
+        "price": 0.61472367,
+        "distPct": 8.897,
+        "strength": 0.31
+       }
+      ],
+      "below": [
+       {
+        "price": 0.55373014,
+        "distPct": -1.9079,
+        "strength": 0.38
+       },
+       {
+        "price": 0.54356006,
+        "distPct": -3.7095,
+        "strength": 1.0
+       },
+       {
+        "price": 0.5355333,
+        "distPct": -5.1314,
+        "strength": 0.7
+       },
+       {
+        "price": 0.52551799,
+        "distPct": -6.9056,
+        "strength": 0.57
+       },
+       {
+        "price": 0.50375463,
+        "distPct": -10.7609,
+        "strength": 0.34
+       },
+       {
+        "price": 0.49606782,
+        "distPct": -12.1226,
+        "strength": 0.32
+       }
+      ]
+     },
+     {
+      "label": "24H",
+      "above": [
+       {
+        "price": 0.5687257,
+        "distPct": 0.7486,
+        "strength": 1.0
+       },
+       {
+        "price": 0.57487411,
+        "distPct": 1.8378,
+        "strength": 0.45
+       },
+       {
+        "price": 0.58428917,
+        "distPct": 3.5056,
+        "strength": 0.24
+       },
+       {
+        "price": 0.59664437,
+        "distPct": 5.6943,
+        "strength": 0.57
+       },
+       {
+        "price": 0.60315104,
+        "distPct": 6.847,
+        "strength": 0.31
+       },
+       {
+        "price": 0.61472367,
+        "distPct": 8.897,
+        "strength": 0.13
+       }
+      ],
+      "below": [
+       {
+        "price": 0.55373014,
+        "distPct": -1.9079,
+        "strength": 0.24
+       },
+       {
+        "price": 0.53930813,
+        "distPct": -4.4627,
+        "strength": 1.0
+       },
+       {
+        "price": 0.52740634,
+        "distPct": -6.5711,
+        "strength": 0.88
+       },
+       {
+        "price": 0.51322135,
+        "distPct": -9.0839,
+        "strength": 0.15
+       },
+       {
+        "price": 0.50581177,
+        "distPct": -10.3965,
+        "strength": 0.15
+       },
+       {
+        "price": 0.49947284,
+        "distPct": -11.5194,
+        "strength": 0.5
+       }
+      ]
+     },
+     {
+      "label": "3D",
+      "above": [
+       {
+        "price": 0.56708416,
+        "distPct": 0.4578,
+        "strength": 0.79
+       },
+       {
+        "price": 0.57445183,
+        "distPct": 1.7629,
+        "strength": 0.28
+       },
+       {
+        "price": 0.58287053,
+        "distPct": 3.2543,
+        "strength": 1.0
+       },
+       {
+        "price": 0.58900411,
+        "distPct": 4.3409,
+        "strength": 0.28
+       },
+       {
+        "price": 0.59677217,
+        "distPct": 5.7169,
+        "strength": 0.85
+       },
+       {
+        "price": 0.62264212,
+        "distPct": 10.2998,
+        "strength": 0.38
+       }
+      ],
+      "below": [
+       {
+        "price": 0.53728439,
+        "distPct": -4.8212,
+        "strength": 1.0
+       },
+       {
+        "price": 0.52741719,
+        "distPct": -6.5691,
+        "strength": 0.95
+       },
+       {
+        "price": 0.51985191,
+        "distPct": -7.9093,
+        "strength": 0.65
+       },
+       {
+        "price": 0.5118306,
+        "distPct": -9.3303,
+        "strength": 0.41
+       },
+       {
+        "price": 0.50393091,
+        "distPct": -10.7297,
+        "strength": 0.38
+       },
+       {
+        "price": 0.49778482,
+        "distPct": -11.8185,
+        "strength": 0.6
+       }
+      ]
+     },
+     {
+      "label": "1W",
+      "above": [
+       {
+        "price": 0.5711274,
+        "distPct": 1.174,
+        "strength": 0.91
+       },
+       {
+        "price": 0.58115579,
+        "distPct": 2.9505,
+        "strength": 0.68
+       },
+       {
+        "price": 0.59267863,
+        "distPct": 4.9918,
+        "strength": 0.72
+       },
+       {
+        "price": 0.60708597,
+        "distPct": 7.544,
+        "strength": 1.0
+       },
+       {
+        "price": 0.62595621,
+        "distPct": 10.8868,
+        "strength": 0.97
+       },
+       {
+        "price": 0.63965612,
+        "distPct": 13.3137,
+        "strength": 0.61
+       }
+      ],
+      "below": [
+       {
+        "price": 0.55037827,
+        "distPct": -2.5016,
+        "strength": 0.28
+       },
+       {
+        "price": 0.54108597,
+        "distPct": -4.1477,
+        "strength": 0.9
+       },
+       {
+        "price": 0.5334743,
+        "distPct": -5.4961,
+        "strength": 0.83
+       },
+       {
+        "price": 0.52213368,
+        "distPct": -7.5051,
+        "strength": 1.0
+       },
+       {
+        "price": 0.50996103,
+        "distPct": -9.6615,
+        "strength": 0.48
+       },
+       {
+        "price": 0.49790825,
+        "distPct": -11.7966,
+        "strength": 0.25
+       }
+      ]
+     },
+     {
+      "label": "1M",
+      "above": [
+       {
+        "price": 0.60683073,
+        "distPct": 7.4988,
+        "strength": 0.42
+       },
+       {
+        "price": 0.62604859,
+        "distPct": 10.9032,
+        "strength": 0.76
+       },
+       {
+        "price": 0.63219726,
+        "distPct": 11.9924,
+        "strength": 0.53
+       },
+       {
+        "price": 0.64004843,
+        "distPct": 13.3832,
+        "strength": 0.45
+       },
+       {
+        "price": 0.64851306,
+        "distPct": 14.8827,
+        "strength": 1.0
+       },
+       {
+        "price": 0.67314664,
+        "distPct": 19.2465,
+        "strength": 0.44
+       }
+      ],
+      "below": [
+       {
+        "price": 0.53949044,
+        "distPct": -4.4304,
+        "strength": 0.58
+       },
+       {
+        "price": 0.53345954,
+        "distPct": -5.4988,
+        "strength": 0.34
+       },
+       {
+        "price": 0.52219816,
+        "distPct": -7.4937,
+        "strength": 0.47
+       },
+       {
+        "price": 0.50980393,
+        "distPct": -9.6893,
+        "strength": 1.0
+       },
+       {
+        "price": 0.49933609,
+        "distPct": -11.5437,
+        "strength": 0.32
+       },
+       {
+        "price": 0.48442707,
+        "distPct": -14.1848,
+        "strength": 0.33
+       }
+      ]
+     }
+    ],
+    "perp": {
+     "openInterestUsd": 2900050.45,
+     "vol24hUsd": 2097252.98,
+     "markPrice": 0.56434937
+    }
+   },
+   {
+    "symbol": "DOGE",
+    "asOf": "2026-12-29T03:47:35.283185Z",
+    "price": 0.0477006,
+    "windows": [
+     {
+      "label": "12H",
+      "above": [
+       {
+        "price": 0.04792048,
+        "distPct": 0.461,
+        "strength": 0.85
+       },
+       {
+        "price": 0.048605813,
+        "distPct": 1.8977,
+        "strength": 1.0
+       },
+       {
+        "price": 0.049202186,
+        "distPct": 3.1479,
+        "strength": 0.36
+       },
+       {
+        "price": 0.051140925,
+        "distPct": 7.2123,
+        "strength": 0.52
+       },
+       {
+        "price": 0.051748188,
+        "distPct": 8.4854,
+        "strength": 0.35
+       }
+      ],
+      "below": [
+       {
+        "price": 0.046568505,
+        "distPct": -2.3733,
+        "strength": 1.0
+       },
+       {
+        "price": 0.045759521,
+        "distPct": -4.0693,
+        "strength": 0.56
+       },
+       {
+        "price": 0.045242466,
+        "distPct": -5.1533,
+        "strength": 0.86
+       },
+       {
+        "price": 0.042712234,
+        "distPct": -10.4577,
+        "strength": 0.5
+       }
+      ]
+     },
+     {
+      "label": "24H",
+      "above": [
+       {
+        "price": 0.047908128,
+        "distPct": 0.4351,
+        "strength": 0.3
+       },
+       {
+        "price": 0.048583833,
+        "distPct": 1.8516,
+        "strength": 1.0
+       },
+       {
+        "price": 0.049108489,
+        "distPct": 2.9515,
+        "strength": 0.23
+       },
+       {
+        "price": 0.051208424,
+        "distPct": 7.3538,
+        "strength": 0.37
+       },
+       {
+        "price": 0.051723553,
+        "distPct": 8.4338,
+        "strength": 0.12
+       }
+      ],
+      "below": [
+       {
+        "price": 0.046704868,
+        "distPct": -2.0875,
+        "strength": 0.11
+       },
+       {
+        "price": 0.046091331,
+        "distPct": -3.3737,
+        "strength": 0.86
+       },
+       {
+        "price": 0.045249647,
+        "distPct": -5.1382,
+        "strength": 1.0
+       },
+       {
+        "price": 0.04273379,
+        "distPct": -10.4125,
+        "strength": 0.66
+       }
+      ]
+     },
+     {
+      "label": "3D",
+      "above": [
+       {
+        "price": 0.047943802,
+        "distPct": 0.5099,
+        "strength": 0.88
+       },
+       {
+        "price": 0.048789619,
+        "distPct": 2.283,
+        "strength": 1.0
+       },
+       {
+        "price": 0.04984812,
+        "distPct": 4.5021,
+        "strength": 0.95
+       },
+       {
+        "price": 0.050577024,
+        "distPct": 6.0302,
+        "strength": 0.14
+       },
+       {
+        "price": 0.051367335,
+        "distPct": 7.687,
+        "strength": 0.43
+       },
+       {
+        "price": 0.052434477,
+        "distPct": 9.9241,
+        "strength": 0.54
+       }
+      ],
+      "below": [
+       {
+        "price": 0.046382532,
+        "distPct": -2.7632,
+        "strength": 1.0
+       },
+       {
+        "price": 0.045404822,
+        "distPct": -4.8129,
+        "strength": 0.65
+       },
+       {
+        "price": 0.044751253,
+        "distPct": -6.183,
+        "strength": 0.11
+       },
+       {
+        "price": 0.043773587,
+        "distPct": -8.2326,
+        "strength": 0.56
+       },
+       {
+        "price": 0.042881962,
+        "distPct": -10.1018,
+        "strength": 0.31
+       }
+      ]
+     },
+     {
+      "label": "1W",
+      "above": [
+       {
+        "price": 0.048758983,
+        "distPct": 2.2188,
+        "strength": 1.0
+       },
+       {
+        "price": 0.049565491,
+        "distPct": 3.9096,
+        "strength": 0.65
+       },
+       {
+        "price": 0.051585553,
+        "distPct": 8.1445,
+        "strength": 0.89
+       },
+       {
+        "price": 0.052105801,
+        "distPct": 9.2351,
+        "strength": 0.51
+       },
+       {
+        "price": 0.052925552,
+        "distPct": 10.9536,
+        "strength": 0.86
+       },
+       {
+        "price": 0.055270295,
+        "distPct": 15.8692,
+        "strength": 0.71
+       }
+      ],
+      "below": [
+       {
+        "price": 0.046672425,
+        "distPct": -2.1555,
+        "strength": 0.09
+       },
+       {
+        "price": 0.046115684,
+        "distPct": -3.3226,
+        "strength": 0.48
+       },
+       {
+        "price": 0.045426179,
+        "distPct": -4.7681,
+        "strength": 0.43
+       },
+       {
+        "price": 0.044187982,
+        "distPct": -7.3639,
+        "strength": 1.0
+       },
+       {
+        "price": 0.043548699,
+        "distPct": -8.7041,
+        "strength": 0.3
+       },
+       {
+        "price": 0.042882797,
+        "distPct": -10.1001,
+        "strength": 0.23
+       }
+      ]
+     },
+     {
+      "label": "1M",
+      "above": [
+       {
+        "price": 0.048758983,
+        "distPct": 2.2188,
+        "strength": 0.81
+       },
+       {
+        "price": 0.051585553,
+        "distPct": 8.1445,
+        "strength": 0.73
+       },
+       {
+        "price": 0.052922455,
+        "distPct": 10.9471,
+        "strength": 1.0
+       },
+       {
+        "price": 0.055263827,
+        "distPct": 15.8556,
+        "strength": 0.76
+       },
+       {
+        "price": 0.056229184,
+        "distPct": 17.8794,
+        "strength": 0.61
+       },
+       {
+        "price": 0.057222116,
+        "distPct": 19.961,
+        "strength": 0.63
+       }
+      ],
+      "below": [
+       {
+        "price": 0.046115684,
+        "distPct": -3.3226,
+        "strength": 0.39
+       },
+       {
+        "price": 0.045426179,
+        "distPct": -4.7681,
+        "strength": 0.35
+       },
+       {
+        "price": 0.044190294,
+        "distPct": -7.359,
+        "strength": 1.0
+       },
+       {
+        "price": 0.042904893,
+        "distPct": -10.0538,
+        "strength": 0.3
+       },
+       {
+        "price": 0.042039644,
+        "distPct": -11.8677,
+        "strength": 0.46
+       },
+       {
+        "price": 0.041356489,
+        "distPct": -13.2999,
+        "strength": 0.64
+       }
+      ]
+     }
+    ],
+    "perp": {
+     "openInterestUsd": 2837813.93,
+     "vol24hUsd": 2827383.65,
+     "markPrice": 0.04773511
+    }
+   },
+   {
+    "symbol": "ADA",
+    "asOf": "2026-12-29T03:47:35.283185Z",
+    "price": 0.125399,
+    "windows": [
+     {
+      "label": "12H",
+      "above": [
+       {
+        "price": 0.12684128,
+        "distPct": 1.1502,
+        "strength": 1.0
+       },
+       {
+        "price": 0.12903415,
+        "distPct": 2.8989,
+        "strength": 0.24
+       },
+       {
+        "price": 0.13340458,
+        "distPct": 6.3841,
+        "strength": 0.42
+       },
+       {
+        "price": 0.13560419,
+        "distPct": 8.1382,
+        "strength": 0.26
+       }
+      ],
+      "below": [
+       {
+        "price": 0.12240058,
+        "distPct": -2.3911,
+        "strength": 0.43
+       },
+       {
+        "price": 0.1202043,
+        "distPct": -4.1425,
+        "strength": 1.0
+       },
+       {
+        "price": 0.11803608,
+        "distPct": -5.8716,
+        "strength": 0.69
+       },
+       {
+        "price": 0.11321083,
+        "distPct": -9.7195,
+        "strength": 0.27
+       },
+       {
+        "price": 0.11147294,
+        "distPct": -11.1054,
+        "strength": 0.44
+       }
+      ]
+     },
+     {
+      "label": "24H",
+      "above": [
+       {
+        "price": 0.12565795,
+        "distPct": 0.2065,
+        "strength": 0.23
+       },
+       {
+        "price": 0.12724087,
+        "distPct": 1.4688,
+        "strength": 1.0
+       },
+       {
+        "price": 0.12903415,
+        "distPct": 2.8989,
+        "strength": 0.12
+       },
+       {
+        "price": 0.1338492,
+        "distPct": 6.7387,
+        "strength": 0.52
+       },
+       {
+        "price": 0.13560419,
+        "distPct": 8.1382,
+        "strength": 0.13
+       }
+      ],
+      "below": [
+       {
+        "price": 0.12240058,
+        "distPct": -2.3911,
+        "strength": 0.31
+       },
+       {
+        "price": 0.12069771,
+        "distPct": -3.7491,
+        "strength": 1.0
+       },
+       {
+        "price": 0.1184673,
+        "distPct": -5.5277,
+        "strength": 0.93
+       },
+       {
+        "price": 0.11192178,
+        "distPct": -10.7475,
+        "strength": 0.53
+       }
+      ]
+     },
+     {
+      "label": "3D",
+      "above": [
+       {
+        "price": 0.12599979,
+        "distPct": 0.4791,
+        "strength": 0.62
+       },
+       {
+        "price": 0.1277406,
+        "distPct": 1.8673,
+        "strength": 1.0
+       },
+       {
+        "price": 0.12945588,
+        "distPct": 3.2352,
+        "strength": 0.9
+       },
+       {
+        "price": 0.13165504,
+        "distPct": 4.9889,
+        "strength": 0.58
+       },
+       {
+        "price": 0.13479603,
+        "distPct": 7.4937,
+        "strength": 0.34
+       },
+       {
+        "price": 0.13869403,
+        "distPct": 10.6022,
+        "strength": 0.32
+       }
+      ],
+      "below": [
+       {
+        "price": 0.12277664,
+        "distPct": -2.0912,
+        "strength": 0.24
+       },
+       {
+        "price": 0.12112282,
+        "distPct": -3.4101,
+        "strength": 1.0
+       },
+       {
+        "price": 0.11887488,
+        "distPct": -5.2027,
+        "strength": 0.61
+       },
+       {
+        "price": 0.11583331,
+        "distPct": -7.6282,
+        "strength": 0.33
+       },
+       {
+        "price": 0.1137316,
+        "distPct": -9.3042,
+        "strength": 0.26
+       },
+       {
+        "price": 0.11141115,
+        "distPct": -11.1547,
+        "strength": 0.35
+       }
+      ]
+     },
+     {
+      "label": "1W",
+      "above": [
+       {
+        "price": 0.12683648,
+        "distPct": 1.1463,
+        "strength": 0.43
+       },
+       {
+        "price": 0.12864492,
+        "distPct": 2.5885,
+        "strength": 0.47
+       },
+       {
+        "price": 0.13165756,
+        "distPct": 4.9909,
+        "strength": 0.62
+       },
+       {
+        "price": 0.13471341,
+        "distPct": 7.4278,
+        "strength": 1.0
+       },
+       {
+        "price": 0.13690026,
+        "distPct": 9.1717,
+        "strength": 0.63
+       },
+       {
+        "price": 0.14075674,
+        "distPct": 12.2471,
+        "strength": 0.9
+       }
+      ],
+      "below": [
+       {
+        "price": 0.12230254,
+        "distPct": -2.4693,
+        "strength": 0.17
+       },
+       {
+        "price": 0.12021514,
+        "distPct": -4.1339,
+        "strength": 0.74
+       },
+       {
+        "price": 0.11750859,
+        "distPct": -6.2922,
+        "strength": 1.0
+       },
+       {
+        "price": 0.11579285,
+        "distPct": -7.6605,
+        "strength": 0.35
+       },
+       {
+        "price": 0.11293857,
+        "distPct": -9.9366,
+        "strength": 0.24
+       },
+       {
+        "price": 0.11141492,
+        "distPct": -11.1517,
+        "strength": 0.15
+       }
+      ]
+     },
+     {
+      "label": "1M",
+      "above": [
+       {
+        "price": 0.13471195,
+        "distPct": 7.4267,
+        "strength": 0.63
+       },
+       {
+        "price": 0.13614142,
+        "distPct": 8.5666,
+        "strength": 0.37
+       },
+       {
+        "price": 0.13779676,
+        "distPct": 9.8866,
+        "strength": 1.0
+       },
+       {
+        "price": 0.14040289,
+        "distPct": 11.9649,
+        "strength": 0.77
+       },
+       {
+        "price": 0.14304368,
+        "distPct": 14.0708,
+        "strength": 0.65
+       },
+       {
+        "price": 0.14750925,
+        "distPct": 17.6319,
+        "strength": 0.44
+       }
+      ],
+      "below": [
+       {
+        "price": 0.1202035,
+        "distPct": -4.1432,
+        "strength": 0.67
+       },
+       {
+        "price": 0.11754694,
+        "distPct": -6.2617,
+        "strength": 0.77
+       },
+       {
+        "price": 0.1157394,
+        "distPct": -7.7031,
+        "strength": 1.0
+       },
+       {
+        "price": 0.11406777,
+        "distPct": -9.0361,
+        "strength": 0.59
+       },
+       {
+        "price": 0.11150954,
+        "distPct": -11.0762,
+        "strength": 0.89
+       },
+       {
+        "price": 0.10919005,
+        "distPct": -12.9259,
+        "strength": 0.64
+       }
+      ]
+     }
+    ],
+    "perp": {
+     "openInterestUsd": 3935135.62,
+     "vol24hUsd": 5196945.1,
+     "markPrice": 0.12546946
+    }
+   },
+   {
+    "symbol": "XRP",
+    "asOf": "2026-12-29T03:47:35.283185Z",
+    "price": 0.77227,
+    "windows": [
+     {
+      "label": "12H",
+      "above": [
+       {
+        "price": 0.77577681,
+        "distPct": 0.4541,
+        "strength": 0.5
+       },
+       {
+        "price": 0.78661399,
+        "distPct": 1.8574,
+        "strength": 1.0
+       },
+       {
+        "price": 0.79492933,
+        "distPct": 2.9341,
+        "strength": 0.65
+       },
+       {
+        "price": 0.82776836,
+        "distPct": 7.1864,
+        "strength": 0.25
+       },
+       {
+        "price": 0.83813115,
+        "distPct": 8.5283,
+        "strength": 0.41
+       }
+      ],
+      "below": [
+       {
+        "price": 0.75707507,
+        "distPct": -1.9676,
+        "strength": 0.88
+       },
+       {
+        "price": 0.74353295,
+        "distPct": -3.7211,
+        "strength": 1.0
+       },
+       {
+        "price": 0.73240288,
+        "distPct": -5.1623,
+        "strength": 0.59
+       },
+       {
+        "price": 0.69997713,
+        "distPct": -9.3611,
+        "strength": 0.51
+       },
+       {
+        "price": 0.6917763,
+        "distPct": -10.423,
+        "strength": 0.35
+       }
+      ]
+     },
+     {
+      "label": "24H",
+      "above": [
+       {
+        "price": 0.78105525,
+        "distPct": 1.1376,
+        "strength": 0.92
+       },
+       {
+        "price": 0.7946243,
+        "distPct": 2.8946,
+        "strength": 1.0
+       },
+       {
+        "price": 0.80779673,
+        "distPct": 4.6003,
+        "strength": 0.11
+       },
+       {
+        "price": 0.83512868,
+        "distPct": 8.1395,
+        "strength": 0.56
+       }
+      ],
+      "below": [
+       {
+        "price": 0.76222157,
+        "distPct": -1.3012,
+        "strength": 0.17
+       },
+       {
+        "price": 0.75409904,
+        "distPct": -2.3529,
+        "strength": 0.86
+       },
+       {
+        "price": 0.74069839,
+        "distPct": -4.0882,
+        "strength": 1.0
+       },
+       {
+        "price": 0.7324654,
+        "distPct": -5.1542,
+        "strength": 0.3
+       },
+       {
+        "price": 0.70859904,
+        "distPct": -8.2446,
+        "strength": 0.09
+       },
+       {
+        "price": 0.69968514,
+        "distPct": -9.3989,
+        "strength": 0.52
+       }
+      ]
+     },
+     {
+      "label": "3D",
+      "above": [
+       {
+        "price": 0.78366103,
+        "distPct": 1.475,
+        "strength": 0.8
+       },
+       {
+        "price": 0.79749056,
+        "distPct": 3.2658,
+        "strength": 0.97
+       },
+       {
+        "price": 0.81654371,
+        "distPct": 5.7329,
+        "strength": 0.98
+       },
+       {
+        "price": 0.8321956,
+        "distPct": 7.7597,
+        "strength": 1.0
+       },
+       {
+        "price": 0.8617213,
+        "distPct": 11.5829,
+        "strength": 0.1
+       },
+       {
+        "price": 0.87531571,
+        "distPct": 13.3432,
+        "strength": 0.43
+       }
+      ],
+      "below": [
+       {
+        "price": 0.76391676,
+        "distPct": -1.0816,
+        "strength": 0.14
+       },
+       {
+        "price": 0.75375745,
+        "distPct": -2.3972,
+        "strength": 0.94
+       },
+       {
+        "price": 0.74029226,
+        "distPct": -4.1407,
+        "strength": 1.0
+       },
+       {
+        "price": 0.72993674,
+        "distPct": -5.4817,
+        "strength": 0.82
+       },
+       {
+        "price": 0.7194187,
+        "distPct": -6.8436,
+        "strength": 0.11
+       },
+       {
+        "price": 0.69998886,
+        "distPct": -9.3596,
+        "strength": 0.57
+       }
+      ]
+     },
+     {
+      "label": "1W",
+      "above": [
+       {
+        "price": 0.78426805,
+        "distPct": 1.5536,
+        "strength": 0.15
+       },
+       {
+        "price": 0.79821056,
+        "distPct": 3.359,
+        "strength": 0.21
+       },
+       {
+        "price": 0.81621756,
+        "distPct": 5.6907,
+        "strength": 0.18
+       },
+       {
+        "price": 0.83027619,
+        "distPct": 7.5111,
+        "strength": 0.21
+       },
+       {
+        "price": 0.83886401,
+        "distPct": 8.6232,
+        "strength": 1.0
+       },
+       {
+        "price": 0.88294474,
+        "distPct": 14.3311,
+        "strength": 0.5
+       }
+      ],
+      "below": [
+       {
+        "price": 0.75601655,
+        "distPct": -2.1046,
+        "strength": 0.12
+       },
+       {
+        "price": 0.74650783,
+        "distPct": -3.3359,
+        "strength": 0.8
+       },
+       {
+        "price": 0.73737196,
+        "distPct": -4.5189,
+        "strength": 1.0
+       },
+       {
+        "price": 0.71833427,
+        "distPct": -6.9841,
+        "strength": 0.17
+       },
+       {
+        "price": 0.7049689,
+        "distPct": -8.7147,
+        "strength": 0.35
+       },
+       {
+        "price": 0.67809563,
+        "distPct": -12.1945,
+        "strength": 0.1
+       }
+      ]
+     },
+     {
+      "label": "1M",
+      "above": [
+       {
+        "price": 0.83832232,
+        "distPct": 8.553,
+        "strength": 1.0
+       },
+       {
+        "price": 0.85631419,
+        "distPct": 10.8827,
+        "strength": 0.35
+       },
+       {
+        "price": 0.87141827,
+        "distPct": 12.8385,
+        "strength": 0.23
+       },
+       {
+        "price": 0.88625046,
+        "distPct": 14.7591,
+        "strength": 0.53
+       },
+       {
+        "price": 0.89618273,
+        "distPct": 16.0453,
+        "strength": 0.14
+       },
+       {
+        "price": 0.9089915,
+        "distPct": 17.7038,
+        "strength": 0.24
+       }
+      ],
+      "below": [
+       {
+        "price": 0.74650783,
+        "distPct": -3.3359,
+        "strength": 0.48
+       },
+       {
+        "price": 0.73737196,
+        "distPct": -4.5189,
+        "strength": 0.6
+       },
+       {
+        "price": 0.71345542,
+        "distPct": -7.6158,
+        "strength": 0.39
+       },
+       {
+        "price": 0.70322838,
+        "distPct": -8.9401,
+        "strength": 1.0
+       },
+       {
+        "price": 0.69133604,
+        "distPct": -10.48,
+        "strength": 0.63
+       },
+       {
+        "price": 0.65684392,
+        "distPct": -14.9463,
+        "strength": 0.44
+       }
+      ]
+     }
+    ],
+    "perp": {
+     "openInterestUsd": 8241289.41,
+     "vol24hUsd": 14927919.91,
+     "markPrice": 0.77209242
+    }
+   },
+   {
+    "symbol": "NEAR",
+    "asOf": "2026-12-29T03:47:35.283185Z",
+    "price": 2.2539,
+    "windows": [
+     {
+      "label": "12H",
+      "above": [
+       {
+        "price": 2.2722295,
+        "distPct": 0.8132,
+        "strength": 1.0
+       },
+       {
+        "price": 2.3033313,
+        "distPct": 2.1931,
+        "strength": 0.69
+       },
+       {
+        "price": 2.3331249,
+        "distPct": 3.515,
+        "strength": 0.9
+       },
+       {
+        "price": 2.3997696,
+        "distPct": 6.4719,
+        "strength": 0.47
+       },
+       {
+        "price": 2.453808,
+        "distPct": 8.8694,
+        "strength": 0.4
+       }
+      ],
+      "below": [
+       {
+        "price": 2.2097895,
+        "distPct": -1.9571,
+        "strength": 0.37
+       },
+       {
+        "price": 2.1700205,
+        "distPct": -3.7215,
+        "strength": 0.44
+       },
+       {
+        "price": 2.1222171,
+        "distPct": -5.8424,
+        "strength": 1.0
+       },
+       {
+        "price": 2.083275,
+        "distPct": -7.5702,
+        "strength": 0.78
+       },
+       {
+        "price": 2.0502992,
+        "distPct": -9.0333,
+        "strength": 0.75
+       },
+       {
+        "price": 1.9662164,
+        "distPct": -12.7638,
+        "strength": 0.34
+       }
+      ]
+     },
+     {
+      "label": "24H",
+      "above": [
+       {
+        "price": 2.2803421,
+        "distPct": 1.1732,
+        "strength": 0.67
+       },
+       {
+        "price": 2.319431,
+        "distPct": 2.9074,
+        "strength": 1.0
+       },
+       {
+        "price": 2.3530579,
+        "distPct": 4.3994,
+        "strength": 0.43
+       },
+       {
+        "price": 2.3997696,
+        "distPct": 6.4719,
+        "strength": 0.25
+       },
+       {
+        "price": 2.453808,
+        "distPct": 8.8694,
+        "strength": 0.21
+       }
+      ],
+      "below": [
+       {
+        "price": 2.1700205,
+        "distPct": -3.7215,
+        "strength": 0.23
+       },
+       {
+        "price": 2.1222171,
+        "distPct": -5.8424,
+        "strength": 0.52
+       },
+       {
+        "price": 2.0835145,
+        "distPct": -7.5596,
+        "strength": 0.61
+       },
+       {
+        "price": 2.0513043,
+        "distPct": -8.9887,
+        "strength": 1.0
+       },
+       {
+        "price": 1.9658998,
+        "distPct": -12.7779,
+        "strength": 0.24
+       },
+       {
+        "price": 1.9389379,
+        "distPct": -13.9741,
+        "strength": 0.35
+       }
+      ]
+     },
+     {
+      "label": "3D",
+      "above": [
+       {
+        "price": 2.2725924,
+        "distPct": 0.8293,
+        "strength": 1.0
+       },
+       {
+        "price": 2.3186638,
+        "distPct": 2.8734,
+        "strength": 0.82
+       },
+       {
+        "price": 2.3500346,
+        "distPct": 4.2653,
+        "strength": 0.14
+       },
+       {
+        "price": 2.3907642,
+        "distPct": 6.0723,
+        "strength": 0.35
+       },
+       {
+        "price": 2.4206677,
+        "distPct": 7.3991,
+        "strength": 0.2
+       },
+       {
+        "price": 2.4450919,
+        "distPct": 8.4827,
+        "strength": 0.23
+       }
+      ],
+      "below": [
+       {
+        "price": 2.1637497,
+        "distPct": -3.9997,
+        "strength": 0.43
+       },
+       {
+        "price": 2.1073034,
+        "distPct": -6.5041,
+        "strength": 0.86
+       },
+       {
+        "price": 2.049178,
+        "distPct": -9.083,
+        "strength": 1.0
+       },
+       {
+        "price": 2.0201236,
+        "distPct": -10.3721,
+        "strength": 0.49
+       },
+       {
+        "price": 1.996112,
+        "distPct": -11.4374,
+        "strength": 0.43
+       },
+       {
+        "price": 1.9337745,
+        "distPct": -14.2032,
+        "strength": 0.53
+       }
+      ]
+     },
+     {
+      "label": "1W",
+      "above": [
+       {
+        "price": 2.278775,
+        "distPct": 1.1036,
+        "strength": 0.43
+       },
+       {
+        "price": 2.3038901,
+        "distPct": 2.2179,
+        "strength": 0.42
+       },
+       {
+        "price": 2.3348715,
+        "distPct": 3.5925,
+        "strength": 0.91
+       },
+       {
+        "price": 2.3748984,
+        "distPct": 5.3684,
+        "strength": 0.21
+       },
+       {
+        "price": 2.419754,
+        "distPct": 7.3585,
+        "strength": 1.0
+       },
+       {
+        "price": 2.454789,
+        "distPct": 8.913,
+        "strength": 0.33
+       }
+      ],
+      "below": [
+       {
+        "price": 2.1528369,
+        "distPct": -4.4839,
+        "strength": 0.19
+       },
+       {
+        "price": 2.1035962,
+        "distPct": -6.6686,
+        "strength": 0.27
+       },
+       {
+        "price": 2.0512659,
+        "distPct": -8.9904,
+        "strength": 0.68
+       },
+       {
+        "price": 2.0198474,
+        "distPct": -10.3843,
+        "strength": 1.0
+       },
+       {
+        "price": 1.9165439,
+        "distPct": -14.9677,
+        "strength": 0.21
+       },
+       {
+        "price": 1.8923753,
+        "distPct": -16.04,
+        "strength": 0.28
+       }
+      ]
+     },
+     {
+      "label": "1M",
+      "above": [
+       {
+        "price": 2.3348715,
+        "distPct": 3.5925,
+        "strength": 0.58
+       },
+       {
+        "price": 2.419754,
+        "distPct": 7.3585,
+        "strength": 0.64
+       },
+       {
+        "price": 2.483322,
+        "distPct": 10.1789,
+        "strength": 0.89
+       },
+       {
+        "price": 2.5149154,
+        "distPct": 11.5806,
+        "strength": 0.69
+       },
+       {
+        "price": 2.5627474,
+        "distPct": 13.7028,
+        "strength": 0.66
+       },
+       {
+        "price": 2.6031243,
+        "distPct": 15.4942,
+        "strength": 1.0
+       }
+      ],
+      "below": [
+       {
+        "price": 2.1035962,
+        "distPct": -6.6686,
+        "strength": 0.27
+       },
+       {
+        "price": 2.0512659,
+        "distPct": -8.9904,
+        "strength": 0.68
+       },
+       {
+        "price": 2.0198474,
+        "distPct": -10.3843,
+        "strength": 1.0
+       },
+       {
+        "price": 1.97191,
+        "distPct": -12.5112,
+        "strength": 0.61
+       },
+       {
+        "price": 1.9165439,
+        "distPct": -14.9677,
+        "strength": 0.21
+       },
+       {
+        "price": 1.8923753,
+        "distPct": -16.04,
+        "strength": 0.28
+       }
+      ]
+     }
+    ],
+    "perp": {
+     "openInterestUsd": 2603968.75,
+     "vol24hUsd": 5860899.45,
+     "markPrice": 2.2552313
+    }
+   },
+   {
+    "symbol": "LTC",
+    "asOf": "2026-12-29T03:47:35.283185Z",
+    "price": 40.04,
+    "windows": [
+     {
+      "label": "12H",
+      "above": [
+       {
+        "price": 40.25493,
+        "distPct": 0.5368,
+        "strength": 0.9
+       },
+       {
+        "price": 40.96648,
+        "distPct": 2.3139,
+        "strength": 1.0
+       },
+       {
+        "price": 43.127387,
+        "distPct": 7.7108,
+        "strength": 0.49
+       }
+      ],
+      "below": [
+       {
+        "price": 38.835093,
+        "distPct": -3.0093,
+        "strength": 0.96
+       },
+       {
+        "price": 38.130533,
+        "distPct": -4.7689,
+        "strength": 1.0
+       },
+       {
+        "price": 35.998227,
+        "distPct": -10.0943,
+        "strength": 0.6
+       }
+      ]
+     },
+     {
+      "label": "24H",
+      "above": [
+       {
+        "price": 40.25493,
+        "distPct": 0.5368,
+        "strength": 0.72
+       },
+       {
+        "price": 40.958108,
+        "distPct": 2.293,
+        "strength": 1.0
+       },
+       {
+        "price": 41.433375,
+        "distPct": 3.48,
+        "strength": 0.09
+       },
+       {
+        "price": 41.917562,
+        "distPct": 4.6892,
+        "strength": 0.26
+       },
+       {
+        "price": 43.135067,
+        "distPct": 7.7299,
+        "strength": 0.51
+       },
+       {
+        "price": 43.881619,
+        "distPct": 9.5945,
+        "strength": 0.17
+       }
+      ],
+      "below": [
+       {
+        "price": 38.830055,
+        "distPct": -3.0218,
+        "strength": 1.0
+       },
+       {
+        "price": 38.130533,
+        "distPct": -4.7689,
+        "strength": 0.77
+       },
+       {
+        "price": 36.987326,
+        "distPct": -7.6241,
+        "strength": 0.2
+       },
+       {
+        "price": 35.998227,
+        "distPct": -10.0943,
+        "strength": 0.46
+       }
+      ]
+     },
+     {
+      "label": "3D",
+      "above": [
+       {
+        "price": 40.31975,
+        "distPct": 0.6987,
+        "strength": 0.57
+       },
+       {
+        "price": 41.035836,
+        "distPct": 2.4871,
+        "strength": 0.92
+       },
+       {
+        "price": 41.937162,
+        "distPct": 4.7382,
+        "strength": 0.3
+       },
+       {
+        "price": 43.163584,
+        "distPct": 7.8012,
+        "strength": 1.0
+       },
+       {
+        "price": 44.134306,
+        "distPct": 10.2255,
+        "strength": 0.38
+       },
+       {
+        "price": 45.399981,
+        "distPct": 13.3866,
+        "strength": 0.27
+       }
+      ],
+      "below": [
+       {
+        "price": 38.911676,
+        "distPct": -2.818,
+        "strength": 0.82
+       },
+       {
+        "price": 38.160532,
+        "distPct": -4.694,
+        "strength": 1.0
+       },
+       {
+        "price": 36.709458,
+        "distPct": -8.318,
+        "strength": 0.23
+       },
+       {
+        "price": 36.039836,
+        "distPct": -9.9904,
+        "strength": 0.5
+       }
+      ]
+     },
+     {
+      "label": "1W",
+      "above": [
+       {
+        "price": 40.14992,
+        "distPct": 0.2745,
+        "strength": 0.33
+       },
+       {
+        "price": 40.862287,
+        "distPct": 2.0537,
+        "strength": 0.46
+       },
+       {
+        "price": 42.421557,
+        "distPct": 5.9479,
+        "strength": 0.21
+       },
+       {
+        "price": 43.450658,
+        "distPct": 8.5181,
+        "strength": 1.0
+       },
+       {
+        "price": 43.871735,
+        "distPct": 9.5698,
+        "strength": 0.58
+       },
+       {
+        "price": 45.810945,
+        "distPct": 14.413,
+        "strength": 0.42
+       }
+      ],
+      "below": [
+       {
+        "price": 38.713603,
+        "distPct": -3.3127,
+        "strength": 0.76
+       },
+       {
+        "price": 38.255462,
+        "distPct": -4.4569,
+        "strength": 1.0
+       },
+       {
+        "price": 36.8641,
+        "distPct": -7.9318,
+        "strength": 0.16
+       },
+       {
+        "price": 35.8904,
+        "distPct": -10.3636,
+        "strength": 0.34
+       }
+      ]
+     },
+     {
+      "label": "1M",
+      "above": [
+       {
+        "price": 40.862287,
+        "distPct": 2.0537,
+        "strength": 0.46
+       },
+       {
+        "price": 43.450658,
+        "distPct": 8.5181,
+        "strength": 1.0
+       },
+       {
+        "price": 43.871735,
+        "distPct": 9.5698,
+        "strength": 0.58
+       },
+       {
+        "price": 44.444886,
+        "distPct": 11.0012,
+        "strength": 0.68
+       },
+       {
+        "price": 44.982147,
+        "distPct": 12.343,
+        "strength": 0.9
+       },
+       {
+        "price": 45.681605,
+        "distPct": 14.0899,
+        "strength": 0.75
+       }
+      ],
+      "below": [
+       {
+        "price": 38.685944,
+        "distPct": -3.3818,
+        "strength": 0.66
+       },
+       {
+        "price": 37.984979,
+        "distPct": -5.1324,
+        "strength": 0.99
+       },
+       {
+        "price": 36.709509,
+        "distPct": -8.3179,
+        "strength": 0.61
+       },
+       {
+        "price": 35.177348,
+        "distPct": -12.1445,
+        "strength": 0.76
+       },
+       {
+        "price": 34.062365,
+        "distPct": -14.9292,
+        "strength": 1.0
+       },
+       {
+        "price": 32.376607,
+        "distPct": -19.1393,
+        "strength": 0.7
+       }
+      ]
+     }
+    ],
+    "perp": {
+     "openInterestUsd": 3704911.36,
+     "vol24hUsd": 3442361.18,
+     "markPrice": 40.051657
+    }
    }
   ]
  },
