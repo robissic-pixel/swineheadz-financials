@@ -415,7 +415,7 @@ h2{text-shadow:2px 2px 0 rgba(255,46,136,.45)}
 <script>
 const MEMBER="https://muse.ai/s/shz-terminal-xrz6xi9zhxct31/qhI7Pip4z1EzI2SnB1RfKaLnyOI_u9c-UsuGSDAuNwo";
 let feed=null,sym="BTC",tf="240",showRSI=true,showLiq=true,showBlue=true,tool="cursor";
-let view={n:110,end:null,endF:null,yOff:0,yScale:1},hover=null,draft=null,selected=null,extendMode="right"; // trendline ray extend default: past candles into future (Robissic Dec 29) // selected drawing (cursor tool: click to select, drag to move/edit, Delete removes)
+let view={n:110,end:null,endF:null,yOff:0,yScale:1},hover=null,draft=null,selected=null,extendMode="right"; // trendline extend default right, finite short reach past anchor (Robissic Dec 29) // selected drawing (cursor tool: click to select, drag to move/edit, Delete removes)
 const drawings={}; // session only, per symbol
 const $=id=>document.getElementById(id);
 let currentView="home";
@@ -566,9 +566,13 @@ function shapeHit(cv,px,py){const g=geom(cv);if(!g)return null;const rows=g.rows
    if(Math.abs(py-y1)<9)return{d,mode:0};if(Math.abs(py-y2)<9)return{d,mode:1};
    if(py>Math.min(y1,y2)&&py<Math.max(y1,y2))return{d,mode:"move"}}
   else if(d.pts[1]){const A=P(d.pts[0]),B=P(d.pts[1]);
+   if(d.type==="trendline"&&(d.extend||"right")!=="off"){const[E1,E2]=rayEnds(g,A,B,d.extend||"right",d);
+    const m=d.extend||"right";
+    if((m==="right"||m==="both")&&Math.hypot(px-E2[0],py-E2[1])<18)return{d,mode:"extR"};
+    if((m==="left"||m==="both")&&Math.hypot(px-E1[0],py-E1[1])<18)return{d,mode:"extL"}}
    if(Math.hypot(px-A[0],py-A[1])<14)return{d,mode:0};
    if(Math.hypot(px-B[0],py-B[1])<14)return{d,mode:1};
-   const[E1,E2]=d.type==="trendline"?rayEnds(g,A,B,d.extend||"right"):[A,B];
+   const[E1,E2]=d.type==="trendline"?rayEnds(g,A,B,d.extend||"right",d):[A,B];
    if(seg(px,py,E1,E2)<10)return{d,mode:"move"}}}
  return null}
 const EXT_MODES=[["right","↗ Extend →"],["both","↔ Extend ↔"],["left","↙ Extend ←"],["off","✕ Extend off"]];
@@ -579,24 +583,31 @@ function cycleExtend(){const cur=(selected&&selected.type==="trendline")?(select
  if(draft&&draft.type==="trendline")draft.extend=extendMode;
  persistUserData();render()}
 function extChip(big){const m=(selected&&selected.type==="trendline")?(selected.extend||"right"):extendMode;
- return chip(big?extLabel(m).replace("Extend ","Ext "):extLabel(m),m!=="off",cycleExtend,"Trendline extension: tap to cycle extend right / both / left / off. Applies to selected trendline, else next one. Default extend right past candles.","ext")}
-function rayEnds(g,a,b,mode){ // clip extended trendline to plot rect; returns [p1,p2] to stroke
- const x0=g.padL,x1=g.W-g.padR,y0=g.padT,y1=g.padT+g.mainH;
- if(mode==="off"||!mode&&false)return[a,b];
- const dx=b[0]-a[0],dy=b[1]-a[1];if(!dx&&!dy)return[a,b];
- let t0=0,t1=1;const extL=(mode==="left"||mode==="both"),extR=(mode==="right"||mode==="both"||!mode);
- // param p=a+t*(b-a); find t range intersecting rect
- let lo=-1e9,hi=1e9;
- if(Math.abs(dx)<1e-9){if(a[0]<x0||a[0]>x1)return[a,b]}else{let u=(x0-a[0])/dx,v=(x1-a[0])/dx;lo=Math.max(lo,Math.min(u,v));hi=Math.min(hi,Math.max(u,v))}
- if(Math.abs(dy)<1e-9){if(a[1]<y0||a[1]>y1)return[a,b]}else{let u=(y0-a[1])/dy,v=(y1-a[1])/dy;lo=Math.max(lo,Math.min(u,v));hi=Math.min(hi,Math.max(u,v))}
- if(lo>hi)return[a,b];
- // direction: t increasing may go left if dx<0; "right" = toward larger x
- const rightIsPlus=dx>=0;
- t0=extL||extR?lo:0;t1=extL||extR?hi:1;
- if(extR&&!extL){if(rightIsPlus){t0=Math.max(0,lo);t1=hi}else{t0=lo;t1=Math.min(1,hi)}}
- if(extL&&!extR){if(rightIsPlus){t0=lo;t1=Math.min(1,hi)}else{t0=Math.max(0,lo);t1=hi}}
- if(!extL&&!extR){t0=0;t1=1}
- return[[a[0]+t0*dx,a[1]+t0*dy],[a[0]+t1*dx,a[1]+t1*dy]]}
+ return chip(big?extLabel(m).replace("Extend ","Ext "):extLabel(m),m!=="off",cycleExtend,"Trendline extension: tap to cycle extend right / both / left / off. Applies to selected trendline, else next one. Default extend right a short finite reach past the anchor (not to the edge).","ext")}
+function rayEnds(g,a,b,mode,d){ // FINITE trendline extension (Robissic Dec 29: not infinity; pull gold tip handle, drop where it ends)
+ // Extend a short fixed reach past the anchor: 12% of plot width horizontally along the slope,
+ // total extension length capped at 22% of plot width (steep lines), then clipped to plot rect.
+ const x0=g.padL,x1=g.W-g.padR,y0=g.padT,y1=g.padT+g.mainH,plotW=Math.max(1,x1-x0);
+ if(mode==="off")return[a,b];
+ const extL=(mode==="left"||mode==="both"),extR=(mode==="right"||mode==="both"||!mode);
+ if(!extL&&!extR)return[a,b];
+ const L=a[0]<=b[0]?a:b,R=a[0]<=b[0]?b:a,dx=R[0]-L[0],dy=R[1]-L[1];
+ if(!dx&&!dy)return[a,b];
+ const reach=(v,def)=>Math.max(0,Math.min(.6,typeof v==="number"?v:def)); // user-pulled reach, capped finite
+ const vec=(r,userSet)=>{if(Math.abs(dx)<1e-9)return[0,(dy>=0?1:-1)*Math.min(r*plotW,.6*(y1-y0))];
+  let ex=r*plotW,ey=dy/dx*ex;
+  if(!userSet){const len=Math.hypot(ex,ey),maxLen=.22*plotW;
+   if(len>maxLen){ex*=maxLen/len;ey*=maxLen/len}} // default only: steep-line length cap; user drop wins
+  return[ex,ey]};
+ const[exL,eyL]=vec(reach(d&&d.extL,.12),typeof (d&&d.extL)==="number"),
+      [exR,eyR]=vec(reach(d&&d.extR,.12),typeof (d&&d.extR)==="number");
+ let p1=extL?[L[0]-exL,L[1]-eyL]:[L[0],L[1]],p2=extR?[R[0]+exR,R[1]+eyR]:[R[0],R[1]];
+ // Liang-Barsky clip to plot rect so a near-edge anchor never draws into the gutter
+ const vx=p2[0]-p1[0],vy=p2[1]-p1[1];let t0=0,t1=1;
+ const clip=(p,q)=>{if(Math.abs(p)<1e-9)return q>=0;const r=q/p;
+  if(p<0){if(r>t1)return false;if(r>t0)t0=r}else{if(r<t0)return false;if(r<t1)t1=r}return true};
+ if(!(clip(-vx,p1[0]-x0)&&clip(vx,x1-p1[0])&&clip(-vy,p1[1]-y0)&&clip(vy,y1-p1[1]))||t0>t1)return[a,b];
+ return[[p1[0]+t0*vx,p1[1]+t0*vy],[p1[0]+t1*vx,p1[1]+t1*vy]]}
 function drawShape(x,g,d,q){const rows=g.rows;
  const P=pt=>{const i=idxAtTime(rows,pt.t);return[g.X(i),g.Y(pt.p)]};
  const isSel=d===selected;x.strokeStyle=isSel?"#ffffff":"#f5b301";x.fillStyle="#f5b301";x.lineWidth=isSel?3:1.8;
@@ -610,9 +621,15 @@ function drawShape(x,g,d,q){const rows=g.rows;
   x.strokeRect(g.padL,Math.min(y1,y2),g.W-g.padL-g.padR,Math.abs(y2-y1));
   badge(g.padL+6,Math.min(y1,y2)-12,fmt(Math.max(d.pts[0].p,d.pts[1].p))+" – "+fmt(Math.min(d.pts[0].p,d.pts[1].p)))}
  else if(d.pts[1]){const[a,b]=[P(d.pts[0]),P(d.pts[1])];
-  const[e1,e2]=d.type==="trendline"?rayEnds(g,a,b,d.extend||"right"):[a,b];
+  const[e1,e2]=d.type==="trendline"?rayEnds(g,a,b,d.extend||"right",d):[a,b];
   x.beginPath();x.moveTo(e1[0],e1[1]);x.lineTo(e2[0],e2[1]);x.stroke();
   [a,b].forEach(p=>{x.beginPath();x.arc(p[0],p[1],isSel?5.5:3.5,0,7);x.fill()});
+  if(d.type==="trendline"&&(d.extend||"right")!=="off"){const m=d.extend||"right";
+   const tips=[];if(m==="right"||m==="both")tips.push(e2);if(m==="left"||m==="both")tips.push(e1);
+   tips.forEach(p=>{x.beginPath();x.arc(p[0],p[1],isSel?9:7,0,7);
+    x.fillStyle="#000";x.fill();x.strokeStyle=isSel?"#ffffff":"#f5b301";x.lineWidth=2.5;x.stroke();
+    x.fillStyle="#f5b301";x.font="bold 10px Archivo,sans-serif";x.textAlign="center";
+    x.fillText("↔",p[0],p[1]+3.5);x.textAlign="left"})}
   if(d.type==="measure"){const pc=(d.pts[1].p/d.pts[0].p-1)*100;
    badge(Math.min(a[0],b[0]),Math.min(a[1],b[1])-14,fmt(d.pts[0].p)+" → "+fmt(d.pts[1].p)+" · "+(pc>=0?"+":"")+pc.toFixed(2)+"%"+(Math.abs(pc)>=5?" · 5% CLUB":""))}}
  x.lineWidth=1}
@@ -927,6 +944,7 @@ function interact(cv){const ptrs=new Map();let drag=null,pinch=null,lastTap=0,mo
    draft={type:tool,pts:[pt,pt],extend:extendMode,awaiting:false,completing:false,moved:false,downX:p.x,downY:p.y};return}
   if(tool==="cursor"){const hit=shapeHit(cv,p.x,p.y);
    if(hit){selected=hit.d;const pt=snapPoint(cv,p.x,p.y);
+    if(hit.mode==="extR"||hit.mode==="extL"){$("ohlc").textContent="↔ Pull the gold handle — drop it where you want the trendline to end.";$("bohlc").textContent=$("ohlc").textContent}
     editDrag={d:hit.d,mode:hit.mode,start:pt,orig:hit.d.pts.map(q=>({...q}))};drawAll();return}
    selected=null}
   const s=series();
@@ -940,7 +958,13 @@ function interact(cv){const ptrs=new Map();let drag=null,pinch=null,lastTap=0,mo
    const per=(cv.clientWidth-86)/view.n;
    setEnd(g.rows,pinch.end-(mx-pinch.mx)/per);
    drawSoon();return}
-  if(editDrag){const pt=snapPoint(cv,p.x,p.y);if(!pt)return;const d=editDrag.d;
+  if(editDrag){const d=editDrag.d;
+   if(editDrag.mode==="extR"||editDrag.mode==="extL"){const g=geom(cv);if(!g)return;
+    const rows=g.rows,P=q=>[g.X(idxAtTime(rows,q.t)),g.Y(q.p)];
+    const A=P(d.pts[0]),B=P(d.pts[1]),L=A[0]<=B[0]?A:B,R=A[0]<=B[0]?B:A,plotW=Math.max(1,g.W-g.padL-g.padR);
+    const reach=Math.max(0,Math.min(.6,editDrag.mode==="extR"?(p.x-R[0])/plotW:(L[0]-p.x)/plotW));
+    if(editDrag.mode==="extR")d.extR=reach;else d.extL=reach;drawSoon();return}
+   const pt=snapPoint(cv,p.x,p.y);if(!pt)return;
    if(editDrag.mode==="move"){const dt=pt.t-editDrag.start.t,dp=pt.p-editDrag.start.p;
     d.pts=editDrag.orig.map(q=>({t:q.t+dt,p:q.p+dp}))}
    else d.pts[editDrag.mode]=pt;
@@ -964,7 +988,7 @@ function interact(cv){const ptrs=new Map();let drag=null,pinch=null,lastTap=0,mo
   if(pinch&&ptrs.size<2){pinch=null;
    const rest=[...ptrs.values()][0],s=series();
    if(rest&&s)drag={x:rest.x,y:rest.y,end:endF(s.rows),yOff:view.yOff,yScale:view.yScale,priceAxis:false,vx:0,lastX:rest.x,lastT:performance.now(),moved:true}}
-  if(editDrag&&ptrs.size===0)editDrag=null;
+  if(editDrag&&ptrs.size===0){if(editDrag.mode==="extR"||editDrag.mode==="extL")persistUserData();editDrag=null}
   if(draft&&ptrs.size===0){
    if(cancelled&&!draft.awaiting){draft=null;drawAll()} // cancelled mid-drag: discard half shape, tool stays active
    else if(draft.completing||draft.moved){const d={type:draft.type,pts:draft.pts,extend:draft.type==="trendline"?(draft.extend||extendMode):undefined};
