@@ -94,6 +94,7 @@ canvas#chart{width:100%;height:clamp(300px,58cqw,460px);display:block;background
 .news small{color:var(--dim);font-weight:400}
 .news .acts{display:flex;gap:6px;margin:2px 0 8px}
 .news .acts button{background:none;border:1px solid var(--border);color:var(--dim);border-radius:999px;padding:2px 10px;font-size:12px;min-height:28px}
+.topNav{position:sticky;top:0;z-index:60;display:flex;gap:6px;align-items:center;margin-top:16px;padding:8px;border:1px solid var(--border);border-radius:999px;background:rgba(5,5,5,.96);backdrop-filter:blur(10px);overflow-x:auto;scrollbar-width:none}.topNav::-webkit-scrollbar{display:none}.topNav button{flex:1;min-width:92px;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--dim);padding:10px 18px;font-family:Archivo,system-ui,sans-serif;font-size:16px;font-weight:900;white-space:nowrap}.topNav button.on{background:var(--gold);color:#000;border-color:var(--gold)}.topNav button:hover{color:var(--text)}.topNav button.on:hover{color:#000}.view{display:none}.view.on{display:block}.chartHero{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin-top:20px}.chartHero p{flex:1;min-width:240px;margin:0;color:var(--dim);font-weight:700}.homeGrid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px}@media(min-width:1024px){.homeGrid{grid-template-columns:1fr 1fr}.homeGrid .watch{max-height:720px;overflow:auto}}#chartView .chartRow{margin-top:16px}#chartView canvas#chart{height:clamp(420px,72vh,760px)}#newsView{margin-top:20px}
 footer{margin-top:40px;border-top:1px solid var(--border);padding-top:16px;font-size:14px;color:var(--dim)}
 footer .fname{font-size:18px;font-weight:900;color:var(--text)}
 footer .guestLine{margin-top:4px;font-weight:700;color:var(--gold)}
@@ -157,11 +158,18 @@ canvas#chart{cursor:grab}canvas#chart:active{cursor:grabbing}
 <div class="tagline fd">Every tool. <span class="accent">One roof.</span></div></div>
 </header>
 
+<nav class="topNav" aria-label="Factory sections" role="tablist">
+<button type="button" role="tab" data-view="home" aria-selected="true" class="on">⌂ Home</button>
+<button type="button" role="tab" data-view="chart" aria-selected="false">📈 Chart</button>
+<button type="button" role="tab" data-view="news" aria-selected="false">📰 News</button>
+</nav>
+
+<div id="homeView" class="view on">
 <section class="symHead">
 <div><div class="symMeta fm" id="symMeta">—</div>
 <h1 class="fd"><span id="sym">BTC</span> <span class="px" id="price">—</span></h1></div>
 <div class="fm"><div class="chg" id="chg">—</div><div class="hl" id="hl">—</div><div class="clockBig" id="bigClock">🕐 —</div></div>
-<button class="pill goldBtn fd" id="bigBtn">⛶ BIG CHART</button>
+<button class="pill goldBtn fd" id="bigBtn">📈 OPEN CHART</button>
 <button class="pill accentBtn fd" id="refreshBtn">↻ Refresh market</button>
 </section>
 <div class="stamp" id="stamp">Pulling factory snapshot…</div>
@@ -199,10 +207,28 @@ canvas#chart{cursor:grab}canvas#chart:active{cursor:grabbing}
 
 <section class="modules" aria-label="Modules">
 <h2 class="fd">Every tool. <span class="accent">One roof.</span></h2>
-<p class="sub">Charts and news only — tap <b class="gold">Supercharts</b> to chart BIG. Every other tool is 🔒 members-only: sign up free for saving, your desk, and the teasers.</p>
+<p class="sub">Charts and news only — tap <b class="gold">Chart</b> above for the full chart room. Every other tool is 🔒 members-only: sign up free for saving, your desk, and the teasers.</p>
 <div class="dock" id="dock"></div>
 </section>
 
+<div class="homeGrid">
+<section class="panel watch" aria-label="Watchlist">
+<div style="display:flex;align-items:center;gap:8px"><h2 class="fd">Watchlist</h2>
+<button class="chip fm" id="sortMovers" style="margin-left:auto">⇅ Movers</button></div>
+<ul id="watch"></ul>
+<div style="display:flex;gap:8px;margin-top:12px">
+<input class="newsSearch fm" id="addSym" placeholder="Add ticker — free account saves it" style="text-transform:uppercase">
+<button class="pill fd" id="addBtn" style="background:var(--accent);color:#fff;border-color:var(--accent);font-weight:800;border-radius:8px">Add</button></div>
+</section>
+<section class="panel content"><h2 class="fd">Latest fire <span class="accent">teaser</span></h2><div id="fire">—</div>
+<h2 class="fd" style="margin-top:18px">Tonight <span class="accent">teasers</span></h2><div id="teasers">—</div></section>
+</div>
+</div>
+
+<section id="chartView" class="view" aria-label="Chart">
+<div class="chartHero"><div><div class="eyebrow fm">SUPERCHARTS</div><h2 class="fd" style="font-size:36px">Chart <span class="accent">room</span></h2></div>
+<p>Full chart, tools, liquidity and drawing board — its own section, off the front page. Guests chart free; saving needs a free account.</p>
+<button class="pill goldBtn fd" id="chartBigBtn">⛶ BIG CHART</button></div>
 <div class="chartRow">
 <div class="chartCol"><section class="panel" id="chartCard">
 <div class="head">
@@ -213,23 +239,12 @@ canvas#chart{cursor:grab}canvas#chart:active{cursor:grabbing}
 <canvas id="chart"></canvas>
 <div class="stamp">Drag pan (axis-lock) · pinch zooms at fingers + slide pans · wheel zoom · double-tap reset · price-axis drag zooms price · drawings session-only, Save = free signup · * = aggregated timeframe · snapshot 15 min, page re-pulls 60s</div>
 </section></div>
-<div class="divider" aria-hidden="true"></div>
-<aside class="sideCol"><section class="panel watch" aria-label="Watchlist">
-<div style="display:flex;align-items:center;gap:8px"><h2 class="fd">Watchlist</h2>
-<button class="chip fm" id="sortMovers" style="margin-left:auto">⇅ Movers</button></div>
-<ul id="watch"></ul>
-<div style="display:flex;gap:8px;margin-top:12px">
-<input class="newsSearch fm" id="addSym" placeholder="Add ticker — free account saves it" style="text-transform:uppercase">
-<button class="pill fd" id="addBtn" style="background:var(--accent);color:#fff;border-color:var(--accent);font-weight:800;border-radius:8px">Add</button></div>
-</section></aside>
-</div>
+<div style="margin-top:16px"><section class="panel content"><h2 class="fd">Liquidity <span class="accent">ESTIMATED</span></h2><div id="liq">—</div></section></div>
+</section>
 
-<div class="grid2">
-<section class="panel content"><h2 class="fd">Liquidity <span class="accent">ESTIMATED</span></h2><div id="liq">—</div></section>
-<section class="panel content"><h2 class="fd">Latest fire <span class="accent">teaser</span></h2><div id="fire">—</div>
-<h2 class="fd" style="margin-top:18px">Tonight <span class="accent">teasers</span></h2><div id="teasers">—</div></section>
-</div>
-
+<section id="newsView" class="view" aria-label="News">
+<div class="chartHero"><div><div class="eyebrow fm">NEWS WIRE</div><h2 class="fd" style="font-size:36px">Latest <span class="accent">headlines</span></h2></div>
+<p>Guest news, same snapshot wire. Save and pin with a free account.</p></div>
 <section class="panel content" style="margin-top:16px" aria-label="News wire">
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px">
 <h2 class="fd">The News <span class="accent">Wire</span></h2>
@@ -237,6 +252,7 @@ canvas#chart{cursor:grab}canvas#chart:active{cursor:grabbing}
 <button class="pill fd" id="pullWire" style="background:var(--accent);color:#fff;border-color:var(--accent);font-weight:800;margin-left:auto;padding:8px 16px">↻ Pull the wire</button></div>
 <div class="newsFilters" id="newsFilters"></div>
 <div class="news" id="news">—</div></section>
+</section>
 
 <footer>
 <span class="fname fd"><span class="gold">SwineHeadz</span> Trading Factory</span>
@@ -266,7 +282,7 @@ canvas#chart{cursor:grab}canvas#chart:active{cursor:grabbing}
 <a class="bSurf fd" href="https://whop.com/checkout/plan_ZPqCNusdLceFR" target="_blank" rel="noreferrer">Join $12/mo regular ↗</a>
 <button class="bAccent fd" id="paidActivate">I paid on Whop — activate me</button>
 <button class="bFree fd" id="modalAuth">Sign up free / log in — right here</button>
-<button class="bBack fd" id="backFree">Back to the free chart</button>
+<button class="bBack fd" id="backFree">Back to the free Chart tab</button>
 </div>
 <p class="stamp" style="text-align:center">⚠ Not financial advice — education only, DYOR<br><a href="https://muse.ai/s/shz-terminal-xrz6xi9zhxct31/qhI7Pip4z1EzI2SnB1RfKaLnyOI_u9c-UsuGSDAuNwo" target="_blank" rel="noreferrer">Optional: open the full member app ↗</a> (paid activation lives there; free sign-in stays on this page)</p>
 </div></div>
@@ -294,6 +310,17 @@ let feed=null,sym="BTC",tf="240",showRSI=true,showLiq=true,showBlue=true,tool="c
 let view={n:110,end:null,endF:null,yOff:0,yScale:1},hover=null,draft=null,selected=null; // selected drawing (cursor tool: click to select, drag to move/edit, Delete removes)
 const drawings={}; // session only, per symbol
 const $=id=>document.getElementById(id);
+let currentView="home";
+function showView(v,push=true){if(!["home","chart","news"].includes(v))v="home";currentView=v;
+ ["home","chart","news"].forEach(x=>{$(x+"View").classList.toggle("on",x===v)});
+ document.querySelectorAll("[data-view]").forEach(b=>{const on=b.dataset.view===v;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
+ document.title=(v==="chart"?"Chart · ":v==="news"?"News · ":"")+"SwineHeadz Trading Factory — Guest Charts + News";
+ if(push&&location.hash!=="#"+v)history.pushState(null,"","#"+v);
+ if(v==="chart"&&typeof render==="function"&&feed)requestAnimationFrame(()=>render());
+ scrollTo({top:0,behavior:"smooth"})}
+function routeFromHash(){showView((location.hash||"#home").slice(1),false)}
+document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>showView(b.dataset.view));
+addEventListener("hashchange",routeFromHash);
 const fmt=v=>v==null||!isFinite(v)?"—":(Math.abs(v)<1?Number(v).toPrecision(4):Number(v).toLocaleString("en-US",{maximumFractionDigits:Math.abs(v)<100?3:2}));
 const money=v=>v==null?"—":"$"+fmt(v);
 const ct=t=>new Date(t).toLocaleString("en-US",{timeZone:"America/Chicago",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+" CT";
@@ -615,7 +642,7 @@ function render(){if(!feed)return;const q=quote(),c=chartEntry(),s=series();
  $("stamp").className="stamp"+(age>20?" stale":"");
  const tapeRow=feed.market.quotes.map(q=>`<button class="tapeItem fm" data-s="${q.symbol}"><span class="gold">${q.symbol}</span><span>${money(q.price)}</span><span class="${q.changePct>=0?"up":"dn"}">${q.changePct>=0?"+":""}${q.changePct?.toFixed(2)}%</span></button>`).join("");
  $("tape").innerHTML=`<div class="tapeRow">${tapeRow}</div><div class="tapeRow">${tapeRow}</div>`;
- document.querySelectorAll("[data-s]").forEach(e=>e.onclick=()=>{sym=e.dataset.s;resetView();render();scrollTo({top:0,behavior:"smooth"})});
+ document.querySelectorAll("[data-s]").forEach(e=>e.onclick=()=>{sym=e.dataset.s;resetView();showView("chart");render()});
  renderWatch();renderDock();
  const liq=feed.market.liquidity.find(l=>l.symbol===sym);
  $("liq").innerHTML=liq?`<div class="stamp">Glow = liquidity amount: <span style="color:#2e9bff">■ low</span> <span style="color:#2ee6a8">■</span> <span style="color:#f5b301">■ med</span> <span style="color:#ff4d2e">■</span> <span style="color:#ff2e88">■ HIGH</span></div><div class="stamp">${sym} ${money(liq.price)} · ESTIMATED levels · as of ${ct(liq.asOf)}${liq.perp?` · perp OI $${fmt(liq.perp.openInterestUsd/1e6)}M · 24h vol $${fmt(liq.perp.vol24hUsd/1e6)}M`:""}</div>`+
@@ -635,11 +662,11 @@ function renderDock(){const u=currentUser();
  $("dock").innerHTML=MODULES.map(([n,l])=>`<button class="mod fd ${l&&!(u&&l===2)?"locked":""}" data-m="${n}">${l&&!(u&&l===2)?"🔒":"⛶"} ${n} <small class="fm">${l===2?(u?"● FREE TEASER":"SIGN UP FREE"):l===1?"MEMBERS ONLY":"● LIVE"}</small></button>`).join("");
  document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{
   const m=b.dataset.m;
-  if(m==="Supercharts"){$("big").classList.add("open");render();return}
-  if(m==="News Wire"){document.querySelector('[aria-label="News wire"]').scrollIntoView({behavior:"smooth"});return}
+  if(m==="Supercharts"){showView("chart");render();return}
+  if(m==="News Wire"){showView("news");return}
   if(["Alert Board","Daily Setups","The Slop Report","Member Desk"].includes(m)){
    if(!currentUser()){openAuth("signup","Sign up free to open "+m+" teasers, your Member Desk, and saving — right here, no payment.");return}
-   $("memberDesk").scrollIntoView({behavior:"smooth"});return}
+   showView("home");requestAnimationFrame(()=>$("memberDesk").scrollIntoView({behavior:"smooth"}));return}
   openModal("You tapped "+m+". "+(currentUser()?"Your free plan covers charts, news, saving, your desk, and the teasers — ":"Guests get charts and news only — ")+"paid membership opens every tool and the full feeds.")})}
 let sortMovers=false;
 function renderWatch(){let qs=[...feed.market.quotes];
@@ -648,7 +675,7 @@ function renderWatch(){let qs=[...feed.market.quotes];
  $("watch").innerHTML=qs.map(q=>`<li><button class="wrow ${q.symbol===sym?"active":""}" data-w="${q.symbol}">
   <span><span class="s fd">${q.symbol}</span><span class="n">${q.kind||""}</span></span>
   <span class="r fm"><span class="p">${money(q.price)}</span><span class="c ${q.changePct>=0?"up":"dn"}">${q.changePct>=0?"+":""}${q.changePct?.toFixed(2)}%</span></span></button></li>`).join("");
- document.querySelectorAll("[data-w]").forEach(e=>e.onclick=()=>{sym=e.dataset.w;resetView();render()})}
+ document.querySelectorAll("[data-w]").forEach(e=>e.onclick=()=>{sym=e.dataset.w;resetView();showView("chart");render()})}
 let newsFilter="all",newsSearch="",symbolOnly=false;
 function renderNews(){const items=feed.market.news||[];
  const newest=items[0]?.publishedAt;
@@ -677,19 +704,20 @@ function renderNews(){const items=feed.market.news||[];
   const list=b.dataset.pin!=null?pinnedNews:savedNews,url=b.dataset.pin??b.dataset.save;
   const i=list.indexOf(url);i>=0?list.splice(i,1):list.push(url);persistUserData();renderNews()})}
 $("closeModal").onclick=()=>$("modal").classList.remove("open");
-$("backFree").onclick=()=>$("modal").classList.remove("open");
+$("backFree").onclick=()=>{$("modal").classList.remove("open");showView("chart")};
 $("modal").onclick=e=>{if(e.target.id==="modal")$("modal").classList.remove("open")};
 addEventListener("keydown",e=>{
  if(e.key==="Escape"){if(draft){draft=null;drawAll()}else{$("modal").classList.remove("open");$("authModal").classList.remove("open");$("big").classList.remove("open")}}
  if((e.key==="Delete"||e.key==="Backspace")&&selected&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||"")){e.preventDefault();deleteSelected()}});
 $("exitBig").onclick=()=>$("big").classList.remove("open");
-$("bigBtn").onclick=()=>{$("big").classList.add("open");render()};
+$("bigBtn").onclick=()=>{showView("chart");render()};
+$("chartBigBtn").onclick=()=>{$("big").classList.add("open");render()};
 $("refreshBtn").onclick=()=>pull(true);
 $("pullWire").onclick=()=>pull(true);
 $("continueGuest").onclick=()=>{$("guestBanner").style.display="none"};
-$("signupBtn").onclick=()=>currentUser()?$("memberDesk").scrollIntoView({behavior:"smooth"}):openAuth("signup");
+$("signupBtn").onclick=()=>{if(currentUser()){showView("home");requestAnimationFrame(()=>$("memberDesk").scrollIntoView({behavior:"smooth"}))}else openAuth("signup")};
 $("logoutBtn").onclick=logout;
-$("deskBtn").onclick=()=>currentUser()?$("memberDesk").scrollIntoView({behavior:"smooth"}):openAuth("signup","Sign up free to open your own Member Desk — positions, journal, house rules as code — plus saving and the teasers.");
+$("deskBtn").onclick=()=>{if(currentUser()){showView("home");requestAnimationFrame(()=>$("memberDesk").scrollIntoView({behavior:"smooth"}));return}openAuth("signup","Sign up free to open your own Member Desk — positions, journal, house rules as code — plus saving and the teasers.")};
 $("sortMovers").onclick=()=>{sortMovers=!sortMovers;renderWatch()};
 $("addBtn").onclick=()=>{const v=$("addSym").value.trim().toUpperCase();
  if(!currentUser()){openAuth("signup","Sign up free to save your watchlist on this device.");return}
@@ -820,6 +848,6 @@ async function pull(manual){try{
  if(!feed||new Date(d.generatedAt)>new Date(feed.generatedAt)){feed=d;cache={};render()}
  else if(manual)render();
 }catch(e){$("stamp").textContent="FEED PULL FAILED ("+e.message+") — showing last-good snapshot, auto-retry 60s";$("stamp").className="stamp stale"}}
-pull();setInterval(pull,60000);
+routeFromHash();pull();setInterval(pull,60000);
 
 </script></body></html>
