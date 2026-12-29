@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="shz-build" content="2026-12-29-journal-import-prompt-v15">
+<meta name="shz-build" content="2026-12-29-journal-import-file-v16">
 <title>SwineHeadz Trading Factory — Live Crypto Charts, Liquidity Levels + News Wire</title>
 <meta name="description" content="🏭 SwineHeadz Trading Factory — every tool, one roof. Live BTC/ETH/SOL and TradFi charts, yellow-glow liquidity levels, Tetris block candles for members, and the News Wire. Install free on phone or desktop. Education only, not financial advice, DYOR.">
 <meta name="theme-color" content="#000000">
@@ -581,7 +581,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <footer>
 <span class="fname fd">🐷 <span class="gold">SwineHeadz</span> Trading Factory</span>
 <p class="guestLine" id="footerLine">You're viewing charts + news only, normal candles. Sign up free to unlock 🧱 Tetris candles, save your work, open your desk, and unlock the teasers.</p>
-<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-journal-import-prompt-v15 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
+<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-journal-import-file-v16 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
 </footer>
 </main>
 
@@ -637,7 +637,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <div id="toast" role="status"></div>
 
 <script>
-const SHZ_BUILD="2026-12-29-journal-import-prompt-v15";
+const SHZ_BUILD="2026-12-29-journal-import-file-v16";
 try{if(location.protocol.startsWith("http")){fetch(location.pathname+"?cb="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="shz-build" content="([^"]+)"/);if(m&&m[1]!==SHZ_BUILD&&!sessionStorage.getItem("shz_reloaded_"+m[1])){sessionStorage.setItem("shz_reloaded_"+m[1],"1");location.replace(location.pathname+"?v="+encodeURIComponent(m[1])+location.hash)}}).catch(()=>{})}}catch(e){}
 const MEMBER="https://muse.ai/s/shz-terminal-xrz6xi9zhxct31/qhI7Pip4z1EzI2SnB1RfKaLnyOI_u9c-UsuGSDAuNwo";
 let feed=null,sym="BTC",tf="240",showRSI=true,showLiq=true,showBlue=true,tool="cursor",liqWin=null;
@@ -1010,7 +1010,8 @@ function openModal(t){$("modalText").textContent=t;$("modal").classList.add("ope
 const USERS_KEY="shz_fd_users_v1",SESSION_KEY="shz_fd_session_v1";
 let authMode="signup",savedNews=[],pinnedNews=[],userWatchlist=null,deskJournal="",deskPositions=[],journalDesk={accounts:[],selectedId:null},lastDrawHash="";
 const loadUsers=()=>{try{return JSON.parse(localStorage.getItem(USERS_KEY)||"{}")}catch(e){return{}}};
-const saveUsers=u=>localStorage.setItem(USERS_KEY,JSON.stringify(u));
+const saveUsers=u=>{try{localStorage.setItem(USERS_KEY,JSON.stringify(u));return true}catch(e){return false}};
+const jdStorageBytes=()=>{try{return (localStorage.getItem(USERS_KEY)||"").length}catch(e){return 0}};
 const sessionEmail=()=>localStorage.getItem(SESSION_KEY)||"";
 const currentUser=()=>{const e=sessionEmail(),u=loadUsers()[e];return e&&u?{email:e,...u}:null};
 async function hashPw(salt,pw){const data=new TextEncoder().encode(salt+"::"+pw);
@@ -1020,9 +1021,17 @@ async function hashPw(salt,pw){const data=new TextEncoder().encode(salt+"::"+pw)
  return (h2>>>0).toString(16)+(h1>>>0).toString(16)}
 function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const w=document.createElement("div");w.className="confetti";const cols=["#e8b33c","#ff2e88","#f0522e","#2ee6a8","#38bdf8","#a855f7","#ff1f2d","#7CFC00"];const shapes=[[18,18],[36,18],[18,36],[54,18],[18,54]];for(let i=0;i<90;i++){const e=document.createElement("i");const sh=shapes[i%shapes.length];e.style.left=Math.random()*100+"vw";e.style.width=sh[0]+"px";e.style.height=sh[1]+"px";e.style.backgroundColor=cols[i%cols.length];e.style.animationDelay=(Math.random()*.5)+"s";e.style.animationDuration=(2+Math.random()*1.4)+"s";w.appendChild(e)}document.body.appendChild(w);setTimeout(()=>w.remove(),4200)}
 function showToast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(showToast._t);showToast._t=setTimeout(()=>el.classList.remove("show"),2600)}
-function persistUserData(){const u=currentUser();if(!u)return;const users=loadUsers();
+function persistUserData(){const u=currentUser();if(!u)return false;const users=loadUsers();
  users[u.email]={...users[u.email],drawings,watchlist:userWatchlist,savedNews,pinnedNews,journal:deskJournal,positions:deskPositions,journalDesk};
- saveUsers(users);lastDrawHash=JSON.stringify(drawings)}
+ if(saveUsers(users)){lastDrawHash=JSON.stringify(drawings);return true}
+ // Quota fallback: screenshots are the biggest bytes. Drop stored screenshot
+ // images (journal/accounts/logs untouched) and retry once, out loud.
+ let dropped=0;const strip=o=>{if(o&&typeof o==="object"){if(typeof o.shot==="string"&&o.shot.startsWith("data:")){o.shot=null;dropped++}Object.values(o).forEach(strip)}};
+ strip(users[u.email].journalDesk);
+ if(dropped&&saveUsers(users)){lastDrawHash=JSON.stringify(drawings);
+  showToast("⚠ Device storage was full — saved your journal, dropped "+dropped+" stored screenshot image(s) to fit");return true}
+ showToast("⚠ Device storage full — latest change could NOT save on this device. Export/download your journal summary, then delete old screenshots/accounts.");
+ return false}
 function loadUserData(u){Object.keys(drawings).forEach(k=>delete drawings[k]);
  Object.assign(drawings,u?.drawings||{});userWatchlist=u?.watchlist||null;
  savedNews=u?.savedNews||[];pinnedNews=u?.pinnedNews||[];deskJournal=u?.journal||"";deskPositions=u?.positions||[];journalDesk=u?.journalDesk?.accounts?u.journalDesk:{accounts:[],selectedId:null};
@@ -1223,7 +1232,7 @@ function jdImportPrompt(){
  return `Transfer my trading journal into the SwineHeadz Trading Factory Journal Desk — manually, through me.
 
 Read the journal / desk / account records you already have access to in this conversation or workspace. Do NOT invent numbers. If a field is unknown, use null or "".
-Output ONLY one JSON code block matching the schema below — no explanation before or after — so I can paste it into Factory → Journal Desk → Import.
+Output ONLY one JSON code block matching the schema below — no explanation before or after — so I can save it as a .json file and upload it (or paste it) into Factory → Journal Desk → Import.
 Privacy: never include emails, passwords, API keys, tokens or payment details. Account reference/ID only if it is already in my journal and I can review it before importing. I will review the JSON myself before pasting it; nothing transfers automatically.
 
 Schema:
@@ -1262,7 +1271,7 @@ Schema:
   ]
 }
 
-Rules: numbers as numbers (no $ or commas), dates YYYY-MM-DD, blank stop = null (it will flag NO STOP), keep every account separate with its own theme, keep failed/parked accounts labeled. Then stop — I paste it into the Factory myself.`;
+Rules: numbers as numbers (no $ or commas), dates YYYY-MM-DD, blank stop = null (it will flag NO STOP), keep every account separate with its own theme, keep failed/parked accounts labeled. Then stop — I upload/paste it into the Factory myself.`;
 }
 window.__jdImportPrompt=jdImportPrompt;
 function jdParseImport(raw){
@@ -1452,12 +1461,15 @@ function renderJournal(){
   <button class="jdBtn" id="jdAiDownload">⬇️ Download .md</button>
   ${JD_AI[journalDesk.aiAssistant||"claude"]?.url?`<a class="jdBtn gold" style="text-decoration:none" target="_blank" rel="noopener" href="${JD_AI[journalDesk.aiAssistant||"claude"].url}">Open ${JD_AI[journalDesk.aiAssistant||"claude"].label} ↗</a>`:""}</div></section>
   <section class="jdPanel" id="jdImportPanel" style="margin-top:0;margin-bottom:18px"><h3>📥 Import my journal — manual prompt transfer</h3>
-  <p class="dim">Moving an existing journal in? <b>You</b> run the prompt with your AI (the one that can see your journal), review its JSON, then paste it here. Nothing transfers automatically and no private data lives in the Factory code — import stays on this device.</p>
+  <p class="dim">Moving an existing journal in? <b>You</b> run the prompt with your AI (the one that can see your journal), review its JSON, then <b>upload the .json file</b> or paste it here. Compact and readable/pretty JSON both work — you can even pick both files at once, duplicates skip automatically. Nothing transfers automatically and no private data lives in the Factory code — import stays on this device.</p>
   <label style="font-size:13px;font-weight:800;color:#aaa">1️⃣ Copy this prompt to your AI<textarea id="jdImportPromptText" rows="7" readonly style="width:100%;margin-top:4px;background:#000;color:#fff;border:1px solid #444;border-radius:8px;padding:12px">${jdEsc(jdImportPrompt())}</textarea></label>
   <div class="jdBar"><button class="jdBtn gold" id="jdImportPromptCopy">📋 Copy import prompt</button>
   <button class="jdBtn" id="jdImportPromptDownload">⬇️ Download prompt file (.md)</button></div>
-  <label style="font-size:13px;font-weight:800;color:#aaa">2️⃣ Paste your AI's JSON output here (code block is fine)<textarea id="jdImportText" rows="7" style="width:100%;margin-top:4px;background:#000;color:#fff;border:1px solid #444;border-radius:8px;padding:12px" placeholder='{"accounts":[...]}'></textarea></label>
-  <div class="jdBar" style="margin-bottom:0"><button class="jdBtn pink" id="jdImportBtn">📥 Import journal</button>
+  <label style="font-size:13px;font-weight:800;color:#aaa">2️⃣ Upload your journal .json file(s) — compact or readable, both accepted<input type="file" id="jdImportFile" accept=".json,application/json,text/plain" multiple style="width:100%;margin-top:4px;background:#000;color:#fff;border:1px solid #444;border-radius:8px;padding:12px"></label>
+  <div class="jdBar"><button class="jdBtn teal" id="jdImportFileBtn">📂 Import from file</button>
+  <span class="stamp">Big journals welcome — a ~800 KB file (28 accounts / 800+ logs) fits this device's storage. If storage ever fills, the import rolls back cleanly instead of half-saving.</span></div>
+  <label style="font-size:13px;font-weight:800;color:#aaa">…or paste your AI's JSON output here (code block is fine)<textarea id="jdImportText" rows="7" style="width:100%;margin-top:4px;background:#000;color:#fff;border:1px solid #444;border-radius:8px;padding:12px" placeholder='{"accounts":[...]}'></textarea></label>
+  <div class="jdBar" style="margin-bottom:0"><button class="jdBtn pink" id="jdImportBtn">📥 Import pasted journal</button>
   <label style="display:flex;gap:8px;align-items:center;font-weight:800"><input type="checkbox" id="jdImportReplace" style="width:auto"> Replace my current accounts instead of adding</label>
   <span class="stamp" id="jdImportStatus">Duplicates (same name + reference) are skipped when adding.</span></div></section>
   ${accts.length?`<div class="jdCards">${accts.map(card).join("")}</div>`:`<div class="jdEmpty"><div style="font-size:48px">🧱📓</div><h3 class="fd">Your desk starts blank</h3><p>Screenshot your Bitfunded (or other platform) account status and tap 📸 Add account by screenshot — OCR fills name, balance, phase + target. Confirm, give it one theme/job, then log trades with stops.</p></div>`}
@@ -1478,17 +1490,46 @@ function renderJournal(){
  $("jdImportPromptCopy").onclick=async()=>{try{await navigator.clipboard.writeText(jdImportPrompt())}catch(e){const ta=$("jdImportPromptText");ta.focus();ta.select();document.execCommand("copy")}showToast("📋 Import prompt copied — run it with your AI, review the JSON, paste it back")};
  $("jdImportPromptDownload").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([jdImportPrompt()],{type:"text/markdown"}));
   a.download="swineheadz-journal-import-prompt.md";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);showToast("⬇️ Import prompt file downloaded")};
- $("jdImportBtn").onclick=()=>{const status=$("jdImportStatus");
-  try{const incoming=jdParseImport($("jdImportText").value);
-   if(!incoming.length)throw new Error("No valid accounts in that JSON.");
-   if($("jdImportReplace").checked&&!confirm("Replace ALL "+journalDesk.accounts.length+" current account journal(s) on this device with "+incoming.length+" imported?"))return;
+ const jdDoImport=(raw,label,replaceFirst)=>{
+   const incoming=jdParseImport(raw);
+   if(!incoming.length)throw new Error("No valid accounts in "+label+".");
+   const before=journalDesk.accounts,beforeSel=journalDesk.selectedId;
    let added=0,skipped=0;
-   if($("jdImportReplace").checked){journalDesk.accounts=incoming;added=incoming.length}
-   else incoming.forEach(a=>{const dup=journalDesk.accounts.some(x=>x.name.toLowerCase()===a.name.toLowerCase()&&(x.ref||"")===(a.ref||""));
-    if(dup)skipped++;else{journalDesk.accounts.push(a);added++}});
+   if(replaceFirst){journalDesk.accounts=incoming;added=incoming.length}
+   else{journalDesk.accounts=[...before];incoming.forEach(a=>{const dup=journalDesk.accounts.some(x=>x.name.toLowerCase()===a.name.toLowerCase()&&(x.ref||"")===(a.ref||""));
+    if(dup)skipped++;else{journalDesk.accounts.push(a);added++}})}
    journalDesk.selectedId=journalDesk.accounts[0]?.id||null;
-   jdSave("📥 Journal imported — "+added+" account(s)"+(skipped?", "+skipped+" duplicate(s) skipped":""));
+   if(!persistUserData()){journalDesk.accounts=before;journalDesk.selectedId=beforeSel;
+    throw new Error("Device storage is full — import rolled back, nothing half-saved. Free space (old screenshots/accounts) or use the compact file, then retry.")}
+   const logs=incoming.reduce((n,a)=>n+(a.log||[]).length,0);
+   return {added,skipped,total:incoming.length,logs}};
+ window.__jdDoImport=jdDoImport;
+ $("jdImportBtn").onclick=()=>{const status=$("jdImportStatus");
+  try{const replace=$("jdImportReplace").checked;
+   const peek=jdParseImport($("jdImportText").value);
+   if(replace&&!confirm("Replace ALL "+journalDesk.accounts.length+" current account journal(s) on this device with "+peek.length+" imported?"))return;
+   const r=jdDoImport($("jdImportText").value,"the pasted JSON",replace);
+   renderJournal();
+   showToast("📥 Journal imported — "+r.added+" account(s)"+(r.skipped?", "+r.skipped+" duplicate(s) skipped":""));
   }catch(e){status.textContent="⚠ "+e.message;showToast("⚠ Import failed — check the pasted JSON")}};
+ $("jdImportFileBtn").onclick=async()=>{const status=$("jdImportStatus"),files=[...($("jdImportFile").files||[])];
+  if(!files.length){status.textContent="⚠ Pick a .json file first — compact or readable both work.";showToast("📂 Pick your journal .json file first");return}
+  const replace=$("jdImportReplace").checked;
+  if(replace&&!confirm("Replace ALL "+journalDesk.accounts.length+" current account journal(s) on this device with the imported file(s)?"))return;
+  let added=0,skipped=0,logs=0,done=[];
+  try{
+   for(let i=0;i<files.length;i++){const f=files[i];
+    if(f.size>12*1024*1024)throw new Error(f.name+" is over 12 MB — too big for a journal import.");
+    status.textContent="📂 Reading "+f.name+" ("+Math.round(f.size/1024)+" KB)…";
+    const raw=f.text?await f.text():await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsText(f)});
+    const r=jdDoImport(raw,f.name,replace&&i===0);
+    added+=r.added;skipped+=r.skipped;logs+=r.logs;done.push(f.name+" ("+r.total+" accounts)")}
+   renderJournal();
+   const kb=Math.round(jdStorageBytes()/1024);
+   showToast("📥 Imported "+added+" account(s)"+(skipped?", "+skipped+" duplicate(s) skipped":"")+" · journal saved on this device ("+kb+" KB)");
+   const st=$("jdImportStatus");if(st)st.textContent="✅ "+done.join(" + ")+" · "+logs+" log entries read · "+added+" added"+(skipped?", "+skipped+" duplicates skipped":"")+" · saved on this device ("+kb+" KB).";
+  }catch(e){renderJournal();const st=$("jdImportStatus");if(st)st.textContent="⚠ "+e.message+(done.length?" (already imported: "+done.join(", ")+")":"");
+   showToast("⚠ File import stopped — see the Import panel")}};
  $("jdAiDownload").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([jdSummary()],{type:"text/markdown"}));
   a.download="swineheadz-journal-summary.md";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);showToast("⬇️ Journal summary downloaded")};
  document.querySelectorAll("[data-jdacct]").forEach(b=>b.onclick=()=>{journalDesk.selectedId=b.dataset.jdacct;jdSave()});
