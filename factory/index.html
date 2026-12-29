@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="shz-build" content="2026-12-29-journal-desk-v9">
+<meta name="shz-build" content="2026-12-29-pen-board-v10">
 <title>SwineHeadz Trading Factory — Live Crypto Charts, Liquidity Levels + News Wire</title>
 <meta name="description" content="🏭 SwineHeadz Trading Factory — every tool, one roof. Live BTC/ETH/SOL and TradFi charts, yellow-glow liquidity levels, Tetris block candles for members, and the News Wire. Install free on phone or desktop. Education only, not financial advice, DYOR.">
 <meta name="theme-color" content="#000000">
@@ -475,6 +475,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <button type="button" role="tab" data-view="chart" aria-selected="false">📈 Chart</button>
 <button type="button" role="tab" data-view="news" aria-selected="false">📰 News</button>
 <button type="button" role="tab" data-view="journal" aria-selected="false">📓 Journal</button>
+<button type="button" role="tab" data-view="pen" aria-selected="false">🎯 Pen</button>
 </nav>
 
 <div id="homeView" class="view on">
@@ -576,10 +577,11 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 
 
 <section id="journalView" class="view" aria-label="Journal Desk"><div id="journalDesk"></div></section>
+<section id="penView" class="view" aria-label="The Pen"><div id="penBoard"></div></section>
 <footer>
 <span class="fname fd">🐷 <span class="gold">SwineHeadz</span> Trading Factory</span>
 <p class="guestLine" id="footerLine">You're viewing charts + news only, normal candles. Sign up free to unlock 🧱 Tetris candles, save your work, open your desk, and unlock the teasers.</p>
-<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-journal-desk-v9 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
+<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-pen-board-v10 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
 </footer>
 </main>
 
@@ -635,7 +637,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <div id="toast" role="status"></div>
 
 <script>
-const SHZ_BUILD="2026-12-29-journal-desk-v9";
+const SHZ_BUILD="2026-12-29-pen-board-v10";
 try{if(location.protocol.startsWith("http")){fetch(location.pathname+"?cb="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="shz-build" content="([^"]+)"/);if(m&&m[1]!==SHZ_BUILD&&!sessionStorage.getItem("shz_reloaded_"+m[1])){sessionStorage.setItem("shz_reloaded_"+m[1],"1");location.replace(location.pathname+"?v="+encodeURIComponent(m[1])+location.hash)}}).catch(()=>{})}}catch(e){}
 const MEMBER="https://muse.ai/s/shz-terminal-xrz6xi9zhxct31/qhI7Pip4z1EzI2SnB1RfKaLnyOI_u9c-UsuGSDAuNwo";
 let feed=null,sym="BTC",tf="240",showRSI=true,showLiq=true,showBlue=true,tool="cursor",liqWin=null;
@@ -647,13 +649,14 @@ let view={n:110,end:null,endF:null,yOff:0,yScale:1},hover=null,draft=null,select
 const drawings={}; // session only, per symbol
 const $=id=>document.getElementById(id);
 let currentView="home";
-function showView(v,push=true){if(!["home","chart","news","journal"].includes(v))v="home";currentView=v;
- ["home","chart","news","journal"].forEach(x=>{$(x+"View").classList.toggle("on",x===v)});
+function showView(v,push=true){if(!["home","chart","news","journal","pen"].includes(v))v="home";currentView=v;
+ ["home","chart","news","journal","pen"].forEach(x=>{$(x+"View").classList.toggle("on",x===v)});
  document.querySelectorAll("[data-view]").forEach(b=>{const on=b.dataset.view===v;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
- document.title=(v==="chart"?"Chart · ":v==="news"?"News · ":v==="journal"?"Journal Desk · ":"")+"SwineHeadz Trading Factory — Guest Charts + News";
+ document.title=(v==="chart"?"Chart · ":v==="news"?"News · ":v==="journal"?"Journal Desk · ":v==="pen"?"The Pen · ":"")+"SwineHeadz Trading Factory — Guest Charts + News";
  if(push&&location.hash!=="#"+v)history.pushState(null,"","#"+v);
  if(v==="chart"&&typeof render==="function"&&feed)requestAnimationFrame(()=>render());
  if(v==="journal"&&typeof renderJournal==="function")renderJournal();
+ if(v==="pen"&&typeof renderPen==="function")renderPen();
  scrollTo({top:0,behavior:"smooth"})}
 function routeFromHash(){showView((location.hash||"#home").slice(1),false)}
 document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>showView(b.dataset.view));
@@ -1068,7 +1071,7 @@ function renderAuthUI(){const u=currentUser(),b=$("bannerText"),sb=$("signupBtn"
  }else{
   sb.textContent="✨ Sign in / Sign up free";lo.style.display="none";cg.style.display="";
   $("footerLine").textContent="You're viewing charts + news only, normal candles. Sign up free to unlock 🧱 Tetris candles, save your work, open your desk, and unlock the teasers."}
- $("memberDesk").classList.toggle("open",!!u);renderMemberDesk(u);if(typeof renderJournal==="function")renderJournal()}
+ $("memberDesk").classList.toggle("open",!!u);renderMemberDesk(u);if(typeof renderJournal==="function")renderJournal();if(typeof renderPen==="function")renderPen()}
 function renderMemberDesk(u){if(!u||!feed)return;
  $("deskSaved").textContent="saved on this device · "+Object.values(drawings).reduce((n,a)=>n+a.length,0)+" drawings · "+savedNews.length+" saved headlines";
  const a=feed.alerts?.[0];
@@ -1317,6 +1320,57 @@ function renderJournal(){
  document.querySelectorAll("[data-jddellog]").forEach(b=>b.onclick=()=>{sel.log=sel.log.filter(i=>i.id!==b.dataset.jddellog);jdSave("Log entry deleted")});
 }
 
+
+// ---- The Pen: member trade board, privacy default OFF ----
+function penSharedTrades(){
+ const users=loadUsers(),out=[];
+ Object.values(users).forEach(u=>{
+  if(!u.journalDesk?.shareTrades)return;
+  (u.journalDesk.accounts||[]).forEach(a=>{
+   (a.positions||[]).forEach(x=>out.push({member:u.name||"Member",ticker:x.ticker,direction:x.direction,entry:x.entry,stop:x.stop,target:x.target,mark:x.mark,at:x.openedAt||"",status:"OPEN"}));
+   (a.log||[]).slice(-8).forEach(x=>{if(/^(Opened|Closed)/.test(x.note))out.push({member:u.name||"Member",ticker:x.ticker,direction:/short/i.test(x.note)?"short":"long",entry:"",stop:"",target:"",mark:"",at:x.date,status:/^Closed/.test(x.note)?"CLOSED":"LOGGED",note:x.note})});
+  });
+ });
+ return out.sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,40);
+}
+function renderPen(){
+ const el=$("penBoard");if(!el)return;const u=currentUser();
+ if(!u){el.innerHTML=`<div class="jdWrap jdLocked"><div class="bigLock">🎯🔒</div><h2 class="fd" style="font-size:clamp(36px,7vw,64px)">THE PEN</h2>
+ <p style="color:#bbb;max-width:640px;margin:16px auto">Member trade board + prediction lanes. Sign up free with your email to open your Journal Desk and choose whether your trades show in the Pen. Sharing is OFF by default.</p>
+ <button class="jdBtn gold" id="penSignup">✨ Sign up free / log in</button></div>`;
+  $("penSignup").onclick=()=>openAuth("signup","Sign up free to open the Pen and your Journal Desk. Trade sharing stays OFF unless you turn it on.");return}
+ const share=!!journalDesk.shareTrades,trades=penSharedTrades();
+ const members=new Set(trades.map(t=>t.member)).size;
+ const cards=trades.map(t=>`<div class="jdRow"><div class="grow"><b class="fd">${jdEsc(t.member)}</b> <span class="${t.direction==="long"?"up":"dn"}">${t.direction==="long"?"🟢⬆️ LONG":"🔴⬇️ SHORT"}</span>
+  <b class="fm"> ${jdEsc(t.ticker)}</b> <span class="fm dim">${jdEsc(t.status)}${t.entry?" · entry "+jdEsc(t.entry):""}${t.stop?" · SL "+jdEsc(t.stop):t.status==="OPEN"?' · <span class="noStop">⚠ NO STOP</span>':""}${t.target?" · TP "+jdEsc(t.target):""}${t.mark?" · mark "+jdEsc(t.mark):""}</span>
+  ${t.note?`<br><span class="dim">${jdEsc(t.note)}</span>`:""}<br><span class="stamp">${jdEsc(String(t.at||"").slice(0,16).replace("T"," "))}</span></div></div>`).join("")
+  ||'<p class="dim">No shared trades on the board yet. Turn sharing on and log a trade in your Journal — it lands here.</p>';
+ el.innerHTML=`<div class="jdWrap">
+  <div class="jdHead"><img src="icons/icon.svg" alt="SwineHeadz Network gold coin logo"><div><div class="jdTitle">THE PEN</div>
+  <div class="jdSub">MEMBER TRADES · PREDICTIONS · ONE BOARD</div></div>
+  <div class="jdSnap">Active sharing members<b>${members}</b>${trades.length} board updates · 👋 ${jdEsc(u.name)}</div></div>
+  <section class="jdPanel"><h3>🔐 Share my journal trades</h3>
+   <p class="dim">Privacy default <b>OFF</b>. When ON, other signed-up members see only your display name, ticker, direction, entry, stop, target and time — never your email, account equity, qty, margin or screenshots. Turn it off anytime and your trades leave the board.</p>
+   <div class="jdBar"><button class="jdBtn ${share?"teal":"gold"}" id="penShareToggle" aria-pressed="${share}">${share?"🟢 Sharing ON — tap to hide my trades":"🔒 Sharing OFF — tap to share my trades"}</button>
+   <button class="jdBtn pink" id="penJournal">📓 Update my journal</button></div>
+   <p class="stamp">Board preview on this device until cloud accounts land (Roadmap Phase 1) — your sharing choice saves with your account and carries to the cloud board. No fake members, ever.</p></section>
+  <div class="jdCards" style="margin-top:18px">
+   <section class="jdPanel" style="margin-top:0"><h3>🎯 Prediction lanes</h3>
+    <div class="jdRow"><div class="grow"><b>Kalshi</b><br><span class="dim">Crowd odds context only — never a trigger.</span></div><a class="jdMini" target="_blank" rel="noopener" href="https://kalshi.com/">Open ↗</a></div>
+    <div class="jdRow"><div class="grow"><b>Polymarket</b><br><span class="dim">Crowd odds context only — your % vs the crowd, 10+ points or pass.</span></div><a class="jdMini" target="_blank" rel="noopener" href="https://polymarket.com/">Open ↗</a></div>
+    <div class="jdRow"><div class="grow"><b>🏀 PrizePicks Plays</b><br><span class="dim">Latest pick teaser lives in your Journal Desk; full lane is paid membership. Members play their own accounts.</span></div></div>
+    <p class="stamp">Pen vs the Crowd scored Fridays. ⚠ Not financial advice — education only, DYOR.</p></section>
+   <section class="jdPanel" style="margin-top:0"><h3>🧱 How the board updates</h3>
+    <p class="dim">Log or close a trade in your Journal Desk → if sharing is ON, it posts here automatically. Off-theme and NO STOP flags stay honest on your journal.</p>
+    <button class="jdBtn gold" id="penLogTrade">🧾 Log a trade</button></section>
+  </div>
+  <section class="jdPanel"><h3>📋 Active member board</h3>${cards}</section>
+ </div>`;
+ $("penShareToggle").onclick=()=>{journalDesk.shareTrades=!journalDesk.shareTrades;persistUserData();renderPen();renderJournal();
+  showToast(journalDesk.shareTrades?"🟢 Your journal trades now show in the Pen":"🔒 Sharing off — your trades left the board")};
+ $("penJournal").onclick=()=>showView("journal");
+ $("penLogTrade").onclick=()=>{showView("journal");setTimeout(()=>$("jdTradeForm")?.scrollIntoView?.({behavior:"smooth"}),80)};
+}
 window.__fdAuth={currentUser,openAuth,logout,submitAuth};window.__journalDesk=()=>journalDesk;
 
 function renderLiqPanel(q,s){
@@ -1386,6 +1440,7 @@ function renderDock(){const u=currentUser();
   const m=b.dataset.m;
   if(m==="Supercharts"){showView("chart");render();return}
   if(m==="News Wire"){showView("news");return}
+  if(m==="The Pen"){showView("pen");return}
   if(["Alert Board","Daily Setups","The Slop Report","Member Desk"].includes(m)){
    if(!currentUser()){openAuth("signup","Sign up free to open "+m+" teasers, your Member Desk, and saving — right here, no payment.");return}
    showView("journal");return}
