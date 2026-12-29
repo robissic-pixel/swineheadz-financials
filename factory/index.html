@@ -2,9 +2,34 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="shz-build" content="2026-12-29-tetris-members-v7">
-<title>SwineHeadz Trading Factory — Guest Charts + News</title>
-<meta name="description" content="🏭 Every tool. One roof. Guest charts and News Wire, refreshed every 15 minutes. Education only, not financial advice, DYOR.">
+<meta name="shz-build" content="2026-12-29-pwa-install-v8">
+<title>SwineHeadz Trading Factory — Live Crypto Charts, Liquidity Levels + News Wire</title>
+<meta name="description" content="🏭 SwineHeadz Trading Factory — every tool, one roof. Live BTC/ETH/SOL and TradFi charts, yellow-glow liquidity levels, Tetris block candles for members, and the News Wire. Install free on phone or desktop. Education only, not financial advice, DYOR.">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SHZ Factory">
+<meta name="application-name" content="SwineHeadz Trading Factory">
+<meta name="keywords" content="SwineHeadz, Trading Factory, crypto charts, Bitcoin chart, liquidity levels, Tetris candles, News Wire, SHZ">
+<meta name="robots" content="index,follow">
+<meta name="author" content="SwineHeadz Network">
+<link rel="canonical" href="https://robissic-pixel.github.io/swineheadz-financials/factory/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SwineHeadz Trading Factory">
+<meta property="og:title" content="SwineHeadz Trading Factory — Every tool. One roof.">
+<meta property="og:description" content="Live guest charts, liquidity levels, Tetris block candles for members, and the News Wire. Install it on your phone or desktop. Education only, DYOR.">
+<meta property="og:url" content="https://swineheadz.com/">
+<meta property="og:image" content="https://robissic-pixel.github.io/swineheadz-financials/factory/icons/icon.svg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SwineHeadz Trading Factory">
+<meta name="twitter:description" content="Every tool. One roof. Charts, liquidity, News Wire — installable on phone and desktop. Education only, DYOR.">
+<meta name="twitter:image" content="https://robissic-pixel.github.io/swineheadz-financials/factory/icons/icon.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SwineHeadz Trading Factory","alternateName":"SHZ Factory","url":"https://swineheadz.com/","applicationCategory":"FinanceApplication","operatingSystem":"Web, iOS, Android, Windows, macOS","description":"Live guest charts, liquidity levels, Tetris block candles for members, and the News Wire. Education only, not financial advice.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"SwineHeadz Network"}}</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -447,6 +472,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <span class="nfaTag fm">⚠ NOT FINANCIAL ADVICE — EDUCATION ONLY, DYOR</span>
 <button class="pill fd" id="continueGuest" style="background:var(--surface2);font-weight:900;min-height:48px">👀 Continue as Guest</button>
 <button class="pill fd" id="logoutBtn" style="display:none;background:var(--surface2);font-weight:900;min-height:48px">🚪 Log out</button>
+<button class="pill fd" id="installBtn" style="background:linear-gradient(135deg,#ff2e88,#f0522e);color:#fff;border-color:#e8b33c;font-weight:900;min-height:48px">📲 Install the app</button>
 <button class="pill fd" id="signupBtn" style="background:var(--gold);color:#000;border-color:var(--gold);font-weight:900;min-height:48px">✨ Sign in / Sign up free</button>
 </section>
 
@@ -530,7 +556,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <footer>
 <span class="fname fd">🐷 <span class="gold">SwineHeadz</span> Trading Factory</span>
 <p class="guestLine" id="footerLine">You're viewing charts + news only, normal candles. Sign up free to unlock 🧱 Tetris candles, save your work, open your desk, and unlock the teasers.</p>
-<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-tetris-members-v7 (Tetris candles members-only: free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
+<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-pwa-install-v8 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
 </footer>
 </main>
 
@@ -560,6 +586,14 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <p class="stamp" style="text-align:center">⚠ Not financial advice — education only, DYOR<br><a href="https://muse.ai/s/shz-terminal-xrz6xi9zhxct31/qhI7Pip4z1EzI2SnB1RfKaLnyOI_u9c-UsuGSDAuNwo" target="_blank" rel="noreferrer">Optional: open the full member app ↗</a> (paid activation lives there; free sign-in stays on this page)</p>
 </div></div>
 
+<div class="modal" id="installModal"><div class="box" role="dialog" aria-modal="true" aria-label="Install SwineHeadz Trading Factory">
+<div class="boxHead"><div><div class="eyebrow fm">📲 GET THE APP</div><h2 class="fd" style="margin:4px 0">Install the Factory</h2></div>
+<button class="pill" id="installClose" aria-label="Close install instructions">✕</button></div>
+<p id="installHow" style="line-height:1.6;font-weight:700"></p>
+<p class="dim" style="line-height:1.6">Free install, no app store needed. You get the gold coin icon on your home screen / desktop, full-screen app view, and the last snapshot even offline. Same account, same charts.</p>
+<div class="boxBtns"><button class="pill goldBtn fd" id="installNow" style="display:none">📲 Install now</button>
+<button class="pill fd" id="installOk" style="background:var(--surface2);font-weight:900;min-height:48px">Got it</button></div>
+</div></div>
 <div class="modal" id="authModal"><div class="box" role="dialog" aria-modal="true" aria-label="Free account">
 <button class="x fd" id="closeAuth" aria-label="Close free account">✕</button>
 <div class="eyebrow fm">🐷 SWINEHEADZ NETWORK</div><h2 class="fd" id="authTitle">Sign up free</h2>
@@ -578,7 +612,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <div id="toast" role="status"></div>
 
 <script>
-const SHZ_BUILD="2026-12-29-tetris-members-v7";
+const SHZ_BUILD="2026-12-29-pwa-install-v8";
 try{if(location.protocol.startsWith("http")){fetch(location.pathname+"?cb="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="shz-build" content="([^"]+)"/);if(m&&m[1]!==SHZ_BUILD&&!sessionStorage.getItem("shz_reloaded_"+m[1])){sessionStorage.setItem("shz_reloaded_"+m[1],"1");location.replace(location.pathname+"?v="+encodeURIComponent(m[1])+location.hash)}}).catch(()=>{})}}catch(e){}
 const MEMBER="https://muse.ai/s/shz-terminal-xrz6xi9zhxct31/qhI7Pip4z1EzI2SnB1RfKaLnyOI_u9c-UsuGSDAuNwo";
 let feed=null,sym="BTC",tf="240",showRSI=true,showLiq=true,showBlue=true,tool="cursor",liqWin=null;
@@ -1331,4 +1365,64 @@ routeFromHash();setTimeout(hideBrickLoader,6000);pull().then(()=>liveQuotes());s
 setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&
  ($("chartView").classList.contains("on")||$("big").classList.contains("open")))drawAll()},140);
 
-</script><script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script></body></html>
+</script><script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script><script>
+// PWA install (2026-12-29): service worker offline shell + install prompt.
+(function(){
+  var deferred=null;
+  var btn=document.getElementById("installBtn");
+  var modal=document.getElementById("installModal");
+  var how=document.getElementById("installHow");
+  var nowBtn=document.getElementById("installNow");
+  var standalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
+  if(standalone&&btn)btn.style.display="none";
+  if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
+    window.addEventListener("load",function(){
+      navigator.serviceWorker.register("sw.js").then(function(reg){
+        reg.addEventListener("updatefound",function(){
+          var nw=reg.installing;if(!nw)return;
+          nw.addEventListener("statechange",function(){
+            if(nw.state==="installed"&&navigator.serviceWorker.controller)nw.postMessage("SKIP_WAITING");
+          });
+        });
+      }).catch(function(){});
+    });
+  }
+  window.addEventListener("beforeinstallprompt",function(e){
+    e.preventDefault();deferred=e;
+    if(btn&&!standalone)btn.style.display="";
+  });
+  window.addEventListener("appinstalled",function(){
+    deferred=null;if(btn)btn.style.display="none";
+    if(modal)modal.classList.remove("open");
+  });
+  function instructions(){
+    var ua=navigator.userAgent||"";
+    var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+    if(ios)return "🍎 iPhone / iPad: tap the Share button ⬆️ in Safari, scroll down, tap \u201CAdd to Home Screen\u201D, then tap Add. The gold coin lands on your home screen like a real app.";
+    if(/Android/.test(ua))return "🤖 Android: tap Install now below — or open the Chrome menu ⋮ and tap \u201CInstall app\u201D / \u201CAdd to Home screen\u201D.";
+    return "💻 Desktop: tap Install now below — or click the install icon in your browser address bar (Chrome/Edge), then confirm Install. It opens in its own app window with a desktop/taskbar icon.";
+  }
+  function openInstall(){
+    if(deferred&&!/iPhone|iPad|iPod/.test(navigator.userAgent||"")){
+      deferred.prompt();
+      deferred.userChoice.then(function(){deferred=null;});
+      return;
+    }
+    if(how)how.textContent=instructions();
+    if(nowBtn)nowBtn.style.display=deferred?"":"none";
+    if(modal)modal.classList.add("open");
+  }
+  if(btn)btn.addEventListener("click",openInstall);
+  if(nowBtn)nowBtn.addEventListener("click",function(){
+    if(!deferred)return;
+    deferred.prompt();
+    deferred.userChoice.then(function(){deferred=null;if(modal)modal.classList.remove("open");});
+  });
+  ["installClose","installOk"].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el)el.addEventListener("click",function(){if(modal)modal.classList.remove("open");});
+  });
+  if(modal)modal.addEventListener("click",function(e){if(e.target===modal)modal.classList.remove("open");});
+})();
+</script>
+</body></html>
