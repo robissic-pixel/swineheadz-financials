@@ -787,16 +787,16 @@ window.__fdAuth={currentUser,openAuth,logout,submitAuth};
 function render(){if(!feed)return;const q=quote(),c=chartEntry(),s=series();
  $("sym").textContent=$("bsym").textContent=$("sym2").textContent=sym;
  $("price").textContent=$("bprice").textContent=$("price2").textContent=money(q?.price);
- $("symMeta").textContent=sym+" \u00b7 "+(q?.kind==="crypto"?(q?.source||"Coinbase").toUpperCase()+" \u00b7 24/7":"TRADFI \u00b7 "+(q?.source||"").toUpperCase())+" \u00b7 SNAPSHOT";
+ $("symMeta").textContent=sym+" \u00b7 "+(q?.kind==="crypto"?(q?.source||"Coinbase").toUpperCase()+" \u00b7 24/7":"TRADFI \u00b7 "+(q?.source||"").toUpperCase()) +(q?.live?" \u00b7 🟢 LIVE":(q?.delayedSec>300?" \u00b7 DELAYED "+Math.round(q.delayedSec/60)+"M":" \u00b7 SNAPSHOT"));
  const chgEl=$("chg");chgEl.innerHTML=(q?.changePct==null?"\u2014":(q.changePct>=0?"+":"")+q.changePct.toFixed(2)+"%")+" <small>"+(q?.kind==="crypto"?"today":"session")+"</small>";
  chgEl.style.color=(q?.changePct??0)>=0?"var(--green)":"var(--red)";
- $("hl").textContent="H "+money(q?.high)+" \u00b7 L "+money(q?.low)+" \u00b7 ticker as of "+ct(feed.generatedAt);
+ $("hl").textContent="H "+money(q?.high)+" \u00b7 L "+money(q?.low)+" \u00b7 ticker as of "+ct(q?.asOf||feed.generatedAt)+(c?.lastCandleAt?" \u00b7 chart candle "+ct(c.lastCandleAt):"");
  const ch=q?.changePct;
  const base=(ch==null?"":(ch>=0?"▲ +":"▼ ")+ch.toFixed(2)+"% today · ")+"H "+money(q?.high)+" · L "+money(q?.low)+" · "+(q?.source||"")+" · chart "+(c?.source||"")+(s?.label?" · "+TFS.find(t=>t[0]===tf)[1]+" aggregated":"")+(s?"":" · SAMPLE / UNAVAILABLE — no snapshot candles for "+sym);
  $("ohlc").textContent=base;$("bohlc").textContent=base;
  controls($("controls"),false);controls($("bcontrols"),true);tickClock();
  const gen=new Date(feed.generatedAt),age=Math.max(0,Math.round((Date.now()-gen)/60000));
- $("stamp").textContent="📸 SNAPSHOT · AS OF "+ct(gen)+" · "+age+"M AGO · REFRESHES EVERY 15 MIN · PAGE RE-PULLS 60S";
+ $("stamp").textContent="📸 SNAPSHOT · AS OF "+ct(gen)+" · "+age+"M AGO · REFRESHES EVERY 15 MIN · PAGE RE-PULLS 60S"+(liveAt?" · 🟢 CRYPTO LIVE "+ct(liveAt):"");
  $("stamp").className="stamp"+(age>20?" stale":"");
  const tapeRow=feed.market.quotes.map(q=>`<button class="tapeItem fm" data-s="${q.symbol}"><span class="gold">${q.symbol}</span><span>${money(q.price)}</span><span class="${q.changePct>=0?"up":"dn"}">${q.changePct>=0?"🟢⬆️ +":"🔴⬇️ "}${q.changePct?.toFixed(2)}%</span></button>`).join("");
  $("tape").innerHTML=`<div class="tapeRow">${tapeRow}</div><div class="tapeRow">${tapeRow}</div>`;
@@ -831,7 +831,7 @@ function renderWatch(){let qs=[...feed.market.quotes];
  if(currentUser()&&userWatchlist?.length){const order=new Map(userWatchlist.map((x,i)=>[x,i]));qs=qs.filter(q=>order.has(q.symbol)).sort((a,b)=>order.get(a.symbol)-order.get(b.symbol))}
  if(sortMovers)qs.sort((a,b)=>Math.abs(b.changePct||0)-Math.abs(a.changePct||0));
  $("watch").innerHTML=qs.map(q=>`<li><button class="wrow ${q.symbol===sym?"active":""}" data-w="${q.symbol}">
-  <span><span class="s fd">${q.kind==="crypto"?"🪙":"📊"} ${q.symbol}</span><span class="n">${q.kind||""}</span></span>
+  <span><span class="s fd">${q.kind==="crypto"?"🪙":"📊"} ${q.symbol}</span><span class="n">${q.kind||""}${q.live?" · 🟢 LIVE":q.delayedSec>300?" · delayed "+Math.round(q.delayedSec/60)+"m":""}</span></span>
   <span class="r fm"><span class="p">${money(q.price)}</span><span class="c ${q.changePct>=0?"up":"dn"}">${q.changePct>=0?"🟢⬆️ +":"🔴⬇️ "}${q.changePct?.toFixed(2)}%</span></span></button></li>`).join("");
  document.querySelectorAll("[data-w]").forEach(e=>e.onclick=()=>{sym=e.dataset.w;resetView();showView("chart");render()})}
 let newsFilter="all",newsSearch="",symbolOnly=false;
@@ -1019,9 +1019,37 @@ addEventListener("resize",drawAll);
 async function pull(manual){try{
  const r=await fetch("../factory-feed.json?cb="+Date.now(),{cache:"no-store"});
  if(!r.ok)throw new Error("HTTP "+r.status);const d=await r.json();
- if(!feed||new Date(d.generatedAt)>new Date(feed.generatedAt)){feed=d;cache={};render()}
+ if(!feed||new Date(d.generatedAt)>new Date(feed.generatedAt)){feed=d;cache={};render();liveQuotes()}
  else if(manual)render();
 }catch(e){$("stamp").textContent="FEED PULL FAILED ("+e.message+") — showing last-good snapshot, auto-retry 60s";$("stamp").className="stamp stale"}}
-routeFromHash();pull();setInterval(pull,60000);
+let liveAt=null;
+// Live crypto overlay (Dec 29, 2026, Robissic: "some tickers arent
+// updating"): the snapshot refreshes every 15 min, so crypto quotes
+// looked frozen between editions. Coinbase's public stats endpoint
+// sends CORS *, so the page itself re-prices all 17 crypto tickers
+// every 30s and nudges the last candle. TradFi has no CORS lane —
+// it stays snapshot with honest per-ticker as-of/delayed stamps.
+async function liveQuotes(){if(!feed?.market?.quotes)return;
+ const cryptos=feed.market.quotes.filter(q=>q.kind==="crypto");
+ let updated=0;
+ await Promise.all(cryptos.map(async q=>{try{
+  const r=await fetch("https://api.exchange.coinbase.com/products/"+q.symbol+"-USD/stats",{cache:"no-store"});
+  if(!r.ok)return;const d=await r.json();const last=parseFloat(d.last);if(!isFinite(last))return;
+  q.price=last;q.open=parseFloat(d.open)||q.open;
+  q.high=Math.max(parseFloat(d.high)||0,last);q.low=Math.min(parseFloat(d.low)||last,last);
+  q.changePct=q.open?Math.round((last-q.open)/q.open*100000)/1000:q.changePct;
+  q.asOf=new Date().toISOString();q.live=true;q.source="Coinbase";updated++;
+  const c=feed.market.charts?.find(x=>x.symbol===q.symbol);
+  if(c)for(const k of ["15","60","240","1440"]){const sr=c.series?.[k];if(!sr?.rows)continue;
+   for(let i=sr.rows.length-1;i>=0;i--){const row=sr.rows[i];if(!row)continue;
+    if(row.length>=6){row[4]=last;row[2]=Math.max(row[2],last);row[3]=Math.min(row[3],last)}
+    else{row[3]=last;row[1]=Math.max(row[1],last);row[2]=Math.min(row[2],last)}
+    break}}
+ }catch(e){}}));
+ if(!updated)return;liveAt=new Date().toISOString();cache={};
+ const ae=document.activeElement;
+ if(ae&&["INPUT","SELECT","TEXTAREA"].includes(ae.tagName))return;
+ render()}
+routeFromHash();pull().then(()=>liveQuotes());setInterval(pull,60000);setInterval(liveQuotes,30000);
 
 </script><script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script></body></html>
