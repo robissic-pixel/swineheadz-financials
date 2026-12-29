@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="shz-build" content="2026-12-29-tetris-accents-v5">
+<meta name="shz-build" content="2026-12-29-tetris-size-colors-v6">
 <title>SwineHeadz Trading Factory — Guest Charts + News</title>
 <meta name="description" content="🏭 Every tool. One roof. Guest charts and News Wire, refreshed every 15 minutes. Education only, not financial advice, DYOR.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -530,7 +530,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <footer>
 <span class="fname fd">🐷 <span class="gold">SwineHeadz</span> Trading Factory</span>
 <p class="guestLine" id="footerLine">You're viewing charts + news only. Sign up free to save your work, open your desk, and unlock the teasers.</p>
-<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-tetris-accents-v5 (Tetris candles ON by default). ⚠ Not financial advice — education only, DYOR.</p>
+<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-tetris-size-colors-v6 (Tetris candles ON by default). ⚠ Not financial advice — education only, DYOR.</p>
 </footer>
 </main>
 
@@ -578,7 +578,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <div id="toast" role="status"></div>
 
 <script>
-const SHZ_BUILD="2026-12-29-tetris-accents-v5";
+const SHZ_BUILD="2026-12-29-tetris-size-colors-v6";
 try{if(location.protocol.startsWith("http")){fetch(location.pathname+"?cb="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="shz-build" content="([^"]+)"/);if(m&&m[1]!==SHZ_BUILD&&!sessionStorage.getItem("shz_reloaded_"+m[1])){sessionStorage.setItem("shz_reloaded_"+m[1],"1");location.replace(location.pathname+"?v="+encodeURIComponent(m[1])+location.hash)}}).catch(()=>{})}}catch(e){}
 const MEMBER="https://muse.ai/s/shz-terminal-xrz6xi9zhxct31/qhI7Pip4z1EzI2SnB1RfKaLnyOI_u9c-UsuGSDAuNwo";
 let feed=null,sym="BTC",tf="240",showRSI=true,showLiq=true,showBlue=true,tool="cursor",liqWin=null;
@@ -605,18 +605,19 @@ const LIQ_STOPS=[[0,[110,78,0]],[.35,[170,120,0]],[.6,[225,165,0]],[.82,[255,205
 const liqRGB=st=>{st=Math.max(0,Math.min(1,st||0));for(let i=1;i<LIQ_STOPS.length;i++){const[a,ca]=LIQ_STOPS[i-1],[b,cb]=LIQ_STOPS[i];
  if(st<=b){const t=(st-a)/Math.max(1e-9,b-a);return ca.map((v,k)=>Math.round(v+(cb[k]-v)*t))}}return LIQ_STOPS.at(-1)[1]};
 const liqCol=(st,a)=>{const c=liqRGB(st);return `rgba(${c[0]},${c[1]},${c[2]},${a})`};
-// Tetris candle color = direction family x body size |close-open| % (Robissic Dec 29: green family up, red family down)
-// Up small->huge: mint -> lime -> green -> chartreuse -> gold. Down small->huge: pale pink -> pink -> red -> crimson -> purple.
+// Tetris candle color = ORIGINAL size palette (Robissic Dec 29: "Current size colors: brighter up, darker down")
+// Size small->huge: blue -> teal -> green -> yellow -> orange -> pink -> purple -> red.
+// Same hue both directions: UP = brighter shade, DOWN = darker shade. Green/red wick+outline keeps direction.
 // Each palette = [body, lite bevel, dark bevel]; brick style (glossy bevel + dotted center) unchanged.
 const TETRIS_TIERS=[
- {max:.1,label:"<0.1%",up:["#7dffc4","#d8ffe9","#1fae6e"],down:["#ffb3c8","#ffe0ea","#c94f78"]},
- {max:.25,label:"0.1–0.25%",up:["#4dff88","#c2ffd4","#0db84f"],down:["#ff7aa8","#ffc2d6","#c2184f"]},
- {max:.5,label:"0.25–0.5%",up:["#2ee66b","#a8ffc4","#0a8f3e"],down:["#ff4d7e","#ffb3c8","#b8003a"]},
- {max:1,label:"0.5–1%",up:["#65d90d","#d4ff7a","#2f8f00"],down:["#ff4d5e","#ffb3ba","#b81c2a"]},
- {max:2,label:"1–2%",up:["#a6e00d","#e6ff8a","#5c8f00"],down:["#ff1f2d","#ffa3ab","#a30012"]},
- {max:3.5,label:"2–3.5%",up:["#d4e00d","#f7ff9a","#7a8f00"],down:["#e6003c","#ff8fab","#8f0026"]},
- {max:5,label:"3.5–5%",up:["#ffd400","#fff3a0","#b88600"],down:["#c4006b","#ff8fc7","#7a0044"]},
- {max:Infinity,label:"5%+",up:["#ffb300","#fff0b3","#b87a00"],down:["#a855f7","#e2b8ff","#6d1bb8"]}];
+ {max:.1,label:"<0.1%",name:"blue",up:["#38bdf8","#bae6fd","#0284c7"],down:["#0369a1","#0ea5e9","#082f49"]},
+ {max:.25,label:"0.1–0.25%",name:"teal",up:["#2dd4bf","#99f6e4","#0d9488"],down:["#0f766e","#14b8a6","#042f2e"]},
+ {max:.5,label:"0.25–0.5%",name:"green",up:["#4dff88","#bbf7d0","#16a34a"],down:["#15803d","#22c55e","#052e16"]},
+ {max:1,label:"0.5–1%",name:"yellow",up:["#fde047","#fef9c3","#eab308"],down:["#a16207","#ca8a04","#422006"]},
+ {max:2,label:"1–2%",name:"orange",up:["#fb923c","#fed7aa","#ea580c"],down:["#c2410c","#ea580c","#431407"]},
+ {max:3.5,label:"2–3.5%",name:"pink",up:["#f472b6","#fbcfe8","#db2777"],down:["#be185d","#ec4899","#500724"]},
+ {max:5,label:"3.5–5%",name:"purple",up:["#c084fc","#e9d5ff","#9333ea"],down:["#7e22ce","#a855f7","#3b0764"]},
+ {max:Infinity,label:"5%+",name:"red",up:["#ff4d5e","#fecaca","#dc2626"],down:["#991b1b","#dc2626","#450a0a"]}];
 const tetrisTier=r=>{const pct=r[1]?Math.abs(r[4]-r[1])/Math.abs(r[1])*100:0;return TETRIS_TIERS.find(t=>pct<t.max)||TETRIS_TIERS.at(-1)};
 const ct=t=>new Date(t).toLocaleString("en-US",{timeZone:"America/Chicago",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+" CT";
 const TFS=[["15","15m"],["60","1H"],["240","4H"],["480","8H"],["1440","1D"],["4320","3D"],["10080","1W"],["43200","1M"]];
@@ -683,11 +684,11 @@ function controls(el,big){const c=chartEntry();el.innerHTML="";
   if(!avail)b.disabled=true;el.appendChild(b)});
  [["RSI 14",showRSI,()=>showRSI=!showRSI],["🔵 Blue Dot",showBlue,()=>showBlue=!showBlue]]
   .forEach(([t,on,fn])=>el.appendChild(chip(t,on,()=>{fn();render()},null,"tog")));
- const tetBtn=chip(tetrisCandles?"🧱 Tetris ON":"🧱 Tetris",tetrisCandles,()=>{tetrisCandles=!tetrisCandles;try{localStorage.setItem("shz_tetris_candles_v2",tetrisCandles?"1":"0");localStorage.setItem("shz_tetris_candles",tetrisCandles?"1":"0")}catch(e){}render()},"Tetris block candles: green family up / red family down, shade by candle body size","tog tetrisToggle");
+ const tetBtn=chip(tetrisCandles?"🧱 Tetris ON":"🧱 Tetris",tetrisCandles,()=>{tetrisCandles=!tetrisCandles;try{localStorage.setItem("shz_tetris_candles_v2",tetrisCandles?"1":"0");localStorage.setItem("shz_tetris_candles",tetrisCandles?"1":"0")}catch(e){}render()},"Tetris block candles: color by candle body size blue to red, brighter shade up, darker shade down","tog tetrisToggle");
  tetBtn.setAttribute("aria-pressed",tetrisCandles?"true":"false");tetBtn.setAttribute("aria-label","Tetris candles toggle, currently "+(tetrisCandles?"on":"off"));el.appendChild(tetBtn);
  if(tetrisCandles){const lg=document.createElement("div");lg.className="tetrisLegend";lg.setAttribute("aria-label","Tetris candle size legend");
   const row=(dir,name,col)=>`<span style="width:100%"><b style="color:${col}">${name}</b> `+TETRIS_TIERS.map(t=>`<span title="${name} ${t.label}"><i style="background:${t[dir][0]}"></i>${t.label}</span>`).join(" ")+"</span>";
-  lg.innerHTML="<span>🧱 Tetris blocks — color = direction + body size (small → huge):</span>"+row("up","⬆ UP mint→green→gold","#2ee6a8")+row("down","⬇ DOWN pink→red→purple","#ff4d5e");el.appendChild(lg)}
+  lg.innerHTML="<span>🧱 Tetris blocks — color = body size blue→teal→green→yellow→orange→pink→purple→red (small → huge):</span>"+row("up","⬆ UP brighter","#2ee6a8")+row("down","⬇ DOWN darker","#ff4d5e");el.appendChild(lg)}
  if(big){bigTools();return}
  [["cursor","↖ Cursor"],["crosshair","✛ Crosshair"],["trendline","╱ Trendline"],["level","─ Level"],["zone","▭ Zone"],["measure","📏 Measure"]]
   .forEach(([t,label])=>el.appendChild(chip(label,tool===t,()=>{tool=t;draft=null;render()},null,"tool")));
