@@ -148,6 +148,29 @@ canvas#chart{cursor:grab}canvas#chart:active{cursor:grabbing}
 .memberDesk{display:none;margin-top:16px}.memberDesk.open{display:block}.deskGrid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:12px}@media(min-width:1024px){.deskGrid{grid-template-columns:1fr 1fr}}
 .deskForm{display:grid;gap:8px}.deskForm .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.posRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:1px solid var(--border);padding:8px 0}.noStop{color:var(--red);font-weight:900}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--gold);color:#000;font-weight:900;border-radius:999px;padding:12px 20px;z-index:120;opacity:0;pointer-events:none;transition:.2s;max-width:92vw;text-align:center}#toast.show{opacity:1;transform:translateX(-50%)}
+
+/* Desktop chart room: chart owns the screen (Robissic Dec 29) */
+@media(min-width:1024px){
+ main:has(#chartView.on){max-width:none;padding:0 14px 40px}
+ main:has(#chartView.on) header.brand{display:none}
+ #chartView .chartHero{margin-top:10px;align-items:center}
+ #chartView .chartHero h2{font-size:26px!important}
+ #chartView .chartHero p{display:none}
+ #chartView .chartHero .pill{min-height:44px;font-size:15px;padding:8px 18px;margin-left:auto}
+ #chartView .chartRow{flex-direction:column;gap:12px;margin-top:10px}
+ #chartView .chartCol{flex:none;width:100%}
+ #chartView #chartCard{padding:12px}
+ #chartView .head{gap:8px;align-items:center}
+ #chartView .sym2,#chartView .price2{font-size:30px}
+ #chartView .controls{gap:4px;min-width:0}
+ #chartView .chip.tf,#chartView .chip.tog,#chartView .chip.zm{min-height:36px;min-width:38px;font-size:13px;padding:4px 8px}
+ #chartView .chip.tool{min-height:36px;min-width:0;font-size:13px;padding:5px 10px}
+ #chartView .controls select{min-height:40px;font-size:15px;padding:6px 14px}
+ #chartView canvas#chart{height:clamp(560px,calc(100vh - 330px),920px)}
+ #chartView .chartRow>div:last-child{margin-top:0!important}
+ #liq{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));column-gap:28px}
+ #liq .stamp{grid-column:1/-1}
+}
 </style></head><body>
 <div class="tapeWrap" aria-label="Ticker tape"><div class="tapeTrack" id="tape">Loading snapshot…</div></div>
 <main>
