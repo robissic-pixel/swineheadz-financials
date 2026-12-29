@@ -251,7 +251,7 @@ canvas#chart{cursor:grab}canvas#chart:active{cursor:grabbing}
 <script>
 const MEMBER="https://muse.ai/s/shz-terminal-xrz6xi9zhxct31/qhI7Pip4z1EzI2SnB1RfKaLnyOI_u9c-UsuGSDAuNwo";
 let feed=null,sym="BTC",tf="240",showRSI=true,showLiq=true,showBlue=true,tool="cursor";
-let view={n:110,end:null,endF:null,yOff:0,yScale:1},hover=null,draft=null;
+let view={n:110,end:null,endF:null,yOff:0,yScale:1},hover=null,draft=null,selected=null; // selected drawing (cursor tool: click to select, drag to move/edit, Delete removes)
 const drawings={}; // session only, per symbol
 const $=id=>document.getElementById(id);
 const fmt=v=>v==null||!isFinite(v)?"—":(Math.abs(v)<1?Number(v).toPrecision(4):Number(v).toLocaleString("en-US",{maximumFractionDigits:Math.abs(v)<100?3:2}));
@@ -328,8 +328,9 @@ function controls(el,big){const c=chartEntry();el.innerHTML="";
  el.appendChild(chip("－",false,()=>zoom(1.55),"zoom out — more bars, longer timeframe","zm"));
  el.appendChild(chip("Fit",false,fitAll,"fit ALL bars in snapshot","zm"));
  const bc=document.createElement("span");bc.className="chip barCount";bc.textContent=view.n+" bars";el.appendChild(bc);
- el.appendChild(chip("↩ Undo",false,()=>{(drawings[sym]||[]).pop();render()}));
- el.appendChild(chip("Clear",false,()=>{drawings[sym]=[];draft=null;render()}));
+ el.appendChild(chip("↩ Undo",false,()=>{const d=(drawings[sym]||[]).pop();if(selected===d)selected=null;render()}));
+ el.appendChild(chip("🗑 Delete",false,deleteSelected,"delete selected drawing (or last)"));
+ el.appendChild(chip("Clear",false,()=>{drawings[sym]=[];draft=null;selected=null;render()}));
  el.appendChild(chip("💾 Save",false,()=>openModal("Saving drawings is free with email signup in the member app. Guests draw session-only — nothing is saved on this front door.")));
  if(!big)el.appendChild(chip("⛶ BIG CHART",false,()=>{$("big").classList.add("open");render()}));
  el.appendChild(chip("↻ Refresh",false,()=>pull(true)))}
@@ -341,8 +342,9 @@ function bigTools(){const el=$("btools");if(!el)return;el.innerHTML="";
  el.appendChild(chip("＋",false,()=>zoom(0.65),"zoom in — fewer, fatter bars","zm"));
  el.appendChild(chip("－",false,()=>zoom(1.55),"zoom out — more bars, longer timeframe","zm"));
  el.appendChild(chip("Fit",false,fitAll,"fit ALL bars in snapshot","zm"));
- el.appendChild(chip("↩ Undo",false,()=>{(drawings[sym]||[]).pop();render()}));
- el.appendChild(chip("Clear",false,()=>{drawings[sym]=[];draft=null;render()}));
+ el.appendChild(chip("↩ Undo",false,()=>{const d=(drawings[sym]||[]).pop();if(selected===d)selected=null;render()}));
+ el.appendChild(chip("🗑",false,deleteSelected,"Delete selected drawing (or last)"));
+ el.appendChild(chip("Clear",false,()=>{drawings[sym]=[];draft=null;selected=null;render()}));
  el.appendChild(chip("💾 Save",false,()=>openModal("Saving drawings is free with email signup in the member app. Guests draw session-only — nothing is saved on this front door.")));
  el.appendChild(chip("↻",false,()=>pull(true),"Refresh"))}
 function shift(d){const s=series();if(!s)return;
@@ -371,9 +373,27 @@ function geom(cv){const s=series();if(!s||!cv.clientWidth)return null;
  const invY=py=>hi-(py-padT)/mainH*(hi-lo);
  return{s,rows,start,startF,end,endF,vis,W,H,padR,padL,padT,rsiH,volH,mainH,hi,lo,lv,X,Y,invX,invY}}
 function idxAtTime(rows,t){let lo=0,hi=rows.length-1;while(lo<hi){const m=(lo+hi)>>1;rows[m][0]<t?lo=m+1:hi=m}return lo}
+function deleteSelected(){const a=drawings[sym]||[];const i=selected?a.indexOf(selected):-1;
+ if(i>=0)a.splice(i,1);else a.pop();selected=null;draft=null;render()}
+function shapeHit(cv,px,py){const g=geom(cv);if(!g)return null;const rows=g.rows;
+ const P=pt=>[g.X(idxAtTime(rows,pt.t)),g.Y(pt.p)];
+ const seg=(x,y,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy||1;
+  let t=((x-a[0])*dx+(y-a[1])*dy)/L;t=Math.max(0,Math.min(1,t));
+  return Math.hypot(x-(a[0]+t*dx),y-(a[1]+t*dy))};
+ const a=drawings[sym]||[];
+ for(let i=a.length-1;i>=0;i--){const d=a[i];
+  if(d.type==="level"){if(Math.abs(py-g.Y(d.pts[0].p))<9)return{d,mode:"move"}}
+  else if(d.type==="zone"&&d.pts[1]){const y1=g.Y(d.pts[0].p),y2=g.Y(d.pts[1].p);
+   if(Math.abs(py-y1)<9)return{d,mode:0};if(Math.abs(py-y2)<9)return{d,mode:1};
+   if(py>Math.min(y1,y2)&&py<Math.max(y1,y2))return{d,mode:"move"}}
+  else if(d.pts[1]){const A=P(d.pts[0]),B=P(d.pts[1]);
+   if(Math.hypot(px-A[0],py-A[1])<14)return{d,mode:0};
+   if(Math.hypot(px-B[0],py-B[1])<14)return{d,mode:1};
+   if(seg(px,py,A,B)<10)return{d,mode:"move"}}}
+ return null}
 function drawShape(x,g,d,q){const rows=g.rows;
  const P=pt=>{const i=idxAtTime(rows,pt.t);return[g.X(i),g.Y(pt.p)]};
- x.strokeStyle="#f5b301";x.fillStyle="#f5b301";x.lineWidth=1.8;
+ const isSel=d===selected;x.strokeStyle=isSel?"#ffffff":"#f5b301";x.fillStyle="#f5b301";x.lineWidth=isSel?3:1.8;
  const badge=(px,py,txt)=>{x.font="bold 11px 'JetBrains Mono',monospace";const w=x.measureText(txt).width+10;
   x.fillRect(px,py-9,w,18);x.fillStyle="#000";x.fillText(txt,px+5,py+4);x.fillStyle="#f5b301";x.font="11px 'JetBrains Mono',monospace"};
  const pct=p=>q?((p/q.price-1)*100):0;
@@ -385,7 +405,7 @@ function drawShape(x,g,d,q){const rows=g.rows;
   badge(g.padL+6,Math.min(y1,y2)-12,fmt(Math.max(d.pts[0].p,d.pts[1].p))+" – "+fmt(Math.min(d.pts[0].p,d.pts[1].p)))}
  else if(d.pts[1]){const[a,b]=[P(d.pts[0]),P(d.pts[1])];
   x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke();
-  [a,b].forEach(p=>{x.beginPath();x.arc(p[0],p[1],3.5,0,7);x.fill()});
+  [a,b].forEach(p=>{x.beginPath();x.arc(p[0],p[1],isSel?5.5:3.5,0,7);x.fill()});
   if(d.type==="measure"){const pc=(d.pts[1].p/d.pts[0].p-1)*100;
    badge(Math.min(a[0],b[0]),Math.min(a[1],b[1])-14,fmt(d.pts[0].p)+" → "+fmt(d.pts[1].p)+" · "+(pc>=0?"+":"")+pc.toFixed(2)+"%"+(Math.abs(pc)>=5?" · 5% CLUB":""))}}
  x.lineWidth=1}
@@ -526,7 +546,9 @@ function renderNews(){const items=feed.market.news||[];
 $("closeModal").onclick=()=>$("modal").classList.remove("open");
 $("backFree").onclick=()=>$("modal").classList.remove("open");
 $("modal").onclick=e=>{if(e.target.id==="modal")$("modal").classList.remove("open")};
-addEventListener("keydown",e=>{if(e.key==="Escape"){$("modal").classList.remove("open");$("big").classList.remove("open")}});
+addEventListener("keydown",e=>{
+ if(e.key==="Escape"){if(draft){draft=null;drawAll()}else{$("modal").classList.remove("open");$("big").classList.remove("open")}}
+ if((e.key==="Delete"||e.key==="Backspace")&&selected&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||"")){e.preventDefault();deleteSelected()}});
 $("exitBig").onclick=()=>$("big").classList.remove("open");
 $("bigBtn").onclick=()=>{$("big").classList.add("open");render()};
 $("refreshBtn").onclick=()=>pull(true);
@@ -553,7 +575,7 @@ function snapPoint(cv,px,py){const g=geom(cv);if(!g)return null;
  return{t:r[0],p}}
 let rafPending=false;
 function drawSoon(){if(rafPending)return;rafPending=true;requestAnimationFrame(()=>{rafPending=false;drawAll()})}
-function interact(cv){const ptrs=new Map();let drag=null,pinch=null,lastTap=0,momentum=null;
+function interact(cv){const ptrs=new Map();let drag=null,pinch=null,lastTap=0,momentum=null,editDrag=null;
  cv.style.touchAction="none";
  const pos=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
  const endF=rows=>curEnd(rows);
@@ -565,8 +587,15 @@ function interact(cv){const ptrs=new Map();let drag=null,pinch=null,lastTap=0,mo
   if(ptrs.size===2){const[a,b]=[...ptrs.values()];
    pinch={d:Math.hypot(a.x-b.x,a.y-b.y),mx:(a.x+b.x)/2,n:view.n,end:endF(series()?.rows||[])};drag=null;return}
   if(tool!=="cursor"&&tool!=="crosshair"){const pt=snapPoint(cv,p.x,p.y);if(!pt)return;
-   if(tool==="level"){(drawings[sym]=drawings[sym]||[]).push({type:"level",pts:[pt]});drawAll()}
-   else draft={type:tool,pts:[pt,pt]};return}
+   // Two ways to place, tool STAYS active after every placement (reusable):
+   //  tap/click first point -> tap/click second point, OR press-drag-release.
+   if(draft&&draft.awaiting&&draft.type===tool){draft.pts[1]=pt;draft.completing=true;drawAll();return}
+   if(tool==="level"){const d={type:"level",pts:[pt]};(drawings[sym]=drawings[sym]||[]).push(d);selected=d;drawAll();return}
+   draft={type:tool,pts:[pt,pt],awaiting:false,completing:false,moved:false,downX:p.x,downY:p.y};return}
+  if(tool==="cursor"){const hit=shapeHit(cv,p.x,p.y);
+   if(hit){selected=hit.d;const pt=snapPoint(cv,p.x,p.y);
+    editDrag={d:hit.d,mode:hit.mode,start:pt,orig:hit.d.pts.map(q=>({...q}))};drawAll();return}
+   selected=null}
   const s=series();
   drag={x:p.x,y:p.y,end:s?endF(s.rows):0,yOff:view.yOff,yScale:view.yScale,
    priceAxis:p.x>cv.clientWidth-80,vx:0,lastX:p.x,lastT:now,downT:now,moved:false}});
@@ -578,7 +607,13 @@ function interact(cv){const ptrs=new Map();let drag=null,pinch=null,lastTap=0,mo
    const per=(cv.clientWidth-86)/view.n;
    setEnd(g.rows,pinch.end-(mx-pinch.mx)/per);
    drawSoon();return}
-  if(draft){const pt=snapPoint(cv,p.x,p.y);if(pt)draft.pts[1]=pt;drawSoon();return}
+  if(editDrag){const pt=snapPoint(cv,p.x,p.y);if(!pt)return;const d=editDrag.d;
+   if(editDrag.mode==="move"){const dt=pt.t-editDrag.start.t,dp=pt.p-editDrag.start.p;
+    d.pts=editDrag.orig.map(q=>({t:q.t+dt,p:q.p+dp}))}
+   else d.pts[editDrag.mode]=pt;
+   drawSoon();return}
+  if(draft){const pt=snapPoint(cv,p.x,p.y);if(pt)draft.pts[1]=pt;
+   if(Math.hypot(p.x-draft.downX,p.y-draft.downY)>6)draft.moved=true;drawSoon();return}
   if(drag){const g=geom(cv);if(!g)return;const dx=p.x-drag.x,dy=p.y-drag.y;
    const now=performance.now(),dt=Math.max(1,now-drag.lastT);
    drag.vx=0.7*drag.vx+0.3*((p.x-drag.lastX)/dt*1000);drag.lastX=p.x;drag.lastT=now;
@@ -592,11 +627,19 @@ function interact(cv){const ptrs=new Map();let drag=null,pinch=null,lastTap=0,mo
     view.yOff=drag.yOff+dy/g.mainH*(g.hi-g.lo)}
    drawSoon();return}
   drawSoon()});
- const up=e=>{ptrs.delete(e.pointerId);
+ const up=(e,cancelled)=>{ptrs.delete(e.pointerId);
   if(pinch&&ptrs.size<2){pinch=null;
    const rest=[...ptrs.values()][0],s=series();
    if(rest&&s)drag={x:rest.x,y:rest.y,end:endF(s.rows),yOff:view.yOff,yScale:view.yScale,priceAxis:false,vx:0,lastX:rest.x,lastT:performance.now(),moved:true}}
-  if(draft&&ptrs.size===0){(drawings[sym]=drawings[sym]||[]).push(draft);draft=null;drawAll()}
+  if(editDrag&&ptrs.size===0)editDrag=null;
+  if(draft&&ptrs.size===0){
+   if(cancelled&&!draft.awaiting){draft=null;drawAll()} // cancelled mid-drag: discard half shape, tool stays active
+   else if(draft.completing||draft.moved){const d={type:draft.type,pts:draft.pts};
+    (drawings[sym]=drawings[sym]||[]).push(d);selected=d;draft=null;drawAll()} // placed — same tool ready again immediately
+   else{draft.awaiting=true; // tap placed first point: keep preview, next tap completes
+    const nm={trendline:"Trendline",zone:"Zone",measure:"Measure"}[draft.type]||draft.type;
+    $("ohlc").textContent=nm+": first point set — tap/click the second point (Esc cancels). Tool stays on for the next one.";
+    $("bohlc").textContent=$("ohlc").textContent;drawAll()}}
   if(ptrs.size===0){
    if(drag&&!drag.moved&&tool==="cursor"&&Date.now()-drag.downT<250){
     if(Date.now()-lastTap<350){resetView();drawAll();lastTap=0;drag=null;return}
@@ -607,7 +650,7 @@ function interact(cv){const ptrs=new Map();let drag=null,pinch=null,lastTap=0,mo
      setEnd(s.rows,endF(s.rows)-(v/60)/per);drawAll();v*=0.92;momentum=requestAnimationFrame(step)};
     momentum=requestAnimationFrame(step)}
    drag=null}};
- cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+ cv.addEventListener("pointerup",e=>up(e,false));cv.addEventListener("pointercancel",e=>up(e,true));
  cv.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"&&ptrs.size===0){hover=null;drawSoon()}});
  cv.addEventListener("wheel",e=>{e.preventDefault();const g=geom(cv);if(!g)return;const p=pos(e);
   if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){shift(e.deltaX>0?-5:5);return}
