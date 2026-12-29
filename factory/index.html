@@ -708,10 +708,19 @@ function draw(cv){const g=geom(cv);if(!g)return;
    :d.toLocaleTimeString("en-US",{timeZone:"America/Chicago",hour:"numeric",minute:"2-digit"});
   x.fillText(t,g.X(start+i)-18,g.padT+g.mainH+g.volH+16)});
  // Light LIQ glow behind candles (Robissic Dec 29: subtle highlight, chart visible)
- if(showLiq)g.lv.forEach(l=>{const y=g.Y(l.price),st=Math.max(0,Math.min(1,l.strength||0)),bh=10+16*st;
-  const gr=x.createLinearGradient(0,y-bh/2,0,y+bh/2);
-  gr.addColorStop(0,liqCol(st,0));gr.addColorStop(.5,liqCol(st,.05+.13*st));gr.addColorStop(1,liqCol(st,0));
-  x.fillStyle=gr;x.fillRect(g.padL,y-bh/2,g.W-g.padL-g.padR,bh)});
+ if(showLiq){const now=performance.now(),maxSt=Math.max(0,...g.lv.map(l=>l.strength||0));
+  g.lv.forEach(l=>{const y=g.Y(l.price),st=Math.max(0,Math.min(1,l.strength||0));
+   const pulse=.82+.18*Math.sin(now/650+l.price),bh=(12+20*st)*pulse;
+   // layered halo: wide faint aura + bright core, color/brightness by amount
+   [[bh*2.6,.035+.05*st],[bh,.06+.14*st]].forEach(([h,a])=>{
+    const gr=x.createLinearGradient(0,y-h/2,0,y+h/2);
+    gr.addColorStop(0,liqCol(st,0));gr.addColorStop(.5,liqCol(st,a*pulse));gr.addColorStop(1,liqCol(st,0));
+    x.fillStyle=gr;x.fillRect(g.padL,y-h/2,g.W-g.padL-g.padR,h)});
+   // sparkle drift on the strongest magnet only
+   if(st===maxSt&&st>.5){x.save();x.fillStyle=liqCol(st,.95);x.shadowColor=liqCol(st,1);x.shadowBlur=8;
+    for(let i=0;i<14;i++){const px=g.padL+((i*97+now/28)%Math.max(1,g.W-g.padL-g.padR));
+     const py=y+Math.sin(now/300+i*1.7)*5;x.globalAlpha=.35+.6*Math.abs(Math.sin(now/420+i));
+     x.beginPath();x.arc(px,py,1.4,0,7);x.fill()}x.restore()}})}
  const vmax=Math.max(...vis.map(r=>r[5]||0))||1;
  vis.forEach((r,i)=>{const up=r[4]>=r[1],col=up?"#2ee6a8":"#ff4d5e",px=g.X(start+i);
   x.strokeStyle=col;x.fillStyle=col;
@@ -1134,5 +1143,8 @@ async function liveQuotes(){if(!feed?.market?.quotes)return;
  if(ae&&["INPUT","SELECT","TEXTAREA"].includes(ae.tagName))return;
  render()}
 routeFromHash();pull().then(()=>liveQuotes());setInterval(pull,60000);setInterval(liveQuotes,30000);
+// LIQ glow breathing/sparkle repaint — chart view only, respects reduced motion
+setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&
+ ($("chartView").classList.contains("on")||$("big").classList.contains("open")))drawAll()},140);
 
 </script><script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script></body></html>
