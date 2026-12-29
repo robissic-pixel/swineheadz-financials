@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="shz-build" content="2026-12-29-journal-import-file-v16">
+<meta name="shz-build" content="2026-12-29-journal-panels-dropdown-v17">
 <title>SwineHeadz Trading Factory — Live Crypto Charts, Liquidity Levels + News Wire</title>
 <meta name="description" content="🏭 SwineHeadz Trading Factory — every tool, one roof. Live BTC/ETH/SOL and TradFi charts, yellow-glow liquidity levels, Tetris block candles for members, and the News Wire. Install free on phone or desktop. Education only, not financial advice, DYOR.">
 <meta name="theme-color" content="#000000">
@@ -448,7 +448,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 .jdCard.sel{outline:3px solid #fff;outline-offset:2px}.jdCard h3{font-family:Georgia,serif;font-size:38px;margin:0}.jdPhase{float:right;border:1px solid var(--gold);color:var(--gold);padding:6px 10px;font-family:"JetBrains Mono",monospace;font-weight:800}
 .jdEquity{font-family:"JetBrains Mono",monospace;font-size:clamp(36px,6vw,58px);font-weight:800;margin:24px 0 8px}.jdNet{float:right;font-size:24px}.jdTrack{height:14px;background:#2a2110;border:1px solid #444;overflow:hidden}.jdTrack i{display:block;height:100%;background:linear-gradient(90deg,#b87a00,#ffe45c);box-shadow:0 0 14px #e8b33c}
 .jdMeta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#bbb;font-family:"JetBrains Mono",monospace;font-size:14px;margin-top:10px}.jdTheme{color:#ddd;line-height:1.55;margin-top:18px}.jdCounts{color:#aaa;font-family:"JetBrains Mono",monospace;margin-top:18px}
-.jdPanel{border:1px solid #333;background:#050505;border-radius:12px;padding:18px;margin-top:18px}.jdPanel h3{font-family:Archivo,sans-serif;font-size:28px;margin:0 0 12px}
+.jdPanel{border:1px solid #333;background:#050505;border-radius:12px;padding:18px;margin-top:18px}.jdPanel h3{font-family:Archivo,sans-serif;font-size:28px;margin:0 0 12px}.jdDrop{padding:0;overflow:hidden}.jdDrop>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px 18px;font-family:Archivo,sans-serif;font-size:clamp(20px,3.4vw,28px);font-weight:900;color:#f4f1ea;user-select:none;-webkit-tap-highlight-color:transparent}.jdDrop>summary::-webkit-details-marker{display:none}.jdDrop>summary .jdDropHint{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:800;letter-spacing:.1em;color:#999;white-space:nowrap}.jdDrop>summary::after{content:"▾";font-size:26px;line-height:1;color:var(--gold);transition:transform .18s ease}.jdDrop[open]>summary::after{transform:rotate(180deg)}.jdDrop>summary:hover{background:#0d0d0d}.jdDrop>summary:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}.jdDropBody{padding:2px 18px 18px;border-top:1px solid #222}@media(prefers-reduced-motion:reduce){.jdDrop>summary::after{transition:none}}
 .jdForm{display:grid;grid-template-columns:1fr 1fr;gap:10px}.jdForm .wide{grid-column:1/-1}@media(max-width:640px){.jdForm{grid-template-columns:1fr}}
 .jdForm label{font-size:13px;font-weight:800;color:#aaa}.jdForm input,.jdForm select,.jdForm textarea{width:100%;margin-top:4px;background:#000;color:#fff;border:1px solid #444;border-radius:8px;padding:12px;font-weight:700}
 .jdRow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-bottom:1px solid #2a2a33;padding:12px 0}.jdRow .grow{flex:1;min-width:220px}.jdMini{border:1px solid #555;background:#161616;color:#fff;border-radius:8px;padding:8px 12px;font-weight:800}
@@ -581,7 +581,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <footer>
 <span class="fname fd">🐷 <span class="gold">SwineHeadz</span> Trading Factory</span>
 <p class="guestLine" id="footerLine">You're viewing charts + news only, normal candles. Sign up free to unlock 🧱 Tetris candles, save your work, open your desk, and unlock the teasers.</p>
-<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-journal-import-file-v16 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
+<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-journal-panels-dropdown-v17 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
 </footer>
 </main>
 
@@ -637,7 +637,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <div id="toast" role="status"></div>
 
 <script>
-const SHZ_BUILD="2026-12-29-journal-import-file-v16";
+const SHZ_BUILD="2026-12-29-journal-panels-dropdown-v17";
 try{if(location.protocol.startsWith("http")){fetch(location.pathname+"?cb="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="shz-build" content="([^"]+)"/);if(m&&m[1]!==SHZ_BUILD&&!sessionStorage.getItem("shz_reloaded_"+m[1])){sessionStorage.setItem("shz_reloaded_"+m[1],"1");location.replace(location.pathname+"?v="+encodeURIComponent(m[1])+location.hash)}}).catch(()=>{})}}catch(e){}
 const MEMBER="https://muse.ai/s/shz-terminal-xrz6xi9zhxct31/qhI7Pip4z1EzI2SnB1RfKaLnyOI_u9c-UsuGSDAuNwo";
 let feed=null,sym="BTC",tf="240",showRSI=true,showLiq=true,showBlue=true,tool="cursor",liqWin=null;
@@ -1334,6 +1334,9 @@ function renderJournal(){
  const combined=active.reduce((n,a)=>n+jdNum(a.equity),0),starts=active.reduce((n,a)=>n+jdNum(a.start),0);
  const live=accts.flatMap(a=>a.positions||[]),green=live.filter(p=>jdPosPnl(p)>0).length,red=live.filter(p=>jdPosPnl(p)<0).length;
  const sel=jdAcct();if(sel)journalDesk.selectedId=sel.id;
+ const jdPanelOpen=(key,def)=>journalDesk.panelOpen&&key in journalDesk.panelOpen?!!journalDesk.panelOpen[key]:def;
+ const jdAiOpen=jdPanelOpen("ai",!accts.length&&!journalDesk.aiOnboardSeen&&!journalDesk.aiSetupDone);
+ const jdImportOpen=jdPanelOpen("import",!accts.length);
  const bricks=["#e8b33c","#2ee6a8","#38bdf8","#ff2e88","#a855f7","#f0522e","#7CFC00","#ff1f2d"];
  const card=(a,i)=>{const net=jdNum(a.equity)-jdNum(a.start),target=jdNum(a.target),prog=target>jdNum(a.start)?Math.max(0,Math.min(100,net/(target-jdNum(a.start))*100)):0;
   const loss=Math.max(0,jdNum(a.start)-jdNum(a.equity));
@@ -1448,7 +1451,7 @@ function renderJournal(){
    <button class="jdBtn gold wide">🧱 Create account journal</button></form>
   </section>
 
-  <section class="jdPanel" id="jdAiPanel" style="margin-top:0;margin-bottom:18px"><h3>🤖 My AI assistant — setup prompt</h3>
+  <details class="jdPanel jdDrop" id="jdAiPanel" style="margin-top:0;margin-bottom:18px"${jdAiOpen?" open":""}><summary><span>🤖 My AI assistant — setup prompt</span><span class="jdDropHint">${jdAiOpen?"TAP TO TUCK AWAY":"SET UP · TAP TO OPEN"}</span></summary><div class="jdDropBody">
   <p class="dim"><b>Already signed in? Start here.</b> Pick your AI + platform, copy the prompt below, open your assistant and paste it in. It teaches your AI the Factory, Journal Desk, The Pen and the house rules. Your choice, your account — no keys, nothing sent automatically.</p>
   <div class="jdForm"><label>Assistant<select id="jdAiChoice">${Object.entries(JD_AI).map(([k,v])=>`<option value="${k}" ${(journalDesk.aiAssistant||"claude")===k?"selected":""}>${v.label}</option>`).join("")}</select></label>
   <label>My platform<select id="jdAiPlatform">${Object.keys(JD_PLATFORMS).map(x=>`<option ${(journalDesk.aiOnboardPlatform||(sel?jdPlatformOf(sel):"Bitfunded"))===x?"selected":""}>${x}</option>`).join("")}</select></label>
@@ -1459,8 +1462,8 @@ function renderJournal(){
   <button class="jdBtn" id="jdAiOnboardBtn">🤖 Full-screen setup</button></div>
   <div class="jdBar" style="margin-bottom:0"><button class="jdBtn teal" id="jdAiCopy">📋 Copy journal summary</button>
   <button class="jdBtn" id="jdAiDownload">⬇️ Download .md</button>
-  ${JD_AI[journalDesk.aiAssistant||"claude"]?.url?`<a class="jdBtn gold" style="text-decoration:none" target="_blank" rel="noopener" href="${JD_AI[journalDesk.aiAssistant||"claude"].url}">Open ${JD_AI[journalDesk.aiAssistant||"claude"].label} ↗</a>`:""}</div></section>
-  <section class="jdPanel" id="jdImportPanel" style="margin-top:0;margin-bottom:18px"><h3>📥 Import my journal — manual prompt transfer</h3>
+  ${JD_AI[journalDesk.aiAssistant||"claude"]?.url?`<a class="jdBtn gold" style="text-decoration:none" target="_blank" rel="noopener" href="${JD_AI[journalDesk.aiAssistant||"claude"].url}">Open ${JD_AI[journalDesk.aiAssistant||"claude"].label} ↗</a>`:""}</div></div></details>
+  <details class="jdPanel jdDrop" id="jdImportPanel" style="margin-top:0;margin-bottom:18px"${jdImportOpen?" open":""}><summary><span>📥 Import my journal — manual prompt transfer</span><span class="jdDropHint">${jdImportOpen?"TAP TO TUCK AWAY":"IMPORT · TAP TO OPEN"}</span></summary><div class="jdDropBody">
   <p class="dim">Moving an existing journal in? <b>You</b> run the prompt with your AI (the one that can see your journal), review its JSON, then <b>upload the .json file</b> or paste it here. Compact and readable/pretty JSON both work — you can even pick both files at once, duplicates skip automatically. Nothing transfers automatically and no private data lives in the Factory code — import stays on this device.</p>
   <label style="font-size:13px;font-weight:800;color:#aaa">1️⃣ Copy this prompt to your AI<textarea id="jdImportPromptText" rows="7" readonly style="width:100%;margin-top:4px;background:#000;color:#fff;border:1px solid #444;border-radius:8px;padding:12px">${jdEsc(jdImportPrompt())}</textarea></label>
   <div class="jdBar"><button class="jdBtn gold" id="jdImportPromptCopy">📋 Copy import prompt</button>
@@ -1471,18 +1474,22 @@ function renderJournal(){
   <label style="font-size:13px;font-weight:800;color:#aaa">…or paste your AI's JSON output here (code block is fine)<textarea id="jdImportText" rows="7" style="width:100%;margin-top:4px;background:#000;color:#fff;border:1px solid #444;border-radius:8px;padding:12px" placeholder='{"accounts":[...]}'></textarea></label>
   <div class="jdBar" style="margin-bottom:0"><button class="jdBtn pink" id="jdImportBtn">📥 Import pasted journal</button>
   <label style="display:flex;gap:8px;align-items:center;font-weight:800"><input type="checkbox" id="jdImportReplace" style="width:auto"> Replace my current accounts instead of adding</label>
-  <span class="stamp" id="jdImportStatus">Duplicates (same name + reference) are skipped when adding.</span></div></section>
+  <span class="stamp" id="jdImportStatus">Duplicates (same name + reference) are skipped when adding.</span></div></div></details>
   ${accts.length?`<div class="jdCards">${accts.map(card).join("")}</div>`:`<div class="jdEmpty"><div style="font-size:48px">🧱📓</div><h3 class="fd">Your desk starts blank</h3><p>Screenshot your Bitfunded (or other platform) account status and tap 📸 Add account by screenshot — OCR fills name, balance, phase + target. Confirm, give it one theme/job, then log trades with stops.</p></div>`}
   ${detail}
   <p class="stamp" style="margin-top:16px">⚠ Not financial advice — education only, DYOR. This journal records your trades; it never places them.</p></div>`;
 
+ [["jdAiPanel","ai"],["jdImportPanel","import"]].forEach(([id,key])=>{const el=$(id);if(!el)return;
+  el.addEventListener("toggle",()=>{journalDesk.panelOpen={...(journalDesk.panelOpen||{}),[key]:el.open};
+   const hint=el.querySelector(".jdDropHint");if(hint)hint.textContent=el.open?"TAP TO TUCK AWAY":(key==="ai"?"SET UP · TAP TO OPEN":"IMPORT · TAP TO OPEN");
+   persistUserData()})});
  $("jdAiChoice").onchange=e=>{journalDesk.aiAssistant=e.target.value;jdSave("🤖 AI assistant: "+JD_AI[e.target.value].label)};
  $("jdAiCopy").onclick=async()=>{const t=jdSummary();try{await navigator.clipboard.writeText(t);showToast("📋 Journal summary copied — paste it into your AI")}
   catch(e){const ta=$("jdAiSummary");ta.focus();ta.select();document.execCommand("copy");showToast("📋 Journal summary copied")}};
  $("jdAiOnboardBtn").onclick=()=>jdShowAiOnboard();
  $("jdAiPlatform").onchange=e=>{journalDesk.aiOnboardPlatform=e.target.value;$("jdAiPrompt").value=jdOnboardPrompt(e.target.value);persistUserData()};
  const jdCopyAiPrompt=async()=>{if(!journalDesk.aiAssistant||journalDesk.aiAssistant==="none")journalDesk.aiAssistant=$("jdAiChoice").value==="none"?"claude":$("jdAiChoice").value;
-  journalDesk.aiOnboardPlatform=$("jdAiPlatform").value;persistUserData();
+  journalDesk.aiOnboardPlatform=$("jdAiPlatform").value;journalDesk.aiSetupDone=true;persistUserData();
   try{await navigator.clipboard.writeText($("jdAiPrompt").value)}catch(e){const ta=$("jdAiPrompt");ta.focus();ta.select();document.execCommand("copy")}
   showToast("📋 AI prompt copied — paste it into "+JD_AI[journalDesk.aiAssistant].label)};
  $("jdAiPromptCopy").onclick=jdCopyAiPrompt;
@@ -1499,6 +1506,7 @@ function renderJournal(){
    else{journalDesk.accounts=[...before];incoming.forEach(a=>{const dup=journalDesk.accounts.some(x=>x.name.toLowerCase()===a.name.toLowerCase()&&(x.ref||"")===(a.ref||""));
     if(dup)skipped++;else{journalDesk.accounts.push(a);added++}})}
    journalDesk.selectedId=journalDesk.accounts[0]?.id||null;
+   journalDesk.panelOpen={...(journalDesk.panelOpen||{}),ai:false,import:false};
    if(!persistUserData()){journalDesk.accounts=before;journalDesk.selectedId=beforeSel;
     throw new Error("Device storage is full — import rolled back, nothing half-saved. Free space (old screenshots/accounts) or use the compact file, then retry.")}
    const logs=incoming.reduce((n,a)=>n+(a.log||[]).length,0);
@@ -1583,7 +1591,7 @@ function renderJournal(){
   const a={id:jdId(),name:d.name,ref:d.ref,accountType:d.accountType,platform:d.platform,marketType:d.marketType,marginMode:d.marginMode,maxLeverage:jdNum(d.maxLeverage)||JD_PLATFORMS[d.platform]?.houseLev||5,stage:d.stage,theme:d.theme,start:jdNum(d.start),equity:d.equity===""?jdNum(d.start):jdNum(d.equity),
    target:d.target===""?null:jdNum(d.target),maxDailyLoss:jdNum(d.maxDailyLoss),maxTotalLoss:jdNum(d.maxTotalLoss),minDays:jdNum(d.minDays),tradingDays:0,
    shot:window.__jdAcctShot||null,positions:[],incidents:[],watchlist:[],log:[{id:jdId(),date:new Date().toISOString().slice(0,10),ticker:"DESK",note:"Account journal created"+(window.__jdAcctShot?" from platform screenshot (OCR, confirmed by member)":" manually")+" — theme: "+(d.theme||"not set yet")}]};window.__jdAcctShot=null;
-  journalDesk.accounts.push(a);journalDesk.selectedId=a.id;jdSave("🧱 Account journal created")};
+  journalDesk.accounts.push(a);journalDesk.selectedId=a.id;journalDesk.panelOpen={...(journalDesk.panelOpen||{}),ai:false,import:false};jdSave("🧱 Account journal created")};
  if(!sel)return;
  $("jdEditAcct").onclick=()=>{const f=$("jdAcctForm");f.style.display=f.style.display==="none"?"grid":"none"};
  $("jdDeleteAcct").onclick=()=>{if(!confirm("Delete "+sel.name+" journal on this device?"))return;
