@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="shz-build" content="2026-12-29-tetris-size-colors-v6">
+<meta name="shz-build" content="2026-12-29-tetris-members-v7">
 <title>SwineHeadz Trading Factory — Guest Charts + News</title>
 <meta name="description" content="🏭 Every tool. One roof. Guest charts and News Wire, refreshed every 15 minutes. Education only, not financial advice, DYOR.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -443,7 +443,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 
 <section class="banner" id="guestBanner">
 <p id="bannerText">👋 You're browsing as a <span class="gold" style="display:inline;font-size:inherit;font-weight:700">guest</span> — the live chart, chart tools, and News Wire work with <span class="gold" style="display:inline;font-size:inherit;font-weight:700">no sign-in</span>. Nothing saves as a guest.
-<span>Sign up free to save your drawings + watchlist, open your own Member Desk, and unlock the teasers — latest alert fire, Setups/Slop headlines, latest PrizePicks pick.</span></p>
+<span>Sign up free to unlock 🧱 Tetris block candles, save your drawings + watchlist, open your own Member Desk, and unlock the teasers — latest alert fire, Setups/Slop headlines, latest PrizePicks pick.</span></p>
 <span class="nfaTag fm">⚠ NOT FINANCIAL ADVICE — EDUCATION ONLY, DYOR</span>
 <button class="pill fd" id="continueGuest" style="background:var(--surface2);font-weight:900;min-height:48px">👀 Continue as Guest</button>
 <button class="pill fd" id="logoutBtn" style="display:none;background:var(--surface2);font-weight:900;min-height:48px">🚪 Log out</button>
@@ -529,8 +529,8 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 
 <footer>
 <span class="fname fd">🐷 <span class="gold">SwineHeadz</span> Trading Factory</span>
-<p class="guestLine" id="footerLine">You're viewing charts + news only. Sign up free to save your work, open your desk, and unlock the teasers.</p>
-<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-tetris-size-colors-v6 (Tetris candles ON by default). ⚠ Not financial advice — education only, DYOR.</p>
+<p class="guestLine" id="footerLine">You're viewing charts + news only, normal candles. Sign up free to unlock 🧱 Tetris candles, save your work, open your desk, and unlock the teasers.</p>
+<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-tetris-members-v7 (Tetris candles members-only: free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
 </footer>
 </main>
 
@@ -563,7 +563,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <div class="modal" id="authModal"><div class="box" role="dialog" aria-modal="true" aria-label="Free account">
 <button class="x fd" id="closeAuth" aria-label="Close free account">✕</button>
 <div class="eyebrow fm">🐷 SWINEHEADZ NETWORK</div><h2 class="fd" id="authTitle">Sign up free</h2>
-<p id="authWhy">Free account, right here on swineheadz.com — save drawings + watchlist, open your Member Desk, unlock the teasers. No payment.</p>
+<p id="authWhy">Free account, right here on swineheadz.com — unlock 🧱 Tetris block candles, save drawings + watchlist, open your Member Desk, unlock the teasers. No payment.</p>
 <div class="authTabs"><button id="tabSignup" class="fd">Sign up free</button><button id="tabLogin" class="fd">Log in</button></div>
 <form class="authForm" id="authForm">
 <label id="nameWrap">👋 Display name<input id="authName" autocomplete="name" placeholder="Your name"></label>
@@ -578,11 +578,14 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <div id="toast" role="status"></div>
 
 <script>
-const SHZ_BUILD="2026-12-29-tetris-size-colors-v6";
+const SHZ_BUILD="2026-12-29-tetris-members-v7";
 try{if(location.protocol.startsWith("http")){fetch(location.pathname+"?cb="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="shz-build" content="([^"]+)"/);if(m&&m[1]!==SHZ_BUILD&&!sessionStorage.getItem("shz_reloaded_"+m[1])){sessionStorage.setItem("shz_reloaded_"+m[1],"1");location.replace(location.pathname+"?v="+encodeURIComponent(m[1])+location.hash)}}).catch(()=>{})}}catch(e){}
 const MEMBER="https://muse.ai/s/shz-terminal-xrz6xi9zhxct31/qhI7Pip4z1EzI2SnB1RfKaLnyOI_u9c-UsuGSDAuNwo";
 let feed=null,sym="BTC",tf="240",showRSI=true,showLiq=true,showBlue=true,tool="cursor",liqWin=null;
-let tetrisCandles=true;try{tetrisCandles=localStorage.getItem("shz_tetris_candles_v2")!=="0"}catch(e){} // Tetris ON by default (Robissic Dec 29: could not see it when default-off); v2 key overrides any old off state, toggle persists // liqWin: panel window chip override, null = follow chart timeframe
+let tetrisCandles=true;try{tetrisCandles=localStorage.getItem("shz_tetris_candles_v2")!=="0"}catch(e){} // Tetris ON by default for signed-up members (Robissic Dec 29); guests always normal green/red candles
+// Tetris gate: signed-up email members only (free plan unlocks; paid members sign in with same email). Reads device-local session directly so chart draw (defined before auth block) can gate.
+const tetrisMember=()=>{try{const e=localStorage.getItem("shz_fd_session_v1");if(!e)return false;const u=JSON.parse(localStorage.getItem("shz_fd_users_v1")||"{}");return !!u[e]}catch(err){return false}};
+const tetrisOn=()=>tetrisCandles&&tetrisMember();
 let view={n:110,end:null,endF:null,yOff:0,yScale:1},hover=null,draft=null,selected=null,extendMode="right"; // trendline extend default right, finite short reach past anchor (Robissic Dec 29) // selected drawing (cursor tool: click to select, drag to move/edit, Delete removes)
 const drawings={}; // session only, per symbol
 const $=id=>document.getElementById(id);
@@ -684,9 +687,13 @@ function controls(el,big){const c=chartEntry();el.innerHTML="";
   if(!avail)b.disabled=true;el.appendChild(b)});
  [["RSI 14",showRSI,()=>showRSI=!showRSI],["🔵 Blue Dot",showBlue,()=>showBlue=!showBlue]]
   .forEach(([t,on,fn])=>el.appendChild(chip(t,on,()=>{fn();render()},null,"tog")));
- const tetBtn=chip(tetrisCandles?"🧱 Tetris ON":"🧱 Tetris",tetrisCandles,()=>{tetrisCandles=!tetrisCandles;try{localStorage.setItem("shz_tetris_candles_v2",tetrisCandles?"1":"0");localStorage.setItem("shz_tetris_candles",tetrisCandles?"1":"0")}catch(e){}render()},"Tetris block candles: color by candle body size blue to red, brighter shade up, darker shade down","tog tetrisToggle");
- tetBtn.setAttribute("aria-pressed",tetrisCandles?"true":"false");tetBtn.setAttribute("aria-label","Tetris candles toggle, currently "+(tetrisCandles?"on":"off"));el.appendChild(tetBtn);
- if(tetrisCandles){const lg=document.createElement("div");lg.className="tetrisLegend";lg.setAttribute("aria-label","Tetris candle size legend");
+ const tetMember=tetrisMember(),tetActive=tetrisOn();
+ const tetBtn=chip(tetMember?(tetrisCandles?"🧱 Tetris ON":"🧱 Tetris"):"🧱 Tetris 🔒 Sign up free",tetActive,()=>{
+   if(!tetrisMember()){openAuth("signup","🧱 Tetris block candles are for signed-up members — sign up free with your email to unlock them (paid members: log in with the same email). Guests keep normal green/red candles.");return}
+   tetrisCandles=!tetrisCandles;try{localStorage.setItem("shz_tetris_candles_v2",tetrisCandles?"1":"0");localStorage.setItem("shz_tetris_candles",tetrisCandles?"1":"0")}catch(e){}render()},
+  tetMember?"Tetris block candles: color by candle body size blue to red, brighter shade up, darker shade down":"Tetris block candles are members-only — sign up free to unlock","tog tetrisToggle");
+ tetBtn.setAttribute("aria-pressed",tetActive?"true":"false");tetBtn.setAttribute("aria-label",tetMember?"Tetris candles toggle, currently "+(tetrisCandles?"on":"off"):"Tetris candles, members only, sign up free to unlock");el.appendChild(tetBtn);
+ if(tetActive){const lg=document.createElement("div");lg.className="tetrisLegend";lg.setAttribute("aria-label","Tetris candle size legend");
   const row=(dir,name,col)=>`<span style="width:100%"><b style="color:${col}">${name}</b> `+TETRIS_TIERS.map(t=>`<span title="${name} ${t.label}"><i style="background:${t[dir][0]}"></i>${t.label}</span>`).join(" ")+"</span>";
   lg.innerHTML="<span>🧱 Tetris blocks — color = body size blue→teal→green→yellow→orange→pink→purple→red (small → huge):</span>"+row("up","⬆ UP brighter","#2ee6a8")+row("down","⬇ DOWN darker","#ff4d5e");el.appendChild(lg)}
  if(big){bigTools();return}
@@ -871,12 +878,12 @@ function draw(cv){const g=geom(cv);if(!g)return;
     for(let i=0;i<14;i++){const px=g.padL+((i*97+now/28)%Math.max(1,g.W-g.padL-g.padR));
      const py=y+Math.sin(now/300+i*1.7)*5;x.globalAlpha=.35+.6*Math.abs(Math.sin(now/420+i));
      x.beginPath();x.arc(px,py,1.4,0,7);x.fill()}x.restore()}})}
- const vmax=Math.max(...vis.map(r=>r[5]||0))||1;
- vis.forEach((r,i)=>{const up=r[4]>=r[1],dirCol=up?"#2ee6a8":"#ff4d5e",tier=tetrisTier(r),pal=up?tier.up:tier.down,col=tetrisCandles?pal[0]:dirCol,px=g.X(start+i);
-  x.strokeStyle=dirCol;x.fillStyle=col;x.lineWidth=tetrisCandles?Math.max(1.2,Math.min(3,bw*.28)):1;
+ const vmax=Math.max(...vis.map(r=>r[5]||0))||1,tetOn=tetrisOn(); // guests: normal green/red only
+ vis.forEach((r,i)=>{const up=r[4]>=r[1],dirCol=up?"#2ee6a8":"#ff4d5e",tier=tetrisTier(r),pal=up?tier.up:tier.down,col=tetOn?pal[0]:dirCol,px=g.X(start+i);
+  x.strokeStyle=dirCol;x.fillStyle=col;x.lineWidth=tetOn?Math.max(1.2,Math.min(3,bw*.28)):1;
   x.beginPath();x.moveTo(px,g.Y(r[2]));x.lineTo(px,g.Y(r[3]));x.stroke();x.lineWidth=1;
   const y1=g.Y(Math.max(r[1],r[4])),y2=g.Y(Math.min(r[1],r[4])),bh=Math.max(1,y2-y1);
-  if(tetrisCandles&&bw>=1.4){ // segmented stacking blocks, bevelled, dark seams; wick drawn first stays readable
+  if(tetOn&&bw>=1.4){ // segmented stacking blocks, bevelled, dark seams; wick drawn first stays readable
    const lite=pal[1],dark=pal[2];
    const seg=Math.max(3,Math.min(14,bw*.92)),gap=bw>=5?1.6:1,n=Math.max(1,Math.ceil(bh/(seg+gap))),sh=bh/n;
    for(let k=0;k<n;k++){const sy=y1+k*sh,hh=Math.max(1,sh-(k<n-1?gap:0)),inset=(k%2&&bw>=7)?.7:0;
@@ -990,19 +997,19 @@ async function submitAuth(ev){ev.preventDefault();
   if(await hashPw(u.salt,pw)!==u.hash)return authError("Email or password doesn't match — check both and try again.");
  }
  localStorage.setItem(SESSION_KEY,email);loadUserData(loadUsers()[email]);closeAuth();
- showToast("🎉👋 "+loadUsers()[email].name+" · FREE PLAN");if(authMode==="signup")confetti();render()}
+ showToast("🎉👋 "+loadUsers()[email].name+" · FREE PLAN — 🧱 Tetris candles unlocked");if(authMode==="signup")confetti();render()}
 function logout(){persistUserData();localStorage.removeItem(SESSION_KEY);
  loadUserData(null);showToast("Logged out — browsing as guest");render()}
 function renderAuthUI(){const u=currentUser(),b=$("bannerText"),sb=$("signupBtn"),lo=$("logoutBtn"),cg=$("continueGuest");
- if(u){b.innerHTML="👋 <b class='gold'>"+u.name+"</b> · <b>FREE PLAN</b> — drawings + watchlist save on this device, Member Desk + teasers unlocked."+
+ if(u){b.innerHTML="👋 <b class='gold'>"+u.name+"</b> · <b>FREE PLAN</b> — 🧱 Tetris candles unlocked, drawings + watchlist save on this device, Member Desk + teasers unlocked."+
    "<span>Signed in as "+u.email+" · paid membership opens every tool and the full feeds.</span>";
   sb.textContent="🪑 Open Member Desk";lo.style.display="";cg.style.display="none";
   $("deskText").innerHTML="🪑 Your desk. <span class='accent' style='display:inline;font-size:inherit;font-weight:700'>Your rules.</span>"+
    "<span>👋 "+u.name+" · FREE PLAN — latest alert teaser, your positions + journal below.</span>";
-  $("footerLine").textContent="👋 "+u.name+" · FREE PLAN — saving, desk + teasers on. Paid membership opens every tool.";
+  $("footerLine").textContent="👋 "+u.name+" · FREE PLAN — 🧱 Tetris candles, saving, desk + teasers on. Paid membership opens every tool.";
  }else{
   sb.textContent="✨ Sign in / Sign up free";lo.style.display="none";cg.style.display="";
-  $("footerLine").textContent="You're viewing charts + news only. Sign up free to save your work, open your desk, and unlock the teasers."}
+  $("footerLine").textContent="You're viewing charts + news only, normal candles. Sign up free to unlock 🧱 Tetris candles, save your work, open your desk, and unlock the teasers."}
  $("memberDesk").classList.toggle("open",!!u);renderMemberDesk(u)}
 function renderMemberDesk(u){if(!u||!feed)return;
  $("deskSaved").textContent="saved on this device · "+Object.values(drawings).reduce((n,a)=>n+a.length,0)+" drawings · "+savedNews.length+" saved headlines";
