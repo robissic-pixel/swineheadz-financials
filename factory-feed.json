@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T12:24:51.206571-06:00",
+ "generatedAt": "2026-12-28T18:34:54.005434-06:00",
  "generatedAtTZ": "America/Chicago",
  "source": "SwineHeadz Factory feed — education only, not financial advice, DYOR",
  "slop": {
@@ -41,10 +41,10 @@
   "teaser": true
  },
  "setups": {
-  "editionDate": "2026-12-27",
-  "headline": "Daily Trade Setups Pack — Sun Dec 27",
-  "editionLabel": "Daily Trade Setups Pack — Sun Dec 27",
-  "asOf": "2026-12-27 ~18:30 CST",
+  "editionDate": "2026-12-28",
+  "headline": "Daily Trade Setups Pack — Mon Dec 28",
+  "editionLabel": "Daily Trade Setups Pack — Mon Dec 28",
+  "asOf": "2026-12-28 ~18:30 CST",
   "verdictSummary": "8 assets: 1 CONTEXT, 7 NO_TRADE",
   "tickers": [
    "BTC",
@@ -60,21 +60,21 @@
  },
  "alerts": [
   {
-   "ticker": "LINK",
-   "direction": "short",
+   "ticker": "NEAR",
+   "direction": "long",
    "kind": "fbreak",
-   "triggerId": "link_15m_short",
-   "triggerLevel": 7.43274,
-   "priceAtFire": 7.41937,
-   "target": 7.1612,
-   "potentialPct": 3.65,
-   "invalidation": "close back above 7.43274",
-   "firedAt": "2026-12-28T16:33:32.590689+00:00",
-   "firedAtCT": "2026-12-28T10:33:32.590689-06:00",
-   "discordUrl": "https://discord.com/channels/1405946585590005862/1587146502470369497"
+   "triggerId": "near_15m_long",
+   "triggerLevel": 2.1726,
+   "priceAtFire": 2.1879,
+   "target": 2.2556,
+   "potentialPct": 3.82,
+   "invalidation": "close back below 2.1726",
+   "firedAt": "2026-12-28T23:48:09.597748+00:00",
+   "firedAtCT": "2026-12-28T17:48:09.597748-06:00",
+   "discordUrl": "https://discord.com/channels/1405946585590005862/1587255877411536959"
   }
  ],
- "alertCount": 3120,
+ "alertCount": 3125,
  "bounce": [
   {
    "symbol": "BTC",
@@ -97,6 +97,6 @@
    "anchorDate": "2026-12-22"
   }
  ],
- "latestFireAtCT": "2026-12-28T10:33:32.590689-06:00",
+ "latestFireAtCT": "2026-12-28T17:48:09.597748-06:00",
  "teaserOnly": true
 }
