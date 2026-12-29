@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="shz-build" content="2026-12-29-ai-prompt-journal-visible-v14">
+<meta name="shz-build" content="2026-12-29-journal-import-prompt-v15">
 <title>SwineHeadz Trading Factory — Live Crypto Charts, Liquidity Levels + News Wire</title>
 <meta name="description" content="🏭 SwineHeadz Trading Factory — every tool, one roof. Live BTC/ETH/SOL and TradFi charts, yellow-glow liquidity levels, Tetris block candles for members, and the News Wire. Install free on phone or desktop. Education only, not financial advice, DYOR.">
 <meta name="theme-color" content="#000000">
@@ -581,7 +581,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <footer>
 <span class="fname fd">🐷 <span class="gold">SwineHeadz</span> Trading Factory</span>
 <p class="guestLine" id="footerLine">You're viewing charts + news only, normal candles. Sign up free to unlock 🧱 Tetris candles, save your work, open your desk, and unlock the teasers.</p>
-<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-ai-prompt-journal-visible-v14 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
+<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-journal-import-prompt-v15 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
 </footer>
 </main>
 
@@ -637,7 +637,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <div id="toast" role="status"></div>
 
 <script>
-const SHZ_BUILD="2026-12-29-ai-prompt-journal-visible-v14";
+const SHZ_BUILD="2026-12-29-journal-import-prompt-v15";
 try{if(location.protocol.startsWith("http")){fetch(location.pathname+"?cb="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="shz-build" content="([^"]+)"/);if(m&&m[1]!==SHZ_BUILD&&!sessionStorage.getItem("shz_reloaded_"+m[1])){sessionStorage.setItem("shz_reloaded_"+m[1],"1");location.replace(location.pathname+"?v="+encodeURIComponent(m[1])+location.hash)}}).catch(()=>{})}}catch(e){}
 const MEMBER="https://muse.ai/s/shz-terminal-xrz6xi9zhxct31/qhI7Pip4z1EzI2SnB1RfKaLnyOI_u9c-UsuGSDAuNwo";
 let feed=null,sym="BTC",tf="240",showRSI=true,showLiq=true,showBlue=true,tool="cursor",liqWin=null;
@@ -1219,6 +1219,80 @@ function jdShowAiOnboard(){
  wrap.addEventListener("click",e=>{if(e.target===wrap)close()});
 }
 window.__jdShowAiOnboard=jdShowAiOnboard;
+function jdImportPrompt(){
+ return `Transfer my trading journal into the SwineHeadz Trading Factory Journal Desk — manually, through me.
+
+Read the journal / desk / account records you already have access to in this conversation or workspace. Do NOT invent numbers. If a field is unknown, use null or "".
+Output ONLY one JSON code block matching the schema below — no explanation before or after — so I can paste it into Factory → Journal Desk → Import.
+Privacy: never include emails, passwords, API keys, tokens or payment details. Account reference/ID only if it is already in my journal and I can review it before importing. I will review the JSON myself before pasting it; nothing transfers automatically.
+
+Schema:
+{
+  "accounts": [
+    {
+      "name": "Account name",
+      "ref": "",
+      "accountType": "Bitfunded challenge",
+      "platform": "Bitfunded | Coinbase | Bybit | Other leverage",
+      "marketType": "Challenge | Spot | Perp | Futures",
+      "marginMode": "Isolated | Cross | None",
+      "maxLeverage": 5,
+      "stage": "Phase 1 | Phase 2 | Funded | Live | Parked | Failed",
+      "theme": "One job/theme for this account",
+      "start": 10000,
+      "equity": 10000,
+      "target": 10900,
+      "maxDailyLoss": null,
+      "maxTotalLoss": null,
+      "minDays": 0,
+      "tradingDays": 0,
+      "positions": [
+        {"ticker":"BTC","direction":"long","qty":0,"entry":0,"stop":null,"target":null,"leverage":"","margin":"","mark":null,"note":""}
+      ],
+      "incidents": [
+        {"name":"OFF_THEME — example","since":"2026-12-29","status":"open","type":"OFF_THEME","note":""}
+      ],
+      "watchlist": [
+        {"name":"BTC","level":"","direction":"watch","status":"watching","note":""}
+      ],
+      "log": [
+        {"date":"2026-12-29","ticker":"DESK","note":"Journal entry"}
+      ]
+    }
+  ]
+}
+
+Rules: numbers as numbers (no $ or commas), dates YYYY-MM-DD, blank stop = null (it will flag NO STOP), keep every account separate with its own theme, keep failed/parked accounts labeled. Then stop — I paste it into the Factory myself.`;
+}
+window.__jdImportPrompt=jdImportPrompt;
+function jdParseImport(raw){
+ const t=String(raw||"").trim();if(!t)throw new Error("Paste the JSON from your AI first.");
+ let jsonText=t;
+ const fence=t.match(/```(?:json)?\s*([\s\S]*?)```/i);if(fence)jsonText=fence[1].trim();
+ else{const a=jsonText.indexOf("{"),b=jsonText.lastIndexOf("}"),c=jsonText.indexOf("["),d=jsonText.lastIndexOf("]");
+  if(c>=0&&(a<0||c<a)&&d>c)jsonText=jsonText.slice(c,d+1);else if(a>=0&&b>a)jsonText=jsonText.slice(a,b+1)}
+ let data;try{data=JSON.parse(jsonText)}catch(e){throw new Error("That paste is not valid JSON — copy the AI's whole JSON code block and try again.")}
+ const list=Array.isArray(data)?data:(Array.isArray(data.accounts)?data.accounts:(data.name?[data]:[]));
+ if(!list.length)throw new Error("No accounts found — JSON needs an \"accounts\" list.");
+ const cleanArr=(v,fn)=>Array.isArray(v)?v.map(fn).filter(Boolean):[];
+ return list.map(a=>{
+  if(!a||typeof a!=="object"||!String(a.name||"").trim())return null;
+  const platform=JD_PLATFORMS[a.platform]?a.platform:(/coinbase/i.test(a.accountType||"")?"Coinbase":/bybit/i.test(a.accountType||"")?"Bybit":/bitfunded/i.test(a.accountType||"")?"Bitfunded":"Other leverage");
+  return {id:jdId(),name:String(a.name).trim(),ref:String(a.ref||""),accountType:String(a.accountType||platform),
+   platform,marketType:["Challenge","Spot","Perp","Futures"].includes(a.marketType)?a.marketType:JD_PLATFORMS[platform].market,
+   marginMode:["Isolated","Cross","None"].includes(a.marginMode)?a.marginMode:JD_PLATFORMS[platform].margin,
+   maxLeverage:jdNum(a.maxLeverage)||JD_PLATFORMS[platform].houseLev,
+   stage:["Phase 1","Phase 2","Funded","Live","Parked","Failed"].includes(a.stage)?a.stage:(platform==="Bitfunded"?"Phase 1":"Live"),
+   theme:String(a.theme||""),start:jdNum(a.start),equity:a.equity==null?jdNum(a.start):jdNum(a.equity),
+   target:a.target==null?null:jdNum(a.target),maxDailyLoss:jdNum(a.maxDailyLoss),maxTotalLoss:jdNum(a.maxTotalLoss),
+   minDays:jdNum(a.minDays),tradingDays:jdNum(a.tradingDays),shot:null,
+   positions:cleanArr(a.positions,x=>x&&x.ticker?{id:jdId(),ticker:String(x.ticker).toUpperCase(),direction:x.direction==="short"?"short":"long",qty:jdNum(x.qty),entry:jdNum(x.entry),stop:x.stop==null?null:jdNum(x.stop),target:x.target==null?null:jdNum(x.target),leverage:x.leverage??"",margin:x.margin??"",mark:x.mark==null?null:jdNum(x.mark),note:String(x.note||""),shot:null,openedAt:new Date().toISOString()}:null),
+   incidents:cleanArr(a.incidents,x=>x&&x.name?{id:jdId(),name:String(x.name),since:String(x.since||new Date().toISOString().slice(0,10)),status:x.status==="closed"?"closed":"open",type:String(x.type||""),note:String(x.note||"")}:null),
+   watchlist:cleanArr(a.watchlist,x=>x&&x.name?{id:jdId(),name:String(x.name),level:String(x.level||""),direction:["long","short","watch"].includes(x.direction)?x.direction:"watch",status:String(x.status||"watching"),note:String(x.note||"")}:null),
+   log:cleanArr(a.log,x=>x&&x.note?{id:jdId(),date:String(x.date||new Date().toISOString().slice(0,10)),ticker:String(x.ticker||"NOTE").toUpperCase(),note:String(x.note)}:null)};
+ }).filter(Boolean);
+}
+window.__jdParseImport=jdParseImport;
 function jdSummary(){
  const lines=["# SwineHeadz Journal Desk — my trading journal summary","",
  "Coach me like a trading journal reviewer. Education only, not financial advice. Check: theme discipline, stops, risk vs cap, 5% measured potential, incidents, and what I should review before my next trade. Do not tell me to place a trade.","",
@@ -1377,6 +1451,15 @@ function renderJournal(){
   <div class="jdBar" style="margin-bottom:0"><button class="jdBtn teal" id="jdAiCopy">📋 Copy journal summary</button>
   <button class="jdBtn" id="jdAiDownload">⬇️ Download .md</button>
   ${JD_AI[journalDesk.aiAssistant||"claude"]?.url?`<a class="jdBtn gold" style="text-decoration:none" target="_blank" rel="noopener" href="${JD_AI[journalDesk.aiAssistant||"claude"].url}">Open ${JD_AI[journalDesk.aiAssistant||"claude"].label} ↗</a>`:""}</div></section>
+  <section class="jdPanel" id="jdImportPanel" style="margin-top:0;margin-bottom:18px"><h3>📥 Import my journal — manual prompt transfer</h3>
+  <p class="dim">Moving an existing journal in? <b>You</b> run the prompt with your AI (the one that can see your journal), review its JSON, then paste it here. Nothing transfers automatically and no private data lives in the Factory code — import stays on this device.</p>
+  <label style="font-size:13px;font-weight:800;color:#aaa">1️⃣ Copy this prompt to your AI<textarea id="jdImportPromptText" rows="7" readonly style="width:100%;margin-top:4px;background:#000;color:#fff;border:1px solid #444;border-radius:8px;padding:12px">${jdEsc(jdImportPrompt())}</textarea></label>
+  <div class="jdBar"><button class="jdBtn gold" id="jdImportPromptCopy">📋 Copy import prompt</button>
+  <button class="jdBtn" id="jdImportPromptDownload">⬇️ Download prompt file (.md)</button></div>
+  <label style="font-size:13px;font-weight:800;color:#aaa">2️⃣ Paste your AI's JSON output here (code block is fine)<textarea id="jdImportText" rows="7" style="width:100%;margin-top:4px;background:#000;color:#fff;border:1px solid #444;border-radius:8px;padding:12px" placeholder='{"accounts":[...]}'></textarea></label>
+  <div class="jdBar" style="margin-bottom:0"><button class="jdBtn pink" id="jdImportBtn">📥 Import journal</button>
+  <label style="display:flex;gap:8px;align-items:center;font-weight:800"><input type="checkbox" id="jdImportReplace" style="width:auto"> Replace my current accounts instead of adding</label>
+  <span class="stamp" id="jdImportStatus">Duplicates (same name + reference) are skipped when adding.</span></div></section>
   ${accts.length?`<div class="jdCards">${accts.map(card).join("")}</div>`:`<div class="jdEmpty"><div style="font-size:48px">🧱📓</div><h3 class="fd">Your desk starts blank</h3><p>Screenshot your Bitfunded (or other platform) account status and tap 📸 Add account by screenshot — OCR fills name, balance, phase + target. Confirm, give it one theme/job, then log trades with stops.</p></div>`}
   ${detail}
   <p class="stamp" style="margin-top:16px">⚠ Not financial advice — education only, DYOR. This journal records your trades; it never places them.</p></div>`;
@@ -1392,6 +1475,20 @@ function renderJournal(){
   showToast("📋 AI prompt copied — paste it into "+JD_AI[journalDesk.aiAssistant].label)};
  $("jdAiPromptCopy").onclick=jdCopyAiPrompt;
  $("jdAiPromptOpen").onclick=async()=>{await jdCopyAiPrompt();window.open(JD_AI[journalDesk.aiAssistant].url,"_blank","noopener")};
+ $("jdImportPromptCopy").onclick=async()=>{try{await navigator.clipboard.writeText(jdImportPrompt())}catch(e){const ta=$("jdImportPromptText");ta.focus();ta.select();document.execCommand("copy")}showToast("📋 Import prompt copied — run it with your AI, review the JSON, paste it back")};
+ $("jdImportPromptDownload").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([jdImportPrompt()],{type:"text/markdown"}));
+  a.download="swineheadz-journal-import-prompt.md";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);showToast("⬇️ Import prompt file downloaded")};
+ $("jdImportBtn").onclick=()=>{const status=$("jdImportStatus");
+  try{const incoming=jdParseImport($("jdImportText").value);
+   if(!incoming.length)throw new Error("No valid accounts in that JSON.");
+   if($("jdImportReplace").checked&&!confirm("Replace ALL "+journalDesk.accounts.length+" current account journal(s) on this device with "+incoming.length+" imported?"))return;
+   let added=0,skipped=0;
+   if($("jdImportReplace").checked){journalDesk.accounts=incoming;added=incoming.length}
+   else incoming.forEach(a=>{const dup=journalDesk.accounts.some(x=>x.name.toLowerCase()===a.name.toLowerCase()&&(x.ref||"")===(a.ref||""));
+    if(dup)skipped++;else{journalDesk.accounts.push(a);added++}});
+   journalDesk.selectedId=journalDesk.accounts[0]?.id||null;
+   jdSave("📥 Journal imported — "+added+" account(s)"+(skipped?", "+skipped+" duplicate(s) skipped":""));
+  }catch(e){status.textContent="⚠ "+e.message;showToast("⚠ Import failed — check the pasted JSON")}};
  $("jdAiDownload").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([jdSummary()],{type:"text/markdown"}));
   a.download="swineheadz-journal-summary.md";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);showToast("⬇️ Journal summary downloaded")};
  document.querySelectorAll("[data-jdacct]").forEach(b=>b.onclick=()=>{journalDesk.selectedId=b.dataset.jdacct;jdSave()});
