@@ -243,6 +243,8 @@ h2{text-shadow:2px 2px 0 rgba(255,46,136,.45)}
 .confetti i{position:absolute;top:-24px;width:10px;height:16px;border-radius:3px;animation:confFall 2.4s ease-in forwards}
 @keyframes confFall{to{transform:translateY(110vh) rotate(720deg);opacity:.15}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.confetti{display:none}}
+
+.xFeed{margin-top:16px}.xFeed .twitter-timeline{margin:0 auto}.xFallback{display:block;text-decoration:none;border:1px dashed var(--gold);border-radius:14px;padding:18px;font-size:20px;font-weight:900;background:#000}
 </style></head><body>
 <div class="tapeWrap" aria-label="Ticker tape"><div class="tapeTrack" id="tape">Loading snapshot…</div></div>
 <main>
@@ -347,6 +349,12 @@ h2{text-shadow:2px 2px 0 rgba(255,46,136,.45)}
 <button class="pill fd" id="pullWire" style="background:var(--accent);color:#fff;border-color:var(--accent);font-weight:800;margin-left:auto;padding:8px 16px">🗞️ Pull the wire</button></div>
 <div class="newsFilters" id="newsFilters"></div>
 <div class="news" id="news">—</div></section>
+<section class="panel content xFeed" aria-label="SwineHeadz on X">
+<h2 class="fd">🐦 SwineHeadz <span class="accent">on X</span></h2>
+<p class="sub">📡 Live timeline — @SwineHeadz</p>
+<a class="twitter-timeline" data-theme="dark" data-chrome="noheader nofooter transparent" data-height="620" href="https://twitter.com/SwineHeadz?ref_src=twsrc%5Etfw">🐦 Posts by @SwineHeadz</a>
+<a class="xFallback" href="https://x.com/SwineHeadz" target="_blank" rel="noopener">🐦 Open @SwineHeadz on X ↗<br><small class="dim">If the embedded feed is blocked by your browser, tap here.</small></a>
+</section>
 </section>
 
 <footer>
@@ -955,4 +963,4 @@ async function pull(manual){try{
 }catch(e){$("stamp").textContent="FEED PULL FAILED ("+e.message+") — showing last-good snapshot, auto-retry 60s";$("stamp").className="stamp stale"}}
 routeFromHash();pull();setInterval(pull,60000);
 
-</script></body></html>
+</script><script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script></body></html>
