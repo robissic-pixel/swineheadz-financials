@@ -284,6 +284,15 @@ h2{text-shadow:2px 2px 0 rgba(255,46,136,.45)}
 .liqBar{height:18px;border-radius:999px;background:#000;overflow:hidden}
 .liqBar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#ffe9a8,#f5b301);box-shadow:0 0 12px rgba(245,179,1,.55)}
 @media(max-width:560px){.liqRow{grid-template-columns:88px 62px 1fr 76px 48px;gap:7px}.liqRow .lp{font-size:16px}.liqRow .ld{font-size:13px}.liqRow .la{font-size:14px}.liqRow .ls{font-size:13px}}
+
+/* Liquidity equalizer (Robissic Dec 29) */
+.liqEq{display:flex;align-items:flex-end;gap:10px;height:168px;padding:18px 6px 0;border-bottom:2px solid #2a2a33;overflow-x:auto}
+.liqEqCol{flex:1 0 54px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
+.liqEqAmt{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:800;color:#fff;white-space:nowrap}
+.liqEqBar{width:min(44px,80%);border-radius:8px 8px 2px 2px;transform-origin:bottom;animation:eqPulse 1.6s ease-in-out infinite alternate}
+@keyframes eqPulse{from{transform:scaleY(.94);filter:brightness(.92)}to{transform:scaleY(1);filter:brightness(1.18)}}
+.liqEqLbl{font-family:"JetBrains Mono",monospace;font-size:11px;color:#a9a9b8;text-align:center;line-height:1.3;white-space:nowrap}
+.liqEqLbl b{color:#f5b301;font-size:12px}
 .liqMeta{font-family:"JetBrains Mono",monospace;font-size:clamp(16px,1.8vw,21px);color:#a9a9b8;margin-top:22px;line-height:1.55}
 .liqMeta b{color:var(--text)} .liqMeta .g{color:#f5b301;font-weight:800}
 .liqNote{color:#a9a9b8;font-size:16px;line-height:1.55;margin-top:12px;max-width:1100px}
@@ -861,6 +870,8 @@ function renderLiqPanel(q,s){
   below=dl.filter(l=>l.distPct<0).sort((a,b)=>b.price-a.price)}
  const all=[...above,...below];
  const near=all.length?all.reduce((a,b)=>Math.abs(b.distPct)<Math.abs(a.distPct)?b:a):null;
+ const eq=arr=>arr.length?`<div class="liqEq" role="img" aria-label="Liquidity equalizer bars by level">${[...arr].sort((a,b)=>a.price-b.price).map((l,i)=>{const st=Math.max(.08,Math.min(1,l.strength||0));
+   return `<div class="liqEqCol"><span class="liqEqAmt">${fmtUsd(l.estUsd)}</span><div class="liqEqBar" title="${money(l.price)} · ~${fmtUsd(l.estUsd)} est." style="height:${Math.round(18+82*st)}%;background:linear-gradient(180deg,${liqCol(st,1)},${liqCol(st,.35)});box-shadow:0 0 ${6+16*st}px ${liqCol(st,.75)};animation-delay:${(i%7)*.14}s"></div><span class="liqEqLbl"><b>${money(Math.round(l.price))}</b><br>${l.distPct>=0?"+":""}${l.distPct.toFixed(1)}%</span></div>`}).join("")}</div>`:"";
  const totAbove=above.reduce((a,l)=>a+(l.estUsd||0),0),totBelow=below.reduce((a,l)=>a+(l.estUsd||0),0);
  const row=l=>{const pct=Math.round((l.strength||0)*100);
   return `<div class="liqRow"><span class="lp">${money(Math.round(l.price*100)/100)}</span><span class="ld">${l.distPct>=0?"+":""}${l.distPct.toFixed(2)}%</span><span class="liqBar"><i style="width:${Math.max(4,pct)}%"></i></span><span class="la">${fmtUsd(l.estUsd)}<small>EST.</small></span><span class="ls">${pct}%${Math.abs(l.distPct)>=5?` ·<br>5%+ ✓`:""}</span></div>`};
@@ -871,8 +882,8 @@ function renderLiqPanel(q,s){
   ${near?`<p class="liqMagnet">Nearest magnet: <b>${money(Math.round(near.price))} (${near.distPct>=0?"+":""}${near.distPct.toFixed(2)}% ${near.distPct>=0?"above":"below"}) · ~${fmtUsd(near.estUsd)} est.</b> — ${near.distPct>=0?"shorts get squeezed there first; fuel for a leg up.":"longs get flushed there first; fuel for a leg down."}</p>`:`<p class="liqMagnet">No estimated clusters for ${sym} in the ${win} window.</p>`}
   <div class="liqScale"><span>Weak cluster</span><span class="grad"></span><span>Strongest magnet</span></div>
   <div class="liqCols">
-   <div class="liqCol"><h3>Short liquidations above <span>· upside fuel</span> <span class="liqTot">~${fmtUsd(totAbove)} shown</span></h3>${above.map(row).join("")||'<p class="dim">None above in this window.</p>'}</div>
-   <div class="liqCol"><h3>Long liquidations below <span>· downside fuel</span> <span class="liqTot">~${fmtUsd(totBelow)} shown</span></h3>${below.map(row).join("")||'<p class="dim">None below in this window.</p>'}</div>
+   <div class="liqCol"><h3>Short liquidations above <span>· upside fuel</span> <span class="liqTot">~${fmtUsd(totAbove)} shown</span></h3>${eq(above)}${above.map(row).join("")||'<p class="dim">None above in this window.</p>'}</div>
+   <div class="liqCol"><h3>Long liquidations below <span>· downside fuel</span> <span class="liqTot">~${fmtUsd(totBelow)} shown</span></h3>${eq(below)}${below.map(row).join("")||'<p class="dim">None below in this window.</p>'}</div>
   </div>
   <div class="liqMeta">Price <b>${money(price)}</b>${perp?`&nbsp;&nbsp; Kraken Futures open interest <span class="g">$${fmt(perp.openInterestUsd/1e6)}M</span>&nbsp;&nbsp; Perp 24h volume <span class="g">$${fmt(perp.vol24hUsd/1e6)}M</span>`:""}<br>as of ${ct(asOf)} · window ${win}${derived?" · volume-profile derived (TradFi lane)":""}</div>
   <p class="liqNote">Estimated clusters: Kraken candle dollar-volume treated as leveraged positions opened at each candle's typical price (10x/25x/50x/100x tiers), kept only while price hasn't traded through them. Zones, not exact orders — not CoinGlass exchange data. ${derived?"Dollar amounts are each cluster\u2019s share of sampled candle dollar-volume (derived TradFi lane, no open-interest feed).":estBasis==="kraken-futures-open-interest"?"Dollar amounts scale each cluster\u2019s weight to Kraken Futures open interest, so shown levels together stay within that OI — an estimate of liquidation size at the level, not exact orders.":"Dollar amounts are the model\u2019s candle dollar-volume assigned to each cluster (no open-interest feed for this ticker)."} Strength = cluster size vs the biggest in this window. Context for the map, never a trigger — the 5% filter still decides.</p>
