@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="shz-build" content="2026-12-29-tetris-brick-lettering-v4">
+<meta name="shz-build" content="2026-12-29-tetris-accents-v5">
 <title>SwineHeadz Trading Factory — Guest Charts + News</title>
 <meta name="description" content="🏭 Every tool. One roof. Guest charts and News Wire, refreshed every 15 minutes. Education only, not financial advice, DYOR.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -366,7 +366,56 @@ body:has(#chartView.on) .topNav button.on{background:linear-gradient(135deg,#f4f
 .brickLetter:nth-child(odd){--drop:1.5px}.brickLetter:nth-child(3n){--drop:-1.5px}
 @keyframes brickDrop{from{transform:translateY(-.9em);opacity:0}to{transform:translateY(var(--drop,0));opacity:1}}
 @media(max-width:639px){.brandName.brickName{gap:5px 10px}.brickWord{gap:2.5px}}
+
+/* Tetris accents everywhere tasteful (Robissic Dec 29): glossy brick tabs/modules/chips,
+   falling-block loader, brick confetti. Chart room stays black/grey + yellow LIQ glow; news readable. */
+.topNav{border-radius:18px;gap:8px}
+.topNav button{position:relative;border-radius:11px;overflow:hidden;color:#f4f1ea;
+ box-shadow:inset 0 3px 3px rgba(255,255,255,.55),inset 0 -5px 6px rgba(0,0,0,.5),inset 3px 0 4px rgba(255,255,255,.25),inset -3px 0 4px rgba(0,0,0,.35),0 5px 12px rgba(0,0,0,.55);
+ background-image:radial-gradient(rgba(0,0,0,.28) 1.2px,transparent 1.8px),linear-gradient(160deg,#3a3a44,#141418 55%,#050505);
+ background-size:11px 11px,100% 100%;background-position:center,center}
+.topNav button[data-view="home"]{background-image:radial-gradient(rgba(0,0,0,.25) 1.2px,transparent 1.8px),linear-gradient(160deg,#8a6408,#4a3503 55%,#1c1402);background-size:11px 11px,100% 100%}
+.topNav button[data-view="chart"]{background-image:radial-gradient(rgba(0,0,0,.25) 1.2px,transparent 1.8px),linear-gradient(160deg,#0b6e5d,#063f35 55%,#021a15);background-size:11px 11px,100% 100%}
+.topNav button[data-view="news"]{background-image:radial-gradient(rgba(0,0,0,.25) 1.2px,transparent 1.8px),linear-gradient(160deg,#8f1450,#4d0a2b 55%,#1e0411);background-size:11px 11px,100% 100%}
+.topNav button.on{color:#0a0a0a;transform:translateY(-2px) scale(1.03)}
+.topNav button[data-view="home"].on{background-image:radial-gradient(rgba(0,0,0,.22) 1.2px,transparent 1.8px),linear-gradient(160deg,#ffe9a3,#e8b33c 48%,#b87a00);background-size:11px 11px,100% 100%;box-shadow:inset 0 3px 3px rgba(255,255,255,.8),inset 0 -5px 6px rgba(0,0,0,.4),0 0 20px rgba(232,179,60,.75)}
+.topNav button[data-view="chart"].on{background-image:radial-gradient(rgba(0,0,0,.22) 1.2px,transparent 1.8px),linear-gradient(160deg,#a7ffe0,#2ee6a8 48%,#0b8a66);background-size:11px 11px,100% 100%;box-shadow:inset 0 3px 3px rgba(255,255,255,.8),inset 0 -5px 6px rgba(0,0,0,.4),0 0 20px rgba(46,230,168,.7)}
+.topNav button[data-view="news"].on{background-image:radial-gradient(rgba(0,0,0,.22) 1.2px,transparent 1.8px),linear-gradient(160deg,#ffb3d1,#ff2e88 48%,#f0522e);background-size:11px 11px,100% 100%;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);box-shadow:inset 0 3px 3px rgba(255,255,255,.8),inset 0 -5px 6px rgba(0,0,0,.4),0 0 20px rgba(255,46,136,.7)}
+/* Chart view: tabs go slick grey bricks, no color fight with black/grey room */
+body:has(#chartView.on) .topNav button{background-image:radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.8px),linear-gradient(160deg,#333,#141414 55%,#050505);background-size:11px 11px,100% 100%;color:#d8d8d8}
+body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(0,0,0,.22) 1.2px,transparent 1.8px),linear-gradient(160deg,#fff,#cfcfcf 48%,#8a8a8a);background-size:11px 11px,100% 100%;color:#000;text-shadow:none;box-shadow:inset 0 3px 3px rgba(255,255,255,.9),inset 0 -5px 6px rgba(0,0,0,.35),0 0 18px rgba(255,255,255,.4)}
+.mod{border-radius:14px;border:2px solid var(--brick,#e8b33c);display:inline-flex;align-items:center;gap:10px;text-align:left;
+ box-shadow:inset 0 2px 2px rgba(255,255,255,.28),inset 0 -6px 8px rgba(0,0,0,.55),0 8px 20px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.6)}
+.mod:hover{box-shadow:inset 0 2px 2px rgba(255,255,255,.4),inset 0 -6px 8px rgba(0,0,0,.5),0 0 20px var(--brick,#e8b33c),0 14px 28px rgba(0,0,0,.55)}
+.modIcon{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:0 0 auto;border-radius:8px;font-size:20px;
+ background-image:radial-gradient(rgba(0,0,0,.25) 1.2px,transparent 1.8px),linear-gradient(160deg,var(--brickHi,#ffe9a3),var(--brick,#e8b33c) 52%,var(--brickLo,#b87a00));
+ background-size:9px 9px,100% 100%;
+ box-shadow:inset 0 3px 3px rgba(255,255,255,.75),inset 0 -4px 5px rgba(0,0,0,.45),inset 3px 0 4px rgba(255,255,255,.3),inset -3px 0 4px rgba(0,0,0,.3),0 4px 10px rgba(0,0,0,.5)}
+.pctChip{display:inline-block;margin-top:3px;padding:3px 10px;border-radius:7px;font-weight:900;white-space:nowrap;
+ background-image:radial-gradient(rgba(0,0,0,.22) 1.1px,transparent 1.7px),linear-gradient(160deg,var(--chipHi),var(--chip) 52%,var(--chipLo));
+ background-size:8px 8px,100% 100%;color:var(--chipTx,#0a0a0a);
+ box-shadow:inset 0 2px 2px rgba(255,255,255,.7),inset 0 -3px 4px rgba(0,0,0,.42),0 3px 8px rgba(0,0,0,.45)}
+.confetti i{border-radius:4px;background-image:radial-gradient(rgba(0,0,0,.28) 1.2px,transparent 1.8px),linear-gradient(160deg,rgba(255,255,255,.55),transparent 45%,rgba(0,0,0,.35));
+ background-size:8px 8px,100% 100%;box-shadow:inset 0 2px 2px rgba(255,255,255,.75),inset 0 -3px 4px rgba(0,0,0,.45),0 4px 10px rgba(0,0,0,.4)}
+#brickLoader{position:fixed;inset:0;z-index:300;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .45s}
+#brickLoader.done{opacity:0;pointer-events:none}
+#brickLoader .fallField{position:relative;width:190px;height:190px;overflow:hidden;border:2px solid #2a2a33;border-radius:14px;background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),#050505;background-size:19px 19px}
+#brickLoader .fall{position:absolute;top:-70px;display:grid;gap:2px;animation:brickFall 1.5s cubic-bezier(.3,.7,.6,1) infinite}
+#brickLoader .fall i{width:17px;height:17px;border-radius:4px;background-image:radial-gradient(rgba(0,0,0,.28) 1.2px,transparent 1.8px),linear-gradient(160deg,rgba(255,255,255,.6),transparent 45%,rgba(0,0,0,.35));background-size:7px 7px,100% 100%;box-shadow:inset 0 2px 2px rgba(255,255,255,.8),inset 0 -3px 4px rgba(0,0,0,.45)}
+#brickLoader .stack{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(10,1fr);gap:2px;padding:2px}
+#brickLoader .stack i{height:17px;border-radius:4px;background-image:radial-gradient(rgba(0,0,0,.28) 1.2px,transparent 1.8px),linear-gradient(160deg,rgba(255,255,255,.55),transparent 45%,rgba(0,0,0,.35));background-size:7px 7px,100% 100%;box-shadow:inset 0 2px 2px rgba(255,255,255,.75),inset 0 -3px 4px rgba(0,0,0,.45)}
+@keyframes brickFall{0%{transform:translateY(0);opacity:0}12%{opacity:1}82%{opacity:1}100%{transform:translateY(205px);opacity:0}}
+#brickLoader .loadTxt{font-family:Archivo,system-ui,sans-serif;font-size:22px;font-weight:900;letter-spacing:.02em;color:#f4f1ea;text-align:center;padding:0 16px}
+#brickLoader .loadTxt span{color:var(--gold)}
+@media(prefers-reduced-motion:reduce){#brickLoader{display:none}}
 </style></head><body>
+<div id="brickLoader" role="status" aria-label="Loading SwineHeadz Trading Factory"><div class="fallField" aria-hidden="true">
+<div class="fall" style="left:22px;grid-template-columns:repeat(3,17px);animation-delay:0s"><i style="background-color:#e8b33c"></i><i style="background-color:#e8b33c"></i><i style="background-color:#e8b33c"></i><i></i><i style="background-color:#e8b33c"></i><i></i></div>
+<div class="fall" style="left:96px;grid-template-columns:repeat(2,17px);animation-delay:.45s"><i style="background-color:#ff2e88"></i><i style="background-color:#ff2e88"></i><i style="background-color:#ff2e88"></i><i style="background-color:#ff2e88"></i></div>
+<div class="fall" style="left:142px;grid-template-columns:17px;animation-delay:.9s"><i style="background-color:#2ee6a8"></i><i style="background-color:#2ee6a8"></i><i style="background-color:#2ee6a8"></i><i style="background-color:#2ee6a8"></i></div>
+<div class="fall" style="left:58px;grid-template-columns:repeat(3,17px);animation-delay:1.15s"><i></i><i style="background-color:#38bdf8"></i><i style="background-color:#38bdf8"></i><i style="background-color:#38bdf8"></i><i style="background-color:#38bdf8"></i><i></i></div>
+<div class="stack"><i style="background-color:#38bdf8"></i><i style="background-color:#ff1f2d"></i><i style="background-color:#a855f7"></i><i style="background-color:#2ee6a8"></i><i style="background-color:#e8b33c"></i><i style="background-color:#ff2e88"></i><i style="background-color:#38bdf8"></i><i style="background-color:#7CFC00"></i><i style="background-color:#f0522e"></i><i style="background-color:#a855f7"></i><i style="background-color:#2ee6a8"></i><i style="background-color:#e8b33c"></i><i style="background-color:#ff2e88"></i><i style="background-color:#38bdf8"></i><i style="background-color:#ff1f2d"></i><i style="background-color:#7CFC00"></i><i style="background-color:#a855f7"></i><i style="background-color:#f0522e"></i><i style="background-color:#2ee6a8"></i><i style="background-color:#e8b33c"></i></div>
+</div><div class="loadTxt">🧱 Stacking the <span>Factory</span>…</div></div>
 <div class="tapeWrap" aria-label="Ticker tape"><div class="tapeTrack" id="tape">Loading snapshot…</div></div>
 <main>
 <header class="brand">
@@ -481,7 +530,7 @@ body:has(#chartView.on) .topNav button.on{background:linear-gradient(135deg,#f4f
 <footer>
 <span class="fname fd">🐷 <span class="gold">SwineHeadz</span> Trading Factory</span>
 <p class="guestLine" id="footerLine">You're viewing charts + news only. Sign up free to save your work, open your desk, and unlock the teasers.</p>
-<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-tetris-brick-lettering-v4 (Tetris candles ON by default). ⚠ Not financial advice — education only, DYOR.</p>
+<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-tetris-accents-v5 (Tetris candles ON by default). ⚠ Not financial advice — education only, DYOR.</p>
 </footer>
 </main>
 
@@ -529,7 +578,7 @@ body:has(#chartView.on) .topNav button.on{background:linear-gradient(135deg,#f4f
 <div id="toast" role="status"></div>
 
 <script>
-const SHZ_BUILD="2026-12-29-tetris-brick-lettering-v4";
+const SHZ_BUILD="2026-12-29-tetris-accents-v5";
 try{if(location.protocol.startsWith("http")){fetch(location.pathname+"?cb="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="shz-build" content="([^"]+)"/);if(m&&m[1]!==SHZ_BUILD&&!sessionStorage.getItem("shz_reloaded_"+m[1])){sessionStorage.setItem("shz_reloaded_"+m[1],"1");location.replace(location.pathname+"?v="+encodeURIComponent(m[1])+location.hash)}}).catch(()=>{})}}catch(e){}
 const MEMBER="https://muse.ai/s/shz-terminal-xrz6xi9zhxct31/qhI7Pip4z1EzI2SnB1RfKaLnyOI_u9c-UsuGSDAuNwo";
 let feed=null,sym="BTC",tf="240",showRSI=true,showLiq=true,showBlue=true,tool="cursor",liqWin=null;
@@ -900,7 +949,7 @@ async function hashPw(salt,pw){const data=new TextEncoder().encode(salt+"::"+pw)
   return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("")}
  let h1=0xdeadbeef,h2=0x41c6ce57;for(const b of data){h1=Math.imul(h1^b,2654435761);h2=Math.imul(h2^b,1597334677)}
  return (h2>>>0).toString(16)+(h1>>>0).toString(16)}
-function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const w=document.createElement("div");w.className="confetti";const cols=["#e8b33c","#ff2e88","#f0522e","#2ee6a8","#fff"];for(let i=0;i<90;i++){const e=document.createElement("i");e.style.left=Math.random()*100+"vw";e.style.background=cols[i%cols.length];e.style.animationDelay=(Math.random()*.5)+"s";e.style.transform="rotate("+(Math.random()*360)+"deg)";w.appendChild(e)}document.body.appendChild(w);setTimeout(()=>w.remove(),3400)}
+function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const w=document.createElement("div");w.className="confetti";const cols=["#e8b33c","#ff2e88","#f0522e","#2ee6a8","#38bdf8","#a855f7","#ff1f2d","#7CFC00"];const shapes=[[18,18],[36,18],[18,36],[54,18],[18,54]];for(let i=0;i<90;i++){const e=document.createElement("i");const sh=shapes[i%shapes.length];e.style.left=Math.random()*100+"vw";e.style.width=sh[0]+"px";e.style.height=sh[1]+"px";e.style.backgroundColor=cols[i%cols.length];e.style.animationDelay=(Math.random()*.5)+"s";e.style.animationDuration=(2+Math.random()*1.4)+"s";w.appendChild(e)}document.body.appendChild(w);setTimeout(()=>w.remove(),4200)}
 function showToast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(showToast._t);showToast._t=setTimeout(()=>el.classList.remove("show"),2600)}
 function persistUserData(){const u=currentUser();if(!u)return;const users=loadUsers();
  users[u.email]={...users[u.email],drawings,watchlist:userWatchlist,savedNews,pinnedNews,journal:deskJournal,positions:deskPositions};
@@ -1000,7 +1049,8 @@ function renderLiqPanel(q,s){
  document.querySelectorAll("[data-liqwin]").forEach(b=>b.onclick=()=>{liqWin=b.dataset.liqwin;render()});
  const tg=$("liqPanelToggle");if(tg)tg.onclick=()=>{showLiq=!showLiq;render()}}
 
-function render(){if(!feed)return;const q=quote(),c=chartEntry(),s=series();
+function hideBrickLoader(){const el=$("brickLoader");if(el&&!el.classList.contains("done")){el.classList.add("done");setTimeout(()=>el.remove(),600)}}
+function render(){if(!feed)return;hideBrickLoader();const q=quote(),c=chartEntry(),s=series();
  $("sym").textContent=$("bsym").textContent=$("sym2").textContent=sym;
  $("price").textContent=$("bprice").textContent=$("price2").textContent=money(q?.price);
  $("symMeta").textContent=sym+" \u00b7 "+(q?.kind==="crypto"?(q?.source||"Coinbase").toUpperCase()+" \u00b7 24/7":"TRADFI \u00b7 "+(q?.source||"").toUpperCase()) +(q?.live?" \u00b7 🟢 LIVE":(q?.delayedSec>300?" \u00b7 DELAYED "+Math.round(q.delayedSec/60)+"M":" \u00b7 SNAPSHOT"));
@@ -1029,7 +1079,8 @@ function render(){if(!feed)return;const q=quote(),c=chartEntry(),s=series();
  drawAll()}
 const MODULES=[["📈 Supercharts",0,"Supercharts"],["🪑 The Desk",1,"The Desk"],["🚨 Alert Board",2,"Alert Board"],["🎯 Daily Setups",2,"Daily Setups"],["🥣 The Slop Report",2,"The Slop Report"],["🌊 Capital Flow",1,"Capital Flow"],["🎯 The Pen",1,"The Pen"],["🌊 Three Streams",1,"Three Streams"],["🎓 Academy",1,"Academy"],["📺 Stream Ticker",1,"Stream Ticker"],["📰 News Wire",0,"News Wire"],["🗓️ Economic Calendar",1,"Economic Calendar"],["👑 Member Desk",2,"Member Desk"]];
 function renderDock(){const u=currentUser();
- $("dock").innerHTML=MODULES.map(([n,l,k])=>`<button class="mod fd ${l&&!(u&&l===2)?"locked":""}" data-m="${k}">${n} <small class="fm">${l===2?(u?"✨ FREE TEASER":l&&!(u&&l===2)?"🔒 SIGN UP FREE":""):l===1?"🔒 MEMBERS ONLY":"🟢 LIVE"}</small></button>`).join("");
+ const BRICKS=[["#2ee6a8","#a7ffe0","#0b8a66"],["#e8b33c","#ffe9a3","#b87a00"],["#ff1f2d","#ffb3ba","#8f0f1a"],["#38bdf8","#bae6fd","#0369a1"],["#ff2e88","#ffb3d1","#9d0f52"],["#a855f7","#e2b8ff","#6d1bb8"],["#f0522e","#ffb59d","#9a2c12"],["#7CFC00","#d8ffb0","#3f7a00"]];
+ $("dock").innerHTML=MODULES.map(([n,l,k],ix)=>{const sp=n.indexOf(" "),icon=sp>0?n.slice(0,sp):"🧱",label=sp>0?n.slice(sp+1):n,b=BRICKS[ix%BRICKS.length];return `<button class="mod fd ${l&&!(u&&l===2)?"locked":""}" data-m="${k}" style="--brick:${b[0]};--brickHi:${b[1]};--brickLo:${b[2]}"><span class="modIcon" aria-hidden="true">${icon}</span><span>${label} <small class="fm">${l===2?(u?"✨ FREE TEASER":l&&!(u&&l===2)?"🔒 SIGN UP FREE":""):l===1?"🔒 MEMBERS ONLY":"🟢 LIVE"}</small></span></button>`}).join("");
  document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{
   const m=b.dataset.m;
   if(m==="Supercharts"){showView("chart");render();return}
@@ -1039,12 +1090,17 @@ function renderDock(){const u=currentUser();
    showView("home");requestAnimationFrame(()=>$("memberDesk").scrollIntoView({behavior:"smooth"}));return}
   openModal("You tapped "+m+". "+(currentUser()?"Your free plan covers charts, news, saving, your desk, and the teasers — ":"Guests get charts and news only — ")+"paid membership opens every tool and the full feeds.")})}
 let sortMovers=false;
+function pctChip(ch){if(ch==null||!isFinite(ch))return `<span class="c dim">—</span>`;const a=Math.abs(ch);
+ const up=[["#7dffc4","#d9fff0","#1d9e6c"],["#2ee6a8","#a7ffe0","#0b8a66"],["#7CFC00","#d8ffb0","#3f7a00"],["#c6e600","#f2ffb0","#6e7a00"],["#ffd400","#fff3a3","#8a6d00"],["#ffb300","#ffe9a3","#b87a00"]];
+ const dn=[["#ffb3c8","#ffe0ea","#c24a72"],["#ff7aa8","#ffc4d8","#a81c4e"],["#ff4d5e","#ffb3ba","#8f0f1a"],["#ff1f2d","#ff9aa4","#6e0810"],["#d61c8c","#ffb3e2","#6e0a47"],["#a855f7","#e2b8ff","#6d1bb8"]];
+ const t=a<.25?0:a<.5?1:a<1?2:a<2.5?3:a<5?4:5,c=(ch>=0?up:dn)[t],tx=t>=4&&ch<0?"#fff":"#0a0a0a";
+ return `<span class="c pctChip" style="--chip:${c[0]};--chipHi:${c[1]};--chipLo:${c[2]};--chipTx:${tx}">${ch>=0?"🟢⬆️ +":"🔴⬇️ "}${ch.toFixed(2)}%</span>`}
 function renderWatch(){let qs=[...feed.market.quotes];
  if(currentUser()&&userWatchlist?.length){const order=new Map(userWatchlist.map((x,i)=>[x,i]));qs=qs.filter(q=>order.has(q.symbol)).sort((a,b)=>order.get(a.symbol)-order.get(b.symbol))}
  if(sortMovers)qs.sort((a,b)=>Math.abs(b.changePct||0)-Math.abs(a.changePct||0));
  $("watch").innerHTML=qs.map(q=>`<li><button class="wrow ${q.symbol===sym?"active":""}" data-w="${q.symbol}">
   <span><span class="s fd">${q.kind==="crypto"?"🪙":"📊"} ${q.symbol}</span><span class="n">${q.kind||""}${q.live?" · 🟢 LIVE":q.delayedSec>300?" · delayed "+Math.round(q.delayedSec/60)+"m":""}</span></span>
-  <span class="r fm"><span class="p">${money(q.price)}</span><span class="c ${q.changePct>=0?"up":"dn"}">${q.changePct>=0?"🟢⬆️ +":"🔴⬇️ "}${q.changePct?.toFixed(2)}%</span></span></button></li>`).join("");
+  <span class="r fm"><span class="p">${money(q.price)}</span>${pctChip(q.changePct)}</span></button></li>`).join("");
  document.querySelectorAll("[data-w]").forEach(e=>e.onclick=()=>{sym=e.dataset.w;resetView();showView("chart");render()})}
 let newsFilter="all",newsSearch="",symbolOnly=false;
 function renderNews(){const items=feed.market.news||[];
@@ -1262,7 +1318,7 @@ async function liveQuotes(){if(!feed?.market?.quotes)return;
  const ae=document.activeElement;
  if(ae&&["INPUT","SELECT","TEXTAREA"].includes(ae.tagName))return;
  render()}
-routeFromHash();pull().then(()=>liveQuotes());setInterval(pull,60000);setInterval(liveQuotes,30000);
+routeFromHash();setTimeout(hideBrickLoader,6000);pull().then(()=>liveQuotes());setInterval(pull,60000);setInterval(liveQuotes,30000);
 // LIQ glow breathing/sparkle repaint — chart view only, respects reduced motion
 setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&
  ($("chartView").classList.contains("on")||$("big").classList.contains("open")))drawAll()},140);
