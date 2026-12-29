@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T21:33:42.319919-06:00",
+ "generatedAt": "2026-12-28T21:35:37.302736-06:00",
  "generatedAtTZ": "America/Chicago",
  "source": "SwineHeadz Factory feed — education only, not financial advice, DYOR",
  "slop": {
@@ -98,61 +98,61 @@
   }
  ],
  "market": {
-  "asOf": "2026-12-29T03:33:42.901737Z",
+  "asOf": "2026-12-29T03:35:37.591551Z",
   "quotes": [
    {
     "symbol": "BTC",
     "kind": "crypto",
-    "price": 48909.61,
+    "price": 48946.86,
     "open": 48964.52,
     "high": 49222.97,
     "low": 48636.41,
-    "changePct": -0.112,
-    "asOf": "2026-12-29T03:33:42.901737Z",
+    "changePct": -0.036,
+    "asOf": "2026-12-29T03:35:37.591551Z",
     "source": "Coinbase"
    },
    {
     "symbol": "ETH",
     "kind": "crypto",
-    "price": 1576.23,
+    "price": 1580,
     "open": 1573.1,
     "high": 1583.8,
     "low": 1562.72,
-    "changePct": 0.199,
-    "asOf": "2026-12-29T03:33:42.901737Z",
+    "changePct": 0.439,
+    "asOf": "2026-12-29T03:35:37.591551Z",
     "source": "Coinbase"
    },
    {
     "symbol": "SOL",
     "kind": "crypto",
-    "price": 60.06,
+    "price": 60.09,
     "open": 60.05,
     "high": 60.23,
     "low": 59.56,
-    "changePct": 0.017,
-    "asOf": "2026-12-29T03:33:42.901737Z",
+    "changePct": 0.067,
+    "asOf": "2026-12-29T03:35:37.591551Z",
     "source": "Coinbase"
    },
    {
     "symbol": "ZEC",
     "kind": "crypto",
-    "price": 823.9,
+    "price": 824.95,
     "open": 817.19,
     "high": 828.16,
     "low": 810.53,
-    "changePct": 0.821,
-    "asOf": "2026-12-29T03:33:42.901737Z",
+    "changePct": 0.95,
+    "asOf": "2026-12-29T03:35:37.591551Z",
     "source": "Coinbase"
    },
    {
     "symbol": "LINK",
     "kind": "crypto",
-    "price": 7.624,
+    "price": 7.652,
     "open": 7.58,
-    "high": 7.641,
+    "high": 7.653,
     "low": 7.49,
-    "changePct": 0.58,
-    "asOf": "2026-12-29T03:33:42.901737Z",
+    "changePct": 0.95,
+    "asOf": "2026-12-29T03:35:37.591551Z",
     "source": "Coinbase"
    },
    {
@@ -163,29 +163,29 @@
     "high": 69.42,
     "low": 68.71,
     "changePct": 0.276,
-    "asOf": "2026-12-29T03:33:42.901737Z",
+    "asOf": "2026-12-29T03:35:37.591551Z",
     "source": "Coinbase"
    },
    {
     "symbol": "SUI",
     "kind": "crypto",
-    "price": 0.5612,
+    "price": 0.5614,
     "open": 0.5557,
-    "high": 0.5615,
+    "high": 0.5617,
     "low": 0.551,
-    "changePct": 0.99,
-    "asOf": "2026-12-29T03:33:42.901737Z",
+    "changePct": 1.026,
+    "asOf": "2026-12-29T03:35:37.591551Z",
     "source": "Coinbase"
    },
    {
     "symbol": "DOGE",
     "kind": "crypto",
-    "price": 0.04748,
+    "price": 0.0476,
     "open": 0.04748,
     "high": 0.04762,
     "low": 0.04708,
-    "changePct": 0.0,
-    "asOf": "2026-12-29T03:33:42.901737Z",
+    "changePct": 0.253,
+    "asOf": "2026-12-29T03:35:37.591551Z",
     "source": "Coinbase"
    },
    {
@@ -196,7 +196,7 @@
     "high": 0.125,
     "low": 0.12261,
     "changePct": 1.159,
-    "asOf": "2026-12-29T03:33:42.901737Z",
+    "asOf": "2026-12-29T03:35:37.591551Z",
     "source": "Coinbase"
    },
    {
@@ -207,7 +207,7 @@
     "high": 0.7736,
     "low": 0.7631,
     "changePct": -0.233,
-    "asOf": "2026-12-29T03:33:42.901737Z",
+    "asOf": "2026-12-29T03:35:37.591551Z",
     "source": "Coinbase"
    },
    {
@@ -218,18 +218,18 @@
     "high": 2.241,
     "low": 2.1796,
     "changePct": 1.351,
-    "asOf": "2026-12-29T03:33:42.901737Z",
+    "asOf": "2026-12-29T03:35:37.591551Z",
     "source": "Coinbase"
    },
    {
     "symbol": "LTC",
     "kind": "crypto",
-    "price": 39.85,
+    "price": 39.903,
     "open": 39.808,
     "high": 39.969,
     "low": 39.49,
-    "changePct": 0.106,
-    "asOf": "2026-12-29T03:33:42.901737Z",
+    "changePct": 0.239,
+    "asOf": "2026-12-29T03:35:37.591551Z",
     "source": "Coinbase"
    }
   ],
@@ -2154,8 +2154,8 @@
      "o": 48968.4,
      "h": 49229.9,
      "l": 48643.4,
-     "c": 48985.5,
-     "v": 352.01494114
+     "c": 48979.5,
+     "v": 353.29128426
     }
    ]
   },
