@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T21:35:37.302736-06:00",
+ "generatedAt": "2026-12-28T21:46:37.718780-06:00",
  "generatedAtTZ": "America/Chicago",
  "source": "SwineHeadz Factory feed — education only, not financial advice, DYOR",
  "slop": {
@@ -98,138 +98,138 @@
   }
  ],
  "market": {
-  "asOf": "2026-12-29T03:35:37.591551Z",
+  "asOf": "2026-12-29T03:46:37.807639Z",
   "quotes": [
    {
     "symbol": "BTC",
     "kind": "crypto",
-    "price": 48946.86,
+    "price": 49138.87,
     "open": 48964.52,
     "high": 49222.97,
     "low": 48636.41,
-    "changePct": -0.036,
-    "asOf": "2026-12-29T03:35:37.591551Z",
+    "changePct": 0.356,
+    "asOf": "2026-12-29T03:46:37.807639Z",
     "source": "Coinbase"
    },
    {
     "symbol": "ETH",
     "kind": "crypto",
-    "price": 1580,
+    "price": 1582.5,
     "open": 1573.1,
-    "high": 1583.8,
+    "high": 1585.5,
     "low": 1562.72,
-    "changePct": 0.439,
-    "asOf": "2026-12-29T03:35:37.591551Z",
+    "changePct": 0.598,
+    "asOf": "2026-12-29T03:46:37.807639Z",
     "source": "Coinbase"
    },
    {
     "symbol": "SOL",
     "kind": "crypto",
-    "price": 60.09,
+    "price": 60.33,
     "open": 60.05,
-    "high": 60.23,
+    "high": 60.4,
     "low": 59.56,
-    "changePct": 0.067,
-    "asOf": "2026-12-29T03:35:37.591551Z",
+    "changePct": 0.466,
+    "asOf": "2026-12-29T03:46:37.807639Z",
     "source": "Coinbase"
    },
    {
     "symbol": "ZEC",
     "kind": "crypto",
-    "price": 824.95,
+    "price": 828.53,
     "open": 817.19,
-    "high": 828.16,
+    "high": 828.69,
     "low": 810.53,
-    "changePct": 0.95,
-    "asOf": "2026-12-29T03:35:37.591551Z",
+    "changePct": 1.388,
+    "asOf": "2026-12-29T03:46:37.807639Z",
     "source": "Coinbase"
    },
    {
     "symbol": "LINK",
     "kind": "crypto",
-    "price": 7.652,
+    "price": 7.708,
     "open": 7.58,
-    "high": 7.653,
+    "high": 7.708,
     "low": 7.49,
-    "changePct": 0.95,
-    "asOf": "2026-12-29T03:35:37.591551Z",
+    "changePct": 1.689,
+    "asOf": "2026-12-29T03:46:37.807639Z",
     "source": "Coinbase"
    },
    {
     "symbol": "HYPE",
     "kind": "crypto",
-    "price": 69.09,
+    "price": 69.18,
     "open": 68.9,
     "high": 69.42,
     "low": 68.71,
-    "changePct": 0.276,
-    "asOf": "2026-12-29T03:35:37.591551Z",
+    "changePct": 0.406,
+    "asOf": "2026-12-29T03:46:37.807639Z",
     "source": "Coinbase"
    },
    {
     "symbol": "SUI",
     "kind": "crypto",
-    "price": 0.5614,
+    "price": 0.5649,
     "open": 0.5557,
-    "high": 0.5617,
+    "high": 0.5651,
     "low": 0.551,
-    "changePct": 1.026,
-    "asOf": "2026-12-29T03:35:37.591551Z",
+    "changePct": 1.656,
+    "asOf": "2026-12-29T03:46:37.807639Z",
     "source": "Coinbase"
    },
    {
     "symbol": "DOGE",
     "kind": "crypto",
-    "price": 0.0476,
+    "price": 0.04784,
     "open": 0.04748,
-    "high": 0.04762,
+    "high": 0.04784,
     "low": 0.04708,
-    "changePct": 0.253,
-    "asOf": "2026-12-29T03:35:37.591551Z",
+    "changePct": 0.758,
+    "asOf": "2026-12-29T03:46:37.807639Z",
     "source": "Coinbase"
    },
    {
     "symbol": "ADA",
     "kind": "crypto",
-    "price": 0.12486,
+    "price": 0.12525,
     "open": 0.12343,
-    "high": 0.125,
+    "high": 0.12528,
     "low": 0.12261,
-    "changePct": 1.159,
-    "asOf": "2026-12-29T03:35:37.591551Z",
+    "changePct": 1.475,
+    "asOf": "2026-12-29T03:46:37.807639Z",
     "source": "Coinbase"
    },
    {
     "symbol": "XRP",
     "kind": "crypto",
-    "price": 0.7704,
+    "price": 0.7723,
     "open": 0.7722,
     "high": 0.7736,
     "low": 0.7631,
-    "changePct": -0.233,
-    "asOf": "2026-12-29T03:35:37.591551Z",
+    "changePct": 0.013,
+    "asOf": "2026-12-29T03:46:37.807639Z",
     "source": "Coinbase"
    },
    {
     "symbol": "NEAR",
     "kind": "crypto",
-    "price": 2.2351,
+    "price": 2.2623,
     "open": 2.2053,
-    "high": 2.241,
+    "high": 2.2662,
     "low": 2.1796,
-    "changePct": 1.351,
-    "asOf": "2026-12-29T03:35:37.591551Z",
+    "changePct": 2.585,
+    "asOf": "2026-12-29T03:46:37.807639Z",
     "source": "Coinbase"
    },
    {
     "symbol": "LTC",
     "kind": "crypto",
-    "price": 39.903,
+    "price": 40.066,
     "open": 39.808,
-    "high": 39.969,
+    "high": 40.087,
     "low": 39.49,
-    "changePct": 0.239,
-    "asOf": "2026-12-29T03:35:37.591551Z",
+    "changePct": 0.648,
+    "asOf": "2026-12-29T03:46:37.807639Z",
     "source": "Coinbase"
    }
   ],
@@ -2154,12 +2154,19 @@
      "o": 48968.4,
      "h": 49229.9,
      "l": 48643.4,
-     "c": 48979.5,
-     "v": 353.29128426
+     "c": 49083.7,
+     "v": 388.32062158
     }
    ]
   },
   "news": [
+   {
+    "title": "The Iran war tested crypto. Here's how Dubai and bitcoin fared",
+    "source": "CNBC",
+    "category": "macro",
+    "url": "https://www.cnbc.com/2026/12/29/dubai-crypto-iran-war-bitcoin.html",
+    "publishedAt": "2026-12-29T03:44:43Z"
+   },
    {
     "title": "Trump says Cuba posed ‘direct threat to our homeland’ after U.S. attacks island",
     "source": "CNBC",
@@ -2201,13 +2208,6 @@
     "category": "macro",
     "url": "https://www.marketwatch.com/story/sound-smart-at-your-holiday-table-with-these-conversation-starters-around-ai-wealth-and-more-0300d163?mod=mw_rss_topstories",
     "publishedAt": "2026-12-29T00:50:00Z"
-   },
-   {
-    "title": "The Iran war tested crypto. Here's how Dubai and bitcoin fared",
-    "source": "CNBC",
-    "category": "macro",
-    "url": "https://www.cnbc.com/2026/12/29/dubai-crypto-iran-war-bitcoin.html",
-    "publishedAt": "2026-12-29T00:21:14Z"
    },
    {
     "title": "Aave proposal seeks to accelerate $477M leveraged ETH unwind",
