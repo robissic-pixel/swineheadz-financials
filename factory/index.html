@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="shz-build" content="2026-12-29-pen-board-v10">
+<meta name="shz-build" content="2026-12-29-signup-ai-prompt-v13">
 <title>SwineHeadz Trading Factory — Live Crypto Charts, Liquidity Levels + News Wire</title>
 <meta name="description" content="🏭 SwineHeadz Trading Factory — every tool, one roof. Live BTC/ETH/SOL and TradFi charts, yellow-glow liquidity levels, Tetris block candles for members, and the News Wire. Install free on phone or desktop. Education only, not financial advice, DYOR.">
 <meta name="theme-color" content="#000000">
@@ -581,7 +581,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <footer>
 <span class="fname fd">🐷 <span class="gold">SwineHeadz</span> Trading Factory</span>
 <p class="guestLine" id="footerLine">You're viewing charts + news only, normal candles. Sign up free to unlock 🧱 Tetris candles, save your work, open your desk, and unlock the teasers.</p>
-<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-pen-board-v10 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
+<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-signup-ai-prompt-v13 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
 </footer>
 </main>
 
@@ -637,7 +637,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <div id="toast" role="status"></div>
 
 <script>
-const SHZ_BUILD="2026-12-29-pen-board-v10";
+const SHZ_BUILD="2026-12-29-signup-ai-prompt-v13";
 try{if(location.protocol.startsWith("http")){fetch(location.pathname+"?cb="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="shz-build" content="([^"]+)"/);if(m&&m[1]!==SHZ_BUILD&&!sessionStorage.getItem("shz_reloaded_"+m[1])){sessionStorage.setItem("shz_reloaded_"+m[1],"1");location.replace(location.pathname+"?v="+encodeURIComponent(m[1])+location.hash)}}).catch(()=>{})}}catch(e){}
 const MEMBER="https://muse.ai/s/shz-terminal-xrz6xi9zhxct31/qhI7Pip4z1EzI2SnB1RfKaLnyOI_u9c-UsuGSDAuNwo";
 let feed=null,sym="BTC",tf="240",showRSI=true,showLiq=true,showBlue=true,tool="cursor",liqWin=null;
@@ -1058,7 +1058,7 @@ async function submitAuth(ev){ev.preventDefault();
   if(await hashPw(u.salt,pw)!==u.hash)return authError("Email or password doesn't match — check both and try again.");
  }
  localStorage.setItem(SESSION_KEY,email);loadUserData(loadUsers()[email]);closeAuth();
- showToast("🎉👋 "+loadUsers()[email].name+" · FREE PLAN — 🧱 Tetris candles unlocked");if(authMode==="signup")confetti();render()}
+ showToast("🎉👋 "+loadUsers()[email].name+" · FREE PLAN — 🧱 Tetris candles unlocked");if(authMode==="signup"){confetti();render();setTimeout(()=>{if(typeof jdShowAiOnboard==="function")jdShowAiOnboard()},650)}else render()}
 function logout(){persistUserData();localStorage.removeItem(SESSION_KEY);
  loadUserData(null);showToast("Logged out — browsing as guest");render()}
 function renderAuthUI(){const u=currentUser(),b=$("bannerText"),sb=$("signupBtn"),lo=$("logoutBtn"),cg=$("continueGuest");
@@ -1095,14 +1095,136 @@ const jdCap=start=>start<=5000?25:start<=10000?50:100;
 const jdAcct=()=>journalDesk.accounts.find(a=>a.id===journalDesk.selectedId)||journalDesk.accounts[0]||null;
 const jdPosPnl=p=>p.mark==null||p.mark===""?0:jdNum(p.qty)*(jdNum(p.mark)-jdNum(p.entry))*(p.direction==="short"?-1:1);
 function jdSave(msg){persistUserData();renderJournal();if(msg)showToast(msg)}
+const JD_PLATFORMS={
+ "Bitfunded":{market:"Challenge",leverage:true,houseLev:5,margin:"Isolated",icon:"🏆"},
+ "Coinbase":{market:"Spot",leverage:false,houseLev:1,margin:"None",icon:"🪙"},
+ "Bybit":{market:"Perp",leverage:true,houseLev:5,margin:"Isolated",icon:"⚡"},
+ "Other leverage":{market:"Perp",leverage:true,houseLev:5,margin:"Isolated",icon:"🎛️"}};
+function jdPlatformOf(a){return JD_PLATFORMS[a?.platform]?a.platform:(/coinbase/i.test(a?.accountType||"")?"Coinbase":/bybit/i.test(a?.accountType||"")?"Bybit":/bitfunded/i.test(a?.accountType||"")?"Bitfunded":"Other leverage")}
+function jdGuideHtml(platform,start,market,theme){
+ const cap=jdCap(jdNum(start)||10000),prof=JD_PLATFORMS[platform]||JD_PLATFORMS["Other leverage"];
+ const lev=market==="Spot"||platform==="Coinbase"&&market!=="Perp"&&market!=="Futures";
+ const common=`<li>🎯 <b>One account, one job/theme</b>${theme?": "+jdEsc(theme):" — name the theme before trading"}. Off-theme = incident.</li>
+ <li>🛑 <b>Stop cap ${jdMoney(cap)}</b> on this account size (5K=$25 · 10K=$50 · 25K=$100). Size from the stop; blank stop = ⚠ NO STOP.</li>
+ <li>🧱 <b>5% filter:</b> measured level-to-level potential under 5% = NO_TRADE${/scalp/i.test(theme||"")?" (designated Scalp theme: 15m fractal bar applies instead)":""}.</li>`;
+ let specific="";
+ if(platform==="Bitfunded")specific=`<li>🏆 <b>Bitfunded challenge:</b> protect phase target + daily/total loss limits; no revenge sizing, no averaging an off-theme trade back to green.</li><li>📏 Leverage is a sizing tool, not the strategy — house guide ≤${prof.houseLev}x, isolated where available.</li>`;
+ else if(platform==="Coinbase"&&lev)specific=`<li>🪙 <b>Coinbase spot:</b> long-only, no leverage/margin fields. Stage entries (DCA tranches), keep cash reserve, invalidation still gets written before buying.</li>`;
+ else if(platform==="Coinbase")specific=`<li>🪙 <b>Coinbase derivatives:</b> leverage fields on, house guide ≤${prof.houseLev}x isolated, check liquidation price before entry.</li>`;
+ else if(platform==="Bybit")specific=`<li>⚡ <b>Bybit perp:</b> isolated margin house rule, leverage ≤${prof.houseLev}x, check liquidation price + funding before entry; margin small, stop does the sizing.</li>`;
+ else specific=`<li>🎛️ <b>Other leverage venue:</b> isolated margin house rule, leverage ≤${prof.houseLev}x, verify venue fees/funding/liquidation rules before entry.</li>`;
+ return `<div class="jdGuide" style="background:#0b0b0b;border:1px solid var(--gold);border-radius:12px;padding:12px 14px"><b>${prof.icon} ${jdEsc(platform)} house strategy</b><ul style="margin:8px 0 0;padding-left:20px;line-height:1.55">${common}${specific}</ul><span class="stamp">Education only — guidance embedded in your journal, not financial advice.</span></div>`;
+}
+window.__jdGuideHtml=jdGuideHtml;
+function jdParseAccountText(raw){
+ const t=String(raw||""),lines=t.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ const money=v=>{if(v==null)return null;let x=String(v).replace(/[$,\s]/g,"");let mult=1;if(/k$/i.test(x)){mult=1000;x=x.slice(0,-1)}const n=parseFloat(x);return isFinite(n)?n*mult:null};
+ const grab=res=>{for(const re of res){const m=t.match(re);if(m)return m[1]}return null};
+ const platformName=/bitfunded/i.test(t)?"Bitfunded":/coinbase/i.test(t)?"Coinbase":/bybit/i.test(t)?"Bybit":/binance/i.test(t)?"Binance":/kraken/i.test(t)?"Kraken":/mexc/i.test(t)?"MEXC":/btcc/i.test(t)?"BTCC":/bitget/i.test(t)?"Bitget":/okx/i.test(t)?"OKX":/hyperliquid/i.test(t)?"Hyperliquid":/ftmo/i.test(t)?"FTMO":/topstep/i.test(t)?"Topstep":"";
+ const platform=["Bitfunded","Coinbase","Bybit"].includes(platformName)?platformName:"Other leverage";
+ const marketType=/\bspot\b/i.test(t)?"Spot":/\bfutures?\b/i.test(t)?"Futures":/\bperp(etual)?\b|leverage|isolated|cross margin/i.test(t)?"Perp":(JD_PLATFORMS[platform]?.market||"Perp");
+ const marginMode=/cross/i.test(t)?"Cross":/isolated/i.test(t)?"Isolated":(marketType==="Spot"?"None":"Isolated");
+ const levM=t.match(/(?:leverage\s*[:#]?\s*)?(\d+(?:\.\d+)?)\s*x\b/i);
+ const maxLeverage=marketType==="Spot"?1:Math.min(levM?parseFloat(levM[1]):JD_PLATFORMS[platform].houseLev,JD_PLATFORMS[platform].houseLev);
+ const ref=grab([/(?:account|challenge|login|id)\s*(?:#|no\.?|number)?\s*[:#-]?\s*(\d{5,})/i,/#\s*(\d{6,})/]);
+ let stage=platform==="Bitfunded"?"Phase 1":"Live";
+ if(/\bphase\s*2\b|verification/i.test(t))stage="Phase 2";
+ else if(/\bfunded\b/i.test(t))stage="Funded";
+ else if(/\blive\b/i.test(t))stage="Live";
+ else if(/\bfailed\b|breach/i.test(t))stage="Failed";
+ else if(/\bparked\b/i.test(t))stage="Parked";
+ let start=money(grab([/(?:starting|initial|start)\s*(?:balance|equity)?\s*[:#-]?\s*\$?([\d,.]+\s*k?)/i,/(?:account|challenge)\s*size\s*[:#-]?\s*\$?([\d,.]+\s*k?)/i,/\$\s*(5|10|15|25|50|100)\s*k\b/i]));
+ if(start!=null&&start<1000)start*=1000;
+ let equity=null;{const line=lines.find(x=>/(equity|balance)/i.test(x)&&!/(starting|initial|start|target)/i.test(x)&&/[\d]/.test(x));if(line){const m=line.match(/\$?([\d,]+(?:\.\d+)?\s*k?)\s*$/i)||line.match(/(?:equity|balance)[^\d$]*\$?([\d,.]+\s*k?)/i);if(m)equity=money(m[1])}}
+ if(equity!=null&&equity<1000&&start>=5000)equity*=1000;
+ if(start==null&&equity!=null){if(platform==="Bitfunded"){const sizes=[5000,10000,15000,25000,50000,100000];start=sizes.reduce((best,x)=>Math.abs(x-equity)<Math.abs(best-equity)?x:best,sizes[0])}else start=equity}
+ if(equity==null)equity=start;
+ let target=money(grab([/(?:profit\s*)?target\s*(?:equity|balance)?\s*[:#-]?\s*\$([\d,.]+\s*k?)/i,/(?:profit\s*)?target\s*(?:equity|balance)?\s*[:#-]?\s*([\d,]{4,}(?:\.\d+)?)/i]));
+ const targetPct=grab([/(?:profit\s*)?target\s*[:#-]?\s*([\d.]+)\s*%/i]);
+ if(target==null&&targetPct&&start)target=Math.round(start*(1+parseFloat(targetPct)/100)*100)/100;
+ if(target!=null&&start&&target<start)target=start+target;
+ const maxDailyLoss=money(grab([/(?:max(?:imum)?\s*)?daily\s*(?:loss|drawdown)\s*[:#-]?\s*\$?([\d,.]+)/i]));
+ const maxTotalLoss=money(grab([/(?:max(?:imum)?\s*)?(?:total|overall)\s*(?:loss|drawdown)\s*[:#-]?\s*\$?([\d,.]+)/i]));
+ const minDays=grab([/(?:minimum|min)\s*(?:trading\s*)?days\s*[:#-]?\s*(\d+)/i]);
+ let theme=grab([/(?:theme|strategy|job)\s*[:#-]?\s*([^\n]{3,90})/i]);
+ if(!theme){const kw=lines.find(x=>/\b(dca|scalp|swing|level to level|proving ground|bull run|tradfi|family swing)\b/i.test(x)&&x.length<90);if(kw)theme=kw}
+ let name=grab([/(?:account\s*name|challenge\s*name|name)\s*[:#-]?\s*([^\n]{2,60})/i]);
+ if(name&&/^(balance|equity|phase|challenge|account)$/i.test(name.trim()))name=null;
+ if(!name){const named=lines.find(x=>x.length>=3&&x.length<=60&&/\b(scalp|dca|swing|proving ground|level to level|bull run|tradfi|family swing)\b/i.test(x)&&!/theme|strategy/i.test(x));if(named)name=named.replace(/\s*#\d+.*$/,"").trim()}
+ if(!name){const size=start?((start/1000)+"K "):"";name=((platformName||platform||"Trading")+" "+size+(platform==="Bitfunded"?stage:marketType)).trim()}
+ const accountType=grab([/(?:account\s*type|type)\s*[:#-]?\s*([^\n]{2,50})/i])||((platformName||platform)+" "+marketType.toLowerCase());
+ return {name,ref:ref||"",accountType,stage,theme:theme||"",start,equity,target,maxDailyLoss,maxTotalLoss,minDays:minDays?parseInt(minDays):0,platform,platformName,marketType,marginMode,maxLeverage};
+}
+window.__jdParseAccountText=jdParseAccountText;
 
 const JD_AI={none:{label:"None",url:""},claude:{label:"Claude",url:"https://claude.ai/new"},chatgpt:{label:"ChatGPT",url:"https://chatgpt.com/"},gemini:{label:"Gemini",url:"https://gemini.google.com/app"},grok:{label:"Grok",url:"https://grok.com/"}};
+function jdOnboardPrompt(platform="Bitfunded"){
+ const u=currentUser(),prof=JD_PLATFORMS[platform]||JD_PLATFORMS.Bitfunded;
+ return `You are my trading journal coach inside the SwineHeadz Trading Factory. Education only, not financial advice. Never tell me to place a trade; help me review, plan and journal honestly.
+
+ABOUT THE FACTORY
+- Home / Chart / News are guest-open. Free email signup unlocks Tetris block candles (color = candle body size, brighter up / darker down), saving drawings/watchlist, the Journal Desk and The Pen board.
+- Chart: black/grey room, green/red or Tetris candles, yellow liquidation glow (brighter = bigger estimated liquidation cluster), liquidity equalizer with estimated $ per level. Liquidity is estimated context, never a trigger.
+- Paid membership opens every tool/full feeds (Alert Board, Daily Setups, Slop Report, Pen odds, Capital Flow, Three Streams).
+
+MY JOURNAL DESK
+- I add accounts by screenshot of my platform (usually Bitfunded, also Coinbase / Bybit / other leverage). OCR fills name, balance/equity, theme, phase/target and leverage; I confirm/edit.
+- Each account: one job/theme, phase, start/equity/target, daily/total loss limits, positions with stop/TP/leverage/margin, incidents, watchlist and trade log.
+- I update trades by screenshot too, and I can paste you my journal summary export for review.
+- The Pen: I may toggle sharing my journal trades (name, ticker, direction, entry, stop, target, time only — never email/equity/qty/margin/screenshots). Prediction lanes are context only.
+
+HOUSE RULES — HOLD ME TO THESE
+- One account, one job/theme. Off-theme trade = incident, logged honestly.
+- Hard stop caps: 5K account = $25 max stop loss, 10K = $50, 25K = $100. Size is derived from the stop. Blank stop = NO STOP flag.
+- 5% filter: measured level-to-level potential under 5% = NO_TRADE (designated Scalp theme uses its 15m fractal bar instead).
+- Pattern first, level second: a level touch alone is WATCH, never a trigger.
+- Never short Bull Run / Daily DCA long-only themes.
+- Honest labels: LIVE / DELAYED / SNAPSHOT / ESTIMATED / STALE — never dress stale data as live.
+
+MY PLATFORM: ${platform} (${prof.market}${prof.leverage?", house leverage guide ≤"+prof.houseLev+"x, isolated margin":", spot long-only, no leverage"})
+${platform==="Bitfunded"?"- Bitfunded: protect phase target and daily/total loss limits; no revenge sizing or averaging off-theme trades.":platform==="Coinbase"?"- Coinbase spot: staged DCA entries, cash reserve, written invalidation before buying.":platform==="Bybit"?"- Bybit perp: isolated margin, check liquidation price and funding before entry.":"- Other leverage venue: isolated margin, verify fees/funding/liquidation rules before entry."}
+
+HOW TO COACH ME
+1. First ask: my account size, platform, theme/job, and current open positions with stops.
+2. Every review check: theme match, stop present and inside cap, measured potential ≥5%, leverage/margin sane, incidents repeated?
+3. Call out NO STOP, over-cap risk and off-theme trades plainly. Suggest what to journal/review next — never a trade call.
+4. Keep it short, direct and in plain language. My name is ${u?.name||"a Factory member"}.`;
+}
+window.__jdOnboardPrompt=jdOnboardPrompt;
+function jdShowAiOnboard(){
+ document.getElementById("jdAiOnboard")?.remove();
+ const wrap=document.createElement("div");wrap.id="jdAiOnboard";
+ wrap.style.cssText="position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:16px";
+ wrap.innerHTML=`<div style="background:#050505;border:2px solid var(--gold);border-radius:18px;max-width:680px;width:100%;max-height:92vh;overflow:auto;padding:22px;color:#f4f1ea;box-shadow:0 24px 80px rgba(0,0,0,.8)">
+ <div style="font-size:40px">🤖🧱</div><h2 class="fd" style="margin:6px 0">Set up your AI coach</h2>
+ <p class="dim">Pick your AI and your platform. Copy this prompt, open your assistant, paste it in — it teaches your AI the Factory, your Journal Desk, The Pen and the house rules. Nothing is sent automatically; you paste it yourself.</p>
+ <div class="jdForm"><label>My AI assistant<select id="jdOnboardAi">${Object.entries(JD_AI).filter(([k])=>k!=="none").map(([k,v])=>`<option value="${k}" ${(journalDesk.aiAssistant||"claude")===k?"selected":""}>${v.label}</option>`).join("")}</select></label>
+ <label>My platform<select id="jdOnboardPlatform">${Object.keys(JD_PLATFORMS).map(x=>`<option ${x==="Bitfunded"?"selected":""}>${x}</option>`).join("")}</select></label></div>
+ <label style="font-size:13px;font-weight:800;color:#aaa">Your prompt<textarea id="jdOnboardText" rows="10" readonly style="width:100%;margin-top:4px;background:#000;color:#fff;border:1px solid #444;border-radius:8px;padding:12px"></textarea></label>
+ <div class="jdBar"><button class="jdBtn teal" id="jdOnboardCopy">📋 Copy prompt</button>
+ <button class="jdBtn gold" id="jdOnboardOpen">🚀 Copy + open my AI ↗</button>
+ <button class="jdBtn" id="jdOnboardSkip">Skip for now</button></div>
+ <p class="stamp">You can redo this anytime from Journal Desk → My AI assistant.</p></div>`;
+ document.body.appendChild(wrap);
+ const refresh=()=>{wrap.querySelector("#jdOnboardText").value=jdOnboardPrompt(wrap.querySelector("#jdOnboardPlatform").value)};
+ refresh();
+ wrap.querySelector("#jdOnboardPlatform").onchange=refresh;
+ const copy=async()=>{journalDesk.aiAssistant=wrap.querySelector("#jdOnboardAi").value;journalDesk.aiOnboardPlatform=wrap.querySelector("#jdOnboardPlatform").value;persistUserData();
+  try{await navigator.clipboard.writeText(wrap.querySelector("#jdOnboardText").value)}catch(e){const ta=wrap.querySelector("#jdOnboardText");ta.focus();ta.select();document.execCommand("copy")}
+  showToast("📋 AI prompt copied — paste it into "+JD_AI[journalDesk.aiAssistant].label)};
+ wrap.querySelector("#jdOnboardCopy").onclick=copy;
+ wrap.querySelector("#jdOnboardOpen").onclick=async()=>{await copy();window.open(JD_AI[journalDesk.aiAssistant].url,"_blank","noopener")};
+ const close=()=>{journalDesk.aiOnboardSeen=true;persistUserData();wrap.remove();renderJournal()};
+ wrap.querySelector("#jdOnboardSkip").onclick=close;
+ wrap.addEventListener("click",e=>{if(e.target===wrap)close()});
+}
+window.__jdShowAiOnboard=jdShowAiOnboard;
 function jdSummary(){
  const lines=["# SwineHeadz Journal Desk — my trading journal summary","",
  "Coach me like a trading journal reviewer. Education only, not financial advice. Check: theme discipline, stops, risk vs cap, 5% measured potential, incidents, and what I should review before my next trade. Do not tell me to place a trade.","",
  "House rules: stop caps 5K=$25, 10K=$50, 25K=$100. Blank stop = NO STOP. Off-theme = incident. One account, one job/theme.",""];
  journalDesk.accounts.forEach(a=>{
-  lines.push(`## ${a.name} — ${a.stage||""} ${a.accountType||""}`);
+  lines.push(`## ${a.name} — ${jdPlatformOf(a)} ${a.marketType||""} · ${a.stage||""} ${a.accountType||""} · margin ${a.marginMode||"—"} · house leverage ≤${a.maxLeverage||JD_PLATFORMS[jdPlatformOf(a)].houseLev}x`);
   lines.push(`Theme: ${a.theme||"not set"}`);
   lines.push(`Start ${jdMoney(jdNum(a.start))} · Equity ${jdMoney(jdNum(a.equity))} · Net ${jdMoney(jdNum(a.equity)-jdNum(a.start))} · Target ${a.target?jdMoney(jdNum(a.target)):"not set"} · Stop cap ${jdMoney(jdCap(jdNum(a.start)))}`);
   lines.push("Open positions:");
@@ -1134,7 +1256,7 @@ function renderJournal(){
   const loss=Math.max(0,jdNum(a.start)-jdNum(a.equity));
   return `<button class="jdCard ${sel&&a.id===sel.id?"sel":""}" data-jdacct="${a.id}" style="--brick:${bricks[i%bricks.length]}">
   <span class="jdPhase">${jdEsc(a.stage||"PHASE 1")}</span><h3>${jdEsc(a.name)}</h3>
-  <div class="fm dim">${a.ref?"#"+jdEsc(a.ref)+" · ":""}${jdEsc(a.accountType||"Account")}</div>
+  <div class="fm dim">${a.ref?"#"+jdEsc(a.ref)+" · ":""}${JD_PLATFORMS[jdPlatformOf(a)].icon} ${jdEsc(jdPlatformOf(a))} · ${jdEsc(a.marketType||JD_PLATFORMS[jdPlatformOf(a)].market)} · ${jdEsc(a.accountType||"Account")}</div>
   <div class="jdEquity">${jdMoney(jdNum(a.equity))}<span class="jdNet ${net>=0?"up":"dn"}">${net>=0?"+":""}${jdMoney(net)}</span></div>
   <div class="jdTrack"><i style="width:${prog}%"></i></div>
   <div class="jdMeta"><span>START ${jdMoney(jdNum(a.start))}${target?" · TARGET "+jdMoney(target):""}</span><span>${target?"TARGET "+prog.toFixed(1)+"%":"NO TARGET SET"}${a.maxTotalLoss?" · LOSS "+jdMoney(loss)+" / "+jdMoney(jdNum(a.maxTotalLoss))+" USED":""}</span></div>
@@ -1151,11 +1273,17 @@ function renderJournal(){
   const logs=[...(sel.log||[])].reverse().map(x=>`<div class="jdRow"><div class="grow"><b class="fm">${jdEsc(x.date)} · ${jdEsc(x.ticker)}</b><br><span>${jdEsc(x.note)}</span></div><button class="jdMini" data-jddellog="${x.id}">🗑</button></div>`).join("")||'<p class="dim">No log entries yet.</p>';
   const watch=(sel.watchlist||[]).map(x=>`<div class="jdRow"><div class="grow"><b>${jdEsc(x.name)}</b> <span class="fm">${jdEsc(x.direction)} @ ${jdEsc(x.level)} · ${jdEsc(x.status)}</span><br><span class="dim">${jdEsc(x.note)}</span></div><button class="jdMini" data-jddelwatch="${x.id}">🗑</button></div>`).join("")||'<p class="dim">No watchlist levels for this account.</p>';
   const wins=(sel.log||[]).filter(x=>/win|closed \+/i.test(x.note)).length,losses=(sel.log||[]).filter(x=>/loss|closed -/i.test(x.note)).length;
-  detail=`<section class="jdPanel"><h3>🪑 ${jdEsc(sel.name)} <span class="dim" style="font-size:16px">${jdEsc(sel.stage)} · stop cap ${jdMoney(jdCap(jdNum(sel.start)))} · min days ${jdEsc(sel.minDays||0)} · days done ${jdEsc(sel.tradingDays||0)} · log wins ${wins} / losses ${losses}</span></h3>
-  <div class="jdBar"><button class="jdBtn" id="jdEditAcct">✏️ Edit account</button><button class="jdBtn" id="jdDeleteAcct">🗑 Delete account</button></div>
+  detail=`<section class="jdPanel"><h3>${JD_PLATFORMS[jdPlatformOf(sel)].icon} ${jdEsc(sel.name)} <span class="dim" style="font-size:16px">${jdEsc(sel.stage)} · stop cap ${jdMoney(jdCap(jdNum(sel.start)))} · min days ${jdEsc(sel.minDays||0)} · days done ${jdEsc(sel.tradingDays||0)} · log wins ${wins} / losses ${losses}</span></h3>
+  ${sel.shot?`<img src="${sel.shot}" alt="Account screenshot" style="max-width:420px;width:100%;border-radius:12px;border:1px solid #444;margin-bottom:12px">`:""}<div class="jdBar"><button class="jdBtn" id="jdEditAcct">✏️ Edit account</button><button class="jdBtn" id="jdDeleteAcct">🗑 Delete account</button></div>
+  <div style="margin-bottom:14px">${jdGuideHtml(jdPlatformOf(sel),sel.start,sel.marketType,sel.theme)}</div>
   <form class="jdForm" id="jdAcctForm" style="display:none">
    <label>Account name<input name="name" value="${jdEsc(sel.name)}" required></label><label>Reference / ID (yours)<input name="ref" value="${jdEsc(sel.ref||"")}"></label>
    <label>Account type<input name="accountType" value="${jdEsc(sel.accountType||"")}" placeholder="Challenge / personal / funded"></label>
+   <label>Platform<select name="platform">${Object.keys(JD_PLATFORMS).map(x=>`<option ${jdPlatformOf(sel)===x?"selected":""}>${x}</option>`).join("")}</select></label>
+   <label>Market<select name="marketType">${["Challenge","Spot","Perp","Futures"].map(x=>`<option ${(sel.marketType||JD_PLATFORMS[jdPlatformOf(sel)].market)===x?"selected":""}>${x}</option>`).join("")}</select></label>
+   <label>Margin mode<select name="marginMode">${["Isolated","Cross","None"].map(x=>`<option ${(sel.marginMode||"Isolated")===x?"selected":""}>${x}</option>`).join("")}</select></label>
+   <label>House max leverage<input name="maxLeverage" type="number" step="any" value="${jdEsc(sel.maxLeverage||JD_PLATFORMS[jdPlatformOf(sel)].houseLev)}"></label>
+   <div class="wide" data-jdguide></div>
    <label>Stage / phase<select name="stage">${["Phase 1","Phase 2","Funded","Live","Parked","Failed"].map(x=>`<option ${sel.stage===x?"selected":""}>${x}</option>`).join("")}</select></label>
    <label>Starting balance<input name="start" type="number" step="any" value="${jdEsc(sel.start)}" required></label><label>Current equity<input name="equity" type="number" step="any" value="${jdEsc(sel.equity)}" required></label>
    <label>Profit target equity<input name="target" type="number" step="any" value="${jdEsc(sel.target||"")}"></label><label>Max daily loss $<input name="maxDailyLoss" type="number" step="any" value="${jdEsc(sel.maxDailyLoss||"")}"></label>
@@ -1173,6 +1301,7 @@ function renderJournal(){
   <label style="font-size:13px;font-weight:800;color:#aaa">OCR text (edit / confirm manually)<textarea id="jdShotText" rows="4" style="width:100%;margin-top:4px;background:#000;color:#fff;border:1px solid #444;border-radius:8px;padding:12px" placeholder="OCR text lands here — or type what the screenshot says"></textarea></label>
   <div class="jdBar"><button class="jdBtn" id="jdShotFill">⬇️ Fill form from text above</button></div>
   <h3 style="margin-top:24px">🧾 Log a trade</h3>
+  <div style="margin-bottom:12px">${jdGuideHtml(jdPlatformOf(sel),sel.start,sel.marketType,sel.theme)}</div>
   <form class="jdForm" id="jdTradeForm">
    <label>Ticker<input name="ticker" required placeholder="BTC" style="text-transform:uppercase"></label>
    <label>Direction<select name="direction"><option>long</option><option>short</option></select></label>
@@ -1207,49 +1336,110 @@ function renderJournal(){
    <div class="jdStat"><small>ACCOUNTS</small><b>${active.length} active</b><span>${accts.length} total journals</span></div>
    <div class="jdStat"><small>IN LIVE TRADES</small><b>${live.length} live</b><span><span class="up">${green} green</span> · <span class="dn">${red} red</span></span></div>
   </div>
-  <div class="jdBar"><button class="jdBtn gold" id="jdAddAcct">➕ Add account</button>
+  <div class="jdBar"><button class="jdBtn gold" id="jdAddAcct">📸 Add account by screenshot</button>
   ${sel?`<button class="jdBtn pink" id="jdJumpTrade">🧾 Log trade</button>`:""}
   <span class="stamp">House rules: stop caps 5K=$25 · 10K=$50 · 25K=$100 · 5% filter · blank stop = ⚠ NO STOP · off-theme = incident</span></div>
-  <form class="jdForm jdPanel" id="jdNewAcct" style="display:none;margin-top:0">
-   <label>Account name<input name="name" required placeholder="Account 1"></label><label>Reference / ID (yours)<input name="ref"></label>
-   <label>Account type<input name="accountType" placeholder="Challenge / personal / funded"></label>
+  <section class="jdPanel" id="jdNewAcctPanel" style="display:none;margin-top:0">
+   <h3>📸 Screenshot your account — no typing the name</h3>
+   <p class="dim">Take a screenshot on your trading platform — <b>Bitfunded, Coinbase, Bybit or other leverage venue</b> — showing the account status. Upload it here: browser OCR detects the platform and reads account name, balance/equity, theme, phase/target and leverage, adapts the fields + house rules, then you confirm/edit before creating. Nothing uploads to a server; the screenshot stays on this device.</p>
+   <div class="jdForm"><label class="wide">Account screenshot<input type="file" id="jdAcctShotFile" accept="image/*"></label></div>
+   <div id="jdAcctShotPreview" style="margin-top:10px"></div>
+   <div class="jdBar"><button class="jdBtn teal" id="jdAcctShotOcr" disabled>🔎 Read screenshot + fill account</button><span class="stamp" id="jdAcctShotStatus">No screenshot yet — Bitfunded / Coinbase / Bybit account screen works best.</span></div>
+   <label style="font-size:13px;font-weight:800;color:#aaa">OCR text (check / fix what the screenshot says)<textarea id="jdAcctShotText" rows="4" style="width:100%;margin-top:4px;background:#000;color:#fff;border:1px solid #444;border-radius:8px;padding:12px" placeholder="OCR text lands here — or paste/type the account details from the screenshot"></textarea></label>
+   <div class="jdBar"><button class="jdBtn" id="jdAcctShotFill">⬇️ Fill account from text above</button>
+   <button class="jdBtn" id="jdManualAcct" type="button">✍️ Type it manually instead</button></div>
+   <form class="jdForm" id="jdNewAcct" style="display:none">
+   <p class="dim wide" style="margin:0"><b>Confirm / edit</b> — OCR filled these from your screenshot. Fix anything wrong, name its one theme/job, then create.</p>
+   <label>Account name<input name="name" required placeholder="Filled from screenshot"></label><label>Reference / ID (yours)<input name="ref"></label>
+   <label>Account type<input name="accountType" placeholder="Bitfunded challenge"></label>
+   <label>Platform<select name="platform"><option>Bitfunded</option><option>Coinbase</option><option>Bybit</option><option>Other leverage</option></select></label>
+   <label>Market<select name="marketType"><option>Challenge</option><option>Spot</option><option>Perp</option><option>Futures</option></select></label>
+   <label>Margin mode<select name="marginMode"><option>Isolated</option><option>Cross</option><option>None</option></select></label>
+   <label>House max leverage<input name="maxLeverage" type="number" step="any" value="5"></label>
+   <div class="wide" data-jdguide></div>
    <label>Stage / phase<select name="stage"><option>Phase 1</option><option>Phase 2</option><option>Funded</option><option>Live</option><option>Parked</option><option>Failed</option></select></label>
    <label>Starting balance<input name="start" type="number" step="any" required placeholder="10000"></label><label>Current equity<input name="equity" type="number" step="any" placeholder="same as start"></label>
    <label>Profit target equity<input name="target" type="number" step="any" placeholder="10900"></label><label>Max daily loss $<input name="maxDailyLoss" type="number" step="any"></label>
    <label>Max total loss $<input name="maxTotalLoss" type="number" step="any"></label><label>Minimum trading days<input name="minDays" type="number" value="0"></label>
    <label class="wide">Theme — one job each<textarea name="theme" rows="3" placeholder="What is this account allowed to trade, and how?"></textarea></label>
    <button class="jdBtn gold wide">🧱 Create account journal</button></form>
+  </section>
 
   <section class="jdPanel" style="margin-top:0;margin-bottom:18px"><h3>🤖 My AI assistant</h3>
   <p class="dim">Your choice, your account — no keys, nothing sent automatically. Copy your journal summary, open your assistant, paste it in.</p>
   <div class="jdForm"><label>Assistant<select id="jdAiChoice">${Object.entries(JD_AI).map(([k,v])=>`<option value="${k}" ${(journalDesk.aiAssistant||"none")===k?"selected":""}>${v.label}</option>`).join("")}</select></label>
   <label>Export<textarea id="jdAiSummary" rows="4" readonly>${jdEsc(jdSummary())}</textarea></label></div>
   <div class="jdBar" style="margin-bottom:0"><button class="jdBtn teal" id="jdAiCopy">📋 Copy journal summary + prompt</button>
-  <button class="jdBtn" id="jdAiDownload">⬇️ Download .md</button>
+  <button class="jdBtn" id="jdAiDownload">⬇️ Download .md</button><button class="jdBtn pink" id="jdAiOnboardBtn">🤖 AI setup prompt</button>
   ${JD_AI[journalDesk.aiAssistant||"none"]?.url?`<a class="jdBtn gold" style="text-decoration:none" target="_blank" rel="noopener" href="${JD_AI[journalDesk.aiAssistant].url}">Open ${JD_AI[journalDesk.aiAssistant].label} ↗</a>`:`<span class="stamp">Pick an assistant to get its open link.</span>`}</div></section>
-  ${accts.length?`<div class="jdCards">${accts.map(card).join("")}</div>`:`<div class="jdEmpty"><div style="font-size:48px">🧱📓</div><h3 class="fd">Your desk starts blank</h3><p>Add your first account — name it, give it one theme/job, set start + target. Then log trades with stops.</p></div>`}
+  ${accts.length?`<div class="jdCards">${accts.map(card).join("")}</div>`:`<div class="jdEmpty"><div style="font-size:48px">🧱📓</div><h3 class="fd">Your desk starts blank</h3><p>Screenshot your Bitfunded (or other platform) account status and tap 📸 Add account by screenshot — OCR fills name, balance, phase + target. Confirm, give it one theme/job, then log trades with stops.</p></div>`}
   ${detail}
   <p class="stamp" style="margin-top:16px">⚠ Not financial advice — education only, DYOR. This journal records your trades; it never places them.</p></div>`;
 
  $("jdAiChoice").onchange=e=>{journalDesk.aiAssistant=e.target.value;jdSave("🤖 AI assistant: "+JD_AI[e.target.value].label)};
  $("jdAiCopy").onclick=async()=>{const t=jdSummary();try{await navigator.clipboard.writeText(t);showToast("📋 Journal summary copied — paste it into your AI")}
   catch(e){const ta=$("jdAiSummary");ta.focus();ta.select();document.execCommand("copy");showToast("📋 Journal summary copied")}};
+ $("jdAiOnboardBtn").onclick=()=>jdShowAiOnboard();
  $("jdAiDownload").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([jdSummary()],{type:"text/markdown"}));
   a.download="swineheadz-journal-summary.md";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);showToast("⬇️ Journal summary downloaded")};
  document.querySelectorAll("[data-jdacct]").forEach(b=>b.onclick=()=>{journalDesk.selectedId=b.dataset.jdacct;jdSave()});
- $("jdAddAcct").onclick=()=>{const f=$("jdNewAcct");f.style.display=f.style.display==="none"?"grid":"none";f.querySelector("input")?.focus()};
+ $("jdAddAcct").onclick=()=>{const f=$("jdNewAcctPanel");f.style.display=f.style.display==="none"?"block":"none";if(f.style.display!=="none")$("jdAcctShotFile")?.focus()};
+ window.__jdAcctShot=window.__jdAcctShot||null;
+ const acctShotFile=$("jdAcctShotFile"),acctShotBtn=$("jdAcctShotOcr"),acctShotStatus=$("jdAcctShotStatus");
+ const jdShowAcctForm=()=>{const f=$("jdNewAcct");f.style.display="grid";return f};
+ const jdAdaptAcctForm=f=>{if(!f||!f.elements.platform)return;const platform=f.elements.platform.value,prof=JD_PLATFORMS[platform];
+  if(f.elements.marketType&&document.activeElement===f.elements.platform)f.elements.marketType.value=prof.market;
+  const market=f.elements.marketType?.value||prof.market,spot=market==="Spot";
+  if(f.elements.marginMode)f.elements.marginMode.value=spot?"None":(f.elements.marginMode.value==="None"?"Isolated":f.elements.marginMode.value);
+  if(f.elements.maxLeverage)f.elements.maxLeverage.value=spot?1:Math.min(jdNum(f.elements.maxLeverage.value)||prof.houseLev,prof.houseLev);
+  const show=(name,on)=>{const el=f.elements[name];if(el)el.closest("label").style.display=on?"":"none"};
+  show("stage",platform==="Bitfunded");show("minDays",platform==="Bitfunded");show("tradingDays",platform==="Bitfunded");
+  show("maxDailyLoss",platform==="Bitfunded");show("maxTotalLoss",platform==="Bitfunded");
+  show("marginMode",!spot);show("maxLeverage",!spot);
+  const guide=f.querySelector("[data-jdguide]");if(guide)guide.innerHTML=jdGuideHtml(platform,f.elements.start?.value,market,f.elements.theme?.value)};
+ const jdBindAdapt=f=>{if(!f)return;["platform","marketType","start","theme"].forEach(k=>{if(f.elements[k])f.elements[k].addEventListener("change",()=>jdAdaptAcctForm(f))});jdAdaptAcctForm(f)};
+ jdBindAdapt($("jdNewAcct"));if($("jdAcctForm"))jdBindAdapt($("jdAcctForm"));
+ const jdFillAcctFromText=()=>{const d=jdParseAccountText($("jdAcctShotText").value||""),f=jdShowAcctForm();
+  const set=(k,v)=>{if(v!==null&&v!==undefined&&v!==""&&f.elements[k])f.elements[k].value=v};
+  set("name",d.name);set("ref",d.ref);set("accountType",d.accountType);set("stage",d.stage);set("theme",d.theme);
+  set("platform",d.platform);set("marketType",d.marketType);set("marginMode",d.marginMode);set("maxLeverage",d.maxLeverage);jdAdaptAcctForm(f);
+  set("start",d.start);set("equity",d.equity);set("target",d.target);set("maxDailyLoss",d.maxDailyLoss);set("maxTotalLoss",d.maxTotalLoss);set("minDays",d.minDays);
+  acctShotStatus.textContent="Detected "+(d.platformName||d.platform)+" · "+d.marketType+" — fields + house rules adapted. Confirm/edit, then create.";
+  f.scrollIntoView?.({behavior:"smooth"});showToast("📸 Account filled from screenshot — confirm before creating")};
+ $("jdAcctShotFill").onclick=jdFillAcctFromText;
+ $("jdManualAcct").onclick=()=>{jdAdaptAcctForm(jdShowAcctForm());$("jdNewAcct").elements.name?.focus();acctShotStatus.textContent="Manual fallback — type the account details below."};
+ acctShotFile.onchange=()=>{const file=acctShotFile.files?.[0];if(!file)return;
+  const img=new Image(),url=URL.createObjectURL(file);
+  img.onload=()=>{const scale=Math.min(1,1100/img.width),cv=document.createElement("canvas");
+   cv.width=Math.round(img.width*scale);cv.height=Math.round(img.height*scale);
+   cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+   window.__jdAcctShot=cv.toDataURL("image/jpeg",.78);URL.revokeObjectURL(url);
+   $("jdAcctShotPreview").innerHTML=`<img src="${window.__jdAcctShot}" alt="Account screenshot preview" style="max-width:560px;width:100%;border-radius:12px;border:2px solid var(--gold)">`;
+   acctShotBtn.disabled=false;acctShotStatus.textContent="Preview ready — tap Read screenshot.";acctShotBtn.click()};
+  img.onerror=()=>{acctShotStatus.textContent="Could not read that image — try a PNG/JPG screenshot, or type it manually below.";jdShowAcctForm()};
+  img.src=url};
+ acctShotBtn.onclick=async()=>{if(!window.__jdAcctShot)return;acctShotBtn.disabled=true;acctShotStatus.textContent="🔎 Reading your account screenshot in your browser…";
+  try{
+   if(!window.Tesseract)await new Promise((res,rej)=>{const sc=document.createElement("script");
+    sc.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
+   const out=await window.Tesseract.recognize(window.__jdAcctShot,"eng");
+   $("jdAcctShotText").value=out?.data?.text||"";
+   if($("jdAcctShotText").value.trim())jdFillAcctFromText();
+   else{acctShotStatus.textContent="OCR found no text — type/paste the account details in the box, or use manual fallback.";jdShowAcctForm()}
+  }catch(e){acctShotStatus.textContent="OCR could not load/run here — type/paste what the screenshot says, or use manual fallback.";jdShowAcctForm()}
+  acctShotBtn.disabled=false};
  const jt=$("jdJumpTrade");if(jt)jt.onclick=()=>$("jdTradeForm")?.scrollIntoView({behavior:"smooth"});
  $("jdNewAcct").onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
-  const a={id:jdId(),name:d.name,ref:d.ref,accountType:d.accountType,stage:d.stage,theme:d.theme,start:jdNum(d.start),equity:d.equity===""?jdNum(d.start):jdNum(d.equity),
+  const a={id:jdId(),name:d.name,ref:d.ref,accountType:d.accountType,platform:d.platform,marketType:d.marketType,marginMode:d.marginMode,maxLeverage:jdNum(d.maxLeverage)||JD_PLATFORMS[d.platform]?.houseLev||5,stage:d.stage,theme:d.theme,start:jdNum(d.start),equity:d.equity===""?jdNum(d.start):jdNum(d.equity),
    target:d.target===""?null:jdNum(d.target),maxDailyLoss:jdNum(d.maxDailyLoss),maxTotalLoss:jdNum(d.maxTotalLoss),minDays:jdNum(d.minDays),tradingDays:0,
-   positions:[],incidents:[],watchlist:[],log:[{id:jdId(),date:new Date().toISOString().slice(0,10),ticker:"DESK",note:"Account journal created — theme: "+(d.theme||"not set yet")}]};
+   shot:window.__jdAcctShot||null,positions:[],incidents:[],watchlist:[],log:[{id:jdId(),date:new Date().toISOString().slice(0,10),ticker:"DESK",note:"Account journal created"+(window.__jdAcctShot?" from platform screenshot (OCR, confirmed by member)":" manually")+" — theme: "+(d.theme||"not set yet")}]};window.__jdAcctShot=null;
   journalDesk.accounts.push(a);journalDesk.selectedId=a.id;jdSave("🧱 Account journal created")};
  if(!sel)return;
  $("jdEditAcct").onclick=()=>{const f=$("jdAcctForm");f.style.display=f.style.display==="none"?"grid":"none"};
  $("jdDeleteAcct").onclick=()=>{if(!confirm("Delete "+sel.name+" journal on this device?"))return;
   journalDesk.accounts=journalDesk.accounts.filter(a=>a.id!==sel.id);journalDesk.selectedId=journalDesk.accounts[0]?.id||null;jdSave("Account journal deleted")};
  $("jdAcctForm").onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
-  Object.assign(sel,{name:d.name,ref:d.ref,accountType:d.accountType,stage:d.stage,theme:d.theme,start:jdNum(d.start),equity:jdNum(d.equity),
+  Object.assign(sel,{name:d.name,ref:d.ref,accountType:d.accountType,platform:d.platform,marketType:d.marketType,marginMode:d.marginMode,maxLeverage:jdNum(d.maxLeverage)||5,stage:d.stage,theme:d.theme,start:jdNum(d.start),equity:jdNum(d.equity),
    target:d.target===""?null:jdNum(d.target),maxDailyLoss:jdNum(d.maxDailyLoss),maxTotalLoss:jdNum(d.maxTotalLoss),minDays:jdNum(d.minDays),tradingDays:jdNum(d.tradingDays)});
   sel.log.push({id:jdId(),date:new Date().toISOString().slice(0,10),ticker:"DESK",note:"Account updated — equity "+jdMoney(sel.equity)+", stage "+sel.stage});
   jdSave("💾 Account saved")};
@@ -1289,17 +1479,27 @@ function renderJournal(){
    jdFillFromText();
   }catch(e){shotStatus.textContent="OCR could not load/run here — type the screenshot details in the box and tap Fill."}
   shotBtn.disabled=false};
+ {const tf=$("jdTradeForm"),spot=sel.marketType==="Spot"||(jdPlatformOf(sel)==="Coinbase"&&sel.marketType!=="Perp"&&sel.marketType!=="Futures");
+  if(tf){["leverage","margin"].forEach(k=>{if(tf.elements[k])tf.elements[k].closest("label").style.display=spot?"none":""});
+   if(spot){tf.elements.direction.value="long";[...tf.elements.direction.options].forEach(o=>o.disabled=o.value==="short")}
+   if(!spot&&tf.elements.leverage&&!tf.elements.leverage.value)tf.elements.leverage.placeholder="house ≤"+(sel.maxLeverage||5)+"x"}}
  $("jdTradeForm").onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+  const spot=sel.marketType==="Spot"||(jdPlatformOf(sel)==="Coinbase"&&sel.marketType!=="Perp"&&sel.marketType!=="Futures");
+  if(spot){d.direction="long";d.leverage="";d.margin=""}
   const p={id:jdId(),ticker:d.ticker.toUpperCase(),direction:d.direction,qty:jdNum(d.qty),entry:jdNum(d.entry),stop:d.stop===""?null:jdNum(d.stop),
    target:d.target===""?null:jdNum(d.target),leverage:d.leverage,margin:d.margin,mark:d.mark===""?null:jdNum(d.mark),note:d.note,shot:window.__jdShot||null,openedAt:new Date().toISOString()};
   sel.positions.push(p);
   const risk=p.stop==null?null:Math.abs(p.qty*(p.entry-p.stop)),cap=jdCap(jdNum(sel.start));
+  const potential=p.target!=null&&p.entry?Math.abs(p.target-p.entry)/p.entry*100:null;
+  const warnings=[];if(risk!=null&&risk>cap)warnings.push("⚠ OVER STOP CAP "+jdMoney(cap));
+  if(potential!=null&&potential<5&&!/scalp/i.test(sel.theme||""))warnings.push("⚠ UNDER 5% FILTER ("+potential.toFixed(1)+"% measured)");
+  if(jdNum(p.leverage)>(sel.maxLeverage||JD_PLATFORMS[jdPlatformOf(sel)].houseLev))warnings.push("⚠ OVER HOUSE LEVERAGE ≤"+(sel.maxLeverage||5)+"x");
   sel.log.push({id:jdId(),date:new Date().toISOString().slice(0,10),ticker:p.ticker,
-   note:`Opened ${p.direction} ${p.qty} @ ${p.entry}${p.leverage?" · "+p.leverage+"x":""}${p.margin?" · margin "+p.margin:""} · TP ${p.target??"—"} / SL ${p.stop??"NO STOP"}${risk!=null?" · risk "+jdMoney(risk)+" (cap "+jdMoney(cap)+")":""}${d.note?" — "+d.note:""}`});
+   note:`Opened ${p.direction} ${p.qty} @ ${p.entry}${p.leverage?" · "+p.leverage+"x":""}${p.margin?" · margin "+p.margin:""} · TP ${p.target??"—"} / SL ${p.stop??"NO STOP"}${risk!=null?" · risk "+jdMoney(risk)+" (cap "+jdMoney(cap)+")":""}${potential!=null?" · potential "+potential.toFixed(1)+"%":""}${warnings.length?" · "+warnings.join(" · "):""}${d.note?" — "+d.note:""}`});
   if(d.themeMatch==="no"){const inc={id:jdId(),name:"OFF_THEME — "+p.ticker+" "+p.direction,since:new Date().toISOString().slice(0,10),status:"open",type:"OFF_THEME",note:d.note||"Trade does not match account theme."};
    sel.incidents.push(inc);sel.log.push({id:jdId(),date:inc.since,ticker:"INCIDENT",note:inc.name+" ("+inc.id+")"})}
   if(p.stop==null)sel.incidents.push({id:jdId(),name:"NO_STOP — "+p.ticker+" "+p.direction,since:new Date().toISOString().slice(0,10),status:"open",type:"NO_STOP",note:"Position logged without a stop."});
-  window.__jdShot=null;jdSave(p.stop==null?"⚠ Trade logged — NO STOP":risk>cap?"⚠ Trade logged — risk over stop cap":"🧾 Trade logged")};
+  window.__jdShot=null;jdSave(p.stop==null?"⚠ Trade logged — NO STOP":warnings.length?"⚠ Trade logged — "+warnings[0]:"🧾 Trade logged")};
  document.querySelectorAll("[data-jddelpos]").forEach(b=>b.onclick=()=>{sel.positions=sel.positions.filter(p=>p.id!==b.dataset.jddelpos);jdSave("Position removed")});
  document.querySelectorAll("[data-jdclosepos]").forEach(b=>b.onclick=()=>{const p=sel.positions.find(x=>x.id===b.dataset.jdclosepos);if(!p)return;
   const raw=prompt("Close "+p.ticker+" — realized PnL $ (blank = use mark PnL "+jdMoney(jdPosPnl(p))+")","");
