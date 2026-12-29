@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="shz-build" content="2026-12-29-journal-panels-dropdown-v17">
+<meta name="shz-build" content="2026-12-29-journal-persist-v18">
 <title>SwineHeadz Trading Factory — Live Crypto Charts, Liquidity Levels + News Wire</title>
 <meta name="description" content="🏭 SwineHeadz Trading Factory — every tool, one roof. Live BTC/ETH/SOL and TradFi charts, yellow-glow liquidity levels, Tetris block candles for members, and the News Wire. Install free on phone or desktop. Education only, not financial advice, DYOR.">
 <meta name="theme-color" content="#000000">
@@ -581,7 +581,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <footer>
 <span class="fname fd">🐷 <span class="gold">SwineHeadz</span> Trading Factory</span>
 <p class="guestLine" id="footerLine">You're viewing charts + news only, normal candles. Sign up free to unlock 🧱 Tetris candles, save your work, open your desk, and unlock the teasers.</p>
-<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-journal-panels-dropdown-v17 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
+<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-journal-persist-v18 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
 </footer>
 </main>
 
@@ -637,7 +637,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <div id="toast" role="status"></div>
 
 <script>
-const SHZ_BUILD="2026-12-29-journal-panels-dropdown-v17";
+const SHZ_BUILD="2026-12-29-journal-persist-v18";
 try{if(location.protocol.startsWith("http")){fetch(location.pathname+"?cb="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="shz-build" content="([^"]+)"/);if(m&&m[1]!==SHZ_BUILD&&!sessionStorage.getItem("shz_reloaded_"+m[1])){sessionStorage.setItem("shz_reloaded_"+m[1],"1");location.replace(location.pathname+"?v="+encodeURIComponent(m[1])+location.hash)}}).catch(()=>{})}}catch(e){}
 const MEMBER="https://muse.ai/s/shz-terminal-xrz6xi9zhxct31/qhI7Pip4z1EzI2SnB1RfKaLnyOI_u9c-UsuGSDAuNwo";
 let feed=null,sym="BTC",tf="240",showRSI=true,showLiq=true,showBlue=true,tool="cursor",liqWin=null;
@@ -1010,9 +1010,62 @@ function openModal(t){$("modalText").textContent=t;$("modal").classList.add("ope
 const USERS_KEY="shz_fd_users_v1",SESSION_KEY="shz_fd_session_v1";
 let authMode="signup",savedNews=[],pinnedNews=[],userWatchlist=null,deskJournal="",deskPositions=[],journalDesk={accounts:[],selectedId:null},lastDrawHash="";
 const loadUsers=()=>{try{return JSON.parse(localStorage.getItem(USERS_KEY)||"{}")}catch(e){return{}}};
-const saveUsers=u=>{try{localStorage.setItem(USERS_KEY,JSON.stringify(u));return true}catch(e){return false}};
+// Durable persistence (Dec 29, Robissic: journal gone after phone refresh).
+// localStorage alone can be evicted/cleared on iOS (private/in-app browsers,
+// storage pressure, PWA vs Safari containers). Every save now ALSO mirrors
+// to IndexedDB, is read back + verified, and boot restores from whichever
+// store holds the newest copy. navigator.storage.persist() asks iOS/Android
+// not to evict us.
+let jdLastSavedAt=0,jdSaveVerified=false;
+const idbOpen=()=>new Promise((res,rej)=>{try{
+ const r=indexedDB.open("shz-factory-v1",1);
+ r.onupgradeneeded=()=>{r.result.createObjectStore("kv")};
+ r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});
+const idbSet=(k,v)=>idbOpen().then(db=>new Promise((res,rej)=>{
+ const tx=db.transaction("kv","readwrite");tx.objectStore("kv").put(v,k);
+ tx.oncomplete=()=>res(true);tx.onerror=()=>rej(tx.error)}));
+const idbGet=k=>idbOpen().then(db=>new Promise((res,rej)=>{
+ const rq=db.transaction("kv","readonly").objectStore("kv").get(k);
+ rq.onsuccess=()=>res(rq.result);rq.onerror=()=>rej(rq.error)}));
+const idbMirror=()=>{try{
+ const payload={users:loadUsers(),session:sessionEmail(),savedAt:Date.now()};
+ return idbSet("fd_state_v1",payload).then(()=>true).catch(()=>false)}catch(e){return Promise.resolve(false)}};
+try{navigator.storage?.persist?.()}catch(e){}
+const saveUsers=u=>{try{const raw=JSON.stringify(u);
+  localStorage.setItem(USERS_KEY,raw);
+  // read-back verify: what we wrote is what a refresh will read
+  const back=localStorage.getItem(USERS_KEY);
+  jdSaveVerified=back===raw;
+  if(jdSaveVerified){jdLastSavedAt=Date.now();idbMirror()}
+  return jdSaveVerified}catch(e){
+  // localStorage full/blocked: still mirror to IndexedDB so a refresh
+  // restores from there instead of losing the journal.
+  try{idbSet("fd_state_v1",{users:u,session:sessionEmail(),savedAt:Date.now()})}catch(_){}
+  return false}};
 const jdStorageBytes=()=>{try{return (localStorage.getItem(USERS_KEY)||"").length}catch(e){return 0}};
-const sessionEmail=()=>localStorage.getItem(SESSION_KEY)||"";
+const sessionEmail=()=>{try{return localStorage.getItem(SESSION_KEY)||""}catch(e){return ""}};
+// Boot restore: if localStorage lost the session/journal (iOS eviction,
+// cleared site data, container switch) but IndexedDB kept it, bring it back.
+async function jdRestoreDurable(){try{
+ const saved=await idbGet("fd_state_v1");
+ if(!saved?.users)return false;
+ const local=loadUsers(),localEmail=sessionEmail();
+ const newest=(a,b)=>((b?.updatedAt||0)>(a?.updatedAt||0)?b:a);
+ let changed=false;const merged={...local};
+ Object.entries(saved.users).forEach(([email,u])=>{
+  const pick=newest(merged[email],u);
+  if(pick!==merged[email]){merged[email]=pick;changed=true}});
+ const session=localEmail&&merged[localEmail]?localEmail:(saved.session&&merged[saved.session]?saved.session:"");
+ if(!changed&&session===localEmail)return false;
+ try{localStorage.setItem(USERS_KEY,JSON.stringify(merged));
+  if(session)localStorage.setItem(SESSION_KEY,session)}catch(e){}
+ loadUserData(currentUser());
+ if(typeof renderJournal==="function")renderJournal();
+ if(typeof renderPen==="function")renderPen();
+ if(feed)render();
+ const n=currentUser()?.journalDesk?.accounts?.length||0;
+ if(n)showToast("💾 Journal restored on this phone — "+n+" account(s) saved");
+ return true}catch(e){return false}}
 const currentUser=()=>{const e=sessionEmail(),u=loadUsers()[e];return e&&u?{email:e,...u}:null};
 async function hashPw(salt,pw){const data=new TextEncoder().encode(salt+"::"+pw);
  if(crypto?.subtle){const buf=await crypto.subtle.digest("SHA-256",data);
@@ -1022,7 +1075,7 @@ async function hashPw(salt,pw){const data=new TextEncoder().encode(salt+"::"+pw)
 function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const w=document.createElement("div");w.className="confetti";const cols=["#e8b33c","#ff2e88","#f0522e","#2ee6a8","#38bdf8","#a855f7","#ff1f2d","#7CFC00"];const shapes=[[18,18],[36,18],[18,36],[54,18],[18,54]];for(let i=0;i<90;i++){const e=document.createElement("i");const sh=shapes[i%shapes.length];e.style.left=Math.random()*100+"vw";e.style.width=sh[0]+"px";e.style.height=sh[1]+"px";e.style.backgroundColor=cols[i%cols.length];e.style.animationDelay=(Math.random()*.5)+"s";e.style.animationDuration=(2+Math.random()*1.4)+"s";w.appendChild(e)}document.body.appendChild(w);setTimeout(()=>w.remove(),4200)}
 function showToast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(showToast._t);showToast._t=setTimeout(()=>el.classList.remove("show"),2600)}
 function persistUserData(){const u=currentUser();if(!u)return false;const users=loadUsers();
- users[u.email]={...users[u.email],drawings,watchlist:userWatchlist,savedNews,pinnedNews,journal:deskJournal,positions:deskPositions,journalDesk};
+ users[u.email]={...users[u.email],drawings,watchlist:userWatchlist,savedNews,pinnedNews,journal:deskJournal,positions:deskPositions,journalDesk,updatedAt:Date.now()};
  if(saveUsers(users)){lastDrawHash=JSON.stringify(drawings);return true}
  // Quota fallback: screenshots are the biggest bytes. Drop stored screenshot
  // images (journal/accounts/logs untouched) and retry once, out loud.
@@ -1058,7 +1111,7 @@ async function submitAuth(ev){ev.preventDefault();
  if(authMode==="signup"){
   if(users[email]){setAuthMode("login");return authError("That email already has a free account on this device — log in instead.")}
   const salt=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,"0")).join("");
-  users[email]={name,salt,hash:await hashPw(salt,pw),created:Date.now(),drawings:{...drawings},
+  users[email]={name,salt,hash:await hashPw(salt,pw),created:Date.now(),updatedAt:Date.now(),drawings:{...drawings},
    watchlist:userWatchlist,savedNews,pinnedNews,journal:"",positions:[],journalDesk:{accounts:[],selectedId:null}};
   saveUsers(users);
  }else{
@@ -1066,9 +1119,9 @@ async function submitAuth(ev){ev.preventDefault();
   if(!u){setAuthMode("signup");return authError("No free account for that email on this device yet — create one free, same email.")}
   if(await hashPw(u.salt,pw)!==u.hash)return authError("Email or password doesn't match — check both and try again.");
  }
- localStorage.setItem(SESSION_KEY,email);loadUserData(loadUsers()[email]);closeAuth();
+ try{localStorage.setItem(SESSION_KEY,email)}catch(e){}idbMirror();loadUserData(loadUsers()[email]);closeAuth();
  showToast("🎉👋 "+loadUsers()[email].name+" · FREE PLAN — 🧱 Tetris candles unlocked");if(authMode==="signup"){confetti();render();setTimeout(()=>{if(typeof jdShowAiOnboard==="function")jdShowAiOnboard()},650)}else render()}
-function logout(){persistUserData();localStorage.removeItem(SESSION_KEY);
+function logout(){persistUserData();try{localStorage.removeItem(SESSION_KEY)}catch(e){}idbMirror();
  loadUserData(null);showToast("Logged out — browsing as guest");render()}
 function renderAuthUI(){const u=currentUser(),b=$("bannerText"),sb=$("signupBtn"),lo=$("logoutBtn"),cg=$("continueGuest");
  if(u){b.innerHTML="👋 <b class='gold'>"+u.name+"</b> · <b>FREE PLAN</b> — 🧱 Tetris candles unlocked, drawings + watchlist save on this device, Member Desk + teasers unlocked."+
@@ -1414,6 +1467,7 @@ function renderJournal(){
  el.innerHTML=`<div class="jdWrap">
   <div class="jdHead"><img src="icons/icon.svg" alt="SwineHeadz Network gold coin logo"><div><div class="jdTitle">JOURNAL DESK</div>
   <div class="jdSub">${active.length} ACTIVE TRADING · ONE JOB EACH</div></div>
+  <p class="stamp" id="jdSavedStamp">💾 Saved on this phone · ${accts.length} account(s) · refresh-safe (local + backup store)</p>
   <div class="jdSnap">Snapshot<b>${new Date().toLocaleDateString("en-US",{timeZone:"America/Chicago",month:"short",day:"numeric",year:"numeric"})}</b>
   ${active.length} active trading · ${accts.filter(a=>/failed/i.test(a.stage||"")).length} failed · ${accts.filter(a=>/parked/i.test(a.stage||"")).length} parked / other<br>👋 ${jdEsc(u.name)} · FREE PLAN · this device</div></div>
   <div class="jdStats">
@@ -1890,6 +1944,9 @@ $("posForm").onsubmit=e=>{e.preventDefault();if(!currentUser())return openAuth("
 $("journalForm").onsubmit=e=>{e.preventDefault();if(!currentUser())return openAuth("signup");
  deskJournal=$("journalText").value;persistUserData();showToast("📝 Journal saved")};
 loadUserData(currentUser());
+jdRestoreDurable();
+addEventListener("pagehide",()=>{if(currentUser())persistUserData()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&currentUser())persistUserData()});
 
 function candleCloseMs(){const now=Date.now();
  if(tf==="43200"){const d=new Date(now);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,1)-now}
