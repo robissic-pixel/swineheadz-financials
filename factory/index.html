@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="shz-build" content="2026-12-29-slop-report-v30">
+<meta name="shz-build" content="2026-12-29-daily-setups-v31">
 <title>SwineHeadz Trading Factory — Live Crypto Charts, Liquidity Levels + News Wire</title>
 <meta name="description" content="🏭 SwineHeadz Trading Factory — every tool, one roof. Live BTC/ETH/SOL and TradFi charts, yellow-glow liquidity levels, Tetris block candles for members, and the News Wire. Install free on phone or desktop. Education only, not financial advice, DYOR.">
 <meta name="theme-color" content="#000000">
@@ -603,6 +603,18 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 .slopSec li{margin:8px 0}
 .slopFoot{color:var(--dim);font-size:17px;line-height:1.6;margin:6px 0 20px}
 @media(max-width:640px){.slopGrid{grid-template-columns:1fr}.slopCard{padding:18px}.slopBar{justify-content:flex-start}}
+/* Daily Setups — tonight's pack (Robissic screenshot Dec 29) */
+.slopTitle .orange{color:#f0522e}
+.vPills{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 22px}
+.vPill{border:1.5px solid #3a3a48;border-radius:999px;padding:14px 22px;font:800 18px "JetBrains Mono",monospace;background:#0a0a0f}
+.vPill .vd{color:var(--gold);font-weight:900}
+.vPill .vd.ctx{color:#3b82f6}.vPill .vd.watch{color:#2ee6a8}.vPill .vd.trade{color:#ff4d4d}
+.vPill .pct{color:var(--dim)}
+.setupCard .rows{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;margin:14px 0}
+.setupCard .row{font-size:18px;line-height:1.55}.setupCard .row b{color:var(--gold)}
+.clubBadge{display:inline-block;background:linear-gradient(160deg,#ffe45c,#e8b33c 55%,#b87a00);color:#000;border-radius:999px;padding:4px 14px;font-weight:900;font-size:15px;margin-left:10px;vertical-align:middle}
+@media(max-width:640px){.setupCard .rows{grid-template-columns:1fr}.vPill{font-size:16px;padding:12px 16px}}
+
 </style></head><body>
 <div id="brickLoader" role="status" aria-label="Loading SwineHeadz Trading Factory"><div class="fallField" aria-hidden="true">
 <div class="fall" style="left:22px;grid-template-columns:repeat(3,17px);animation-delay:0s"><i style="background-color:#e8b33c"></i><i style="background-color:#e8b33c"></i><i style="background-color:#e8b33c"></i><i></i><i style="background-color:#e8b33c"></i><i></i></div>
@@ -743,7 +755,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <footer>
 <span class="fname fd">🐷 <span class="gold">SwineHeadz</span> Trading Factory</span>
 <p class="guestLine" id="footerLine">You're viewing charts + news + the free Stream Ticker, normal candles. Sign up free to unlock 🧱 Tetris candles, save your work, open your desk, and unlock the teasers.</p>
-<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-slop-report-v30 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
+<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-daily-setups-v31 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
 </footer>
 </main>
 
@@ -799,7 +811,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <div id="toast" role="status"></div>
 
 <script>
-const SHZ_BUILD="2026-12-29-slop-report-v30";
+const SHZ_BUILD="2026-12-29-daily-setups-v31";
 try{if(location.protocol.startsWith("http")){fetch(location.pathname+"?cb="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="shz-build" content="([^"]+)"/);if(m&&m[1]!==SHZ_BUILD&&!sessionStorage.getItem("shz_reloaded_"+m[1])){sessionStorage.setItem("shz_reloaded_"+m[1],"1");location.replace(location.pathname+"?v="+encodeURIComponent(m[1])+location.hash)}}).catch(()=>{})}}catch(e){}
 const MEMBER="https://muse.ai/s/shz-terminal-xrz6xi9zhxct31/qhI7Pip4z1EzI2SnB1RfKaLnyOI_u9c-UsuGSDAuNwo";
 let feed=null,sym="BTC",tf="240",showRSI=true,showLiq=true,showBlue=true,tool="cursor",liqWin=null;
@@ -2137,6 +2149,7 @@ function teaserShell(kind,inner){
 function renderTeaser(kind){
  const box=$(kind+"Teaser");if(!box)return;
  if(kind==="slop"){renderSlop(box);return}
+ if(kind==="setups"){renderSetups(box);return}
  if(!currentUser()){box.innerHTML=teaserShell(kind,`<h2 class="fd teaserBig">${TEASER_META[kind].icon} ${TEASER_META[kind].name}</h2><p class="teaserMeta">Sign up free to open this teaser.</p>`);wireTeaser(box);return}
  if(!feed){box.innerHTML=teaserShell(kind,`<h2 class="fd teaserBig">${TEASER_META[kind].icon} ${TEASER_META[kind].name}</h2><p class="teaserMeta">Pulling the latest snapshot…</p>`);wireTeaser(box);return}
  let inner="";
@@ -2238,6 +2251,81 @@ function renderSlop(box){
   const done=row=>{slopPaidCache[edition]=row||null;if(currentView==="slop")renderSlop(box)};
   if(cloud?.paidContent)cloud.paidContent("slop",edition).then(done).catch(()=>done(null));else done(null);
   if(cloud?.paidEditions&&!slopEditions)cloud.paidEditions("slop").then(ds=>{slopEditions=ds||[];if(currentView==="slop"&&ds?.length)renderSlop(box)}).catch(()=>{slopEditions=[]});
+ }
+}
+
+/* ---- Daily Setups: tonight's pack (screenshot match Dec 29) ---- */
+let setupsEdition=null,setupsPaidCache={},setupsEditions=null,setupsSyncing=false;
+function verdictPill(v){
+ const st=String(v.status||"").toUpperCase().replace(/-/g,"_");
+ const cls=st==="CONTEXT"?"ctx":st==="WATCH"?"watch":(st==="TRADE"||st==="LONG"||st==="SHORT")?"trade":"";
+ const pct=v.potentialPct==null?"":` <span class="pct">· ${Number(v.potentialPct).toFixed(1)}%</span>`;
+ return `<span class="vPill">${jdEsc(v.symbol||"")} <span class="vd ${cls}">${jdEsc(st)}</span>${pct}</span>`}
+function setupAssetCard(it){
+ const st=String(it.status||"").toUpperCase().replace(/-/g,"_");
+ const pct=it.potentialPct==null?null:Number(it.potentialPct);
+ const club=pct!=null&&pct>=5?`<span class="clubBadge">🏆 5% CLUB</span>`:"";
+ const row=(k,v)=>v?`<div class="row"><b>${k}</b> ${jdEsc(v)}</div>`:"";
+ return `<section class="slopCard setupCard"><h3>🎯 ${jdEsc(it.symbol||"")} — ${jdEsc(st)}${pct!=null?` · ${pct.toFixed(1)}% measured`:""}${club}</h3>
+ <div class="rows">${row("Price",it.priceLabel)}${row("Range",it.rangeLabel)}${row("RSI",it.rsiLabel)}${row("Weekly / 4H",it.weeklyLabel)}
+ ${row("Trigger / entry",it.triggerText)}${row("Invalidation",it.invalidationText)}${row("Account",it.accountFit)}${row("Catalyst",it.catalyst)}</div>
+ ${it.thesis?`<p class="slopFg">${jdEsc(it.thesis)}</p>`:""}${it.note?`<p class="sub">📌 ${jdEsc(it.note)}</p>`:""}</section>`}
+function renderSetups(box){
+ const u=currentUser(),plan=u?.plan||"free",full=plan==="paid"||plan==="owner";
+ const z=feed?.setups||{};
+ const edition=setupsEdition||z.editionDate||new Date().toLocaleDateString("en-CA",{timeZone:"America/Chicago"});
+ const edDate=new Date(edition+"T12:00:00-06:00");
+ const dayLabel=isNaN(edDate)?edition:edDate.toLocaleDateString("en-US",{timeZone:"America/Chicago",weekday:"short",month:"short",day:"numeric"}).toUpperCase();
+ const dates=[...new Set([edition,z.editionDate,...(setupsEditions||[])].filter(Boolean))].sort().reverse();
+ const paid=full?setupsPaidCache[edition]:null;
+ let pack=paid?.payload?.pack||null;
+ if(!pack&&paid?.payload?.source?.assets){const src=paid.payload.source;
+  pack={headline:z.headline,changes:src.changes,macro:src.macro,crowdContext:src.crowdContext,scorecard:z.scorecard,
+   items:Object.entries(src.assets).map(([sym,a])=>{const m=String(a.verdict||"").match(/[Pp]otential[^.]*?(\d+\.\d+)%/);
+    return{symbol:sym,status:a.status,potentialPct:(z.verdicts||[]).find(v=>v.symbol===sym)?.potentialPct??(m?Number(m[1]):null),priceLabel:a.price!=null?String(a.price):"",rsiLabel:a.rsi_4h!=null?"RSI "+a.rsi_4h:"",weeklyLabel:a.structure_4h||"",thesis:a.verdict||"",accountFit:String(a.account||"").replace(/\s*#\d{6,}\b/g,""),triggerText:"",invalidationText:""}})}}
+ const verdicts=(pack?.items?.length?pack.items.map(i=>({symbol:i.symbol,status:i.status,potentialPct:i.potentialPct})):(z.verdicts||[]));
+ let fullHtml="";
+ if(full){
+  if(paid===undefined||paid==="loading")fullHtml=`<section class="slopCard"><h3>🎯 Full pack</h3><p class="sub">Pulling the ${jdEsc(edition)} full pack from the paid lane…</p></section>`;
+  else if(!paid)fullHtml=`<section class="slopCard"><h3>🎯 Full pack</h3><p class="sub">No full pack in the paid lane for ${jdEsc(edition)} yet — it lands here when the 18:24 CT pack publishes.</p></section>`;
+  else if(pack){
+   fullHtml=(pack.items||[]).map(setupAssetCard).join("")+
+    (pack.changes?`<section class="slopCard slopSec"><h3>🔄 Changes vs yesterday</h3><p>${jdEsc(pack.changes.replace(/^Changes vs [^:]+:\s*/,""))}</p></section>`:"")+
+    (pack.crowdContext?`<section class="slopCard slopSec"><h3>👥 Crowd context — Kalshi / Polymarket</h3><p>${jdEsc(pack.crowdContext)}</p><p class="sub">Odds are context only, never a trigger. Live both-venue odds sit in The Pen.</p></section>`:"")+
+    (pack.macro?`<section class="slopCard slopSec"><h3>🗓️ Macro ahead</h3><p>${jdEsc(pack.macro)}</p></section>`:"");
+  }else{
+   fullHtml=`<section class="slopCard slopSec"><p style="white-space:pre-wrap">${jdEsc(paid.payload?.body||"")}</p></section>`}
+ }else{
+  fullHtml=`<div class="slopGoldNote">Headline + verdicts above are live from the feed — the full cards for this edition are paid membership.</div>
+  <div class="teaserUpsell"><h3 class="fd" style="font-size:26px;margin:0 0 8px">🔒 Full Daily Setups is paid membership</h3>
+  <p class="teaserMeta"><b class="gold">$5/mo launch special</b> · regular $12/mo on Whop. Same email as your Factory account — then Robissic activates you in Admin.</p>
+  <button class="bGold fd" style="padding:14px 22px;border-radius:999px;border:0;font-weight:900;min-height:52px" data-teaser-whop="1">💎 Join on Whop — $5 launch / $12 regular</button></div>`}
+ box.innerHTML=`<button class="pill fd backBtn" data-teaser-back="1">← Back to Home</button>
+ <div class="slopWrap">
+ <div class="slopLive">● Live · Daily Trade Setups Pack — ${jdEsc(dayLabel)}${z.verdictSummary?` · ${jdEsc(z.verdictSummary)}`:""}${z.asOf?` · Data as of ${jdEsc(z.asOf)}`:""} · Feed ${feed?ct(feed.generatedAt):"—"}</div>
+ <h2 class="fd slopTitle">🎯 Daily Setups <span class="orange">— tonight's pack</span></h2>
+ <div class="slopMeta">18:24 CT Edition · Daily Trade Setups Pack — ${jdEsc(dayLabel)} · Edition ${jdEsc(edition)} · ${full?(plan==="owner"?"👑 Owner":"💎 Paid"):"🆓 Free teaser"}</div>
+ <div class="slopBar"><label for="setupsEditionSel">Edition</label>
+ <select id="setupsEditionSel" aria-label="Setups edition">${dates.map(d=>`<option value="${d}"${d===edition?" selected":""}>${d}</option>`).join("")}</select>
+ <button class="slopSync fd" id="setupsSyncBtn">↻ Sync tonight's pack</button></div>
+ <div><span class="slopNfa">⚠ Not financial advice — education only, DYOR</span></div>
+ <h3 class="fd slopHead">${jdEsc(pack?.headline||z.headline||"Daily Trade Setups")}</h3>
+ <div class="vPills">${verdicts.map(verdictPill).join("")||'<span class="vPill">Verdicts pull with the next feed refresh</span>'}</div>
+ ${(pack?.scorecard||z.scorecard)?`<section class="slopCard"><h3>📋 Yesterday's scorecard</h3><p class="slopFg">${jdEsc((pack?.scorecard||z.scorecard).replace(/^Scorecard\s*/,""))}</p></section>`:""}
+ ${fullHtml}
+ <p class="slopFoot">Not financial advice — education only, DYOR. The pack is the house map; members take any pick on their own accounts. Only ≥5% measured potential gets taken; under that is NO_TRADE. A level still needs Robissic's yes before it is a trigger.</p>
+ </div>`;
+ wireTeaser(box);
+ const sel=$("setupsEditionSel");if(sel)sel.onchange=()=>{setupsEdition=sel.value;renderSetups(box)};
+ const sb=$("setupsSyncBtn");if(sb)sb.onclick=async()=>{if(setupsSyncing)return;setupsSyncing=true;sb.textContent="↻ Syncing…";
+  try{await pull(true);delete setupsPaidCache[setupsEdition||edition];setupsEditions=null}catch(e){}
+  setupsSyncing=false;if(currentView==="setups")renderSetups(box)};
+ if(full&&setupsPaidCache[edition]===undefined){
+  setupsPaidCache[edition]="loading";
+  const cloud=window.__shzCloud;
+  const done=row=>{setupsPaidCache[edition]=row||null;if(currentView==="setups")renderSetups(box)};
+  if(cloud?.paidContent)cloud.paidContent("setups",edition).then(done).catch(()=>done(null));else done(null);
+  if(cloud?.paidEditions&&!setupsEditions)cloud.paidEditions("setups").then(ds=>{setupsEditions=ds||[];if(currentView==="setups"&&ds?.length)renderSetups(box)}).catch(()=>{setupsEditions=[]});
  }
 }
 function fillPaidFull(kind){
