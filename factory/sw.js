@@ -1,7 +1,7 @@
 // SwineHeadz Trading Factory PWA service worker (2026-12-29)
 // Network-first for the shell + feed so a new build always wins online;
 // cache is the offline fallback only.
-const CACHE = "shz-factory-pwa-v22";
+const CACHE = "shz-factory-pwa-v23";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest",
   "./icons/icon.svg", "./icons/icon-maskable.svg"];
 self.addEventListener("install", e => {
