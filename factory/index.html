@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="shz-build" content="2026-12-29-plan-labels-v27">
+<meta name="shz-build" content="2026-12-29-economic-calendar-v28">
 <title>SwineHeadz Trading Factory — Live Crypto Charts, Liquidity Levels + News Wire</title>
 <meta name="description" content="🏭 SwineHeadz Trading Factory — every tool, one roof. Live BTC/ETH/SOL and TradFi charts, yellow-glow liquidity levels, Tetris block candles for members, and the News Wire. Install free on phone or desktop. Education only, not financial advice, DYOR.">
 <meta name="theme-color" content="#000000">
@@ -496,6 +496,33 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 @media(max-width:640px){.penOpen{float:none;display:block;margin-top:4px}}
 @media(prefers-reduced-motion:reduce){.penBar i{transition:none}}
 
+/* Economic Calendar — Muse Factory screenshot match (Robissic Dec 29) */
+.calWrap{border:1px solid var(--border);background:#000;border-radius:16px;padding:26px;margin-top:16px}
+.calTitle{font-size:clamp(30px,4.4vw,44px);font-weight:900;letter-spacing:-.02em;margin:0}.calTitle .o{color:var(--accent)}
+.calSub{font-family:"JetBrains Mono",ui-monospace,monospace;color:var(--dim);font-size:16px;margin:14px 0 0;line-height:1.5}
+.calPullRow{display:flex;justify-content:flex-end;margin:18px 0}
+.calPull{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:16px 30px;font:900 20px Archivo,system-ui,sans-serif;cursor:pointer;min-height:56px}
+.calNext{border:1.5px solid var(--accent);border-radius:14px;padding:22px 26px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:#050505}
+.calNext .lab{color:var(--accent);font-family:"JetBrains Mono",monospace;font-weight:800;letter-spacing:.14em;font-size:15px}
+.calNext .name{font-size:clamp(26px,3.6vw,38px);font-weight:900;line-height:1.1;margin:6px 0}
+.calNext .when{font-family:"JetBrains Mono",monospace;color:var(--dim);font-size:18px}
+.calNext .cd{text-align:right}.calNext .cdLab{font-family:"JetBrains Mono",monospace;color:var(--dim);letter-spacing:.14em;font-weight:800;font-size:15px}
+.calNext .cdVal{color:var(--gold);font-size:clamp(38px,5.5vw,58px);font-weight:900;line-height:1.05}
+.calFilters{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:22px 0 6px}
+.calFilter{background:#121215;color:var(--text);border:1px solid var(--border);border-radius:999px;padding:14px 26px;font:900 19px Archivo,system-ui,sans-serif;cursor:pointer;min-height:54px}
+.calFilter.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.calHint{font-family:"JetBrains Mono",monospace;color:var(--dim);font-size:16px}
+.calDay{color:var(--gold);font-family:"JetBrains Mono",monospace;font-weight:800;letter-spacing:.12em;font-size:17px;margin:30px 0 6px;text-transform:uppercase}
+.calRow{display:flex;gap:18px;align-items:center;padding:20px 0;border-bottom:1px solid #1c1c22;flex-wrap:wrap}
+.calRow.past{opacity:.55}
+.calTime{font-family:"JetBrains Mono",monospace;font-weight:800;font-size:24px;line-height:1.25;min-width:118px}
+.calBadge{font-family:"JetBrains Mono",monospace;font-weight:800;font-size:13px;letter-spacing:.06em;border-radius:6px;padding:5px 10px;background:#1a1a20;color:var(--dim);white-space:nowrap}
+.calBadge.high{background:var(--accent);color:#fff}.calBadge.medium{background:#3a2c10;color:var(--gold)}.calBadge.holiday{background:#14202e;color:#7cc4ff}
+.calMain{flex:1;min-width:220px}.calName{font-size:24px;font-weight:900;line-height:1.2}
+.calMeta{font-family:"JetBrains Mono",monospace;color:var(--dim);font-size:16px;margin-top:5px;line-height:1.45}
+.calPin{background:#121215;color:var(--text);border:1px solid var(--border);border-radius:999px;padding:13px 22px;font:800 17px Archivo,system-ui,sans-serif;cursor:pointer;min-height:50px;white-space:nowrap}
+.calPin.on{background:var(--gold);color:#000;border-color:var(--gold)}
+@media(max-width:640px){.calWrap{padding:18px}.calTime{min-width:96px;font-size:21px}.calName{font-size:21px}.calNext .cd{text-align:left}}
 .teaserHero{border:2px solid var(--gold);background:#050505;border-radius:16px;padding:22px;margin-top:16px}
 .teaserBig{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:8px 0}
 .teaserMeta{font-size:18px;line-height:1.6}
@@ -645,7 +672,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <footer>
 <span class="fname fd">🐷 <span class="gold">SwineHeadz</span> Trading Factory</span>
 <p class="guestLine" id="footerLine">You're viewing charts + news + the free Stream Ticker, normal candles. Sign up free to unlock 🧱 Tetris candles, save your work, open your desk, and unlock the teasers.</p>
-<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-plan-labels-v27 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
+<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-economic-calendar-v28 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
 </footer>
 </main>
 
@@ -701,7 +728,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <div id="toast" role="status"></div>
 
 <script>
-const SHZ_BUILD="2026-12-29-plan-labels-v27";
+const SHZ_BUILD="2026-12-29-economic-calendar-v28";
 try{if(location.protocol.startsWith("http")){fetch(location.pathname+"?cb="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="shz-build" content="([^"]+)"/);if(m&&m[1]!==SHZ_BUILD&&!sessionStorage.getItem("shz_reloaded_"+m[1])){sessionStorage.setItem("shz_reloaded_"+m[1],"1");location.replace(location.pathname+"?v="+encodeURIComponent(m[1])+location.hash)}}).catch(()=>{})}}catch(e){}
 const MEMBER="https://muse.ai/s/shz-terminal-xrz6xi9zhxct31/qhI7Pip4z1EzI2SnB1RfKaLnyOI_u9c-UsuGSDAuNwo";
 let feed=null,sym="BTC",tf="240",showRSI=true,showLiq=true,showBlue=true,tool="cursor",liqWin=null;
@@ -1134,7 +1161,7 @@ function openOwnerModal(t){const m=$("modal");m.querySelector(".launchBox").styl
 
 // ---- Free account on the front door (device-local, salted hash; no stale-page sign-in) ----
 const USERS_KEY="shz_fd_users_v1",SESSION_KEY="shz_fd_session_v1";
-let authMode="signup",savedNews=[],pinnedNews=[],userWatchlist=null,deskJournal="",deskPositions=[],journalDesk={accounts:[],selectedId:null},lastDrawHash="";
+let authMode="signup",savedNews=[],pinnedNews=[],calendarPins=[],calFilter="all",calTimer=null,userWatchlist=null,deskJournal="",deskPositions=[],journalDesk={accounts:[],selectedId:null},lastDrawHash="";
 const loadUsers=()=>{try{return JSON.parse(localStorage.getItem(USERS_KEY)||"{}")}catch(e){return{}}};
 // Durable persistence (Dec 29, Robissic: journal gone after phone refresh).
 // localStorage alone can be evicted/cleared on iOS (private/in-app browsers,
@@ -1204,7 +1231,7 @@ async function hashPw(salt,pw){const data=new TextEncoder().encode(salt+"::"+pw)
 function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const w=document.createElement("div");w.className="confetti";const cols=["#e8b33c","#ff2e88","#f0522e","#2ee6a8","#38bdf8","#a855f7","#ff1f2d","#7CFC00"];const shapes=[[18,18],[36,18],[18,36],[54,18],[18,54]];for(let i=0;i<90;i++){const e=document.createElement("i");const sh=shapes[i%shapes.length];e.style.left=Math.random()*100+"vw";e.style.width=sh[0]+"px";e.style.height=sh[1]+"px";e.style.backgroundColor=cols[i%cols.length];e.style.animationDelay=(Math.random()*.5)+"s";e.style.animationDuration=(2+Math.random()*1.4)+"s";w.appendChild(e)}document.body.appendChild(w);setTimeout(()=>w.remove(),4200)}
 function showToast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(showToast._t);showToast._t=setTimeout(()=>el.classList.remove("show"),2600)}
 function persistUserData(){const u=currentUser();if(!u)return false;const users=loadUsers();
- users[u.email]={...users[u.email],drawings,watchlist:userWatchlist,savedNews,pinnedNews,journal:deskJournal,positions:deskPositions,journalDesk,updatedAt:Date.now()};
+ users[u.email]={...users[u.email],drawings,watchlist:userWatchlist,savedNews,pinnedNews,calendarPins,journal:deskJournal,positions:deskPositions,journalDesk,updatedAt:Date.now()};
  if(saveUsers(users)){lastDrawHash=JSON.stringify(drawings);return true}
  // Quota fallback: screenshots are the biggest bytes. Drop stored screenshot
  // images (journal/accounts/logs untouched) and retry once, out loud.
@@ -1216,7 +1243,7 @@ function persistUserData(){const u=currentUser();if(!u)return false;const users=
  return false}
 function loadUserData(u){Object.keys(drawings).forEach(k=>delete drawings[k]);
  Object.assign(drawings,u?.drawings||{});userWatchlist=u?.watchlist||null;
- savedNews=u?.savedNews||[];pinnedNews=u?.pinnedNews||[];deskJournal=u?.journal||"";deskPositions=u?.positions||[];journalDesk=u?.journalDesk?.accounts?u.journalDesk:{accounts:[],selectedId:null};
+ savedNews=u?.savedNews||[];pinnedNews=u?.pinnedNews||[];calendarPins=u?.calendarPins||[];deskJournal=u?.journal||"";deskPositions=u?.positions||[];journalDesk=u?.journalDesk?.accounts?u.journalDesk:{accounts:[],selectedId:null};
  lastDrawHash=JSON.stringify(drawings)}
 function saveDrawings(){if(!currentUser()){openAuth("signup","Sign up free to save your drawings on this device — guests draw session-only.");return}
  persistUserData();showToast("💾 Drawings saved to your free account")}
@@ -2139,16 +2166,7 @@ function renderTool(kind){
   <div class="teaserRow"><span>🥣 Slop</span><b>${jdEsc(feed?.slop?.headline||"The Slop Report")}</b></div></div>
   <p class="stamp">Overlay levels stay in the paid Alert Board — this tape carries prices + headlines only.</p>`;
  }else if(kind==="calendar"){
-  const ev=[["Tue Dec 30","Chicago PMI · crude inventories · FOMC minutes 1:00 PM CT"],
-  ["Wed Dec 31","Jobless claims · natural gas · last trading day of 2026"],
-  ["Thu Jan 1","Markets closed — New Year's Day"],
-  ["Fri Jan 8","Jobs report"],
-  ["Tue Jan 13","CPI — Kalshi CPI m/m closes 7:29 AM CT"],
-  ["Tue–Wed Jan 26–27","FOMC — Pen Fed markets close Jan 27"]];
-  inner=`<p class="teaserMeta">Macro dates that move our markets, CT. Cross-check the Pen vs The Crowd odds before every print — context, never a trigger.</p>
-  <div class="teaserRows">${ev.map(e=>`<div class="teaserRow"><span>🗓️ <b>${e[0]}</b></span><b>${e[1]}</b></div>`).join("")}</div>
-  <button class="bGold fd" style="padding:14px 22px;border-radius:999px;border:0;font-weight:900;min-height:52px;margin-top:14px" id="calPen">🎯 Open Pen vs The Crowd odds</button>
-  <p class="stamp">Calendar lane refreshes with the Slop/pack cycle; a live calendar API feed is the named next data lane.</p>`;
+  inner=renderCalendar();
  }else if(kind==="desk"){
   const accts=journalDesk.accounts||[];
   const active=accts.filter(a=>!/fail|park/i.test(a.status||a.phase||""));
@@ -2164,9 +2182,63 @@ function renderTool(kind){
    :`<p class="teaserMeta" style="margin-top:14px">No journal accounts on this login yet — import or add them in Journal Desk and this summary fills in. Cloud sync carries it across devices.</p>`}
   <button class="bGold fd" style="padding:14px 22px;border-radius:999px;border:0;font-weight:900;min-height:52px;margin-top:14px" id="deskOpenJournal">📓 Open Journal Desk</button>`;
  }
- box.innerHTML=toolShell(kind,inner);wireTool(box);
- const cp=$("calPen");if(cp)cp.onclick=()=>showView("pen");
+ box.innerHTML=kind==="calendar"?`<button class="pill fd backBtn" data-tool-back="1">← Back to Home</button>`+inner+`<p class="stamp" style="margin-top:14px">⚠ Not financial advice — education only, DYOR. Context, never a trigger — cross-check Pen vs The Crowd before every print.</p>`:toolShell(kind,inner);wireTool(box);if(kind==="calendar")wireCalendar(box);
  const dj=$("deskOpenJournal");if(dj)dj.onclick=()=>showView("journal")}
+
+// ---- Economic Calendar (screenshot match, Robissic Dec 29) ----
+const calId=e=>e.date+"|"+e.title;
+function calFmtDur(ms){if(ms<=0)return"printed";const m=Math.round(ms/60000),d=Math.floor(m/1440),hh=Math.floor(m%1440/60),mm=m%60;
+ return d>0?d+"d "+hh+"h":hh>0?hh+"h "+mm+"m":mm+"m"}
+function calCT(t,opts){return new Date(t).toLocaleString("en-US",Object.assign({timeZone:"America/Chicago"},opts))}
+function renderCalendar(){
+ const cal=feed?.calendar,evs=(cal?.events||[]).slice().sort((a,b)=>new Date(a.date)-new Date(b.date));
+ const now=Date.now();
+ const next=evs.find(e=>e.impact==="high"&&new Date(e.date)>now)||evs.find(e=>new Date(e.date)>now);
+ const pulled=cal?.pulledAt?calCT(cal.pulledAt,{month:"short",day:"numeric"})+" at "+calCT(cal.pulledAt,{hour:"numeric",minute:"2-digit"})+" CT":"—";
+ let list=evs;
+ if(calFilter==="hm")list=evs.filter(e=>["high","medium"].includes(e.impact));
+ if(calFilter==="tonight")list=evs.filter(e=>calendarPins.includes(calId(e)));
+ let rows="",lastDay="";
+ for(const e of list){
+  const day=calCT(e.date,{weekday:"short",month:"short",day:"numeric"}).toUpperCase();
+  if(day!==lastDay){rows+=`<div class="calDay">${jdEsc(day)}</div>`;lastDay=day}
+  const t=new Date(e.date),past=t<=now,pinned=calendarPins.includes(calId(e));
+  const badge=e.impact==="high"?`<span class="calBadge high">HIGH IMPACT</span>`:e.impact==="medium"?`<span class="calBadge medium">MEDIUM</span>`:e.impact==="holiday"?`<span class="calBadge holiday">HOLIDAY</span>`:`<span class="calBadge">LOW</span>`;
+  rows+=`<div class="calRow${past?" past":""}">
+   <div class="calTime">${jdEsc(calCT(e.date,{hour:"numeric",minute:"2-digit"}))}<br>CT</div>${badge}
+   <div class="calMain"><div class="calName">${jdEsc(e.title)}</div>
+   <div class="calMeta">Prev ${jdEsc(e.previous||"—")} · Forecast ${jdEsc(e.forecast||"—")} · ${jdEsc(e.source||"ForexFactory feed")} · ${past?"printed":"in "+calFmtDur(t-now)}</div></div>
+   <button class="calPin${pinned?" on":""}" data-calpin="${jdEsc(calId(e))}">📌 ${pinned?"Pinned for tonight":"Pin for tonight"}</button></div>`}
+ return `<section class="calWrap">
+  <h2 class="calTitle">The Economic <span class="o">Calendar</span></h2>
+  <p class="calSub">US prints in CT · feed + verified BLS / Federal Reserve / Labor anchors · pulled ${jdEsc(pulled)} · ${cal?.cached?"last-saved feed (CACHED — live pull failed, showing last-good)":"last-saved feed"}</p>
+  <div class="calPullRow"><button class="calPull" id="calPull">↻ Pull calendar</button></div>
+  ${next?`<div class="calNext"><div><div class="lab">NEXT MARKET-MOVER</div>
+   <div class="name">${jdEsc(next.title)}</div>
+   <div class="when">${jdEsc(calCT(next.date,{weekday:"short",month:"short",day:"numeric"}))} · ${jdEsc(calCT(next.date,{hour:"numeric",minute:"2-digit"}))} CT</div></div>
+   <div class="cd"><div class="cdLab">PRINTS IN</div><div class="cdVal" id="calCountdown" data-at="${jdEsc(next.date)}">${calFmtDur(new Date(next.date)-now)}</div></div></div>`
+  :`<div class="calNext"><div><div class="lab">NEXT MARKET-MOVER</div><div class="name">No prints on the board</div><div class="when">Pull the calendar to refresh the snapshot.</div></div></div>`}
+  <div class="calFilters">
+   <button class="calFilter${calFilter==="all"?" on":""}" data-calf="all">All US prints</button>
+   <button class="calFilter${calFilter==="hm"?" on":""}" data-calf="hm">High + medium</button>
+   <button class="calFilter${calFilter==="tonight"?" on":""}" data-calf="tonight">📌 Tonight (${calendarPins.length})</button>
+   <span class="calHint">Pin a print to prep it on tonight's show.</span></div>
+  ${rows||`<p class="calHint" style="margin-top:20px">${calFilter==="tonight"?"Nothing pinned yet — pin a print and it lands here for tonight's show.":"No prints match this filter."}</p>`}
+  <div class="calPullRow" style="justify-content:flex-start;margin-top:22px"><button class="calFilter" id="calPen">🎯 Open Pen vs The Crowd odds</button></div>
+ </section>`}
+function wireCalendar(box){
+ const pullBtn=box.querySelector("#calPull");
+ if(pullBtn)pullBtn.onclick=async()=>{pullBtn.textContent="↻ Pulling…";await pull(true);if(currentView==="calendar")renderTool("calendar")};
+ box.querySelectorAll("[data-calf]").forEach(b=>b.onclick=()=>{calFilter=b.dataset.calf;renderTool("calendar")});
+ box.querySelectorAll("[data-calpin]").forEach(b=>b.onclick=()=>{
+  const id=b.dataset.calpin,i=calendarPins.indexOf(id);
+  if(i>=0)calendarPins.splice(i,1);else calendarPins.push(id);
+  persistUserData();renderTool("calendar")});
+ const cp=box.querySelector("#calPen");if(cp)cp.onclick=()=>showView("pen");
+ clearInterval(calTimer);
+ calTimer=setInterval(()=>{const el=document.getElementById("calCountdown");
+  if(!el||currentView!=="calendar"){clearInterval(calTimer);return}
+  el.textContent=calFmtDur(new Date(el.dataset.at)-Date.now())},30000)}
 
 const MODULES=[["📈 Supercharts",0,"Supercharts"],["🪑 The Desk",1,"The Desk"],["🚨 Alert Board",2,"Alert Board"],["🎯 Daily Setups",2,"Daily Setups"],["🥣 The Slop Report",2,"The Slop Report"],["🌊 Capital Flow",1,"Capital Flow"],["🎯 The Pen",1,"The Pen"],["🌊 Three Streams",1,"Three Streams"],["🎓 Academy",1,"Academy"],["📺 Stream Ticker",0,"Stream Ticker"],["📰 News Wire",0,"News Wire"],["🗓️ Economic Calendar",1,"Economic Calendar"],["👑 Member Desk",2,"Member Desk"]];
 function renderDock(){const u=currentUser();
@@ -2660,6 +2732,7 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
       watchlist: u.watchlist || null,
       savedNews: u.savedNews || [],
       pinnedNews: u.pinnedNews || [],
+      calendarPins: u.calendarPins || [],
       journal: u.journal || "",
       positions: u.positions || [],
       journalDesk: (u.journalDesk && u.journalDesk.accounts)
@@ -2694,7 +2767,7 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
     var u = loadUsers()[email] || {};
     var value = {
       drawings: u.drawings || {}, watchlist: u.watchlist || null,
-      savedNews: u.savedNews || [], pinnedNews: u.pinnedNews || [],
+      savedNews: u.savedNews || [], pinnedNews: u.pinnedNews || [], calendarPins: u.calendarPins || [],
       journal: u.journal || "", positions: u.positions || [],
       journalDesk: u.journalDesk || { accounts: [], selectedId: null }
     };
@@ -2757,7 +2830,7 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
     var v = row.value || {};
     users[email] = Object.assign({}, u, {
       drawings: v.drawings || {}, watchlist: v.watchlist || null,
-      savedNews: v.savedNews || [], pinnedNews: v.pinnedNews || [],
+      savedNews: v.savedNews || [], pinnedNews: v.pinnedNews || [], calendarPins: v.calendarPins || [],
       journal: v.journal || "", positions: v.positions || [],
       journalDesk: (v.journalDesk && v.journalDesk.accounts)
         ? v.journalDesk : { accounts: [], selectedId: null },
