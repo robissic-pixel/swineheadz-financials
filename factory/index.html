@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="shz-build" content="2026-12-29-music-discover-v38">
+<meta name="shz-build" content="2026-12-29-boombox-sound-v39">
 <title>SwineHeadz Trading Factory — Live Crypto Charts, Liquidity Levels + News Wire</title>
 <meta name="description" content="🏭 SwineHeadz Trading Factory — every tool, one roof. Live BTC/ETH/SOL and TradFi charts, yellow-glow liquidity levels, Tetris block candles for members, and the News Wire. Install free on phone or desktop. Education only, not financial advice, DYOR.">
 <meta name="theme-color" content="#000000">
@@ -886,7 +886,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 </div>
 <div class="boomSpeaker right" aria-hidden="true"><div class="boomWoofer"></div><div class="boomTweeter"></div></div>
 </div>
-<audio id="musicAudio" preload="metadata" crossorigin="anonymous"></audio>
+<audio id="musicAudio" preload="none" playsinline webkit-playsinline></audio>
 <div class="musicEmbed" id="musicEmbed" style="display:none"></div>
 <input class="musicSeek" id="musicSeek" type="range" min="0" max="1000" value="0" aria-label="Seek">
 <div class="musicTime"><span id="musicCur">0:00</span><span id="musicDur">0:00</span></div>
@@ -958,7 +958,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <p style="font-size:18px;font-weight:900;margin:10px 0"><a href="#music" id="footerMusic" style="color:var(--gold)">📻 SwineHeadz Music — boombox <span class="newBadge">NEW</span></a></p>
 <p style="font-size:18px;font-weight:900;margin:10px 0"><a href="#suggestionBox" id="footerSugg" style="color:var(--gold)">💡 Suggestion Box — tell us what to build next</a></p>
 <p style="font-size:18px;font-weight:900;margin:10px 0"><a href="#tipPig" id="footerTip" style="color:var(--gold)">🐷 Tip the Pig — feed the pig, fuel the Factory</a></p>
-<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-music-discover-v38 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
+<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-boombox-sound-v39 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
 </footer>
 </main>
 
@@ -1038,7 +1038,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <div id="toast" role="status"></div>
 
 <script>
-const SHZ_BUILD="2026-12-29-music-discover-v38";
+const SHZ_BUILD="2026-12-29-boombox-sound-v39";
 try{if(location.protocol.startsWith("http")){let shzChecking=false;const shzBuildCheck=()=>{if(shzChecking||document.hidden)return;shzChecking=true;fetch(location.pathname+"?cb="+Date.now(),{cache:"no-store",headers:{"Cache-Control":"no-cache"}}).then(r=>r.text()).then(t=>{const m=t.match(/name="shz-build" content="([^"]+)"/);if(m&&m[1]!==SHZ_BUILD&&!sessionStorage.getItem("shz_reloaded_"+m[1])){sessionStorage.setItem("shz_reloaded_"+m[1],"1");location.replace(location.pathname+"?v="+encodeURIComponent(m[1])+"&cb="+Date.now()+location.hash)}}).catch(()=>{}).finally(()=>{shzChecking=false})};shzBuildCheck();setInterval(shzBuildCheck,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)shzBuildCheck()});addEventListener("pageshow",shzBuildCheck);addEventListener("focus",shzBuildCheck)}}catch(e){}
 const MEMBER="https://muse.ai/s/shz-terminal-xrz6xi9zhxct31/qhI7Pip4z1EzI2SnB1RfKaLnyOI_u9c-UsuGSDAuNwo";
 let feed=null,sym="BTC",tf="240",showRSI=true,showLiq=true,showBlue=true,tool="cursor",liqWin=null;
@@ -3979,20 +3979,92 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
      Member submissions land in Admin → Suggestion Box, category
      "music_submission" (🎵 Music submissions filter). Approve = add the
      track here + publish; nothing auto-posts to the playlist. */
-  /* Hosting note (Dec 29): github push-files is UTF-8-only and rejects MP3
-     binaries, so these two stream from Robissic's Google Drive (anyone-with-
-     link, range-capable, hash-verified byte-identical). Local repo copies are
-     staged at factory/music/*.mp3 — after a GitHub web upload of those files,
-     swap each src back to "music/<name>.mp3". streamSafe:true = SwineHeadz
-     original, cleared for Kick/YouTube background play. */
+  /* Hosting note (Dec 29 v39 SOUND FIX): Drive download URLs send
+     Content-Disposition: attachment + Cross-Origin-Resource-Policy:
+     same-site, and routing the element through a WebAudio analyser
+     silenced playback on iPhone Safari ("no sound"). github push-files
+     is UTF-8-only and rejects MP3 binaries, so each track ships
+     SAME-ORIGIN as base64 text chunks factory/music/<name>.b64.NNN.txt,
+     fetched + decoded to a Blob URL only when play is tapped. Plain
+     <audio> playback, CSS speaker pulse, NO WebAudio in the path.
+     fallbackSrc (Drive) is last resort only. streamSafe:true =
+     SwineHeadz original, cleared for Kick/YouTube background play. */
   var MUSIC_TRACKS = [
     { title: "Mail Box Money", artist: "Swine Headz", streamSafe: true,
-      src: "https://drive.usercontent.google.com/download?id=1m1KQpvWt6IONTS3h_GInyQg6e7xDP4-O&export=download",
+      chunks: { base: "music/mailbox-money.b64.", count: 9 },
+      fallbackSrc: "https://drive.usercontent.google.com/download?id=1m1KQpvWt6IONTS3h_GInyQg6e7xDP4-O&export=download",
       duration: "1:39" },
     { title: "Mail Box Money (Mashup)", artist: "SwineHeadz x SwineHeadz", streamSafe: true,
-      src: "https://drive.usercontent.google.com/download?id=1SQLMuC7Ws30DyMBfoHgwo0nbT1v1-fbJ&export=download",
+      chunks: { base: "music/mailbox-money-mashup.b64.", count: 16 },
+      fallbackSrc: "https://drive.usercontent.google.com/download?id=1SQLMuC7Ws30DyMBfoHgwo0nbT1v1-fbJ&export=download",
       duration: "3:04" }
   ];
+  var musicBlobCache = {}, musicPrimed = false;
+  function musicTrackKey(t) { return t.chunks ? t.chunks.base : (t.src || t.url || t.title); }
+  function loadMusicBlob(t) {
+    var key = musicTrackKey(t);
+    if (musicBlobCache[key]) return musicBlobCache[key];
+    var urls = [];
+    for (var i = 0; i < t.chunks.count; i++)
+      urls.push(t.chunks.base + String(i).padStart(3, "0") + ".txt");
+    musicBlobCache[key] = Promise.all(urls.map(function (u) {
+      return fetch(u, { cache: "force-cache" }).then(function (r) {
+        if (!r.ok) throw new Error("chunk " + u + " HTTP " + r.status);
+        return r.text();
+      });
+    })).then(function (parts) {
+      var b64 = parts.join("").replace(/\s+/g, "");
+      var bin = atob(b64), bytes = new Uint8Array(bin.length);
+      for (var j = 0; j < bin.length; j++) bytes[j] = bin.charCodeAt(j);
+      return URL.createObjectURL(new Blob([bytes], { type: "audio/mpeg" }));
+    }).catch(function (e) { delete musicBlobCache[key]; throw e; });
+    return musicBlobCache[key];
+  }
+  /* Play inside the tap: prime the element with a silent clip in the
+     gesture (holds iOS activation while chunks load), then swap in the
+     real Blob URL and play. Never muted, volume from the slider. */
+  function playMusicTrack() {
+    var t = MUSIC_TRACKS[musicIdx], a = $("musicAudio");
+    if (!t || !a) return;
+    a.muted = false;
+    if (!a.volume) a.volume = 0.8;
+    if (!t.chunks && !t.src) { $("musicNote").textContent = "🔗 Use the player / link above for this track."; return; }
+    if (a.getAttribute("data-track") === musicTrackKey(t) && a.src && !a.paused) return;
+    if (a.getAttribute("data-track") === musicTrackKey(t) && a.src && a.readyState >= 2) {
+      a.play().catch(function () { $("musicNote").textContent = "▶ Tap play again to start."; });
+      return;
+    }
+    if (!musicPrimed) {
+      musicPrimed = true;
+      try {
+        a.src = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+        var pp = a.play(); if (pp && pp.catch) pp.catch(function () {});
+      } catch (e) {}
+    }
+    $("musicNote").textContent = "⏳ Loading " + t.title + "…";
+    var want = musicIdx;
+    var ready = t.chunks ? loadMusicBlob(t) : Promise.resolve(t.src);
+    ready.then(function (url) {
+      if (musicIdx !== want) return;
+      a.src = url; a.setAttribute("data-track", musicTrackKey(t));
+      a.muted = false;
+      return a.play();
+    }).then(function () {
+      if (musicIdx === want) $("musicNote").textContent = "";
+    }).catch(function (err) {
+      if (musicIdx !== want) return;
+      if (t.fallbackSrc && a.getAttribute("data-track") !== musicTrackKey(t)) {
+        a.src = t.fallbackSrc; a.setAttribute("data-track", musicTrackKey(t));
+        a.play().catch(function () {
+          $("musicNote").textContent = "⚠ Track failed to load — tap ▶ to retry.";
+          if (typeof showToast === "function") showToast("⚠ Music failed to load — tap play to retry");
+        });
+      } else {
+        $("musicNote").textContent = "⚠ Track failed to load — tap ▶ to retry.";
+        if (typeof showToast === "function") showToast("⚠ Music failed to load — tap play to retry");
+      }
+    });
+  }
   var musicIdx = 0, musicWired = false, musicLoop = true, musicSeeking = false,
       musicShuffle = false, musicContinuous = true;
   function musicFmt(sec) {
@@ -4006,7 +4078,7 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
       return '<button type="button" class="musicTrack' + (i === musicIdx ? " active" : "") +
         '" data-music-track="' + i + '"><span>' + (i === musicIdx ? "▶ " : "🎵 ") +
         esc(t.title) + '<small>' + esc(t.artist) + (t.streamSafe ? ' · ✅ stream-safe original' : '') + '</small></span>' +
-        '<span class="dur">' + esc(t.duration || (t.src ? "" : "🔗 link")) + '</span></button>';
+        '<span class="dur">' + esc(t.duration || ((t.src || t.chunks) ? "" : "🔗 link")) + '</span></button>';
     }).join("");
     box.querySelectorAll("[data-music-track]").forEach(function (b) {
       b.onclick = function () { selectMusicTrack(+b.getAttribute("data-music-track"), true); };
@@ -4021,12 +4093,12 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
     if ($("smTitle")) { $("smTitle").textContent = t.title; $("smArtist").textContent = t.artist; }
     $("musicSeek").value = 0; $("musicCur").textContent = "0:00";
     $("musicDur").textContent = t.duration || "0:00";
-    if (t.src) {
+    if (t.src || t.chunks) {
       emb.style.display = "none"; emb.innerHTML = "";
-      if (a.getAttribute("data-src") !== t.src) { a.src = t.src; a.setAttribute("data-src", t.src); }
-      if (autoplay) a.play().catch(function () { $("musicNote").textContent = "▶ Tap play to start the track."; });
+      if (autoplay) playMusicTrack();
+      else if (a.getAttribute("data-track") !== musicTrackKey(t)) { a.pause(); }
     } else {
-      a.pause(); a.removeAttribute("src"); a.removeAttribute("data-src"); a.load();
+      a.pause(); a.removeAttribute("src"); a.removeAttribute("data-track"); a.load();
       emb.style.display = "";
       emb.innerHTML = t.embed
         ? '<iframe title="' + esc(t.title) + '" src="' + esc(t.embed) + '" allow="autoplay; encrypted-media" allowfullscreen loading="lazy"></iframe>'
@@ -4089,8 +4161,8 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
       $("musicBack").onclick = function () { if (typeof showView === "function") showView("home"); };
       $("musicPlay").onclick = function () {
         var t = MUSIC_TRACKS[musicIdx];
-        if (!t.src) { $("musicNote").textContent = "🔗 Use the player / link above for this track."; return; }
-        if (a.paused) a.play().catch(function () { $("musicNote").textContent = "▶ Tap play again to start."; });
+        if (!t.src && !t.chunks) { $("musicNote").textContent = "🔗 Use the player / link above for this track."; return; }
+        if (a.paused) playMusicTrack();
         else a.pause();
       };
       function musicNextIdx() {
@@ -4143,52 +4215,27 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
         if (isFinite(a.duration) && a.duration > 0) a.currentTime = seek.value / 1000 * a.duration;
         musicSeeking = false;
       });
-      /* 📻 Boombox animation: speakers pulse + reels spin + EQ bounce while
-         playing. WebAudio analyser drives the woofer scale from the real
-         bass when available (Drive serves CORS *); any failure falls back
-         to the CSS pulse and never touches playback. */
-      var boomCtx = null, boomAnalyser = null, boomRAF = 0;
-      function boomBeat() {
-        if (!boomAnalyser) return;
-        var data = new Uint8Array(boomAnalyser.frequencyBinCount);
-        boomAnalyser.getByteFrequencyData(data);
-        var bass = 0, n = Math.min(12, data.length);
-        for (var i = 0; i < n; i++) bass += data[i];
-        var level = Math.min(1, (bass / n) / 200);
-        [$("boombox"), $("smBoombox")].forEach(function (b) {
-          if (b) b.style.setProperty("--beat", level.toFixed(3));
-        });
-        boomRAF = requestAnimationFrame(boomBeat);
-      }
+      /* 📻 Boombox animation: CSS pulse only. NO WebAudio analyser in
+         the playback path — routing cross-origin audio through
+         createMediaElementSource silenced iPhone Safari (v39 fix). */
       function boomStart() {
         [$("boombox"), $("smBoombox")].forEach(function (b) { if (b) b.classList.add("playing"); });
-        try {
-          if (!boomCtx && (window.AudioContext || window.webkitAudioContext)) {
-            boomCtx = new (window.AudioContext || window.webkitAudioContext)();
-            var srcNode = boomCtx.createMediaElementSource(a);
-            boomAnalyser = boomCtx.createAnalyser();
-            boomAnalyser.fftSize = 256;
-            srcNode.connect(boomAnalyser); boomAnalyser.connect(boomCtx.destination);
-            [$("boombox"), $("smBoombox")].forEach(function (b) { if (b) b.classList.add("beatLive"); });
-          }
-          if (boomCtx && boomCtx.state === "suspended") boomCtx.resume();
-          if (boomAnalyser && !boomRAF) boomBeat();
-        } catch (e) { boomAnalyser = null; /* CSS pulse fallback */ }
       }
       function boomStop() {
-        [$("boombox"), $("smBoombox")].forEach(function (b) {
-          if (b) { b.classList.remove("playing"); b.style.setProperty("--beat", "0"); }
-        });
-        if (boomRAF) { cancelAnimationFrame(boomRAF); boomRAF = 0; }
+        [$("boombox"), $("smBoombox")].forEach(function (b) { if (b) b.classList.remove("playing"); });
       }
       window.__boombox = { start: boomStart, stop: boomStop,
         state: function () { var b = $("boombox"); return {
           playing: !!(b && b.classList.contains("playing")),
-          beatLive: !!(b && b.classList.contains("beatLive")),
-          analyser: !!boomAnalyser }; } };
+          beatLive: false, analyser: false }; } };
       a.addEventListener("play", function () { $("musicPlay").textContent = "⏸"; if ($("smPlay")) $("smPlay").textContent = "⏸"; $("musicNote").textContent = ""; boomStart(); });
       a.addEventListener("pause", function () { $("musicPlay").textContent = "▶"; if ($("smPlay")) $("smPlay").textContent = "▶"; boomStop(); });
       a.addEventListener("loadedmetadata", function () { $("musicDur").textContent = musicFmt(a.duration); });
+      a.addEventListener("error", function () {
+        if (!a.src || a.src.indexOf("data:") === 0) return;
+        $("musicNote").textContent = "⚠ Track failed to load — tap ▶ to retry.";
+        if (typeof showToast === "function") showToast("⚠ Music failed to load — tap play to retry");
+      });
       a.addEventListener("timeupdate", function () {
         $("musicCur").textContent = musicFmt(a.currentTime);
         if ($("smCur")) { $("smCur").textContent = musicFmt(a.currentTime);
