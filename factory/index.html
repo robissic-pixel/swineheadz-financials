@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="shz-build" content="2026-12-29-pen-crowd-v20">
+<meta name="shz-build" content="2026-12-29-cloud-accounts-teasers-v22">
 <title>SwineHeadz Trading Factory — Live Crypto Charts, Liquidity Levels + News Wire</title>
 <meta name="description" content="🏭 SwineHeadz Trading Factory — every tool, one roof. Live BTC/ETH/SOL and TradFi charts, yellow-glow liquidity levels, Tetris block candles for members, and the News Wire. Install free on phone or desktop. Education only, not financial advice, DYOR.">
 <meta name="theme-color" content="#000000">
@@ -495,6 +495,16 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 .penCard.polymarket .penBar i{background:linear-gradient(90deg,#b87a00,var(--gold));box-shadow:0 0 10px rgba(232,179,60,.55)}
 @media(max-width:640px){.penOpen{float:none;display:block;margin-top:4px}}
 @media(prefers-reduced-motion:reduce){.penBar i{transition:none}}
+
+.teaserHero{border:2px solid var(--gold);background:#050505;border-radius:16px;padding:22px;margin-top:16px}
+.teaserBig{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:8px 0}
+.teaserMeta{font-size:18px;line-height:1.6}
+.teaserRows{display:grid;gap:12px;margin-top:16px}
+.teaserRow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#0b0b0e;border:1px solid #333;border-radius:14px;padding:16px;font-size:19px;font-weight:800}
+.teaserUpsell{border:2px dashed var(--accent);border-radius:16px;padding:20px;margin-top:18px;background:#0b0b0e}
+.teaserTap{cursor:pointer;text-align:left;width:100%;color:var(--text);background:#0b0b0e;border:1px solid #333;border-radius:14px;padding:14px 16px;margin:8px 0;font-size:17px}
+.teaserTap:hover{border-color:var(--gold)}
+.backBtn{min-height:52px;font-size:17px;font-weight:900}
 </style></head><body>
 <div id="brickLoader" role="status" aria-label="Loading SwineHeadz Trading Factory"><div class="fallField" aria-hidden="true">
 <div class="fall" style="left:22px;grid-template-columns:repeat(3,17px);animation-delay:0s"><i style="background-color:#e8b33c"></i><i style="background-color:#e8b33c"></i><i style="background-color:#e8b33c"></i><i></i><i style="background-color:#e8b33c"></i><i></i></div>
@@ -536,6 +546,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <span class="nfaTag fm">⚠ NOT FINANCIAL ADVICE — EDUCATION ONLY, DYOR</span>
 <button class="pill fd" id="continueGuest" style="background:var(--surface2);font-weight:900;min-height:48px">👀 Continue as Guest</button>
 <button class="pill fd" id="logoutBtn" style="display:none;background:var(--surface2);font-weight:900;min-height:48px">🚪 Log out</button>
+<button class="pill fd" id="adminBtn" style="display:none;background:linear-gradient(135deg,#e8b33c,#f0522e);color:#000;border-color:var(--gold);font-weight:900;min-height:48px">👑 Admin</button>
 <button class="pill fd" id="installBtn" style="background:linear-gradient(135deg,#ff2e88,#f0522e);color:#fff;border-color:#e8b33c;font-weight:900;min-height:48px">📲 Install the app</button>
 <button class="pill fd" id="signupBtn" style="background:var(--gold);color:#000;border-color:var(--gold);font-weight:900;min-height:48px">✨ Sign in / Sign up free</button>
 </section>
@@ -620,10 +631,14 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 
 <section id="journalView" class="view" aria-label="Journal Desk"><div id="journalDesk"></div></section>
 <section id="penView" class="view" aria-label="The Pen"><div id="penBoard"></div></section>
+<section id="alertsView" class="view" aria-label="Alert Board teaser"><div id="alertsTeaser"></div></section>
+<section id="setupsView" class="view" aria-label="Daily Setups teaser"><div id="setupsTeaser"></div></section>
+<section id="slopView" class="view" aria-label="Slop Report teaser"><div id="slopTeaser"></div></section>
+
 <footer>
 <span class="fname fd">🐷 <span class="gold">SwineHeadz</span> Trading Factory</span>
 <p class="guestLine" id="footerLine">You're viewing charts + news only, normal candles. Sign up free to unlock 🧱 Tetris candles, save your work, open your desk, and unlock the teasers.</p>
-<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-pen-crowd-v20 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
+<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-cloud-accounts-teasers-v22 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
 </footer>
 </main>
 
@@ -673,13 +688,13 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <div class="authErr" id="authErr" role="alert"></div>
 <button class="bGold fd" id="authSubmit" style="min-height:52px;border-radius:999px;border:0;font-weight:900">Create free account</button>
 </form>
-<p class="stamp">Device-local free account: your password is stored only as a salted hash in this browser, and your saved work lives on this device. Use the same email if you join on Whop.</p>
+<p class="stamp">☁️ Cloud account: sign in on any device and your Journal, desk and drawings travel with you. Use the same email if you join on Whop.</p>
 <p class="stamp" style="text-align:center">⚠ Not financial advice — education only, DYOR</p>
 </div></div>
 <div id="toast" role="status"></div>
 
 <script>
-const SHZ_BUILD="2026-12-29-pen-crowd-v20";
+const SHZ_BUILD="2026-12-29-cloud-accounts-teasers-v22";
 try{if(location.protocol.startsWith("http")){fetch(location.pathname+"?cb="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="shz-build" content="([^"]+)"/);if(m&&m[1]!==SHZ_BUILD&&!sessionStorage.getItem("shz_reloaded_"+m[1])){sessionStorage.setItem("shz_reloaded_"+m[1],"1");location.replace(location.pathname+"?v="+encodeURIComponent(m[1])+location.hash)}}).catch(()=>{})}}catch(e){}
 const MEMBER="https://muse.ai/s/shz-terminal-xrz6xi9zhxct31/qhI7Pip4z1EzI2SnB1RfKaLnyOI_u9c-UsuGSDAuNwo";
 let feed=null,sym="BTC",tf="240",showRSI=true,showLiq=true,showBlue=true,tool="cursor",liqWin=null;
@@ -691,18 +706,20 @@ let view={n:110,end:null,endF:null,yOff:0,yScale:1},hover=null,draft=null,select
 const drawings={}; // session only, per symbol
 const $=id=>document.getElementById(id);
 let currentView="home";
-function showView(v,push=true){if(!["home","chart","news","journal","pen"].includes(v))v="home";currentView=v;
- ["home","chart","news","journal","pen"].forEach(x=>{$(x+"View").classList.toggle("on",x===v)});
+function showView(v,push=true){if(!["home","chart","news","journal","pen","alerts","setups","slop"].includes(v))v="home";currentView=v;
+ ["home","chart","news","journal","pen","alerts","setups","slop"].forEach(x=>{$(x+"View").classList.toggle("on",x===v)});
  document.querySelectorAll("[data-view]").forEach(b=>{const on=b.dataset.view===v;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
- document.title=(v==="chart"?"Chart · ":v==="news"?"News · ":v==="journal"?"Journal Desk · ":v==="pen"?"The Pen · ":"")+"SwineHeadz Trading Factory — Guest Charts + News";
+ document.title=(v==="chart"?"Chart · ":v==="news"?"News · ":v==="journal"?"Journal Desk · ":v==="pen"?"The Pen · ":v==="alerts"?"Alert Board · ":v==="setups"?"Daily Setups · ":v==="slop"?"Slop Report · ":"")+"SwineHeadz Trading Factory — Guest Charts + News";
  if(push&&location.hash!=="#"+v)history.pushState(null,"","#"+v);
  if(v==="chart"&&typeof render==="function"&&feed)requestAnimationFrame(()=>render());
  if(v==="journal"&&typeof renderJournal==="function")renderJournal();
  if(v==="pen"&&typeof renderPen==="function")renderPen();
+ if(["alerts","setups","slop"].includes(v)&&typeof renderTeaser==="function")renderTeaser(v);
  scrollTo({top:0,behavior:"smooth"})}
 function routeFromHash(){showView((location.hash||"#home").slice(1),false)}
 document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>showView(b.dataset.view));
 addEventListener("hashchange",routeFromHash);
+document.addEventListener("click",e=>{const b=e.target.closest?.("[data-teaser-go]");if(b&&typeof openTeaser==="function")openTeaser(b.dataset.teaserGo)});
 const fmt=v=>v==null||!isFinite(v)?"—":(Math.abs(v)<1?Number(v).toPrecision(4):Number(v).toLocaleString("en-US",{maximumFractionDigits:Math.abs(v)<100?3:2}));
 const money=v=>v==null?"—":"$"+fmt(v);
 const fmtUsd=v=>v==null||!isFinite(v)?"—":Math.abs(v)>=1e9?"$"+(v/1e9).toFixed(2)+"B":Math.abs(v)>=1e6?"$"+(v/1e6).toFixed(v>=1e7?1:2)+"M":Math.abs(v)>=1e3?"$"+Math.round(v/1e3)+"K":"$"+Math.round(v);
@@ -1237,9 +1254,9 @@ function renderAuthUI(){const u=currentUser(),b=$("bannerText"),sb=$("signupBtn"
 function renderMemberDesk(u){if(!u||!feed)return;
  $("deskSaved").textContent="saved on this device · "+Object.values(drawings).reduce((n,a)=>n+a.length,0)+" drawings · "+savedNews.length+" saved headlines";
  const a=feed.alerts?.[0];
- $("deskFire").innerHTML=a?`<b class="teaserTitle ${a.direction==="long"?"up":"dn"}">${a.direction==="long"?"🟢⬆️":"🔴⬇️"} ${a.ticker} ${a.direction.toUpperCase()}</b> · ${ct(a.firedAtCT||a.firedAt)}<div class="teaserTitle" style="margin-top:8px;font-weight:800">${a.detail||""}</div><div class="stamp">Latest fire — free teaser. Full Alert Board is paid membership.</div>`:"No alert fire in the snapshot yet.";
- $("deskTeasers").innerHTML=`<div class="lvl"><span>${feed.setups?.headline||"Daily Trade Setups"}</span><b>${feed.setups?.verdictSummary||""}</b></div>
- <div class="lvl"><span>${feed.slop?.headline||"The Slop Report"}</span><b>F&G crypto ${feed.slop?.fearGreed?.crypto?.value??"—"} · stocks ${feed.slop?.fearGreed?.stocks?.value??"—"}</b></div>`;
+ $("deskFire").innerHTML=a?`<button class="teaserTap" data-teaser-go="alerts"><b class="teaserTitle ${a.direction==="long"?"up":"dn"}">${a.direction==="long"?"🟢⬆️":"🔴⬇️"} ${a.ticker} ${a.direction.toUpperCase()}</b> · ${ct(a.firedAtCT||a.firedAt)}<div class="stamp">Tap to open the Alert Board teaser. Full board is paid membership.</div></button>`:"No alert fire in the snapshot yet.";
+ $("deskTeasers").innerHTML=`<button class="teaserTap" data-teaser-go="setups"><span>🎯 ${feed.setups?.headline||"Daily Trade Setups"}</span><br><b>${feed.setups?.verdictSummary||""}</b><div class="stamp">Tap to open the Setups teaser</div></button>
+ <button class="teaserTap" data-teaser-go="slop"><span>🥣 ${feed.slop?.headline||"The Slop Report"}</span><br><b>F&G crypto ${feed.slop?.fearGreed?.crypto?.value??"—"} · stocks ${feed.slop?.fearGreed?.stocks?.value??"—"}</b><div class="stamp">Tap to open the Slop teaser</div></button>`;
  $("deskPositions").innerHTML=deskPositions.length?deskPositions.map((p,i)=>
   `<div class="posRow"><b class="fd">${p.sym}</b><span class="fm">${p.qty} @ ${money(p.entry)}</span>`+
   (p.stop?`<span class="fm dim">stop ${money(p.stop)}</span>`:`<span class="noStop">⚠ NO STOP</span>`)+
@@ -1481,7 +1498,7 @@ function renderJournal(){
  if(!u){el.innerHTML=`<div class="jdWrap jdLocked"><div class="bigLock">🧱🔒</div><h2 class="fd" style="font-size:clamp(36px,7vw,64px)">JOURNAL DESK</h2>
  <p style="color:#bbb;max-width:640px;margin:16px auto">Your own desk — accounts, themes, phases, targets, positions, stops, incidents and trade logs. Sign up free with your email to unlock it, plus 🧱 Tetris candles.</p>
  <button class="jdBtn gold" id="jdSignup">✨ Sign up free / log in</button>
- <p class="stamp">Guest = charts + news only. Your journal stays on this device until cloud accounts land.</p></div>`;
+ <p class="stamp">Guest = charts + news only. Sign up free and your journal saves to your cloud account.</p></div>`;
   $("jdSignup").onclick=()=>openAuth("signup","Sign up free to open your Journal Desk — accounts, positions, stops, incidents, logs and your AI assistant export — plus 🧱 Tetris candles.");return}
  const accts=journalDesk.accounts,active=accts.filter(a=>!/failed|parked/i.test(a.stage||""));
  const combined=active.reduce((n,a)=>n+jdNum(a.equity),0),starts=active.reduce((n,a)=>n+jdNum(a.start),0);
@@ -1900,12 +1917,12 @@ function renderPen(){
    <p class="dim">Privacy default <b>OFF</b>. When ON, other signed-up members see only your display name, ticker, direction, entry, stop, target and time — never your email, account equity, qty, margin or screenshots. Turn it off anytime and your trades leave the board.</p>
    <div class="jdBar"><button class="jdBtn ${share?"teal":"gold"}" id="penShareToggle" aria-pressed="${share}">${share?"🟢 Sharing ON — tap to hide my trades":"🔒 Sharing OFF — tap to share my trades"}</button>
    <button class="jdBtn pink" id="penJournal">📓 Update my journal</button></div>
-   <p class="stamp">Board preview on this device until cloud accounts land (Roadmap Phase 1) — your sharing choice saves with your account and carries to the cloud board. No fake members, ever.</p></section>
+   <p class="stamp">☁️ Your sharing choice saves to your cloud account and travels across devices. No fake members, ever.</p></section>
   <div class="jdCards" style="margin-top:18px">
    <section class="jdPanel" style="margin-top:0"><h3>🎯 Prediction lanes</h3>
     <div class="jdRow"><div class="grow"><b>Kalshi</b><br><span class="dim">Crowd odds context only — never a trigger.</span></div><a class="jdMini" target="_blank" rel="noopener" href="https://kalshi.com/">Open ↗</a></div>
     <div class="jdRow"><div class="grow"><b>Polymarket</b><br><span class="dim">Crowd odds context only — your % vs the crowd, 10+ points or pass.</span></div><a class="jdMini" target="_blank" rel="noopener" href="https://polymarket.com/">Open ↗</a></div>
-    <div class="jdRow"><div class="grow"><b>🏀 PrizePicks Plays</b><br><span class="dim">Latest pick teaser lives in your Journal Desk; full lane is paid membership. Members play their own accounts.</span></div></div>
+    <div class="jdRow"><div class="grow"><b>🏀 PrizePicks Plays</b><br><span class="dim">Latest pick teaser for signed-up members; full lane is paid membership. Members play their own accounts.</span></div><button class="jdMini" id="penPrize">🏀 PrizePicks lane</button></div>
     <p class="stamp">Pen vs the Crowd scored Fridays. ⚠ Not financial advice — education only, DYOR.</p></section>
    <section class="jdPanel" style="margin-top:0"><h3>🧱 How the board updates</h3>
     <p class="dim">Log or close a trade in your Journal Desk → if sharing is ON, it posts here automatically. Off-theme and NO STOP flags stay honest on your journal.</p>
@@ -1920,6 +1937,7 @@ function renderPen(){
   try{await pull(true)}catch(e){}
   renderPen();
   const asOf=feed?.pen?.asOf;showToast(asOf?"🎯 Odds snapshot as of "+ct(asOf)+" · refreshes every 15 min":"🎯 Odds snapshot not in yet — next 15-min refresh carries it")};
+ const pp=$("penPrize");if(pp)pp.onclick=()=>openModal("🏀 PrizePicks Plays lane: latest pick teaser for signed-up members, full lane is paid membership. Members play their own PrizePicks accounts — Robissic never holds or places picks for anyone.");
  $("penJournal").onclick=()=>showView("journal");
  $("penLogTrade").onclick=()=>{showView("journal");setTimeout(()=>$("jdTradeForm")?.scrollIntoView?.({behavior:"smooth"}),80)};
 }
@@ -1977,13 +1995,68 @@ function render(){if(!feed)return;hideBrickLoader();const q=quote(),c=chartEntry
  renderWatch();renderDock();
  renderLiqPanel(q,s);
  const a=feed.alerts?.[0];
- $("fire").innerHTML=a?`<b class="teaserTitle ${a.direction==="long"?"up":"dn"}">${a.direction==="long"?"🟢⬆️":"🔴⬇️"} ${a.ticker} ${a.direction.toUpperCase()}</b> · ${ct(a.firedAtCT||a.firedAt)}<div class="teaserTitle" style="margin-top:8px;font-weight:800">${a.detail||""}</div><div class="stamp">Latest fire free teaser — full Alert Board is paid membership only.</div>`:"No teaser fire in snapshot.";
- $("teasers").innerHTML=`<div class="lvl"><span>${feed.setups?.headline||"Daily Trade Setups"}</span><b>${feed.setups?.verdictSummary||""}</b></div>
- <div class="lvl"><span>${feed.slop?.headline||"The Slop Report"}</span><b>F&G crypto ${feed.slop?.fearGreed?.crypto?.value??"—"} · stocks ${feed.slop?.fearGreed?.stocks?.value??"—"}</b></div>
+ $("fire").innerHTML=a?`<button class="teaserTap" data-teaser-go="alerts"><b class="teaserTitle ${a.direction==="long"?"up":"dn"}">${a.direction==="long"?"🟢⬆️":"🔴⬇️"} ${a.ticker} ${a.direction.toUpperCase()}</b> · ${ct(a.firedAtCT||a.firedAt)}<div class="stamp">Tap to open the Alert Board teaser — full board is paid membership only.</div></button>`:"No teaser fire in snapshot.";
+ $("teasers").innerHTML=`<button class="teaserTap" data-teaser-go="setups"><span>🎯 ${feed.setups?.headline||"Daily Trade Setups"}</span><br><b>${feed.setups?.verdictSummary||""}</b><div class="stamp">Tap to open the Setups teaser</div></button>
+ <button class="teaserTap" data-teaser-go="slop"><span>🥣 ${feed.slop?.headline||"The Slop Report"}</span><br><b>F&G crypto ${feed.slop?.fearGreed?.crypto?.value??"—"} · stocks ${feed.slop?.fearGreed?.stocks?.value??"—"}</b><div class="stamp">Tap to open the Slop teaser</div></button>
  <div class="stamp">Headlines free — full pack + Slop for paid members.</div>`;
- renderNews();renderAuthUI();
+ renderNews();renderAuthUI();if(["alerts","setups","slop"].includes(currentView)&&typeof renderTeaser==="function")renderTeaser(currentView);
  if(currentUser()&&JSON.stringify(drawings)!==lastDrawHash)persistUserData();
  drawAll()}
+
+// ---- Teaser views: each module tile goes to ITS OWN teaser (Robissic Dec 29) ----
+const TEASER_META={alerts:{icon:"🚨",name:"Alert Board"},setups:{icon:"🎯",name:"Daily Setups"},slop:{icon:"🥣",name:"The Slop Report"}};
+function openTeaser(kind){
+ if(!currentUser()){openAuth("signup","Sign up free to open the "+TEASER_META[kind].name+" teaser, your Member Desk, and saving — right here, no payment.");return}
+ showView(kind)}
+function teaserUpsell(kind){
+ const u=currentUser(),plan=u?.plan||"free",paid=plan==="paid"||plan==="owner";
+ if(paid)return `<div class="teaserUpsell"><h3 class="fd" style="font-size:26px;margin:0 0 8px">💎 You're ${plan==="owner"?"OWNER":"PAID"} — full feed is yours</h3>
+ <p class="teaserMeta">This website snapshot stays teaser-only for everybody (levels and full bodies never ride the public feed). Your full ${TEASER_META[kind].name} lives in the member app.</p>
+ <a class="bGold fd" style="display:inline-block;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:900" href="${MEMBER}" target="_blank" rel="noreferrer">Open full member app ↗</a></div>`;
+ return `<div class="teaserUpsell"><h3 class="fd" style="font-size:26px;margin:0 0 8px">🔒 Full ${TEASER_META[kind].name} is paid membership</h3>
+ <p class="teaserMeta"><b class="gold">$5/mo launch special</b> · regular $12/mo on Whop. Same email as your Factory account — then Robissic activates you in Admin.</p>
+ <button class="bGold fd" style="padding:14px 22px;border-radius:999px;border:0;font-weight:900;min-height:52px" data-teaser-whop="1">💎 Join on Whop — $5 launch / $12 regular</button></div>`}
+function teaserShell(kind,inner){
+ return `<button class="pill fd backBtn" data-teaser-back="1">← Back to Home</button>
+ <section class="teaserHero"><div class="eyebrow fm">✨ FREE TEASER · ${currentUser()?.plan==="paid"?"💎 PAID":currentUser()?.plan==="owner"?"👑 OWNER":"🆓 FREE PLAN"}</div>${inner}
+ <p class="stamp" style="margin-top:14px">⚠ Not financial advice — education only, DYOR. Snapshot as of ${feed?ct(feed.generatedAt):"—"} · refreshes every 15 min.</p></section>
+ ${teaserUpsell(kind)}`}
+function renderTeaser(kind){
+ const box=$(kind+"Teaser");if(!box)return;
+ if(!currentUser()){box.innerHTML=teaserShell(kind,`<h2 class="fd teaserBig">${TEASER_META[kind].icon} ${TEASER_META[kind].name}</h2><p class="teaserMeta">Sign up free to open this teaser.</p>`);wireTeaser(box);return}
+ if(!feed){box.innerHTML=teaserShell(kind,`<h2 class="fd teaserBig">${TEASER_META[kind].icon} ${TEASER_META[kind].name}</h2><p class="teaserMeta">Pulling the latest snapshot…</p>`);wireTeaser(box);return}
+ let inner="";
+ if(kind==="alerts"){
+  const a=feed.alerts?.[0];
+  inner=a?`<h2 class="fd teaserBig">🚨 Latest fire</h2>
+   <div class="teaserBig ${a.direction==="long"?"up":"dn"}">${a.direction==="long"?"🟢⬆️":"🔴⬇️"} ${jdEsc(a.ticker)} ${jdEsc(String(a.direction||"").toUpperCase())}</div>
+   <p class="teaserMeta">🕐 Fired ${ct(a.firedAtCT||a.firedAt)}${a.kind?` · ${jdEsc(a.kind==="fbreak"?"15m fractal break":a.kind)}`:""}${a.potentialPct?` · ~${Number(a.potentialPct).toFixed(1)}% measured potential`:""}</p>
+   <p class="teaserMeta">That's the free teaser — direction, ticker, time. Entry levels, invalidation and every fire on the board are paid.</p>
+   <div class="teaserRows"><div class="teaserRow"><span>🚨 Fires on the board</span><b>${feed.alertCount??feed.alerts.length}</b></div>
+   <div class="teaserRow"><span>🕐 Latest fire</span><b>${ct(feed.latestFireAtCT||a.firedAtCT||a.firedAt)}</b></div></div>`
+  :`<h2 class="fd teaserBig">🚨 Alert Board</h2><p class="teaserMeta">No fire in the latest snapshot yet — next 15-min refresh carries it.</p>`;
+ }else if(kind==="setups"){
+  const z=feed.setups||{};
+  inner=`<h2 class="fd teaserBig">🎯 ${jdEsc(z.headline||"Daily Trade Setups")}</h2>
+   <p class="teaserMeta">${z.asOf?`🕐 As of ${jdEsc(z.asOf)} · `:""}<b class="gold">${jdEsc(z.verdictSummary||"")}</b></p>
+   <div class="teaserRows">${(z.tickers||[]).map(t=>`<div class="teaserRow"><span>🎯 ${jdEsc(t)}</span><b>verdict in full pack 🔒</b></div>`).join("")}</div>
+   <p class="teaserMeta" style="margin-top:14px">Headline + verdict count free. Entry zones, invalidation levels and the level-to-level map for every ticker are paid.</p>`;
+ }else{
+  const z=feed.slop||{},fg=z.fearGreed||{};
+  inner=`<h2 class="fd teaserBig">🥣 ${jdEsc(z.headline||"The Slop Report")}</h2>
+   ${z.subtitle?`<p class="teaserMeta">${jdEsc(z.subtitle)}</p>`:""}
+   <div class="teaserRows">
+   <div class="teaserRow"><span>😱 Crypto Fear &amp; Greed</span><b>${fg.crypto?.value??"—"}${fg.crypto?.label?" · "+jdEsc(fg.crypto.label):""}</b></div>
+   ${fg.stocks?`<div class="teaserRow"><span>📈 Stocks Fear &amp; Greed</span><b>${fg.stocks.value??"—"}${fg.stocks.label?" · "+jdEsc(fg.stocks.label):""}</b></div>`:""}
+   ${(feed.bounce||z.bounce||[]).map(b=>`<div class="teaserRow"><span>🏀 ${jdEsc(b.symbol)} bounce anchor</span><b>${jdEsc(b.anchorDate||"")}</b></div>`).join("")}
+   </div>
+   <p class="teaserMeta" style="margin-top:14px">Headline + sentiment free. The full Slop — macro, ETF flows, calendar, news read — is paid.</p>`;
+ }
+ box.innerHTML=teaserShell(kind,inner);wireTeaser(box)}
+function wireTeaser(box){
+ box.querySelectorAll("[data-teaser-back]").forEach(b=>b.onclick=()=>showView("home"));
+ box.querySelectorAll("[data-teaser-whop]").forEach(b=>b.onclick=()=>openModal("Full feeds and every tool are paid membership — join on Whop with the same email as your Factory account, then Robissic activates you."))}
+
 const MODULES=[["📈 Supercharts",0,"Supercharts"],["🪑 The Desk",1,"The Desk"],["🚨 Alert Board",2,"Alert Board"],["🎯 Daily Setups",2,"Daily Setups"],["🥣 The Slop Report",2,"The Slop Report"],["🌊 Capital Flow",1,"Capital Flow"],["🎯 The Pen",1,"The Pen"],["🌊 Three Streams",1,"Three Streams"],["🎓 Academy",1,"Academy"],["📺 Stream Ticker",1,"Stream Ticker"],["📰 News Wire",0,"News Wire"],["🗓️ Economic Calendar",1,"Economic Calendar"],["👑 Member Desk",2,"Member Desk"]];
 function renderDock(){const u=currentUser();
  const BRICKS=[["#2ee6a8","#a7ffe0","#0b8a66"],["#e8b33c","#ffe9a3","#b87a00"],["#ff1f2d","#ffb3ba","#8f0f1a"],["#38bdf8","#bae6fd","#0369a1"],["#ff2e88","#ffb3d1","#9d0f52"],["#a855f7","#e2b8ff","#6d1bb8"],["#f0522e","#ffb59d","#9a2c12"],["#7CFC00","#d8ffb0","#3f7a00"]];
@@ -1993,8 +2066,11 @@ function renderDock(){const u=currentUser();
   if(m==="Supercharts"){showView("chart");render();return}
   if(m==="News Wire"){showView("news");return}
   if(m==="The Pen"){showView("pen");return}
-  if(["Alert Board","Daily Setups","The Slop Report","Member Desk"].includes(m)){
-   if(!currentUser()){openAuth("signup","Sign up free to open "+m+" teasers, your Member Desk, and saving — right here, no payment.");return}
+  if(m==="Alert Board"){openTeaser("alerts");return}
+  if(m==="Daily Setups"){openTeaser("setups");return}
+  if(m==="The Slop Report"){openTeaser("slop");return}
+  if(m==="Member Desk"){
+   if(!currentUser()){openAuth("signup","Sign up free to open your Member Desk, the teasers, and saving — right here, no payment.");return}
    showView("journal");return}
   openModal("You tapped "+m+". "+(currentUser()?"Your free plan covers charts, news, saving, your desk, and the teasers — ":"Guests get charts and news only — ")+"paid membership opens every tool and the full feeds.")})}
 let sortMovers=false;
@@ -2299,5 +2375,821 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
   });
   if(modal)modal.addEventListener("click",function(e){if(e.target===modal)modal.classList.remove("open");});
 })();
+</script>
+
+<!-- Cloud accounts + Admin (Supabase) — panel invisible unless owner session + PIN -->
+<div class="modal" id="adminPanel"><div class="box" role="dialog" aria-modal="true" aria-label="Admin signups" style="max-width:860px;width:94vw;max-height:88vh;overflow:auto">
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+<h2 class="fd" style="font-size:30px;margin:0">👑 Admin — <span class="accent">Signups</span></h2>
+<button class="pill fd" id="adminClose" style="background:var(--surface2);font-weight:900;min-height:48px">✕ Close</button></div>
+<p id="adminCounts" style="font-size:19px;margin:12px 0 4px">—</p>
+<p class="stamp" style="margin:0 0 8px">Every Factory account, newest first. Activate Paid after a Whop purchase (same email). Member Journals stay private — Admin sees signups, not desks.</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin:10px 0">
+<input id="adminSearch" type="search" placeholder="🔎 Search name, email, or plan…" style="flex:1;min-width:220px;min-height:52px;border-radius:14px;border:2px solid var(--border);background:#000;color:var(--text);padding:12px 16px;font-size:17px;font-weight:700">
+<button class="pill fd" id="adminCsv" style="background:var(--gold);color:#000;border-color:var(--gold);font-weight:900;min-height:52px;font-size:16px">⬇ Export CSV</button></div>
+<section style="border:2px solid var(--gold);border-radius:14px;padding:14px 16px;margin:12px 0;background:#0b0b0e">
+<h3 class="fd" style="font-size:22px;margin:0 0 6px">✉️ Add member by email</h3>
+<p class="stamp" style="margin:0 0 10px">Pre-approve someone: they sign up with that email (their own password) and land on the plan you pick. Already signed up? This just sets their plan.</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<input id="adminAddEmail" type="email" placeholder="📧 member@email.com" style="flex:2;min-width:220px;min-height:52px;border-radius:14px;border:2px solid var(--border);background:#000;color:var(--text);padding:12px 16px;font-size:17px;font-weight:700">
+<input id="adminAddName" type="text" placeholder="👋 Display name" style="flex:1;min-width:160px;min-height:52px;border-radius:14px;border:2px solid var(--border);background:#000;color:var(--text);padding:12px 16px;font-size:17px;font-weight:700">
+<select id="adminAddPlan" style="min-height:52px;border-radius:14px;border:2px solid var(--border);background:#000;color:var(--text);padding:12px;font-size:17px;font-weight:900"><option value="free">🆓 Free</option><option value="paid">💎 Paid</option></select>
+<button class="pill fd" id="adminAddBtn" style="background:var(--gold);color:#000;border-color:var(--gold);font-weight:900;min-height:52px;font-size:16px">➕ Add / approve</button></div>
+<p id="adminAddNote" style="font-size:16px;font-weight:800;min-height:22px;margin:8px 0 0"></p>
+<div id="adminInvites"></div></section>
+<div id="adminList"><p style="font-size:17px">Pulling signups…</p></div>
+</div></div>
+<script>
+/* ============================================================================
+   SwineHeadz Trading Factory — cloud accounts + Admin (Supabase, plain REST)
+   Prepared 2026-12-29. NOT LIVE until config below is filled AND the patch
+   (frontdoor-cloud.patch) is applied + published.
+
+   HOW IT INTEGRATES WITHOUT REWRITING THE FACTORY:
+   - Config empty  -> this whole file is a no-op. Today's device-local
+     sign-in, Journal, Pen, Tetris gating run exactly as they do now.
+   - Config filled -> sign-up/sign-in/logout go to Supabase Auth (email +
+     password). On cloud login we write a local "shadow" record into the
+     existing shz_fd_users_v1 store and set shz_fd_session_v1, so every
+     existing currentUser()/render/Journal/Pen path works unchanged. The
+     local copy becomes a cache; member_data in Supabase is the cloud truth
+     that travels across devices (last-write-wins on server updated_at).
+   - Cloud unreachable at sign-in -> falls back to the device-local flow
+     with a plain-English toast. The live site never breaks on auth.
+   - Admin button appears ONLY for the owner email cloud session; PIN gate
+     on top (owner sets it; salted SHA-256 hash only, never the PIN itself;
+     real security is server-side RLS + is_owner(), the PIN is a screen lock
+     for a phone left open on stream).
+   - No SDK, no CDN dependency: fetch() against Supabase Auth + PostgREST.
+   - Only the anon/publishable key belongs here. NEVER the service_role key.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  /* ==== CONFIG — filled in the moment the Supabase project exists ======== */
+  var SUPABASE_URL = "https://iuboqtzacnbudrmtkcyx.supabase.co";
+  var SUPABASE_ANON_KEY = "sb_publishable_YCLsiiDITl0wnlJRWbRGMg_5IOMoaF5";  // publishable key ONLY (safe in public, RLS guards data)
+  var OWNER_EMAIL = "robissic@gmail.com";
+  /* ====================================================================== */
+
+  var cloudOn = !!(SUPABASE_URL && SUPABASE_ANON_KEY);
+  var CLOUD_SESSION_KEY = "shz_cloud_session_v1";
+  var MIGRATED_KEY = "shz_cloud_migrated_v1";   // per-email migration done
+  var ADMIN_PIN_KEY = "shz_admin_pin_v1";       // {salt,hash} — never the PIN
+  var SYNC_KEY = "factory_state_v1";
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+
+  if (!cloudOn) {
+    // Prep state: expose a probe so verification can prove the no-op.
+    window.__shzCloud = { enabled: false };
+    return;
+  }
+
+  /* ---------------- session storage ---------------- */
+  function cloudSession() {
+    try { return JSON.parse(localStorage.getItem(CLOUD_SESSION_KEY) || "null"); }
+    catch (e) { return null; }
+  }
+  function saveCloudSession(s) {
+    try {
+      if (s) localStorage.setItem(CLOUD_SESSION_KEY, JSON.stringify(s));
+      else localStorage.removeItem(CLOUD_SESSION_KEY);
+    } catch (e) {}
+  }
+  function sessionFromAuth(d) {
+    if (!d || !d.access_token || !d.user) return null;
+    return {
+      access_token: d.access_token,
+      refresh_token: d.refresh_token || "",
+      expires_at: Date.now() + ((d.expires_in || 3600) * 1000),
+      user: { id: d.user.id, email: String(d.user.email || "").toLowerCase() }
+    };
+  }
+
+  /* ---------------- REST helpers ---------------- */
+  function api(path, opts) {
+    opts = opts || {};
+    var s = cloudSession();
+    var headers = {
+      "apikey": SUPABASE_ANON_KEY,
+      "Content-Type": "application/json"
+    };
+    if (opts.headers) Object.keys(opts.headers).forEach(function(k){headers[k]=opts.headers[k]});
+    if (s && s.access_token && !opts.anonOnly)
+      headers["Authorization"] = "Bearer " + s.access_token;
+    return fetch(SUPABASE_URL.replace(/\/$/, "") + path, {
+      method: opts.method || "GET",
+      headers: headers,
+      body: opts.body ? JSON.stringify(opts.body) : undefined
+    }).then(function (r) {
+      return r.text().then(function (t) {
+        var data = null;
+        try { data = t ? JSON.parse(t) : null; } catch (e) {}
+        if (!r.ok) {
+          var msg = (data && (data.msg || data.message || data.error_description || data.error)) ||
+                    ("Request failed (" + r.status + ")");
+          var err = new Error(msg); err.status = r.status; err.data = data;
+          throw err;
+        }
+        return data;
+      });
+    });
+  }
+
+  function refreshSession() {
+    var s = cloudSession();
+    if (!s || !s.refresh_token) return Promise.resolve(null);
+    return api("/auth/v1/token?grant_type=refresh_token", {
+      method: "POST", anonOnly: true, body: { refresh_token: s.refresh_token }
+    }).then(function (d) {
+      var ns = sessionFromAuth(d);
+      if (ns) saveCloudSession(ns);
+      return ns;
+    }).catch(function () { saveCloudSession(null); return null; });
+  }
+
+  function ensureFreshSession() {
+    var s = cloudSession();
+    if (!s) return Promise.resolve(null);
+    if (s.expires_at - Date.now() > 60000) return Promise.resolve(s);
+    return refreshSession();
+  }
+
+  /* ---------------- local shadow record ----------------
+     Existing Factory code reads currentUser() from shz_fd_users_v1 +
+     shz_fd_session_v1. Cloud login maintains that record (no password
+     hash — Supabase owns the password) so nothing else has to change. */
+  function ensureShadowUser(email, name, plan) {
+    var users = loadUsers();
+    var u = users[email] || {};
+    users[email] = Object.assign({}, u, {
+      name: name || u.name || email.split("@")[0],
+      plan: plan || u.plan || "free",
+      cloud: true,
+      created: u.created || Date.now(),
+      updatedAt: u.updatedAt || Date.now(),
+      drawings: u.drawings || {},
+      watchlist: u.watchlist || null,
+      savedNews: u.savedNews || [],
+      pinnedNews: u.pinnedNews || [],
+      journal: u.journal || "",
+      positions: u.positions || [],
+      journalDesk: (u.journalDesk && u.journalDesk.accounts)
+        ? u.journalDesk : { accounts: [], selectedId: null }
+    });
+    saveUsers(users);
+    try { localStorage.setItem(SESSION_KEY, email); } catch (e) {}
+    if (typeof idbMirror === "function") idbMirror();
+    return users[email];
+  }
+
+  function planLabel(plan) {
+    return plan === "owner" ? "OWNER" : plan === "paid" ? "PAID PLAN" : "FREE PLAN";
+  }
+
+  /* Patch plan wording after the existing renderAuthUI paints FREE PLAN. */
+  function paintPlan(plan) {
+    var label = planLabel(plan);
+    ["bannerText", "deskText", "footerLine"].forEach(function (id) {
+      var el = $(id);
+      if (el) el.innerHTML = el.innerHTML.replace(/FREE PLAN/g, label);
+    });
+    var dp = $("deskPlan");
+    if (dp) dp.textContent = label;
+    var ds = $("deskSaved");
+    if (ds && ds.textContent.indexOf("saved on this device") === 0)
+      ds.textContent = ds.textContent.replace("saved on this device", "☁️ synced to your account");
+  }
+
+  /* ---------------- cloud state sync ---------------- */
+  function localStateValue(email) {
+    var u = loadUsers()[email] || {};
+    var value = {
+      drawings: u.drawings || {}, watchlist: u.watchlist || null,
+      savedNews: u.savedNews || [], pinnedNews: u.pinnedNews || [],
+      journal: u.journal || "", positions: u.positions || [],
+      journalDesk: u.journalDesk || { accounts: [], selectedId: null }
+    };
+    // Screenshots are the biggest bytes; cloud copy drops data-URL shots
+    // (same rule as the device-quota fallback). Local copy keeps them.
+    var json = JSON.stringify(value, function (k, v) {
+      return (k === "shot" && typeof v === "string" && v.indexOf("data:") === 0) ? null : v;
+    });
+    return { value: JSON.parse(json), bytes: json.length, updatedAt: u.updatedAt || 0 };
+  }
+
+  function localHasRealData(email) {
+    var u = loadUsers()[email] || {};
+    var jd = u.journalDesk || {};
+    return !!((jd.accounts && jd.accounts.length) ||
+              (u.positions && u.positions.length) ||
+              (u.journal && u.journal.trim()) ||
+              Object.keys(u.drawings || {}).length ||
+              (u.savedNews && u.savedNews.length));
+  }
+
+  var pushTimer = null, pushing = false, pushQueued = false;
+  function pushCloudState() {
+    var s = cloudSession();
+    if (!s) return Promise.resolve(false);
+    if (pushing) { pushQueued = true; return Promise.resolve(false); }
+    pushing = true;
+    var local = localStateValue(s.user.email);
+    return ensureFreshSession().then(function (fresh) {
+      if (!fresh) throw new Error("session expired");
+      return api("/rest/v1/member_data?on_conflict=user_id,key", {
+        method: "POST",
+        body: [{ user_id: s.user.id, key: SYNC_KEY, value: local.value }]
+      });
+    }).then(function () { return true; })
+      .catch(function () { return false; })   // local cache still holds truth
+      .then(function (ok) {
+        pushing = false;
+        if (pushQueued) { pushQueued = false; schedulePush(); }
+        return ok;
+      });
+  }
+  function schedulePush() {
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(pushCloudState, 1500);  // debounce save storms
+  }
+
+  function pullCloudState() {
+    var s = cloudSession();
+    if (!s) return Promise.resolve(null);
+    return api("/rest/v1/member_data?select=value,updated_at&key=eq." +
+               encodeURIComponent(SYNC_KEY))
+      .then(function (rows) { return (rows && rows[0]) || null; })
+      .catch(function () { return null; });
+  }
+
+  function applyCloudState(email, row) {
+    var users = loadUsers();
+    var u = users[email] || {};
+    var v = row.value || {};
+    users[email] = Object.assign({}, u, {
+      drawings: v.drawings || {}, watchlist: v.watchlist || null,
+      savedNews: v.savedNews || [], pinnedNews: v.pinnedNews || [],
+      journal: v.journal || "", positions: v.positions || [],
+      journalDesk: (v.journalDesk && v.journalDesk.accounts)
+        ? v.journalDesk : { accounts: [], selectedId: null },
+      updatedAt: Date.parse(row.updated_at) || Date.now()
+    });
+    saveUsers(users);
+    loadUserData(currentUser());
+    if (typeof render === "function") render();
+  }
+
+  function migrated(email) {
+    try { return (JSON.parse(localStorage.getItem(MIGRATED_KEY) || "{}"))[email] === true; }
+    catch (e) { return false; }
+  }
+  function markMigrated(email) {
+    try {
+      var m = JSON.parse(localStorage.getItem(MIGRATED_KEY) || "{}");
+      m[email] = true;
+      localStorage.setItem(MIGRATED_KEY, JSON.stringify(m));
+    } catch (e) {}
+  }
+
+  /* Migration prompt: local desk exists, cloud is empty/different, first
+     cloud login on this device. Nothing uploads until the member taps. */
+  function askMigration(email, cloudRow) {
+    return new Promise(function (resolve) {
+      var wrap = document.createElement("div");
+      wrap.className = "modal open";
+      wrap.innerHTML =
+        '<div class="box" role="dialog" aria-modal="true" aria-label="Bring your desk">' +
+        '<h2 class="fd" style="font-size:26px;margin:0 0 10px">☁️ Bring your device desk with you?</h2>' +
+        '<p style="font-size:17px;line-height:1.5">This device already has a Journal / drawings ' +
+        'saved for <b>' + esc(email) + '</b>. Upload it to your cloud account so it follows you ' +
+        'to every phone and computer?</p>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">' +
+        '<button class="pill fd" data-mig="bring" style="background:var(--gold);color:#000;' +
+        'border-color:var(--gold);font-weight:900;min-height:52px;font-size:17px">' +
+        '☁️ Yes — bring my desk</button>' +
+        '<button class="pill fd" data-mig="fresh" style="background:var(--surface2);' +
+        'font-weight:900;min-height:52px;font-size:17px">Start fresh in the cloud</button>' +
+        '<button class="pill fd" data-mig="later" style="background:transparent;' +
+        'font-weight:700;min-height:52px;font-size:16px">Not now</button></div></div>';
+      document.body.appendChild(wrap);
+      wrap.addEventListener("click", function (ev) {
+        var b = ev.target.closest("[data-mig]");
+        if (!b) return;
+        var choice = b.getAttribute("data-mig");
+        wrap.remove();
+        if (choice === "bring") {
+          pushCloudState().then(function (ok) {
+            if (ok) { markMigrated(email); showToast("☁️ Desk uploaded — it travels with your account now"); }
+            resolve(ok);
+          });
+        } else if (choice === "fresh") {
+          markMigrated(email);
+          if (cloudRow) applyCloudState(email, cloudRow);
+          resolve(true);
+        } else {
+          resolve(false);  // ask again next login; local desk untouched
+        }
+      });
+    });
+  }
+
+  /* After any cloud login: profile (plan/name), last_seen, then sync. */
+  function afterCloudLogin(isSignup) {
+    var s = cloudSession();
+    if (!s) return Promise.resolve();
+    var email = s.user.email;
+    return api("/rest/v1/profiles?select=email,display_name,plan&id=eq." + s.user.id)
+      .then(function (rows) {
+        var p = (rows && rows[0]) || {};
+        ensureShadowUser(email, p.display_name, p.plan);
+        loadUserData(currentUser());
+        if (typeof render === "function") render();
+        paintPlan(p.plan || "free");
+        updateAdminButton();
+        // last_seen heartbeat (own-row column grant allows exactly this)
+        api("/rest/v1/profiles?id=eq." + s.user.id, {
+          method: "PATCH", body: { last_seen_at: new Date().toISOString() }
+        }).catch(function () {});
+        return pullCloudState();
+      })
+      .then(function (cloudRow) {
+        var local = localStateValue(email);
+        var cloudAt = cloudRow ? (Date.parse(cloudRow.updated_at) || 0) : 0;
+        if (!migrated(email) && localHasRealData(email) &&
+            (!cloudRow || cloudAt < local.updatedAt)) {
+          return askMigration(email, cloudRow);
+        }
+        markMigrated(email);
+        if (cloudRow && cloudAt > local.updatedAt) {
+          applyCloudState(email, cloudRow);
+          showToast("☁️ Your desk synced from your account");
+        } else if (localHasRealData(email)) {
+          schedulePush();
+        }
+      })
+      .catch(function () {
+        // Profile/sync hiccup must never strand a signed-in member: the
+        // local shadow + cache already work; sync retries on next save.
+        ensureShadowUser(email);
+        loadUserData(currentUser());
+        if (typeof render === "function") render();
+        updateAdminButton();
+      });
+  }
+
+  /* ---------------- auth: cloud first, device-local fallback ---------------- */
+  var localSubmitAuth = window.submitAuth;
+  var localLogout = window.logout;
+  var localPersist = window.persistUserData;
+  var localRenderAuthUI = window.renderAuthUI;
+
+  function friendlyAuthError(err, mode) {
+    var m = String((err && err.message) || err || "");
+    if (/already registered|already exists/i.test(m))
+      return "That email already has a Factory account — log in instead.";
+    if (/invalid login credentials/i.test(m))
+      return "Email or password doesn't match — check both and try again.";
+    if (/email not confirmed/i.test(m))
+      return "Check your email to confirm your account, then log in.";
+    if (/password/i.test(m) && /6|short|weak/i.test(m))
+      return "Password needs 6+ characters.";
+    if (/rate limit|too many/i.test(m))
+      return "Too many tries right now — wait a minute and try again.";
+    return m || "Sign-in hiccup — try again.";
+  }
+
+  window.submitAuth = function (ev) {
+    if (ev) ev.preventDefault();
+    var email = $("authEmail").value.trim().toLowerCase();
+    var pw = $("authPass").value;
+    var name = $("authName").value.trim() || email.split("@")[0];
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return authError("Enter a valid email.");
+    if (pw.length < 6) return authError("Password needs 6+ characters.");
+    var mode = (typeof authMode !== "undefined") ? authMode : "signup";
+    var btn = $("authSubmit");
+    if (btn) { btn.disabled = true; btn.textContent = "☁️ One sec…"; }
+    var done = function () {
+      if (btn) btn.disabled = false;
+      if (typeof setAuthMode === "function") setAuthMode(mode);
+    };
+
+    var req = mode === "signup"
+      ? api("/auth/v1/signup", {
+          method: "POST", anonOnly: true,
+          body: { email: email, password: pw, data: { display_name: name } }
+        })
+      : api("/auth/v1/token?grant_type=password", {
+          method: "POST", anonOnly: true,
+          body: { email: email, password: pw }
+        });
+
+    return req.then(function (d) {
+      var s = sessionFromAuth(d);
+      if (!s) {
+        // Signup accepted but email confirmation is ON in Supabase:
+        // profile row already exists (Admin sees them); they confirm, then log in.
+        done();
+        if (typeof setAuthMode === "function") setAuthMode("login");
+        return authError("Account created — check your email to confirm, then log in here.");
+      }
+      saveCloudSession(s);
+      ensureShadowUser(email, name);
+      closeAuth();
+      showToast("🎉👋 " + name + " — signed in ☁️");
+      if (mode === "signup" && typeof confetti === "function") confetti();
+      if (typeof render === "function") render();
+      done();
+      return afterCloudLogin(mode === "signup").then(function () {
+        if (mode === "signup" && typeof jdShowAiOnboard === "function")
+          setTimeout(jdShowAiOnboard, 650);
+      });
+    }).catch(function (err) {
+      done();
+      if (!err || !err.status) {
+        // Network/offline: graceful fallback to today's device-local flow.
+        showToast("☁️ Cloud unreachable — using this-device sign-in for now");
+        return localSubmitAuth(ev);
+      }
+      return authError(friendlyAuthError(err, mode));
+    });
+  };
+
+  window.logout = function () {
+    var s = cloudSession();
+    var finish = function () {
+      saveCloudSession(null);
+      sessionStorage.removeItem("shz_admin_unlocked");
+      updateAdminButton();
+      if (typeof localLogout === "function") localLogout();
+    };
+    if (!s) return finish();
+    // Push latest state before the session dies, then revoke server-side.
+    pushCloudState().then(function () {
+      return api("/auth/v1/logout", { method: "POST", body: {} }).catch(function () {});
+    }).then(finish, finish);
+  };
+
+  /* Every existing save path funnels through persistUserData — wrap it so
+     cloud sync rides along without touching Journal/Pen/drawing code. */
+  if (typeof localPersist === "function") {
+    window.persistUserData = function () {
+      var ok = localPersist.apply(this, arguments);
+      if (ok && cloudSession()) schedulePush();
+      return ok;
+    };
+  }
+
+  /* Keep plan wording + Admin button truthful after every auth render. */
+  if (typeof localRenderAuthUI === "function") {
+    window.renderAuthUI = function () {
+      localRenderAuthUI.apply(this, arguments);
+      var u = (typeof currentUser === "function") ? currentUser() : null;
+      if (u && cloudSession()) paintPlan(u.plan || "free");
+      updateAdminButton();
+    };
+  }
+
+  /* ---------------- Admin (owner-only button + PIN screen lock) ---------------- */
+  function isOwnerSession() {
+    var s = cloudSession();
+    return !!(s && s.user.email === OWNER_EMAIL);
+  }
+
+  function updateAdminButton() {
+    var btn = $("adminBtn");
+    if (btn) btn.style.display = isOwnerSession() ? "" : "none";
+  }
+
+  function pinRecord() {
+    try { return JSON.parse(localStorage.getItem(ADMIN_PIN_KEY) || "null"); }
+    catch (e) { return null; }
+  }
+  function hashPin(salt, pin) {
+    // Reuse the Factory's existing salted SHA-256 helper.
+    return hashPw(salt, "admin-pin::" + pin);
+  }
+  var pinFails = 0, pinLockedUntil = 0;
+
+  function askPin() {
+    return new Promise(function (resolve) {
+      var rec = pinRecord();
+      var setting = !rec;
+      var wrap = document.createElement("div");
+      wrap.className = "modal open";
+      wrap.innerHTML =
+        '<div class="box" role="dialog" aria-modal="true" aria-label="Admin PIN">' +
+        '<h2 class="fd" style="font-size:26px;margin:0 0 10px">👑 Admin ' +
+        (setting ? "— set your PIN" : "PIN") + "</h2>" +
+        '<p style="font-size:16px;line-height:1.5">' +
+        (setting
+          ? "Pick a 4–8 digit PIN for the Admin panel on this device. " +
+            "It is stored only as a salted hash — nobody, including Muse, can read it back."
+          : "Enter your Admin PIN.") + "</p>" +
+        '<input id="adminPinInput" type="password" inputmode="numeric" ' +
+        'autocomplete="off" maxlength="8" placeholder="••••" ' +
+        'style="font-size:28px;letter-spacing:8px;text-align:center;width:100%;' +
+        'min-height:60px;border-radius:14px;background:var(--surface2);' +
+        'border:2px solid var(--border);color:var(--text)">' +
+        '<p id="adminPinErr" style="color:var(--red);font-weight:800;min-height:22px"></p>' +
+        '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+        '<button class="pill fd" data-pin="go" style="background:var(--gold);color:#000;' +
+        'border-color:var(--gold);font-weight:900;min-height:52px;font-size:17px;flex:1">' +
+        (setting ? "Set PIN + open Admin" : "Unlock Admin") + "</button>" +
+        '<button class="pill fd" data-pin="cancel" style="background:var(--surface2);' +
+        'font-weight:900;min-height:52px;font-size:17px">Cancel</button></div></div>';
+      document.body.appendChild(wrap);
+      var input = wrap.querySelector("#adminPinInput");
+      var err = wrap.querySelector("#adminPinErr");
+      setTimeout(function () { input.focus(); }, 50);
+      function finish(ok) { wrap.remove(); resolve(ok); }
+      function attempt() {
+        var pin = input.value.trim();
+        if (!/^\d{4,8}$/.test(pin)) { err.textContent = "PIN is 4–8 digits."; return; }
+        if (Date.now() < pinLockedUntil) {
+          err.textContent = "Locked after wrong tries — wait a minute.";
+          return;
+        }
+        if (setting) {
+          var salt = Array.from(crypto.getRandomValues(new Uint8Array(16)))
+            .map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+          hashPin(salt, pin).then(function (hash) {
+            try { localStorage.setItem(ADMIN_PIN_KEY, JSON.stringify({ salt: salt, hash: hash })); }
+            catch (e) {}
+            sessionStorage.setItem("shz_admin_unlocked", String(Date.now()));
+            finish(true);
+          });
+        } else {
+          hashPin(rec.salt, pin).then(function (hash) {
+            if (hash === rec.hash) {
+              pinFails = 0;
+              sessionStorage.setItem("shz_admin_unlocked", String(Date.now()));
+              finish(true);
+            } else {
+              pinFails++;
+              if (pinFails >= 5) { pinLockedUntil = Date.now() + 60000; pinFails = 0; }
+              err.textContent = "Wrong PIN.";
+              input.value = "";
+            }
+          });
+        }
+      }
+      wrap.addEventListener("click", function (ev) {
+        var b = ev.target.closest("[data-pin]");
+        if (!b) return;
+        if (b.getAttribute("data-pin") === "cancel") finish(false);
+        else attempt();
+      });
+      input.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter") attempt();
+      });
+    });
+  }
+
+  function adminUnlocked() {
+    var t = Number(sessionStorage.getItem("shz_admin_unlocked") || 0);
+    return t && (Date.now() - t < 10 * 60 * 1000);  // 10-min idle re-lock
+  }
+
+  var adminRows = [];
+  function fmtDate(iso) {
+    if (!iso) return "—";
+    var d = new Date(iso);
+    return isNaN(d) ? "—" : d.toLocaleDateString("en-US",
+      { month: "short", day: "numeric", year: "numeric" }) + " " +
+      d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  }
+
+  function renderAdminRows(filter) {
+    var list = $("adminList");
+    if (!list) return;
+    var q = String(filter || "").trim().toLowerCase();
+    var rows = adminRows.filter(function (r) {
+      return !q || (r.email + " " + r.display_name + " " + r.plan)
+        .toLowerCase().indexOf(q) >= 0;
+    });
+    var counts = { total: adminRows.length, free: 0, paid: 0, owner: 0 };
+    adminRows.forEach(function (r) { if (counts[r.plan] != null) counts[r.plan]++; });
+    $("adminCounts").innerHTML =
+      "<b>" + counts.total + "</b> signups · <b>" + counts.free + "</b> free · " +
+      "<b>" + counts.paid + "</b> paid · <b>" + counts.owner + "</b> owner";
+    if (!rows.length) {
+      list.innerHTML = '<p style="font-size:17px">No signups match.</p>';
+      return;
+    }
+    list.innerHTML = rows.map(function (r) {
+      var badge = r.plan === "owner" ? "👑 OWNER"
+                : r.plan === "paid" ? "💎 PAID" : "🆓 FREE";
+      var toggle = r.plan === "owner" ? "" :
+        '<button class="pill fd" data-plan-toggle="' + esc(r.id) + '" data-next="' +
+        (r.plan === "paid" ? "free" : "paid") + '" style="background:' +
+        (r.plan === "paid" ? "var(--surface2)" : "var(--gold)") + ";color:" +
+        (r.plan === "paid" ? "var(--text)" : "#000") +
+        ';border-color:var(--gold);font-weight:900;min-height:48px;font-size:15px">' +
+        (r.plan === "paid" ? "Move to Free" : "💎 Activate Paid") + "</button>";
+      return '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;' +
+        'justify-content:space-between;padding:14px 16px;margin:10px 0;' +
+        'background:#0b0b0e;border:2px solid var(--border);border-radius:14px">' +
+        '<div style="min-width:220px;flex:1">' +
+        '<div style="font-size:19px;font-weight:900">' + esc(r.display_name || "—") +
+        ' <span style="font-size:14px">' + badge + "</span></div>" +
+        '<div style="font-size:16px;color:var(--dim)">' + esc(r.email) + "</div>" +
+        '<div style="font-size:14px;color:var(--dim)">Joined ' + fmtDate(r.created_at) +
+        " · Last seen " + fmtDate(r.last_seen_at) + "</div></div>" + toggle + "</div>";
+    }).join("");
+  }
+
+  function openAdmin() {
+    if (!isOwnerSession()) return;
+    var go = function () {
+      var panel = $("adminPanel");
+      if (!panel) return;
+      panel.classList.add("open");
+      $("adminList").innerHTML = '<p style="font-size:17px">Pulling signups…</p>';
+      ensureFreshSession().then(function () {
+        return api("/rest/v1/profiles?select=id,email,display_name,plan,created_at,last_seen_at" +
+                   "&order=created_at.desc&limit=1000");
+      }).then(function (rows) {
+        adminRows = rows || [];
+        renderAdminRows($("adminSearch") ? $("adminSearch").value : "");
+        loadInvites();
+      }).catch(function (err) {
+        $("adminList").innerHTML =
+          '<p style="font-size:17px;color:var(--red);font-weight:800">Could not pull signups: ' +
+          esc(err.message) + "</p>";
+      });
+    };
+    if (adminUnlocked()) go();
+    else askPin().then(function (ok) { if (ok) go(); });
+  }
+
+
+  /* ---- Admin: add member by email (pre-approved invites) ---- */
+  var adminInvites = [], invitesMissing = false;
+  function renderInvites() {
+    var box = $("adminInvites"); if (!box) return;
+    if (invitesMissing) {
+      box.innerHTML = '<p style="font-size:16px;color:var(--gold);font-weight:800">' +
+        '⚠ Invites table not set up yet — run factory-cloud/invites.sql once in ' +
+        'Supabase SQL Editor, then reopen Admin. Existing-member plan toggles below still work.</p>';
+      return;
+    }
+    var pending = adminInvites.filter(function (r) { return !r.claimed_at; });
+    var claimed = adminInvites.filter(function (r) { return r.claimed_at; });
+    box.innerHTML = "<h3 class=\"fd\" style=\"font-size:21px;margin:14px 0 6px\">✉️ Pending invites (" +
+      pending.length + ")</h3>" +
+      (pending.length ? pending.map(function (r) {
+        return '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;margin:8px 0;background:#0b0b0e;border:2px dashed var(--gold);border-radius:14px">' +
+          '<div style="min-width:220px;flex:1"><div style="font-size:18px;font-weight:900">' +
+          esc(r.display_name || "—") + ' <span style="font-size:14px">' +
+          (r.plan === "paid" ? "💎 PAID on signup" : "🆓 FREE on signup") + "</span></div>" +
+          '<div style="font-size:16px;color:var(--dim)">' + esc(r.email) + "</div>" +
+          '<div style="font-size:14px;color:var(--dim)">Invited ' + fmtDate(r.created_at) +
+          " · waiting for them to sign up with this email</div></div>" +
+          '<button class="pill fd" data-invite-remove="' + esc(r.email) +
+          '" style="background:var(--surface2);color:var(--text);font-weight:900;min-height:48px;font-size:15px">Remove</button></div>';
+      }).join("") : '<p style="font-size:16px;color:var(--dim)">No pending invites. Add an email above and they land on that plan the moment they sign up.</p>') +
+      (claimed.length ? '<p class="stamp">' + claimed.length + " invite(s) already claimed.</p>" : "");
+  }
+  function loadInvites() {
+    return api("/rest/v1/member_invites?select=email,display_name,plan,created_at,claimed_at&order=created_at.desc&limit=1000")
+      .then(function (rows) { invitesMissing = false; adminInvites = rows || []; renderInvites(); })
+      .catch(function () { invitesMissing = true; adminInvites = []; renderInvites(); });
+  }
+  function addMemberByEmail() {
+    var email = ($("adminAddEmail").value || "").trim().toLowerCase();
+    var name = ($("adminAddName").value || "").trim();
+    var plan = $("adminAddPlan").value === "paid" ? "paid" : "free";
+    var note = $("adminAddNote");
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { note.textContent = "Enter a valid email."; return; }
+    if (email === OWNER_EMAIL) { note.textContent = "That is your owner email — just sign up with it, you land as OWNER."; return; }
+    var existing = adminRows.filter(function (r) { return r.email === email; })[0];
+    note.textContent = "Saving…";
+    if (existing) {
+      api("/rest/v1/rpc/admin_set_plan", { method: "POST", body: { target_id: existing.id, new_plan: plan } })
+        .then(function () {
+          existing.plan = plan;
+          renderAdminRows($("adminSearch") ? $("adminSearch").value : "");
+          note.textContent = "✅ " + email + " already had an account — plan set to " + plan.toUpperCase() + ".";
+          showToast("✅ Member updated: " + email + " → " + plan.toUpperCase());
+        }).catch(function (err) { note.textContent = "⚠ " + err.message; });
+      return;
+    }
+    api("/rest/v1/member_invites", {
+      method: "POST",
+      headers: { "Prefer": "resolution=merge-duplicates,return=representation" },
+      body: { email: email, display_name: name, plan: plan, claimed_at: null }
+    }).then(function () {
+      note.textContent = "✉️ Pre-approved: " + email + " lands on " + plan.toUpperCase() +
+        " the moment they sign up with that email (they set their own password).";
+      $("adminAddEmail").value = ""; $("adminAddName").value = "";
+      return loadInvites();
+    }).catch(function (err) {
+      invitesMissing = true; renderInvites();
+      note.textContent = "⚠ Could not save invite (" + err.message + "). If the invites table is not set up yet, run invites.sql once.";
+    });
+  }
+
+  function exportAdminCsv() {
+    var lines = ["display_name,email,plan,joined,last_seen"];
+    adminRows.forEach(function (r) {
+      lines.push([r.display_name, r.email, r.plan, r.created_at, r.last_seen_at || ""]
+        .map(function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; })
+        .join(","));
+    });
+    var blob = new Blob([lines.join("\n")], { type: "text/csv" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "swineheadz-signups-" + new Date().toISOString().slice(0, 10) + ".csv";
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+  }
+
+  function wireAdmin() {
+    var btn = $("adminBtn");
+    if (btn) btn.onclick = openAdmin;
+    var close = $("adminClose");
+    if (close) close.onclick = function () { $("adminPanel").classList.remove("open"); };
+    var search = $("adminSearch");
+    if (search) search.oninput = function () { renderAdminRows(search.value); };
+    var csv = $("adminCsv");
+    if (csv) csv.onclick = exportAdminCsv;
+    var addBtn = $("adminAddBtn");
+    if (addBtn) addBtn.onclick = addMemberByEmail;
+    var invBox = $("adminInvites");
+    if (invBox) invBox.addEventListener("click", function (ev) {
+      var b = ev.target.closest("[data-invite-remove]"); if (!b) return;
+      b.disabled = true;
+      api("/rest/v1/member_invites?email=eq." + encodeURIComponent(b.getAttribute("data-invite-remove")), { method: "DELETE" })
+        .then(loadInvites).catch(function (err) { showToast("⚠ " + err.message); });
+    });
+    var list = $("adminList");
+    if (list) list.addEventListener("click", function (ev) {
+      var b = ev.target.closest("[data-plan-toggle]");
+      if (!b) return;
+      var id = b.getAttribute("data-plan-toggle");
+      var next = b.getAttribute("data-next");
+      b.disabled = true; b.textContent = "Saving…";
+      api("/rest/v1/rpc/admin_set_plan", {
+        method: "POST", body: { target_id: id, new_plan: next }
+      }).then(function () {
+        adminRows.forEach(function (r) { if (r.id === id) r.plan = next; });
+        renderAdminRows(search ? search.value : "");
+        showToast(next === "paid" ? "💎 Paid activated" : "Moved back to Free");
+      }).catch(function (err) {
+        b.disabled = false;
+        showToast("⚠ Could not change plan: " + err.message);
+        renderAdminRows(search ? search.value : "");
+      });
+    });
+    updateAdminButton();
+  }
+
+  /* ---------------- boot: restore cloud session ---------------- */
+  function boot() {
+    wireAdmin();
+    /* The Factory script captured the original handlers by reference
+       (authForm.onsubmit = submitAuth; logoutBtn.onclick = logout), so
+       rebind them to the cloud-wrapped versions explicitly. Bare internal
+       calls (persistUserData, renderAuthUI) resolve the updated globals. */
+    var form = $("authForm");
+    if (form) form.onsubmit = window.submitAuth;
+    var lo = $("logoutBtn");
+    if (lo) lo.onclick = window.logout;
+    if (window.__fdAuth) {
+      window.__fdAuth.submitAuth = window.submitAuth;
+      window.__fdAuth.logout = window.logout;
+    }
+    var s = cloudSession();
+    if (!s) return;
+    ensureFreshSession().then(function (fresh) {
+      if (!fresh) { updateAdminButton(); return; }
+      // Signed in on a previous visit: shadow + sync so the desk travels.
+      ensureShadowUser(fresh.user.email);
+      loadUserData(currentUser());
+      if (typeof render === "function") render();
+      return afterCloudLogin(false);
+    }).catch(function () { updateAdminButton(); });
+  }
+
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+
+  window.__shzCloud = {
+    enabled: true,
+    session: cloudSession,
+    push: pushCloudState,
+    pull: pullCloudState,
+    openAdmin: openAdmin,
+    isOwnerSession: isOwnerSession
+  };
+})();
+
 </script>
 </body></html>
