@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="shz-build" content="2026-12-29-three-streams-rich-v33">
+<meta name="shz-build" content="2026-12-29-suggestion-box-v34">
 <title>SwineHeadz Trading Factory — Live Crypto Charts, Liquidity Levels + News Wire</title>
 <meta name="description" content="🏭 SwineHeadz Trading Factory — every tool, one roof. Live BTC/ETH/SOL and TradFi charts, yellow-glow liquidity levels, Tetris block candles for members, and the News Wire. Install free on phone or desktop. Education only, not financial advice, DYOR.">
 <meta name="theme-color" content="#000000">
@@ -699,6 +699,29 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <div class="dock" id="dock"></div>
 </section>
 
+<section class="panel content" id="suggestionBox" aria-label="Suggestion Box" style="border:2px solid var(--gold);margin-top:16px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px"><h2 class="fd" style="font-size:clamp(28px,5vw,38px);margin:0">💡 Suggestion <span class="accent">Box</span></h2><span class="nfaTag fm">YOU BUILD IT WITH US</span></div>
+<p style="font-size:19px;line-height:1.45;margin:10px 0">What should we add? What tool needs work? Got a game idea? Drop it here — Robissic reads every one. Private: only you and Robissic see your suggestion.</p>
+<div id="suggGuest">
+<p style="font-size:18px;font-weight:800">🔒 Sign up free with your email to leave a suggestion — no payment, takes a minute.</p>
+<button class="pill fd" id="suggSignup" style="background:var(--gold);color:#000;border-color:var(--gold);font-weight:900;min-height:52px;font-size:17px">✨ Sign up free / log in</button>
+</div>
+<div id="suggForm" style="display:none">
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin:12px 0" id="suggCats" role="group" aria-label="Suggestion category">
+<button type="button" class="pill fd suggCat" data-cat="new_tool" style="min-height:52px;font-size:17px;font-weight:900;background:var(--gold);color:#000;border-color:var(--gold)">🆕 New tool</button>
+<button type="button" class="pill fd suggCat" data-cat="improve_tool" style="min-height:52px;font-size:17px;font-weight:900;background:var(--surface2);color:var(--text)">🔧 Improve a tool</button>
+<button type="button" class="pill fd suggCat" data-cat="game_idea" style="min-height:52px;font-size:17px;font-weight:900;background:var(--surface2);color:var(--text)">🎮 Game idea</button>
+<button type="button" class="pill fd suggCat" data-cat="other" style="min-height:52px;font-size:17px;font-weight:900;background:var(--surface2);color:var(--text)">💬 Other</button>
+</div>
+<textarea id="suggMsg" rows="4" maxlength="1000" placeholder="💡 Your idea — what should we build or fix?" style="width:100%;box-sizing:border-box;border-radius:14px;border:2px solid var(--border);background:#000;color:var(--text);padding:14px 16px;font-size:19px;line-height:1.4;font-family:inherit"></textarea>
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px">
+<button class="pill fd" id="suggSend" style="background:linear-gradient(135deg,#e8b33c,#f0522e);color:#000;border-color:var(--gold);font-weight:900;min-height:56px;font-size:18px;padding:0 28px">📨 Send suggestion</button>
+<span class="stamp" id="suggCount" style="margin:0">0 / 1000</span></div>
+<p id="suggNote" style="font-size:17px;font-weight:800;min-height:24px;margin:10px 0 0"></p>
+<div id="suggMine"></div>
+</div>
+</section>
+
 <div class="homeGrid">
 <section class="panel watch" aria-label="Watchlist">
 <div style="display:flex;align-items:center;gap:8px"><h2 class="fd">👀 Watchlist</h2>
@@ -765,7 +788,8 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <footer>
 <span class="fname fd">🐷 <span class="gold">SwineHeadz</span> Trading Factory</span>
 <p class="guestLine" id="footerLine">You're viewing charts + news + the free Stream Ticker, normal candles. Sign up free to unlock 🧱 Tetris candles, save your work, open your desk, and unlock the teasers.</p>
-<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-three-streams-rich-v33 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
+<p style="font-size:18px;font-weight:900;margin:10px 0"><a href="#suggestionBox" id="footerSugg" style="color:var(--gold)">💡 Suggestion Box — tell us what to build next</a></p>
+<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-suggestion-box-v34 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
 </footer>
 </main>
 
@@ -821,7 +845,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <div id="toast" role="status"></div>
 
 <script>
-const SHZ_BUILD="2026-12-29-three-streams-rich-v33";
+const SHZ_BUILD="2026-12-29-suggestion-box-v34";
 try{if(location.protocol.startsWith("http")){fetch(location.pathname+"?cb="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="shz-build" content="([^"]+)"/);if(m&&m[1]!==SHZ_BUILD&&!sessionStorage.getItem("shz_reloaded_"+m[1])){sessionStorage.setItem("shz_reloaded_"+m[1],"1");location.replace(location.pathname+"?v="+encodeURIComponent(m[1])+location.hash)}}).catch(()=>{})}}catch(e){}
 const MEMBER="https://muse.ai/s/shz-terminal-xrz6xi9zhxct31/qhI7Pip4z1EzI2SnB1RfKaLnyOI_u9c-UsuGSDAuNwo";
 let feed=null,sym="BTC",tf="240",showRSI=true,showLiq=true,showBlue=true,tool="cursor",liqWin=null;
@@ -2917,6 +2941,10 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
 <button class="pill fd" id="adminAddBtn" style="background:var(--gold);color:#000;border-color:var(--gold);font-weight:900;min-height:52px;font-size:16px">➕ Add / approve</button></div>
 <p id="adminAddNote" style="font-size:16px;font-weight:800;min-height:22px;margin:8px 0 0"></p>
 <div id="adminInvites"></div></section>
+<section style="border:2px solid var(--gold);border-radius:14px;padding:14px 16px;margin:12px 0;background:#0b0b0e">
+<h3 class="fd" style="font-size:24px;margin:0 0 6px">💡 Suggestion Box <span id="adminSuggBadge" style="font-size:16px;color:var(--gold)"></span></h3>
+<p class="stamp" style="margin:0 0 10px">Member recommendations, newest first. Mark read / done as you work them. Only you see these.</p>
+<div id="adminSuggList"><p style="font-size:17px">Pulling suggestions…</p></div></section>
 <div id="adminList"><p style="font-size:17px">Pulling signups…</p></div>
 </div></div>
 <script>
@@ -3383,6 +3411,7 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
   }
 
   function updateAdminButton() {
+    renderSuggBox();
     var btn = $("adminBtn");
     if (btn) btn.style.display = isOwnerSession() ? "" : "none";
   }
@@ -3539,6 +3568,7 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
         adminRows = rows || [];
         renderAdminRows($("adminSearch") ? $("adminSearch").value : "");
         loadInvites();
+        loadAdminSuggestions();
       }).catch(function (err) {
         $("adminList").innerHTML =
           '<p style="font-size:17px;color:var(--red);font-weight:800">Could not pull signups: ' +
@@ -3631,6 +3661,157 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
   }
 
+
+  /* ---------------- 💡 Suggestion Box ---------------- */
+  var suggCategory = "new_tool", suggRows = [], suggMissing = false, suggLastSent = 0;
+  var SUGG_CATS = { new_tool: "🆕 New tool", improve_tool: "🔧 Improve a tool",
+                    game_idea: "🎮 Game idea", other: "💬 Other" };
+  var SUGG_STATUS = { "new": "🆕 NEW", read: "👀 READ", done: "✅ DONE" };
+  function suggSignedIn() { var s = cloudSession(); return !!(s && s.user && s.user.id); }
+  function renderSuggBox() {
+    var guest = $("suggGuest"), form = $("suggForm");
+    if (!guest || !form) return;
+    var on = suggSignedIn();
+    guest.style.display = on ? "none" : "";
+    form.style.display = on ? "" : "none";
+    if (on) loadMySuggestions();
+  }
+  function renderMySuggestions() {
+    var box = $("suggMine"); if (!box) return;
+    if (suggMissing) {
+      box.innerHTML = '<p style="font-size:17px;color:var(--gold);font-weight:800">💡 The suggestion box is warming up — check back soon, your idea still counts.</p>';
+      return;
+    }
+    if (!suggRows.length) { box.innerHTML = ""; return; }
+    box.innerHTML = '<h3 class="fd" style="font-size:22px;margin:16px 0 6px">📬 Your suggestions</h3>' +
+      suggRows.map(function (r) {
+        return '<div style="padding:12px 16px;margin:8px 0;background:#0b0b0e;border:2px solid var(--border);border-radius:14px">' +
+          '<div style="font-size:16px;font-weight:900">' + esc(SUGG_CATS[r.category] || r.category) +
+          ' · <span style="color:var(--gold)">' + esc(SUGG_STATUS[r.status] || r.status) + '</span>' +
+          ' <span style="color:var(--dim);font-weight:700">· ' + fmtDate(r.created_at) + '</span></div>' +
+          '<div style="font-size:18px;line-height:1.4;margin-top:4px">' + esc(r.message) + '</div></div>';
+      }).join("");
+  }
+  function loadMySuggestions() {
+    if (!suggSignedIn()) return Promise.resolve();
+    return ensureFreshSession().then(function () {
+      return api("/rest/v1/suggestions?select=id,category,message,status,created_at&order=created_at.desc&limit=50");
+    }).then(function (rows) {
+      suggMissing = false; suggRows = rows || []; renderMySuggestions();
+    }).catch(function () { suggMissing = true; suggRows = []; renderMySuggestions(); });
+  }
+  function sendSuggestion() {
+    var note = $("suggNote"), btn = $("suggSend");
+    var msg = ($("suggMsg").value || "").trim();
+    if (!suggSignedIn()) { renderSuggBox(); return; }
+    if (msg.length < 3) { note.textContent = "✍️ Write your idea first — a sentence is plenty."; return; }
+    if (msg.length > 1000) { note.textContent = "✂️ Keep it under 1000 characters."; return; }
+    if (/(https?:\/\/|www\.)/i.test(msg)) { note.textContent = "🔗 No links in the box — describe the idea in your words."; return; }
+    var wait = 30000 - (Date.now() - suggLastSent);
+    if (suggLastSent && wait > 0) {
+      note.textContent = "⏳ One at a time — next suggestion in " + Math.ceil(wait / 1000) + "s.";
+      return;
+    }
+    btn.disabled = true; note.textContent = "📨 Sending…";
+    ensureFreshSession().then(function () {
+      var s = cloudSession();
+      return api("/rest/v1/suggestions", {
+        method: "POST",
+        headers: { "Prefer": "return=representation" },
+        body: { user_id: s.user.id, category: suggCategory, message: msg }
+      });
+    }).then(function () {
+      suggLastSent = Date.now();
+      $("suggMsg").value = ""; updateSuggCount();
+      note.textContent = "🎉 Thank you — Robissic reads every suggestion. Watch its status below.";
+      showToast("💡 Suggestion sent — thank you!");
+      return loadMySuggestions();
+    }).catch(function (err) {
+      if (err.status === 404) {
+        suggMissing = true; renderMySuggestions();
+        note.textContent = "💡 The suggestion box is warming up — check back soon.";
+      } else note.textContent = "⚠ Could not send: " + err.message;
+    }).then(function () { btn.disabled = false; });
+  }
+  function updateSuggCount() {
+    var el = $("suggCount");
+    if (el) el.textContent = ($("suggMsg").value || "").length + " / 1000";
+  }
+  function wireSuggestionBox() {
+    var su = $("suggSignup");
+    if (su) su.onclick = function () {
+      if (typeof openAuth === "function")
+        openAuth("signup", "Sign up free to leave a suggestion in the 💡 Suggestion Box — plus Tetris candles, your Member Desk, and saving. No payment.");
+    };
+    document.querySelectorAll(".suggCat").forEach(function (b) {
+      b.onclick = function () {
+        suggCategory = b.getAttribute("data-cat");
+        document.querySelectorAll(".suggCat").forEach(function (x) {
+          var on = x === b;
+          x.style.background = on ? "var(--gold)" : "var(--surface2)";
+          x.style.color = on ? "#000" : "var(--text)";
+          x.style.borderColor = on ? "var(--gold)" : "";
+        });
+      };
+    });
+    var send = $("suggSend"); if (send) send.onclick = sendSuggestion;
+    var msg = $("suggMsg"); if (msg) msg.oninput = updateSuggCount;
+    var fl = $("footerSugg");
+    if (fl) fl.onclick = function (ev) {
+      ev.preventDefault();
+      if (typeof showView === "function") showView("home");
+      var box = $("suggestionBox");
+      if (box) setTimeout(function () { box.scrollIntoView({ behavior: "smooth" }); }, 60);
+    };
+    renderSuggBox();
+  }
+
+  /* ---- Admin: Suggestion Box triage (owner only) ---- */
+  var adminSuggRows = [], adminSuggMissing = false;
+  function renderAdminSuggestions() {
+    var box = $("adminSuggList"), badge = $("adminSuggBadge");
+    if (!box) return;
+    if (adminSuggMissing) {
+      if (badge) badge.textContent = "";
+      box.innerHTML = '<p style="font-size:16px;color:var(--gold);font-weight:800">' +
+        '⚠ Suggestions table not set up yet — run factory-cloud/suggestions.sql once in ' +
+        'Supabase SQL Editor, then reopen Admin. The box on Home shows "warming up" until then.</p>';
+      return;
+    }
+    var nNew = adminSuggRows.filter(function (r) { return r.status === "new"; }).length;
+    if (badge) badge.textContent = nNew ? "(" + nNew + " new)" : "";
+    if (!adminSuggRows.length) {
+      box.innerHTML = '<p style="font-size:17px;color:var(--dim)">No suggestions yet — the box is open on Home.</p>';
+      return;
+    }
+    box.innerHTML = adminSuggRows.map(function (r) {
+      var btns = ["read", "done"].filter(function (st) { return r.status !== st; }).map(function (st) {
+        return '<button class="pill fd" data-sugg-status="' + esc(r.id) + '" data-next="' + st +
+          '" style="background:' + (st === "done" ? "var(--gold)" : "var(--surface2)") +
+          ';color:' + (st === "done" ? "#000" : "var(--text)") +
+          ';border-color:var(--gold);font-weight:900;min-height:48px;font-size:15px">' +
+          (st === "done" ? "✅ Mark done" : "👀 Mark read") + '</button>';
+      }).join("");
+      return '<div style="padding:14px 16px;margin:10px 0;background:#0b0b0e;border:2px solid ' +
+        (r.status === "new" ? "var(--gold)" : "var(--border)") + ';border-radius:14px">' +
+        '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">' +
+        '<div style="min-width:220px;flex:1"><div style="font-size:19px;font-weight:900">' +
+        esc(r.name || "—") + ' <span style="font-size:15px;color:var(--gold)">' +
+        esc(SUGG_CATS[r.category] || r.category) + ' · ' + esc(SUGG_STATUS[r.status] || r.status) + '</span></div>' +
+        '<div style="font-size:16px;color:var(--dim)">' + esc(r.email) + ' · ' + fmtDate(r.created_at) + '</div></div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap">' + btns + '</div></div>' +
+        '<div style="font-size:19px;line-height:1.45;margin-top:8px">' + esc(r.message) + '</div></div>';
+    }).join("");
+  }
+  function loadAdminSuggestions() {
+    return api("/rest/v1/suggestions?select=id,name,email,category,message,status,created_at&order=created_at.desc&limit=500")
+      .then(function (rows) {
+        adminSuggMissing = false; adminSuggRows = rows || []; renderAdminSuggestions();
+      }).catch(function () {
+        adminSuggMissing = true; adminSuggRows = []; renderAdminSuggestions();
+      });
+  }
+
   function wireAdmin() {
     var btn = $("adminBtn");
     if (btn) btn.onclick = openAdmin;
@@ -3642,6 +3823,17 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
     if (csv) csv.onclick = exportAdminCsv;
     var addBtn = $("adminAddBtn");
     if (addBtn) addBtn.onclick = addMemberByEmail;
+    var suggBox = $("adminSuggList");
+    if (suggBox) suggBox.addEventListener("click", function (ev) {
+      var b = ev.target.closest("[data-sugg-status]"); if (!b) return;
+      b.disabled = true;
+      api("/rest/v1/suggestions?id=eq." + encodeURIComponent(b.getAttribute("data-sugg-status")), {
+        method: "PATCH",
+        headers: { "Prefer": "return=representation" },
+        body: { status: b.getAttribute("data-next") }
+      }).then(loadAdminSuggestions)
+        .catch(function (err) { b.disabled = false; showToast("⚠ " + err.message); });
+    });
     var invBox = $("adminInvites");
     if (invBox) invBox.addEventListener("click", function (ev) {
       var b = ev.target.closest("[data-invite-remove]"); if (!b) return;
@@ -3674,6 +3866,7 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
   /* ---------------- boot: restore cloud session ---------------- */
   function boot() {
     wireAdmin();
+    wireSuggestionBox();
     /* The Factory script captured the original handlers by reference
        (authForm.onsubmit = submitAuth; logoutBtn.onclick = logout), so
        rebind them to the cloud-wrapped versions explicitly. Bare internal
