@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="shz-build" content="2026-12-29-avwap-v19">
+<meta name="shz-build" content="2026-12-29-pen-crowd-v20">
 <title>SwineHeadz Trading Factory — Live Crypto Charts, Liquidity Levels + News Wire</title>
 <meta name="description" content="🏭 SwineHeadz Trading Factory — every tool, one roof. Live BTC/ETH/SOL and TradFi charts, yellow-glow liquidity levels, Tetris block candles for members, and the News Wire. Install free on phone or desktop. Education only, not financial advice, DYOR.">
 <meta name="theme-color" content="#000000">
@@ -453,6 +453,48 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 .jdForm label{font-size:13px;font-weight:800;color:#aaa}.jdForm input,.jdForm select,.jdForm textarea{width:100%;margin-top:4px;background:#000;color:#fff;border:1px solid #444;border-radius:8px;padding:12px;font-weight:700}
 .jdRow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-bottom:1px solid #2a2a33;padding:12px 0}.jdRow .grow{flex:1;min-width:220px}.jdMini{border:1px solid #555;background:#161616;color:#fff;border-radius:8px;padding:8px 12px;font-weight:800}
 .jdLocked{text-align:center;padding:48px 20px}.jdLocked .bigLock{font-size:64px}.jdEmpty{border:2px dashed #555;border-radius:12px;padding:28px;text-align:center;color:#bbb}
+
+/* Pen vs The Crowd odds board (Dec 29, 2026) */
+.penOdds{margin-top:18px}
+.penOddsHead{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.penOddsTitle{font-family:Archivo,system-ui,sans-serif;font-size:clamp(34px,6vw,56px);font-weight:900;line-height:1;letter-spacing:-.02em;color:#f4f1ea}
+.penOddsTitle .crowd{color:var(--pink)}
+.penOddsSub{color:#bbb;font-family:"JetBrains Mono",monospace;font-size:14px;font-weight:700}
+.penPull{margin-left:auto;border:2px solid #555;background:linear-gradient(160deg,#2a2a33,#050505);color:#fff;border-radius:999px;padding:12px 22px;font-family:Archivo,sans-serif;font-size:17px;font-weight:900;cursor:pointer;box-shadow:inset 0 2px 2px rgba(255,255,255,.3),inset 0 -3px 4px rgba(0,0,0,.6)}
+.penPull:disabled{opacity:.55;cursor:wait}
+.penNfa{display:inline-block;margin-top:14px;border:2px solid var(--gold);color:var(--gold);border-radius:999px;padding:7px 16px;font-family:"JetBrains Mono",monospace;font-weight:800;font-size:14px}
+.penFresh{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.penPill{border:1px solid #444;background:#0a0a0d;border-radius:999px;padding:8px 16px;font-family:"JetBrains Mono",monospace;font-size:14px;font-weight:700;color:#ddd}
+.penPill b{letter-spacing:.08em}
+.penPill .dotK{color:var(--pink)}.penPill .dotP{color:var(--gold)}
+.penCached{color:var(--gold);font-weight:800;margin-top:10px;font-family:"JetBrains Mono",monospace;font-size:14px}
+.penGroup{margin-top:26px}
+.penGroupHead{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px}
+.penGroupHead h3{font-family:Archivo,sans-serif;font-size:clamp(26px,4vw,36px);margin:0;color:#f4f1ea}
+.penGroupHead span{color:#aaa;font-family:"JetBrains Mono",monospace;font-size:14px;font-weight:700}
+.penCards{display:grid;grid-template-columns:1fr;gap:16px;margin-top:12px}
+@media(min-width:900px){.penCards{grid-template-columns:1fr 1fr}.penCards.single{grid-template-columns:1fr}}
+.penCard{border:1px solid #333;background:linear-gradient(160deg,#0d0d10,#000);border-radius:14px;padding:18px;box-shadow:inset 0 2px 2px rgba(255,255,255,.12),0 12px 30px rgba(0,0,0,.55)}
+.penCard.kalshi{border-top:5px solid var(--pink)}
+.penCard.polymarket{border-top:5px solid var(--gold)}
+.penVenue{font-family:"JetBrains Mono",monospace;font-weight:900;letter-spacing:.12em;font-size:14px}
+.penCard.kalshi .penVenue{color:var(--pink)}
+.penCard.polymarket .penVenue{color:var(--gold)}
+.penCardTitle{font-family:Archivo,sans-serif;font-size:clamp(20px,3vw,26px);font-weight:900;color:#f4f1ea;margin-left:10px}
+.penOpen{float:right;color:var(--gold);font-family:"JetBrains Mono",monospace;font-weight:800;font-size:14px;text-decoration:none}
+.penCloses{color:#999;font-family:"JetBrains Mono",monospace;font-size:13px;margin:6px 0 12px}
+.penOut{border:1px solid #2a2a33;background:#050505;border-radius:10px;padding:10px 14px 12px;margin-top:8px}
+.penOutTop{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.penOutLabel{font-family:Archivo,sans-serif;font-size:18px;font-weight:800;color:#f4f1ea}
+.penOutPct{font-family:"JetBrains Mono",monospace;font-size:19px;font-weight:900;white-space:nowrap}
+.penCard.kalshi .penOutPct{color:var(--pink)}
+.penCard.polymarket .penOutPct{color:var(--gold)}
+.penBar{height:9px;background:#1c1c22;border-radius:99px;margin-top:8px;overflow:hidden}
+.penBar i{display:block;height:100%;border-radius:99px;transition:width .6s ease}
+.penCard.kalshi .penBar i{background:linear-gradient(90deg,#9d0f52,var(--pink));box-shadow:0 0 10px rgba(255,46,136,.55)}
+.penCard.polymarket .penBar i{background:linear-gradient(90deg,#b87a00,var(--gold));box-shadow:0 0 10px rgba(232,179,60,.55)}
+@media(max-width:640px){.penOpen{float:none;display:block;margin-top:4px}}
+@media(prefers-reduced-motion:reduce){.penBar i{transition:none}}
 </style></head><body>
 <div id="brickLoader" role="status" aria-label="Loading SwineHeadz Trading Factory"><div class="fallField" aria-hidden="true">
 <div class="fall" style="left:22px;grid-template-columns:repeat(3,17px);animation-delay:0s"><i style="background-color:#e8b33c"></i><i style="background-color:#e8b33c"></i><i style="background-color:#e8b33c"></i><i></i><i style="background-color:#e8b33c"></i><i></i></div>
@@ -581,7 +623,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <footer>
 <span class="fname fd">🐷 <span class="gold">SwineHeadz</span> Trading Factory</span>
 <p class="guestLine" id="footerLine">You're viewing charts + news only, normal candles. Sign up free to unlock 🧱 Tetris candles, save your work, open your desk, and unlock the teasers.</p>
-<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-avwap-v19 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
+<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-pen-crowd-v20 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
 </footer>
 </main>
 
@@ -637,7 +679,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <div id="toast" role="status"></div>
 
 <script>
-const SHZ_BUILD="2026-12-29-avwap-v19";
+const SHZ_BUILD="2026-12-29-pen-crowd-v20";
 try{if(location.protocol.startsWith("http")){fetch(location.pathname+"?cb="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="shz-build" content="([^"]+)"/);if(m&&m[1]!==SHZ_BUILD&&!sessionStorage.getItem("shz_reloaded_"+m[1])){sessionStorage.setItem("shz_reloaded_"+m[1],"1");location.replace(location.pathname+"?v="+encodeURIComponent(m[1])+location.hash)}}).catch(()=>{})}}catch(e){}
 const MEMBER="https://muse.ai/s/shz-terminal-xrz6xi9zhxct31/qhI7Pip4z1EzI2SnB1RfKaLnyOI_u9c-UsuGSDAuNwo";
 let feed=null,sym="BTC",tf="240",showRSI=true,showLiq=true,showBlue=true,tool="cursor",liqWin=null;
@@ -1791,6 +1833,40 @@ function renderJournal(){
 }
 
 
+
+// ---- The Pen vs The Crowd: Kalshi + Polymarket odds board ----
+// Odds ride the 15-min factory snapshot (feed.pen, pulled
+// server-side in build_feed.py) — browser-direct Polymarket kept
+// falling back to CACHED on Robissic's screen. Cached cards are
+// labeled with their real as-of, never dressed up as fresh.
+function penAge(iso){const m=Math.max(0,Math.round((Date.now()-new Date(iso))/60000));return m<60?m+"m ago":Math.round(m/60)+"h ago"}
+function penCardHtml(c){
+ const venue=c.venue==="kalshi"?"KALSHI":"POLYMARKET";
+ const rows=(c.outcomes||[]).map(o=>`<div class="penOut"><div class="penOutTop"><span class="penOutLabel">${jdEsc(o.label)}</span><span class="penOutPct">${Number(o.pct).toFixed(1)}% YES</span></div><div class="penBar" role="img" aria-label="${jdEsc(o.label)} ${Number(o.pct).toFixed(1)} percent yes"><i style="width:${Math.max(0.6,Math.min(100,Number(o.pct)))}%"></i></div></div>`).join("");
+ return `<article class="penCard ${c.venue}"><div><span class="penVenue">${venue}</span><span class="penCardTitle">${jdEsc(c.title||"")}</span>${c.url?`<a class="penOpen" target="_blank" rel="noopener" href="${jdEsc(c.url)}">Open market ↗</a>`:""}</div>
+ <div class="penCloses">closes ${c.closesAt?ct(c.closesAt):"—"}${c.cached?` · <span style="color:var(--gold);font-weight:800">CACHED · as of ${ct(c.asOf)}</span>`:""}</div>${rows}</article>`;
+}
+function penOddsHtml(){
+ const pen=feed?.pen;
+ const head=`<div class="penOddsHead"><div><div class="penOddsTitle">The Pen <span class="crowd">vs The Crowd</span></div>
+  <div class="penOddsSub">Kalshi + Polymarket odds · PrizePicks plays · context only, never a trigger</div></div>
+  <button class="penPull" id="penPullOdds" type="button">⟳ Pull odds</button></div>
+  <span class="penNfa">⚠ Not financial advice — education only, DYOR</span>`;
+ if(!pen?.groups?.length)return `<section class="penOdds">${head}<p class="dim" style="margin-top:14px">Odds snapshot hasn't landed yet — tap Pull odds, or check back after the next 15-min refresh. No fake odds, ever.</p></section>`;
+ const pill=(venue,label,dot)=>{
+  const m=pen.venues?.[venue];if(!m?.pulledAt)return "";
+  return `<span class="penPill"><span class="${dot}">●</span> <b>${label}</b> ${m.cached?"CACHED · as of":"pulled"} ${ct(m.pulledAt)} · ${penAge(m.pulledAt)}</span>`};
+ const cachedVenues=["kalshi","polymarket"].filter(v=>pen.venues?.[v]?.cached)
+  .map(v=>v==="kalshi"?"KALSHI":"POLYMARKET");
+ const groups=pen.groups.map(g=>`<div class="penGroup"><div class="penGroupHead"><h3>${jdEsc(g.title)}</h3>${g.summary?`<span>${jdEsc(g.summary)}</span>`:""}</div>
+  <div class="penCards${g.cards.length===1?" single":""}">${g.cards.map(penCardHtml).join("")}</div></div>`).join("");
+ return `<section class="penOdds">${head}
+  <div class="penFresh">${pill("kalshi","KALSHI","dotK")}${pill("polymarket","POLYMARKET","dotP")}</div>
+  ${cachedVenues.length?`<div class="penCached">${cachedVenues.join(" + ")} CACHED — showing last-good odds until the live feed answers.</div>`:""}
+  ${groups}
+  <p class="stamp" style="margin-top:16px">Snapshot refreshes every 15 min · Pen vs the Crowd scored Fridays · crowd odds are context, never a trigger — the 5% filter still decides.</p></section>`;
+}
+
 // ---- The Pen: member trade board, privacy default OFF ----
 function penSharedTrades(){
  const users=loadUsers(),out=[];
@@ -1819,6 +1895,7 @@ function renderPen(){
   <div class="jdHead"><img src="icons/icon.svg" alt="SwineHeadz Network gold coin logo"><div><div class="jdTitle">THE PEN</div>
   <div class="jdSub">MEMBER TRADES · PREDICTIONS · ONE BOARD</div></div>
   <div class="jdSnap">Active sharing members<b>${members}</b>${trades.length} board updates · 👋 ${jdEsc(u.name)}</div></div>
+  ${penOddsHtml()}
   <section class="jdPanel"><h3>🔐 Share my journal trades</h3>
    <p class="dim">Privacy default <b>OFF</b>. When ON, other signed-up members see only your display name, ticker, direction, entry, stop, target and time — never your email, account equity, qty, margin or screenshots. Turn it off anytime and your trades leave the board.</p>
    <div class="jdBar"><button class="jdBtn ${share?"teal":"gold"}" id="penShareToggle" aria-pressed="${share}">${share?"🟢 Sharing ON — tap to hide my trades":"🔒 Sharing OFF — tap to share my trades"}</button>
@@ -1838,6 +1915,11 @@ function renderPen(){
  </div>`;
  $("penShareToggle").onclick=()=>{journalDesk.shareTrades=!journalDesk.shareTrades;persistUserData();renderPen();renderJournal();
   showToast(journalDesk.shareTrades?"🟢 Your journal trades now show in the Pen":"🔒 Sharing off — your trades left the board")};
+ const pullBtn=$("penPullOdds");
+ if(pullBtn)pullBtn.onclick=async()=>{pullBtn.disabled=true;pullBtn.textContent="⟳ Pulling…";
+  try{await pull(true)}catch(e){}
+  renderPen();
+  const asOf=feed?.pen?.asOf;showToast(asOf?"🎯 Odds snapshot as of "+ct(asOf)+" · refreshes every 15 min":"🎯 Odds snapshot not in yet — next 15-min refresh carries it")};
  $("penJournal").onclick=()=>showView("journal");
  $("penLogTrade").onclick=()=>{showView("journal");setTimeout(()=>$("jdTradeForm")?.scrollIntoView?.({behavior:"smooth"}),80)};
 }
