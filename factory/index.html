@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="shz-build" content="2026-12-29-desk-owner-only-v26">
+<meta name="shz-build" content="2026-12-29-plan-labels-v27">
 <title>SwineHeadz Trading Factory — Live Crypto Charts, Liquidity Levels + News Wire</title>
 <meta name="description" content="🏭 SwineHeadz Trading Factory — every tool, one roof. Live BTC/ETH/SOL and TradFi charts, yellow-glow liquidity levels, Tetris block candles for members, and the News Wire. Install free on phone or desktop. Education only, not financial advice, DYOR.">
 <meta name="theme-color" content="#000000">
@@ -564,7 +564,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <div><h2 class="fd" style="font-size:26px">🚨 Latest alert <span class="accent">teaser</span></h2><div id="deskFire" style="margin-top:8px">—</div>
 <h2 class="fd" style="font-size:26px;margin-top:20px">🌙 Tonight <span class="accent">teasers</span></h2><div id="deskTeasers">—</div>
 <p class="stamp">Free plan: saving + your desk + teasers. Every other tool and full feeds are paid membership.</p></div>
-<div><h2 class="fd" style="font-size:26px">📌 My positions <span class="accent">(this device)</span></h2><div id="deskPositions"></div>
+<div><h2 class="fd" style="font-size:26px">📌 My positions <span class="accent" id="deskPosWhere">(this device)</span></h2><div id="deskPositions"></div>
 <form class="deskForm" id="posForm" style="margin-top:10px"><div class="row"><input id="posSym" placeholder="🪙 Ticker" style="text-transform:uppercase"><input id="posQty" placeholder="🔢 Qty" inputmode="decimal"></div>
 <div class="row"><input id="posEntry" placeholder="🎯 Entry" inputmode="decimal"><input id="posStop" placeholder="🛑 Stop (blank = NO STOP flag)" inputmode="decimal"></div>
 <button class="pill fd" style="background:var(--accent);color:#fff;border-color:var(--accent);font-weight:900">➕ Add position</button></form>
@@ -645,7 +645,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <footer>
 <span class="fname fd">🐷 <span class="gold">SwineHeadz</span> Trading Factory</span>
 <p class="guestLine" id="footerLine">You're viewing charts + news + the free Stream Ticker, normal candles. Sign up free to unlock 🧱 Tetris candles, save your work, open your desk, and unlock the teasers.</p>
-<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-desk-owner-only-v26 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
+<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-plan-labels-v27 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
 </footer>
 </main>
 
@@ -701,7 +701,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <div id="toast" role="status"></div>
 
 <script>
-const SHZ_BUILD="2026-12-29-desk-owner-only-v26";
+const SHZ_BUILD="2026-12-29-plan-labels-v27";
 try{if(location.protocol.startsWith("http")){fetch(location.pathname+"?cb="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="shz-build" content="([^"]+)"/);if(m&&m[1]!==SHZ_BUILD&&!sessionStorage.getItem("shz_reloaded_"+m[1])){sessionStorage.setItem("shz_reloaded_"+m[1],"1");location.replace(location.pathname+"?v="+encodeURIComponent(m[1])+location.hash)}}).catch(()=>{})}}catch(e){}
 const MEMBER="https://muse.ai/s/shz-terminal-xrz6xi9zhxct31/qhI7Pip4z1EzI2SnB1RfKaLnyOI_u9c-UsuGSDAuNwo";
 let feed=null,sym="BTC",tf="240",showRSI=true,showLiq=true,showBlue=true,tool="cursor",liqWin=null;
@@ -1193,6 +1193,9 @@ async function jdRestoreDurable(){try{
  if(n)showToast("💾 Journal restored on this phone — "+n+" account(s) saved");
  return true}catch(e){return false}}
 const currentUser=()=>{const e=sessionEmail(),u=loadUsers()[e];return e&&u?{email:e,...u}:null};
+const planLabelOf=u=>u?.plan==="owner"?"OWNER":u?.plan==="paid"?"PAID":"FREE PLAN";
+const isCloudUser=u=>!!(u&&(u.cloud||u.plan==="owner"||u.plan==="paid"));
+const whereLabelOf=u=>isCloudUser(u)?"☁️ cloud account":"this device";
 async function hashPw(salt,pw){const data=new TextEncoder().encode(salt+"::"+pw);
  if(crypto?.subtle){const buf=await crypto.subtle.digest("SHA-256",data);
   return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("")}
@@ -1250,18 +1253,21 @@ async function submitAuth(ev){ev.preventDefault();
 function logout(){persistUserData();try{localStorage.removeItem(SESSION_KEY)}catch(e){}idbMirror();
  loadUserData(null);showToast("Logged out — browsing as guest");render()}
 function renderAuthUI(){const u=currentUser(),b=$("bannerText"),sb=$("signupBtn"),lo=$("logoutBtn"),cg=$("continueGuest");
- if(u){b.innerHTML="👋 <b class='gold'>"+u.name+"</b> · <b>FREE PLAN</b> — 🧱 Tetris candles unlocked, drawings + watchlist save on this device, Member Desk + teasers unlocked."+
-   "<span>Signed in as "+u.email+" · paid membership opens every tool and the full feeds.</span>";
+ if(u){const pl=planLabelOf(u),cloud=isCloudUser(u);
+  b.innerHTML="👋 <b class='gold'>"+u.name+"</b> · <b>"+pl+"</b> — 🧱 Tetris candles unlocked, drawings + watchlist save "+(cloud?"to your cloud account":"on this device")+", Member Desk + teasers unlocked."+
+   "<span>Signed in as "+u.email+(u.plan==="owner"?" · 👑 owner — every tool unlocked.":u.plan==="paid"?" · 💎 paid — every tool and the full feeds unlocked.":" · paid membership opens every tool and the full feeds.")+"</span>";
   sb.textContent="📓 Open Journal Desk";lo.style.display="";cg.style.display="none";
   $("deskText").innerHTML="🪑 Your desk. <span class='accent' style='display:inline;font-size:inherit;font-weight:700'>Your rules.</span>"+
-   "<span>👋 "+u.name+" · FREE PLAN — latest alert teaser, your positions + journal below.</span>";
-  $("footerLine").textContent="👋 "+u.name+" · FREE PLAN — 🧱 Tetris candles, saving, desk + teasers on. Paid membership opens every tool.";
+   "<span>👋 "+u.name+" · "+pl+" — latest alert teaser, your positions + journal below.</span>";
+  $("footerLine").textContent="👋 "+u.name+" · "+pl+" — 🧱 Tetris candles, saving, desk + teasers on."+(u.plan==="free"||!u.plan?" Paid membership opens every tool.":" Every tool unlocked.");
  }else{
   sb.textContent="✨ Sign in / Sign up free";lo.style.display="none";cg.style.display="";
   $("footerLine").textContent="You're viewing charts + news + the free Stream Ticker, normal candles. Sign up free to unlock 🧱 Tetris candles, save your work, open your desk, and unlock the teasers."}
  $("memberDesk").classList.toggle("open",!!u);renderMemberDesk(u);if(typeof renderJournal==="function")renderJournal();if(typeof renderPen==="function")renderPen()}
 function renderMemberDesk(u){if(!u||!feed)return;
- $("deskSaved").textContent="saved on this device · "+Object.values(drawings).reduce((n,a)=>n+a.length,0)+" drawings · "+savedNews.length+" saved headlines";
+ const dp=$("deskPlan");if(dp)dp.textContent=planLabelOf(u);
+ const pw=$("deskPosWhere");if(pw)pw.textContent="("+whereLabelOf(u)+")";
+ $("deskSaved").textContent=(isCloudUser(u)?"☁️ synced to your account · ":"saved on this device · ")+Object.values(drawings).reduce((n,a)=>n+a.length,0)+" drawings · "+savedNews.length+" saved headlines";
  const a=feed.alerts?.[0];
  $("deskFire").innerHTML=a?`<button class="teaserTap" data-teaser-go="alerts"><b class="teaserTitle ${a.direction==="long"?"up":"dn"}">${a.direction==="long"?"🟢⬆️":"🔴⬇️"} ${a.ticker} ${a.direction.toUpperCase()}</b> · ${ct(a.firedAtCT||a.firedAt)}<div class="stamp">Tap to open the Alert Board teaser. Full board is paid membership.</div></button>`:"No alert fire in the snapshot yet.";
  $("deskTeasers").innerHTML=`<button class="teaserTap" data-teaser-go="setups"><span>🎯 ${feed.setups?.headline||"Daily Trade Setups"}</span><br><b>${feed.setups?.verdictSummary||""}</b><div class="stamp">Tap to open the Setups teaser</div></button>
@@ -1593,9 +1599,9 @@ function renderJournal(){
  el.innerHTML=`<div class="jdWrap">
   <div class="jdHead"><img src="icons/icon.svg" alt="SwineHeadz Network gold coin logo"><div><div class="jdTitle">JOURNAL DESK</div>
   <div class="jdSub">${active.length} ACTIVE TRADING · ONE JOB EACH</div></div>
-  <p class="stamp" id="jdSavedStamp">💾 Saved on this phone · ${accts.length} account(s) · refresh-safe (local + backup store)</p>
+  <p class="stamp" id="jdSavedStamp">${isCloudUser(u)?"☁️ Synced to your cloud account":"💾 Saved on this device"} · ${accts.length} account(s) · refresh-safe</p>
   <div class="jdSnap">Snapshot<b>${new Date().toLocaleDateString("en-US",{timeZone:"America/Chicago",month:"short",day:"numeric",year:"numeric"})}</b>
-  ${active.length} active trading · ${accts.filter(a=>/failed/i.test(a.stage||"")).length} failed · ${accts.filter(a=>/parked/i.test(a.stage||"")).length} parked / other<br>👋 ${jdEsc(u.name)} · FREE PLAN · this device</div></div>
+  ${active.length} active trading · ${accts.filter(a=>/failed/i.test(a.stage||"")).length} failed · ${accts.filter(a=>/parked/i.test(a.stage||"")).length} parked / other<br>👋 ${jdEsc(u.name)} · ${planLabelOf(u)} · ${whereLabelOf(u)}</div></div>
   <div class="jdStats">
    <div class="jdStat"><small>COMBINED EQUITY</small><b>${jdMoney(combined)}</b><span>Standing accounts only</span></div>
    <div class="jdStat"><small>NET VS STARTS</small><b class="${combined-starts>=0?"up":"dn"}">${combined-starts>=0?"+":""}${jdMoney(combined-starts)}</b><span>Equity minus starts</span></div>
