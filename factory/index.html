@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="shz-build" content="2026-12-29-daily-setups-v31">
+<meta name="shz-build" content="2026-12-29-three-streams-lower-v32">
 <title>SwineHeadz Trading Factory — Live Crypto Charts, Liquidity Levels + News Wire</title>
 <meta name="description" content="🏭 SwineHeadz Trading Factory — every tool, one roof. Live BTC/ETH/SOL and TradFi charts, yellow-glow liquidity levels, Tetris block candles for members, and the News Wire. Install free on phone or desktop. Education only, not financial advice, DYOR.">
 <meta name="theme-color" content="#000000">
@@ -555,15 +555,25 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 .tsPrev{background:#17171d;color:var(--text);border:1px solid var(--border);border-radius:999px;padding:16px 30px;font:900 20px Archivo,system-ui,sans-serif;cursor:pointer;min-height:58px}
 .tsNext{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:16px 34px;font:900 20px Archivo,system-ui,sans-serif;cursor:pointer;min-height:58px}
 .tsCount{font-family:"JetBrains Mono",monospace;font-weight:800;letter-spacing:.1em;color:#c9c9d4;font-size:17px}
-.tsCard{border:1.5px solid var(--gold);background:#070708;border-radius:14px;padding:22px 24px;margin-top:20px}
-.tsCard .when{font-family:"JetBrains Mono",monospace;color:var(--gold);font-weight:800;letter-spacing:.08em;font-size:16px}
-.tsCard h3{font-size:clamp(24px,3.4vw,34px);font-weight:900;line-height:1.15;margin:8px 0 10px}
-.tsCard .meta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
-.tsCard .meta span{border:1.5px solid;border-radius:999px;padding:7px 16px;font:800 15px "JetBrains Mono",monospace}
-.tsCard p{font-size:19px;line-height:1.55;margin:8px 0;color:#e8e8ef}
-.tsCard p b{color:var(--gold)}
-.tsCredit{color:var(--dim);font-size:15px;line-height:1.5;margin:18px 0 0}
-@media(max-width:640px){.tsWrap{padding:18px}.tsIntro{font-size:18px}}
+.tsChips{max-height:264px;overflow-y:auto;margin:22px 0 0;padding:2px 14px 6px 2px;display:flex;flex-wrap:wrap;gap:14px;scrollbar-width:thin;scrollbar-color:#3a3a44 #000}
+.tsChips::-webkit-scrollbar{width:8px}.tsChips::-webkit-scrollbar-thumb{background:#3a3a44;border-radius:99px}.tsChips::-webkit-scrollbar-track{background:#000}
+.tsChip{background:#000;border:1.5px solid #f0522e;color:#d7d7e0;border-radius:999px;padding:13px 24px;font:700 17px "JetBrains Mono",monospace;cursor:pointer;min-height:52px;text-align:left;line-height:1.35}
+.tsChip:hover{border-color:#ff7a52;color:#fff}
+.tsChip.on{background:#f0522e;color:#fff;border-color:#f0522e;box-shadow:0 0 16px rgba(240,82,46,.55)}
+.tsChip.dim{opacity:.22}
+.tsCard{border:1px solid #1c1c22;background:#050506;border-radius:16px;padding:30px 34px;margin-top:26px}
+.tsCard .when{font-family:"JetBrains Mono",monospace;color:#ff2e88;font-weight:800;letter-spacing:.1em;font-size:17px;text-transform:uppercase}
+.tsCard h3{font-size:clamp(30px,4.6vw,48px);font-weight:900;line-height:1.12;margin:14px 0 20px;color:#ff2e88}
+.tsCard .meta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
+.tsCard .meta span{border:1.5px solid;border-radius:999px;padding:9px 20px;font:800 16px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
+.tsCard p{font-size:clamp(19px,2.4vw,24px);line-height:1.6;margin:0 0 22px;color:#c9c9d4}
+.tsCard p b{font-weight:900}
+.tsCard .s1 b{color:#e8b33c}.tsCard .s2 b{color:#f0522e}.tsCard .s3 b{color:#2ee6a8}
+.tsSource{color:#e8b33c;font:800 18px "JetBrains Mono",monospace;text-decoration:underline;text-underline-offset:4px}
+.tsFoot{font-family:"JetBrains Mono",monospace;color:#c9c9d4;font-size:16px;letter-spacing:.06em;text-transform:uppercase;margin:34px 0 0;line-height:1.7}
+.tsCredit{color:#e8b33c;font:800 17px "JetBrains Mono",monospace;margin:6px 0 0}
+.tsCredit a{color:#e8b33c;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:640px){.tsWrap{padding:18px}.tsIntro{font-size:18px}.tsCard{padding:22px 20px}.tsChip{font-size:15px;padding:11px 18px}.tsChips{max-height:300px}}
 .teaserHero{border:2px solid var(--gold);background:#050505;border-radius:16px;padding:22px;margin-top:16px}
 .teaserBig{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:8px 0}
 .teaserMeta{font-size:18px;line-height:1.6}
@@ -755,7 +765,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <footer>
 <span class="fname fd">🐷 <span class="gold">SwineHeadz</span> Trading Factory</span>
 <p class="guestLine" id="footerLine">You're viewing charts + news + the free Stream Ticker, normal candles. Sign up free to unlock 🧱 Tetris candles, save your work, open your desk, and unlock the teasers.</p>
-<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-daily-setups-v31 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
+<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-three-streams-lower-v32 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
 </footer>
 </main>
 
@@ -811,7 +821,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <div id="toast" role="status"></div>
 
 <script>
-const SHZ_BUILD="2026-12-29-daily-setups-v31";
+const SHZ_BUILD="2026-12-29-three-streams-lower-v32";
 try{if(location.protocol.startsWith("http")){fetch(location.pathname+"?cb="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="shz-build" content="([^"]+)"/);if(m&&m[1]!==SHZ_BUILD&&!sessionStorage.getItem("shz_reloaded_"+m[1])){sessionStorage.setItem("shz_reloaded_"+m[1],"1");location.replace(location.pathname+"?v="+encodeURIComponent(m[1])+location.hash)}}).catch(()=>{})}}catch(e){}
 const MEMBER="https://muse.ai/s/shz-terminal-xrz6xi9zhxct31/qhI7Pip4z1EzI2SnB1RfKaLnyOI_u9c-UsuGSDAuNwo";
 let feed=null,sym="BTC",tf="240",showRSI=true,showLiq=true,showBlue=true,tool="cursor",liqWin=null;
@@ -2486,6 +2496,10 @@ function tsWaveY(x,phase){return 54+24*Math.sin(x/100*4.4+phase)+8*Math.sin(x/10
 function tsVisibleIdx(){return STREAM_EPISODES.map((e,i)=>i).filter(i=>{
  const e=STREAM_EPISODES[i];
  return (!tsDriver||e.driver===tsDriver)&&(tsEra===null||tsEraOf(e)===tsEra)})}
+function tsDateLabel(e){const M=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+ return M[Number(e.date.slice(5,7))-1]+" "+Number(e.date.slice(8,10))+", "+e.date.slice(0,4)}
+function tsLaneLabel(e){return e.lane==="both"?"World ✦":e.lane==="crypto"?"Crypto":"Stocks"}
+function tsEraLabel(e){const i=Math.max(0,tsEraOf(e));return TS_ERAS[i][2]+" · "+TS_ERAS[i][3]}
 function renderStreams(){
  const eps=STREAM_EPISODES,sel=eps[tsIdx],vis=new Set(tsVisibleIdx());
  const eraHtml=TS_ERAS.map(([a,b,label,name,color],i)=>{
@@ -2503,7 +2517,6 @@ function renderStreams(){
    return `<button class="tsDot${i===tsIdx?" sel":""}${vis.has(i)?"":" dim"}" data-tsdot="${i}" title="${jdEsc(e.date.slice(0,4))} · ${jdEsc(e.title)}" aria-label="Episode ${i+1}: ${jdEsc(e.title)}" style="left:${x.toFixed(2)}%;top:${tsWaveY(x,phase).toFixed(1)}px;background:${color};color:${color}">${e.lane==="both"?"✦":""}</button>`}).join("");
   return `<div class="tsLane"><div class="laneLab" style="color:${color}">${label}</div>
    <svg viewBox="0 0 1000 104" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="5" stroke-linejoin="round" opacity=".92"/></svg>${dots}</div>`}).join("");
- const laneName=sel.lane==="both"?"🌍 World ✦ stocks + crypto colliding":sel.lane==="crypto"?"🪙 Crypto stream":"📈 Stocks stream";
  const dColor=(TS_DRIVERS.find(([n])=>n===sel.driver)||[])[1]||"#e8b33c";
  return `<section class="tsWrap">
   <h2 class="tsTitle">Three Streams <span class="o">1792 → Today</span></h2>
@@ -2520,18 +2533,24 @@ function renderStreams(){
    <span class="tsCount">EPISODE ${tsIdx+1} OF ${eps.length}</span>
    <button class="tsNext" id="tsNext">Next episode ▶</button>
   </div>
+  <div class="tsChips" id="tsChips" aria-label="All ${eps.length} episodes">${eps.map((e,i)=>`<button class="tsChip${i===tsIdx?" on":""}${vis.has(i)?"":" dim"}" data-tschip="${i}" aria-pressed="${i===tsIdx}">${jdEsc(e.date.slice(0,4))} · ${jdEsc(e.title)}</button>`).join("")}</div>
   <article class="tsCard">
-   <div class="when">${jdEsc(sel.date)} · EPISODE ${tsIdx+1} OF ${eps.length}</div>
+   <div class="when">${jdEsc(tsDateLabel(sel))} · ${jdEsc(tsLaneLabel(sel))} · ${jdEsc(tsEraLabel(sel))}</div>
    <h3>${jdEsc(sel.title)}</h3>
-   <div class="meta"><span style="color:${dColor};border-color:${dColor}">🌍 ${jdEsc(sel.driver)}</span><span style="color:#e8b33c;border-color:#e8b33c">${jdEsc(sel.era)}</span><span style="color:#f4f1ea;border-color:#555">${laneName}</span></div>
-   <p><b>🌍 Cause →</b> a ${jdEsc(sel.driver.toLowerCase())} event: ${jdEsc(sel.title.split("—")[0].trim())}.</p>
-   <p><b>📈 Market →</b> ${sel.lane==="both"?"stocks and crypto moved together — streams colliding ✦":sel.lane==="crypto"?"the crypto stream carried the move":"the stocks stream carried the move"}.</p>
-   <p><b>🎓 Lesson →</b> ${jdEsc(sel.lesson)}</p>
+   <div class="meta"><span style="color:${dColor};border-color:${dColor}">World event · ${jdEsc(sel.driver)}</span></div>
+   <p class="s1"><b>① The world event:</b> ${jdEsc(sel.event||sel.cause||(sel.title.split("—")[0].trim()+" — a "+sel.driver.toLowerCase()+" event, "+sel.date.slice(0,4)+"."))}</p>
+   <p class="s2"><b>② How it moved markets:</b> ${jdEsc(sel.market||(sel.lane==="both"?"Stocks and crypto moved together — streams colliding ✦.":sel.lane==="crypto"?"The crypto stream carried the move.":"The stocks stream carried the move."))}</p>
+   <p class="s3"><b>③ Lesson:</b> ${jdEsc(sel.lesson)}</p>
+   ${sel.source?`<a class="tsSource" href="${jdEsc(sel.source)}" target="_blank" rel="noopener noreferrer">Source ↗</a>`:""}
+   <p class="tsFoot">${eps.length} world-event episodes · Event gate: no world event, no marker&nbsp;&nbsp;&nbsp;Last updated in CT ✓</p>
+   <p class="tsCredit">Board inspiration: <a href="https://en.wikipedia.org/wiki/Adams%27s_Synchronological_Chart_or_Map_of_History" target="_blank" rel="noopener noreferrer">Adams &amp; Century synchronological chart ↗</a></p>
   </article>
-  <p class="tsCredit">Board inspired by the Adams &amp; Century synchronological chart — original SHZ build, inspiration credited here. Event-first since Dec 28, 2026: the old price-only auto-adds came off the board. Pre-1971 episodes carry the documented story without invented numbers.</p>
  </section>`}
 function wireStreams(box){
  box.querySelectorAll("[data-tsdot]").forEach(b=>b.onclick=()=>{tsIdx=Number(b.dataset.tsdot);renderTool("streams")});
+ box.querySelectorAll("[data-tschip]").forEach(b=>b.onclick=()=>{tsIdx=Number(b.dataset.tschip);renderTool("streams")});
+ const act=box.querySelector(".tsChip.on"),sc=box.querySelector("#tsChips");
+ if(act&&sc)sc.scrollTop=Math.max(0,act.offsetTop-sc.offsetTop-70);
  box.querySelectorAll("[data-tsdriver]").forEach(b=>b.onclick=()=>{
   tsDriver=tsDriver===b.dataset.tsdriver?null:b.dataset.tsdriver;
   const vis=tsVisibleIdx();if(vis.length&&!vis.includes(tsIdx))tsIdx=vis[0];
