@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="shz-build" content="2026-12-29-boombox-sound-v39">
+<meta name="shz-build" content="2026-12-29-admin-stats-v40">
 <title>SwineHeadz Trading Factory — Live Crypto Charts, Liquidity Levels + News Wire</title>
 <meta name="description" content="🏭 SwineHeadz Trading Factory — every tool, one roof. Live BTC/ETH/SOL and TradFi charts, yellow-glow liquidity levels, Tetris block candles for members, and the News Wire. Install free on phone or desktop. Education only, not financial advice, DYOR.">
 <meta name="theme-color" content="#000000">
@@ -958,7 +958,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <p style="font-size:18px;font-weight:900;margin:10px 0"><a href="#music" id="footerMusic" style="color:var(--gold)">📻 SwineHeadz Music — boombox <span class="newBadge">NEW</span></a></p>
 <p style="font-size:18px;font-weight:900;margin:10px 0"><a href="#suggestionBox" id="footerSugg" style="color:var(--gold)">💡 Suggestion Box — tell us what to build next</a></p>
 <p style="font-size:18px;font-weight:900;margin:10px 0"><a href="#tipPig" id="footerTip" style="color:var(--gold)">🐷 Tip the Pig — feed the pig, fuel the Factory</a></p>
-<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-boombox-sound-v39 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
+<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-admin-stats-v40 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
 </footer>
 </main>
 
@@ -1038,7 +1038,12 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <div id="toast" role="status"></div>
 
 <script>
-const SHZ_BUILD="2026-12-29-boombox-sound-v39";
+const SHZ_BUILD="2026-12-29-admin-stats-v40";
+/* 📊 Own analytics queue stub (v40): hooks fire before the cloud block
+   loads; it drains this queue. Anonymous session + referrer domain only,
+   no fingerprinting, no third-party trackers. */
+window.__shzTrackQ=window.__shzTrackQ||[];
+window.shzTrack=function(ev,view){try{window.__shzTrackQ.push([ev,view||""])}catch(e){}};
 try{if(location.protocol.startsWith("http")){let shzChecking=false;const shzBuildCheck=()=>{if(shzChecking||document.hidden)return;shzChecking=true;fetch(location.pathname+"?cb="+Date.now(),{cache:"no-store",headers:{"Cache-Control":"no-cache"}}).then(r=>r.text()).then(t=>{const m=t.match(/name="shz-build" content="([^"]+)"/);if(m&&m[1]!==SHZ_BUILD&&!sessionStorage.getItem("shz_reloaded_"+m[1])){sessionStorage.setItem("shz_reloaded_"+m[1],"1");location.replace(location.pathname+"?v="+encodeURIComponent(m[1])+"&cb="+Date.now()+location.hash)}}).catch(()=>{}).finally(()=>{shzChecking=false})};shzBuildCheck();setInterval(shzBuildCheck,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)shzBuildCheck()});addEventListener("pageshow",shzBuildCheck);addEventListener("focus",shzBuildCheck)}}catch(e){}
 const MEMBER="https://muse.ai/s/shz-terminal-xrz6xi9zhxct31/qhI7Pip4z1EzI2SnB1RfKaLnyOI_u9c-UsuGSDAuNwo";
 let feed=null,sym="BTC",tf="240",showRSI=true,showLiq=true,showBlue=true,tool="cursor",liqWin=null;
@@ -1050,7 +1055,7 @@ let view={n:110,end:null,endF:null,yOff:0,yScale:1},hover=null,draft=null,select
 const drawings={}; // session only, per symbol
 const $=id=>document.getElementById(id);
 let currentView="home";
-function showView(v,push=true){if(!["home","chart","news","journal","pen","alerts","setups","slop","desk","capital","streams","academy","ticker","calendar","music"].includes(v))v="home";currentView=v;
+function showView(v,push=true){if(!["home","chart","news","journal","pen","alerts","setups","slop","desk","capital","streams","academy","ticker","calendar","music"].includes(v))v="home";currentView=v;try{window.shzTrack("tool_open",v)}catch(e){}
  ["home","chart","news","journal","pen","alerts","setups","slop","desk","capital","streams","academy","ticker","calendar","music"].forEach(x=>{$(x+"View").classList.toggle("on",x===v)});
  document.querySelectorAll("[data-view]").forEach(b=>{const on=b.dataset.view===v;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
  document.title=(v==="chart"?"Chart · ":v==="news"?"News · ":v==="journal"?"Journal Desk · ":v==="pen"?"The Pen · ":v==="alerts"?"Alert Board · ":v==="setups"?"Daily Setups · ":v==="slop"?"Slop Report · ":v==="music"?"Music · ":"")+"SwineHeadz Trading Factory — Guest Charts + News";
@@ -1467,7 +1472,7 @@ function draw(cv){const g=geom(cv);if(!g)return;
   (cv.id==="chart"?$("ohlc"):$("bohlc")).textContent=txt}}
 function drawAll(){if(!feed)return;draw($("chart"));if($("big").classList.contains("open"))draw($("bchart"));
  document.querySelectorAll(".barCount").forEach(e=>e.textContent=view.n+" bars")}
-function openModal(t){const m=$("modal");m.querySelector(".launchBox").style.display="";m.querySelectorAll(".boxBtns a,.boxBtns button").forEach(b=>b.style.display="");m.querySelector("h2").textContent="🔒 Members only";$("modalText").textContent=t;m.classList.add("open")}
+function openModal(t){try{window.shzTrack("paid_modal",currentView)}catch(e){}const m=$("modal");m.querySelector(".launchBox").style.display="";m.querySelectorAll(".boxBtns a,.boxBtns button").forEach(b=>b.style.display="");m.querySelector("h2").textContent="🔒 Members only";$("modalText").textContent=t;m.classList.add("open")}
 function openOwnerModal(t){const m=$("modal");m.querySelector(".launchBox").style.display="none";m.querySelectorAll(".boxBtns a,#paidActivate").forEach(b=>b.style.display="none");m.querySelector("h2").textContent="👑 Owner only";$("modalText").textContent=t;m.classList.add("open")}
 
 // ---- Free account on the front door (device-local, salted hash; no stale-page sign-in) ----
@@ -3127,6 +3132,10 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
 <input id="adminSearch" type="search" placeholder="🔎 Search name, email, or plan…" style="flex:1;min-width:220px;min-height:52px;border-radius:14px;border:2px solid var(--border);background:#000;color:var(--text);padding:12px 16px;font-size:17px;font-weight:700">
 <button class="pill fd" id="adminCsv" style="background:var(--gold);color:#000;border-color:var(--gold);font-weight:900;min-height:52px;font-size:16px">⬇ Export CSV</button></div>
 <section style="border:2px solid var(--gold);border-radius:14px;padding:14px 16px;margin:12px 0;background:#0b0b0e">
+<h3 class="fd" style="font-size:24px;margin:0 0 6px">📊 Stats — <span class="accent">your scoreboard</span></h3>
+<p class="stamp" style="margin:0 0 10px">Your own numbers, counted on your own site — no Google, no third-party trackers. Visitors = anonymous sessions. This is the sheet you show a sponsor.</p>
+<div id="adminStats"><p style="font-size:17px">Pulling stats…</p></div></section>
+<section style="border:2px solid var(--gold);border-radius:14px;padding:14px 16px;margin:12px 0;background:#0b0b0e">
 <h3 class="fd" style="font-size:22px;margin:0 0 6px">✉️ Add member by email</h3>
 <p class="stamp" style="margin:0 0 10px">Pre-approve someone: they sign up with that email (their own password) and land on the plan you pick. Already signed up? This just sets their plan.</p>
 <div style="display:flex;flex-wrap:wrap;gap:10px">
@@ -3547,7 +3556,7 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
       ensureShadowUser(email, name);
       closeAuth();
       showToast("🎉👋 " + name + " — signed in ☁️");
-      if (mode === "signup" && typeof confetti === "function") confetti();
+      if (mode === "signup") { try { window.shzTrack("signup", "auth"); } catch (e) {} if (typeof confetti === "function") confetti(); }
       if (typeof render === "function") render();
       done();
       return afterCloudLogin(mode === "signup").then(function () {
@@ -3766,6 +3775,7 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
         renderAdminRows($("adminSearch") ? $("adminSearch").value : "");
         loadInvites();
         loadAdminSuggestions();
+        loadAdminStats();
       }).catch(function (err) {
         $("adminList").innerHTML =
           '<p style="font-size:17px;color:var(--red);font-weight:800">Could not pull signups: ' +
@@ -4228,7 +4238,7 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
         state: function () { var b = $("boombox"); return {
           playing: !!(b && b.classList.contains("playing")),
           beatLive: false, analyser: false }; } };
-      a.addEventListener("play", function () { $("musicPlay").textContent = "⏸"; if ($("smPlay")) $("smPlay").textContent = "⏸"; $("musicNote").textContent = ""; boomStart(); });
+      a.addEventListener("play", function () { try { if (a.src && a.src.indexOf("data:") !== 0) window.shzTrack("music_play", "music"); } catch (e) {} $("musicPlay").textContent = "⏸"; if ($("smPlay")) $("smPlay").textContent = "⏸"; $("musicNote").textContent = ""; boomStart(); });
       a.addEventListener("pause", function () { $("musicPlay").textContent = "▶"; if ($("smPlay")) $("smPlay").textContent = "▶"; boomStop(); });
       a.addEventListener("loadedmetadata", function () { $("musicDur").textContent = musicFmt(a.duration); });
       a.addEventListener("error", function () {
@@ -4269,7 +4279,7 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
      Support only — no returns/access promised. */
   var TIP_CONFIG = { cashApp: "$swineheadz", cashAppUrl: "https://cash.app/$swineheadz",
     shzWallet: "robflips", whopUrl: "https://whop.com/the-swineheadz-financials/" };
-  function openTip() { var m = $("tipModal"); if (m) m.classList.add("open"); }
+  function openTip() { try { window.shzTrack("tip_click", "tip"); } catch (e) {} var m = $("tipModal"); if (m) m.classList.add("open"); }
   function closeTip() { var m = $("tipModal"); if (m) m.classList.remove("open"); }
   function tipCopyText(t, btn) {
     var note = $("tipNote");
@@ -4297,6 +4307,160 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
     if (fl) fl.onclick = function (ev) { ev.preventDefault(); openTip(); };
   })();
 
+
+  /* ---------------- 📊 Own analytics + Admin Stats (v40) ----------------
+     Free, first-party only: page_view / tool_open / signup / paid_modal /
+     tip_click / music_play. Anonymous random session id (per tab, no
+     fingerprinting), referrer DOMAIN only, view name, server timestamp.
+     No IP / UA / email stored by us. Batched to Supabase site_events;
+     silent queue (cap 200, oldest dropped) until switch-on.sql runs. */
+  var TRACK_KEY = "shz_track_q_v1", TRACK_CAP = 200;
+  var trackSession = (function () {
+    try {
+      var id = sessionStorage.getItem("shz_track_sid");
+      if (!id) {
+        id = "s" + Math.random().toString(36).slice(2, 10) +
+             Date.now().toString(36);
+        sessionStorage.setItem("shz_track_sid", id);
+      }
+      return id;
+    } catch (e) { return "s" + Math.random().toString(36).slice(2, 14); }
+  })();
+  var trackReferrer = (function () {
+    try {
+      if (!document.referrer) return "";
+      var h = new URL(document.referrer).hostname.toLowerCase();
+      return h === location.hostname ? "" : h.slice(0, 120);
+    } catch (e) { return ""; }
+  })();
+  function trackQueue() {
+    try { return JSON.parse(localStorage.getItem(TRACK_KEY) || "[]"); }
+    catch (e) { return []; }
+  }
+  function trackSave(q) {
+    try { localStorage.setItem(TRACK_KEY, JSON.stringify(q.slice(-TRACK_CAP))); }
+    catch (e) {}
+  }
+  var trackFlushing = false;
+  function flushTrack() {
+    if (trackFlushing || !cloudOn) return;
+    var q = trackQueue();
+    if (!q.length) return;
+    trackFlushing = true;
+    var batch = q.slice(0, 50);
+    fetch(SUPABASE_URL.replace(/\/$/, "") + "/rest/v1/site_events", {
+      method: "POST",
+      headers: {
+        "apikey": SUPABASE_ANON_KEY,
+        "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+        "Content-Type": "application/json",
+        "Prefer": "return=minimal"
+      },
+      body: JSON.stringify(batch),
+      keepalive: true
+    }).then(function (r) {
+      trackFlushing = false;
+      if (r.ok) { trackSave(trackQueue().slice(batch.length)); flushTrack(); }
+      /* not ok (table warming up): keep queue, retry next flush tick */
+    }).catch(function () { trackFlushing = false; });
+  }
+  function shzTrackReal(ev, view) {
+    var q = trackQueue();
+    q.push({ event: String(ev || "").slice(0, 40),
+             session_id: trackSession,
+             view: String(view || "").toLowerCase().slice(0, 40),
+             referrer: trackReferrer });
+    trackSave(q);
+    if (q.length >= 10) flushTrack();
+  }
+  (function initTrack() {
+    var queued = window.__shzTrackQ || [];
+    window.shzTrack = shzTrackReal;
+    window.__shzTrackQ = [];
+    /* Collapse the boot tool_open storm to the landing view, then page_view. */
+    var landing = (location.hash || "#home").slice(1) || "home";
+    shzTrackReal("page_view", landing);
+    queued.forEach(function (pair) {
+      if (pair[0] !== "tool_open") shzTrackReal(pair[0], pair[1]);
+    });
+    flushTrack();
+    setInterval(flushTrack, 15000);
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) flushTrack();
+    });
+    addEventListener("pagehide", flushTrack);
+  })();
+
+  /* ---- Admin 📊 Stats panel (owner only, admin_stats RPC) ---- */
+  function statCard(label, big, sub) {
+    return '<div style="flex:1;min-width:150px;padding:14px 16px;background:#000;' +
+      'border:2px solid var(--border);border-radius:14px">' +
+      '<div style="font-size:15px;font-weight:900;color:var(--dim)">' + label + '</div>' +
+      '<div style="font-size:36px;font-weight:900;line-height:1.1;color:var(--gold)">' + big + '</div>' +
+      '<div style="font-size:15px;color:var(--dim);font-weight:700">' + sub + '</div></div>';
+  }
+  function statBars(rows, key) {
+    if (!rows || !rows.length)
+      return '<p style="font-size:16px;color:var(--dim);margin:6px 0">No data yet — counts start the day the switch-on SQL runs.</p>';
+    var max = Math.max.apply(null, rows.map(function (r) { return r.n || 0; })) || 1;
+    return rows.map(function (r) {
+      var pct = Math.max(3, Math.round(100 * (r.n || 0) / max));
+      return '<div style="display:flex;align-items:center;gap:10px;margin:7px 0">' +
+        '<div style="min-width:130px;font-size:17px;font-weight:900">' + esc(r[key]) + '</div>' +
+        '<div style="flex:1;height:20px;background:#1a1a20;border-radius:8px;overflow:hidden">' +
+        '<div style="width:' + pct + '%;height:100%;background:linear-gradient(90deg,#e8b33c,#f0522e)"></div></div>' +
+        '<div style="min-width:52px;text-align:right;font-size:17px;font-weight:900">' +
+        Number(r.n || 0).toLocaleString() + '</div></div>';
+    }).join("");
+  }
+  function renderAdminStats(d) {
+    var box = $("adminStats"); if (!box) return;
+    if (!d) {
+      box.innerHTML = '<p style="font-size:17px;color:var(--gold);font-weight:800">' +
+        '📊 Stats are warming up — run factory-cloud/switch-on.sql once in ' +
+        'Supabase SQL Editor (one paste also lights the Suggestion Box), ' +
+        'then reopen Admin. Counting starts that day; nothing is backfilled.</p>';
+      return;
+    }
+    var v = d.visitors || {}, pv = d.page_views || {}, sg = d.signups || {},
+        ac = d.actions_30d || {};
+    box.innerHTML =
+      '<div style="display:flex;flex-wrap:wrap;gap:10px">' +
+      statCard("👥 VISITORS TODAY", Number(v.today || 0).toLocaleString(),
+               "7d " + Number(v.d7 || 0).toLocaleString() +
+               " · 30d " + Number(v.d30 || 0).toLocaleString()) +
+      statCard("👀 PAGE VIEWS TODAY", Number(pv.today || 0).toLocaleString(),
+               "7d " + Number(pv.d7 || 0).toLocaleString() +
+               " · 30d " + Number(pv.d30 || 0).toLocaleString()) +
+      statCard("✉️ SIGNUPS", Number(sg.total || 0).toLocaleString(),
+               Number(sg.free || 0).toLocaleString() + " free · " +
+               Number(sg.paid || 0).toLocaleString() + " paid · +" +
+               Number(sg.d7 || 0).toLocaleString() + " this week") +
+      statCard("💎 FREE → PAID", (d.conversion_pct || 0) + "%",
+               "of free+paid accounts are paid") +
+      '</div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px">' +
+      statCard("🎵 MUSIC PLAYS 30D", Number(ac.music_play || 0).toLocaleString(), "boombox plays") +
+      statCard("🐷 TIP CLICKS 30D", Number(ac.tip_click || 0).toLocaleString(), "Tip the Pig opens") +
+      statCard("🔒 PAID MODAL 30D", Number(ac.paid_modal || 0).toLocaleString(), "hit a paid lock") +
+      statCard("🚀 SIGNUP EVENTS 30D", Number(ac.signup_events || 0).toLocaleString(), "completed signups") +
+      '</div>' +
+      '<h4 class="fd" style="font-size:20px;margin:16px 0 4px">🛠️ Top tools clicked (30d)</h4>' +
+      statBars(d.top_tools, "view") +
+      '<h4 class="fd" style="font-size:20px;margin:16px 0 4px">🌐 Traffic sources — visitors by referrer (30d)</h4>' +
+      statBars(d.sources, "referrer") +
+      '<p class="stamp" style="margin:12px 0 0">Counted on your own site only — anonymous sessions, referrer domain, no fingerprinting, no third-party trackers. Updated ' +
+      esc(fmtDate(d.generated_at)) + '.</p>';
+  }
+  function loadAdminStats() {
+    var box = $("adminStats"); if (!box) return Promise.resolve();
+    box.innerHTML = '<p style="font-size:17px">Pulling stats…</p>';
+    return ensureFreshSession().then(function () {
+      return api("/rest/v1/rpc/admin_stats", { method: "POST", body: {} });
+    }).then(function (d) { renderAdminStats(d); })
+      .catch(function () { renderAdminStats(null); });
+  }
+
   /* ---- Admin: Suggestion Box triage (owner only) ---- */
   var adminSuggRows = [], adminSuggMissing = false, adminSuggFilter = "all";
   function renderAdminSuggestions() {
@@ -4305,7 +4469,7 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
     if (adminSuggMissing) {
       if (badge) badge.textContent = "";
       box.innerHTML = '<p style="font-size:16px;color:var(--gold);font-weight:800">' +
-        '⚠ Suggestions table not set up yet — run factory-cloud/suggestions.sql once in ' +
+        '⚠ Suggestions table not set up yet — run factory-cloud/switch-on.sql once in ' +
         'Supabase SQL Editor, then reopen Admin. The box on Home shows "warming up" until then.</p>';
       return;
     }
@@ -4469,7 +4633,10 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
           .then(function (rows) { return (rows || []).map(function (r) { return r.edition_date; }); });
       });
     },
-    isOwnerSession: isOwnerSession
+    isOwnerSession: isOwnerSession,
+    loadAdminStats: loadAdminStats,
+    renderAdminStats: renderAdminStats,
+    track: shzTrackReal
   };
 })();
 
