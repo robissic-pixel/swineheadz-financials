@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="shz-build" content="2026-12-29-cloud-accounts-teasers-v22">
+<meta name="shz-build" content="2026-12-29-every-tool-one-roof-v24">
 <title>SwineHeadz Trading Factory — Live Crypto Charts, Liquidity Levels + News Wire</title>
 <meta name="description" content="🏭 SwineHeadz Trading Factory — every tool, one roof. Live BTC/ETH/SOL and TradFi charts, yellow-glow liquidity levels, Tetris block candles for members, and the News Wire. Install free on phone or desktop. Education only, not financial advice, DYOR.">
 <meta name="theme-color" content="#000000">
@@ -575,7 +575,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 
 <section class="modules" aria-label="Modules">
 <h2 class="fd">🏭 Every tool. <span class="accent">One roof.</span></h2>
-<p class="sub">Charts and news only — tap <b class="gold">Chart</b> above for the full chart room. Every other tool is 🔒 members-only: sign up free for saving, your desk, and the teasers.</p>
+<p class="sub">Tap <b class="gold">Chart</b> above for the full chart room. Guests: charts + news. Free email: saving, Journal Desk, Pen + teasers. Paid/owner: every tool unlocked.</p>
 <div class="dock" id="dock"></div>
 </section>
 
@@ -634,11 +634,18 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <section id="alertsView" class="view" aria-label="Alert Board teaser"><div id="alertsTeaser"></div></section>
 <section id="setupsView" class="view" aria-label="Daily Setups teaser"><div id="setupsTeaser"></div></section>
 <section id="slopView" class="view" aria-label="Slop Report teaser"><div id="slopTeaser"></div></section>
+<section id="deskView" class="view" aria-label="The Desk"><div id="deskTool"></div></section>
+<section id="capitalView" class="view" aria-label="Capital Flow"><div id="capitalTool"></div></section>
+<section id="streamsView" class="view" aria-label="Three Streams"><div id="streamsTool"></div></section>
+<section id="academyView" class="view" aria-label="Academy"><div id="academyTool"></div></section>
+<section id="tickerView" class="view" aria-label="Stream Ticker"><div id="tickerTool"></div></section>
+<section id="calendarView" class="view" aria-label="Economic Calendar"><div id="calendarTool"></div></section>
+
 
 <footer>
 <span class="fname fd">🐷 <span class="gold">SwineHeadz</span> Trading Factory</span>
 <p class="guestLine" id="footerLine">You're viewing charts + news only, normal candles. Sign up free to unlock 🧱 Tetris candles, save your work, open your desk, and unlock the teasers.</p>
-<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-cloud-accounts-teasers-v22 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
+<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-every-tool-one-roof-v24 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
 </footer>
 </main>
 
@@ -694,7 +701,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <div id="toast" role="status"></div>
 
 <script>
-const SHZ_BUILD="2026-12-29-cloud-accounts-teasers-v22";
+const SHZ_BUILD="2026-12-29-every-tool-one-roof-v24";
 try{if(location.protocol.startsWith("http")){fetch(location.pathname+"?cb="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="shz-build" content="([^"]+)"/);if(m&&m[1]!==SHZ_BUILD&&!sessionStorage.getItem("shz_reloaded_"+m[1])){sessionStorage.setItem("shz_reloaded_"+m[1],"1");location.replace(location.pathname+"?v="+encodeURIComponent(m[1])+location.hash)}}).catch(()=>{})}}catch(e){}
 const MEMBER="https://muse.ai/s/shz-terminal-xrz6xi9zhxct31/qhI7Pip4z1EzI2SnB1RfKaLnyOI_u9c-UsuGSDAuNwo";
 let feed=null,sym="BTC",tf="240",showRSI=true,showLiq=true,showBlue=true,tool="cursor",liqWin=null;
@@ -706,8 +713,8 @@ let view={n:110,end:null,endF:null,yOff:0,yScale:1},hover=null,draft=null,select
 const drawings={}; // session only, per symbol
 const $=id=>document.getElementById(id);
 let currentView="home";
-function showView(v,push=true){if(!["home","chart","news","journal","pen","alerts","setups","slop"].includes(v))v="home";currentView=v;
- ["home","chart","news","journal","pen","alerts","setups","slop"].forEach(x=>{$(x+"View").classList.toggle("on",x===v)});
+function showView(v,push=true){if(!["home","chart","news","journal","pen","alerts","setups","slop","desk","capital","streams","academy","ticker","calendar"].includes(v))v="home";currentView=v;
+ ["home","chart","news","journal","pen","alerts","setups","slop","desk","capital","streams","academy","ticker","calendar"].forEach(x=>{$(x+"View").classList.toggle("on",x===v)});
  document.querySelectorAll("[data-view]").forEach(b=>{const on=b.dataset.view===v;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
  document.title=(v==="chart"?"Chart · ":v==="news"?"News · ":v==="journal"?"Journal Desk · ":v==="pen"?"The Pen · ":v==="alerts"?"Alert Board · ":v==="setups"?"Daily Setups · ":v==="slop"?"Slop Report · ":"")+"SwineHeadz Trading Factory — Guest Charts + News";
  if(push&&location.hash!=="#"+v)history.pushState(null,"","#"+v);
@@ -715,6 +722,7 @@ function showView(v,push=true){if(!["home","chart","news","journal","pen","alert
  if(v==="journal"&&typeof renderJournal==="function")renderJournal();
  if(v==="pen"&&typeof renderPen==="function")renderPen();
  if(["alerts","setups","slop"].includes(v)&&typeof renderTeaser==="function")renderTeaser(v);
+ if(["desk","capital","streams","academy","ticker","calendar"].includes(v)&&typeof renderTool==="function")renderTool(v);
  scrollTo({top:0,behavior:"smooth"})}
 function routeFromHash(){showView((location.hash||"#home").slice(1),false)}
 document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>showView(b.dataset.view));
@@ -1999,7 +2007,7 @@ function render(){if(!feed)return;hideBrickLoader();const q=quote(),c=chartEntry
  $("teasers").innerHTML=`<button class="teaserTap" data-teaser-go="setups"><span>🎯 ${feed.setups?.headline||"Daily Trade Setups"}</span><br><b>${feed.setups?.verdictSummary||""}</b><div class="stamp">Tap to open the Setups teaser</div></button>
  <button class="teaserTap" data-teaser-go="slop"><span>🥣 ${feed.slop?.headline||"The Slop Report"}</span><br><b>F&G crypto ${feed.slop?.fearGreed?.crypto?.value??"—"} · stocks ${feed.slop?.fearGreed?.stocks?.value??"—"}</b><div class="stamp">Tap to open the Slop teaser</div></button>
  <div class="stamp">Headlines free — full pack + Slop for paid members.</div>`;
- renderNews();renderAuthUI();if(["alerts","setups","slop"].includes(currentView)&&typeof renderTeaser==="function")renderTeaser(currentView);
+ renderNews();renderAuthUI();if(["alerts","setups","slop"].includes(currentView)&&typeof renderTeaser==="function")renderTeaser(currentView);if(["desk","capital","streams","academy","ticker","calendar"].includes(currentView)&&typeof renderTool==="function")renderTool(currentView);
  if(currentUser()&&JSON.stringify(drawings)!==lastDrawHash)persistUserData();
  drawAll()}
 
@@ -2010,9 +2018,9 @@ function openTeaser(kind){
  showView(kind)}
 function teaserUpsell(kind){
  const u=currentUser(),plan=u?.plan||"free",paid=plan==="paid"||plan==="owner";
- if(paid)return `<div class="teaserUpsell"><h3 class="fd" style="font-size:26px;margin:0 0 8px">💎 You're ${plan==="owner"?"OWNER":"PAID"} — full feed is yours</h3>
- <p class="teaserMeta">This website snapshot stays teaser-only for everybody (levels and full bodies never ride the public feed). Your full ${TEASER_META[kind].name} lives in the member app.</p>
- <a class="bGold fd" style="display:inline-block;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:900" href="${MEMBER}" target="_blank" rel="noreferrer">Open full member app ↗</a></div>`;
+ if(paid)return `<div class="teaserUpsell"><h3 class="fd" style="font-size:26px;margin:0 0 8px">💎 You're ${plan==="owner"?"OWNER":"PAID"} — full edition lane</h3>
+ <div id="paidFull-${kind}"><p class="teaserMeta">Pulling your full ${TEASER_META[kind].name} from the paid lane…</p></div>
+ <p class="stamp">Full editions never ride the public feed — they load from the paid lane, readable only by paid/owner accounts.</p></div>`;
  return `<div class="teaserUpsell"><h3 class="fd" style="font-size:26px;margin:0 0 8px">🔒 Full ${TEASER_META[kind].name} is paid membership</h3>
  <p class="teaserMeta"><b class="gold">$5/mo launch special</b> · regular $12/mo on Whop. Same email as your Factory account — then Robissic activates you in Admin.</p>
  <button class="bGold fd" style="padding:14px 22px;border-radius:999px;border:0;font-weight:900;min-height:52px" data-teaser-whop="1">💎 Join on Whop — $5 launch / $12 regular</button></div>`}
@@ -2052,15 +2060,114 @@ function renderTeaser(kind){
    </div>
    <p class="teaserMeta" style="margin-top:14px">Headline + sentiment free. The full Slop — macro, ETF flows, calendar, news read — is paid.</p>`;
  }
- box.innerHTML=teaserShell(kind,inner);wireTeaser(box)}
+ box.innerHTML=teaserShell(kind,inner);wireTeaser(box);if(isFull())fillPaidFull(kind)}
+function fillPaidFull(kind){
+ const el=$("paidFull-"+kind);if(!el)return;
+ const done=html=>{el.innerHTML=html};
+ if(!window.__shzCloud?.paidContent){done(`<p class="teaserMeta">Paid lane wiring — full edition in the member app for now.</p><a class="bGold fd" style="display:inline-block;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:900" href="${MEMBER}" target="_blank" rel="noreferrer">Open full member app ↗</a>`);return}
+ window.__shzCloud.paidContent(kind).then(row=>{
+  if(!row){done(`<p class="teaserMeta">Paid lane is attached — tonight's full edition publishes here once the publisher lane is switched on. Until then: member app.</p><a class="bGold fd" style="display:inline-block;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:900" href="${MEMBER}" target="_blank" rel="noreferrer">Open full member app ↗</a>`);return}
+  const pay=row.payload||{};
+  const body=pay.body||pay.text||"";
+  const items=Array.isArray(pay.items)?pay.items:[];
+  done(`<p class="teaserMeta"><b class="gold">${jdEsc(pay.headline||TEASER_META[kind].name)}</b> · ${jdEsc(row.edition_date||"")}</p>`+
+   (body?`<div class="teaserMeta" style="white-space:pre-wrap;text-align:left">${jdEsc(body)}</div>`:"")+
+   (items.length?`<div class="teaserRows">${items.map(i=>`<div class="teaserRow"><span>${jdEsc(typeof i==="string"?i:(i.title||i.label||""))}</span><b>${jdEsc(typeof i==="string"?"":(i.detail||i.value||""))}</b></div>`).join("")}</div>`:""));
+ }).catch(()=>done(`<p class="teaserMeta">Paid lane not switched on yet (table/publisher pending) — full edition in the member app.</p><a class="bGold fd" style="display:inline-block;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:900" href="${MEMBER}" target="_blank" rel="noreferrer">Open full member app ↗</a>`))}
 function wireTeaser(box){
  box.querySelectorAll("[data-teaser-back]").forEach(b=>b.onclick=()=>showView("home"));
  box.querySelectorAll("[data-teaser-whop]").forEach(b=>b.onclick=()=>openModal("Full feeds and every tool are paid membership — join on Whop with the same email as your Factory account, then Robissic activates you."))}
 
+
+// ---- Every tool, one roof: attached tool views (Robissic Dec 29) ----
+const TOOL_META={desk:["🪑","The Desk"],capital:["🌊","Capital Flow"],streams:["🌊","Three Streams"],academy:["🎓","Academy"],ticker:["📺","Stream Ticker"],calendar:["🗓️","Economic Calendar"]};
+const planOf=()=>currentUser()?.plan||"free";
+const isFull=()=>["paid","owner"].includes(planOf());
+function openTool(kind){
+ if(kind==="desk"){
+  if(!currentUser()){openAuth("signup","Sign up free to open your desk — Journal Desk, positions and teasers, right here.");return}
+  if(!isFull()){showView("journal");showToast("🪑 Your desk is your Journal Desk on the free plan");return}
+  showView("desk");return}
+ if(!isFull()){openModal(TOOL_META[kind][0]+" "+TOOL_META[kind][1]+" is a paid tool, attached right here on the website for paid members and the owner. "+(currentUser()?"Your free plan covers charts, news, saving, Journal Desk, Pen and the teasers.":"Guests get charts and news only — sign up free for Journal Desk, Pen and teasers."));return}
+ showView(kind)}
+function toolShell(kind,inner){
+ return `<button class="pill fd backBtn" data-tool-back="1">← Back to Home</button>
+ <section class="teaserHero"><div class="eyebrow fm">${planOf()==="owner"?"👑 OWNER":"💎 PAID"} · ATTACHED ON SWINEHEADZ.COM</div>
+ <h2 class="fd teaserBig">${TOOL_META[kind][0]} ${TOOL_META[kind][1]}</h2>${inner}
+ <p class="stamp" style="margin-top:14px">⚠ Not financial advice — education only, DYOR.</p></section>`}
+function wireTool(box){box.querySelectorAll("[data-tool-back]").forEach(b=>b.onclick=()=>showView("home"))}
+const STREAM_EPISODES=[{"date": "1792-03-01", "title": "Panic of 1792 \u2014 America's first crash", "lane": "stocks", "era": "1792\u20131836 \u00b7 The Buttonwood Era", "driver": "Credit & banking", "lesson": "The playbook was written at the very start: leveraged speculation, a crash, and the government stepping in to stop the bleeding."}, {"date": "1792-05-17", "title": "The Buttonwood Agreement \u2014 Wall Street is born", "lane": "stocks", "era": "1792\u20131836 \u00b7 The Buttonwood Era", "driver": "Policy & institutions", "lesson": "Markets are agreements before they are buildings. Trust and rules came first; the exchange followed."}, {"date": "1819-06-01", "title": "Panic of 1819 \u2014 the first great depression", "lane": "stocks", "era": "1792\u20131836 \u00b7 The Buttonwood Era", "driver": "Credit & banking", "lesson": "Credit booms feel like prosperity until the bill arrives. The blame game after a bust shapes politics for a generation."}, {"date": "1833-09-23", "title": "Jackson kills the Bank", "lane": "stocks", "era": "1792\u20131836 \u00b7 The Buttonwood Era", "driver": "Policy & institutions", "lesson": "Destroying the referee doesn't end the game; it just moves the risk somewhere less visible."}, {"date": "1837-05-10", "title": "Panic of 1837 \u2014 banks suspend payment", "lane": "stocks", "era": "1837\u20131869 \u00b7 Panics & Civil War", "driver": "Money & central banks", "lesson": "When everyone wants hard money at once, paper promises get tested \u2014 a pattern crypto stablecoins would repeat in 2022."}, {"date": "1857-08-24", "title": "Panic of 1857 \u2014 the railroad bubble bursts", "lane": "stocks", "era": "1837\u20131869 \u00b7 Panics & Civil War", "driver": "Credit & banking", "lesson": "New technology plus leverage plus fraud is an old recipe. The telegraph just made contagion faster."}, {"date": "1862-02-25", "title": "Greenbacks \u2014 America prints to fund the Civil War", "lane": "stocks", "era": "1837\u20131869 \u00b7 Panics & Civil War", "driver": "War & geopolitics", "lesson": "War finance invented modern fiat money \u2014 and markets have traded government credibility ever since."}, {"date": "1869-09-24", "title": "Black Friday 1869 \u2014 the gold corner", "lane": "stocks", "era": "1837\u20131869 \u00b7 Panics & Civil War", "driver": "Energy & commodities", "lesson": "Corners work until the biggest holder decides they don't. The government is always the whale."}, {"date": "1873-09-18", "title": "Panic of 1873 \u2014 Jay Cooke falls, NYSE closes", "lane": "stocks", "era": "1873\u20131913 \u00b7 Railroads & Robber Barons", "driver": "Credit & banking", "lesson": "Infrastructure booms build real assets and unreal balance sheets at the same time."}, {"date": "1893-05-04", "title": "Panic of 1893 \u2014 silver, railroads, and bank runs", "lane": "stocks", "era": "1873\u20131913 \u00b7 Railroads & Robber Barons", "driver": "Money & central banks", "lesson": "When the currency itself is in question, every asset gets repriced at once."}, {"date": "1907-10-22", "title": "Panic of 1907 \u2014 Morgan's library rescue", "lane": "stocks", "era": "1873\u20131913 \u00b7 Railroads & Robber Barons", "driver": "Credit & banking", "lesson": "A system that needs one old man in a library to save it will eventually build an institution instead."}, {"date": "1913-12-23", "title": "The Federal Reserve is created", "lane": "stocks", "era": "1873\u20131913 \u00b7 Railroads & Robber Barons", "driver": "Money & central banks", "lesson": "The most important ticker in markets isn't a stock \u2014 it's the central bank's next move."}, {"date": "1914-07-31", "title": "WWI \u2014 the NYSE shuts for four months", "lane": "stocks", "era": "1914\u20131929 \u00b7 War & the Roaring Twenties", "driver": "War & geopolitics", "lesson": "Sometimes the circuit breaker is simply closing the doors. Capital flows decide who finances history."}, {"date": "1921-08-24", "title": "1920\u201321 bust \u2014 deflation after the war", "lane": "stocks", "era": "1914\u20131929 \u00b7 War & the Roaring Twenties", "driver": "Money & central banks", "lesson": "The Fed's first great tightening worked brutally fast. The boom it cleared the way for ended just as brutally."}, {"date": "1929-10-29", "title": "Black Tuesday \u2014 the Great Crash", "lane": "stocks", "era": "1929\u20131945 \u00b7 Depression & War", "driver": "Credit & banking", "lesson": "Leverage turns a correction into a collapse. Margin debt made every seller a forced seller."}, {"date": "1941-12-08", "title": "Pearl Harbor \u2014 America enters WWII", "lane": "stocks", "era": "1929\u20131945 \u00b7 Depression & War", "driver": "War & geopolitics", "lesson": "Markets price the future, not the headline. War was terrible news and, for earnings, a turning point."}, {"date": "1945-09-02", "title": "V-J Day \u2014 the postwar boom & the Bretton Woods order", "lane": "stocks", "era": "1945\u20131971 \u00b7 Postwar Boom & Bretton Woods", "driver": "War & geopolitics", "lesson": "The dollar became the world's money by design, not accident. Every later fight over fiat, gold, and eventually Bitcoin traces back to this settlement."}, {"date": "1946-05-29", "title": "Price controls come off \u2014 inflation and the 1946 bear market", "lane": "stocks", "era": "1945\u20131971 \u00b7 Postwar Boom & Bretton Woods", "driver": "Policy & institutions", "lesson": "Markets can fall for years on fear of a recession that never comes. Cheap stocks and bad headlines often arrive together."}, {"date": "1950-06-26", "title": "Korean War \u2014 guns, inflation, and the Fed breaks free", "lane": "stocks", "era": "1945\u20131971 \u00b7 Postwar Boom & Bretton Woods", "driver": "War & geopolitics", "lesson": "War finance always tests central-bank independence. 1951 is when the modern Fed \u2014 the one crypto was born protesting \u2014 actually begins."}, {"date": "1957-10-04", "title": "Sputnik shock & the 1957\u201358 recession", "lane": "stocks", "era": "1945\u20131971 \u00b7 Postwar Boom & Bretton Woods", "driver": "Technology & industry", "lesson": "A technological shock from a rival can redirect an entire economy's capital. Sputnik did to 1957 what AI headlines do now."}, {"date": "1962-05-28", "title": "The Kennedy Slide \u2014 a president vs. steel", "lane": "stocks", "era": "1945\u20131971 \u00b7 Postwar Boom & Bretton Woods", "driver": "Policy & institutions", "lesson": "When a president picks a fight with an industry, the whole tape pays. Political risk is priced in minutes, resolved in months."}, {"date": "1962-10-22", "title": "Cuban Missile Crisis \u2014 thirteen days at the edge", "lane": "stocks", "era": "1945\u20131971 \u00b7 Postwar Boom & Bretton Woods", "driver": "War & geopolitics", "lesson": "Even existential risk gets priced, and the bottom often prints at maximum fear. Survival itself was the catalyst."}, {"date": "1963-11-22", "title": "JFK assassination \u2014 the market stops", "lane": "stocks", "era": "1945\u20131971 \u00b7 Postwar Boom & Bretton Woods", "driver": "Policy & institutions", "lesson": "Markets hate a vacuum more than bad news. Once succession was clear, capital went back to work."}, {"date": "1966-08-01", "title": "1966 credit crunch \u2014 the Fed slams the brakes", "lane": "stocks", "era": "1945\u20131971 \u00b7 Postwar Boom & Bretton Woods", "driver": "Money & central banks", "lesson": "Liquidity can vanish by regulation as surely as by panic. When the Fed wants financial conditions tighter, it usually gets them."}, {"date": "1968-12-03", "title": "Guns, butter & inflation \u2014 the 1968\u201370 bear market", "lane": "stocks", "era": "1945\u20131971 \u00b7 Postwar Boom & Bretton Woods", "driver": "War & geopolitics", "lesson": "Inflation plus tightening is the bear market that needs no crash. It just grinds, and the most loved stocks fall furthest."}, {"date": "1970-06-21", "title": "Penn Central \u2014 the bankruptcy that froze credit", "lane": "stocks", "era": "1945\u20131971 \u00b7 Postwar Boom & Bretton Woods", "driver": "Credit & banking", "lesson": "Contagion runs through funding, not just balance sheets. Whoever lends overnight holds the system's life in their hands."}, {"date": "1971-08-16", "title": "The Nixon Shock \u2014 gold window closes", "lane": "stocks", "era": "1971\u20131982 \u00b7 Inflation Decade", "driver": "Money & central banks", "lesson": "Money itself is a policy choice. Every later debate about hard money starts on this date."}, {"date": "1973-10-17", "title": "Oil embargo & the 1973\u201374 bear market", "lane": "stocks", "era": "1971\u20131982 \u00b7 Inflation Decade", "driver": "Energy & commodities", "lesson": "Energy shocks hit everything at once: growth, inflation, and confidence."}, {"date": "1981-08-12", "title": "Volcker's hammer \u2014 rates near 20%", "lane": "stocks", "era": "1971\u20131982 \u00b7 Inflation Decade", "driver": "Money & central banks", "lesson": "When the Fed truly tightens, everything reprices. When it stops, the recovery can be violent."}, {"date": "1987-10-19", "title": "Black Monday \u2014 dollar slide, rising rates, computer selling", "lane": "stocks", "era": "1982\u20132000 \u00b7 The Long Bull", "driver": "Money & central banks", "lesson": "Market machinery can amplify a decline. Circuit breakers exist because of this day."}, {"date": "1990-08-02", "title": "Iraq invades Kuwait \u2014 oil spike", "lane": "stocks", "era": "1982\u20132000 \u00b7 The Long Bull", "driver": "War & geopolitics", "lesson": "Markets often bottom on maximum uncertainty, not on good news."}, {"date": "1998-09-23", "title": "LTCM \u2014 the hedge fund that almost broke Wall Street", "lane": "stocks", "era": "1982\u20132000 \u00b7 The Long Bull", "driver": "Credit & banking", "lesson": "Leverage + crowded trades = contagion, no matter how smart the models look."}, {"date": "2000-03-10", "title": "Internet mania meets Fed hikes \u2014 dot-com peak & bust", "lane": "stocks", "era": "2000\u20132009 \u00b7 Bust, Terror, Crisis", "driver": "Technology & industry", "lesson": "Being right about the technology is not the same as being right about the price."}, {"date": "2001-09-17", "title": "September 11 \u2014 markets reopen", "lane": "stocks", "era": "2000\u20132009 \u00b7 Bust, Terror, Crisis", "driver": "War & geopolitics", "lesson": "Shock events move prices fast; underlying trends decide what happens next."}, {"date": "2008-09-15", "title": "Lehman falls \u2014 the Global Financial Crisis", "lane": "stocks", "era": "2000\u20132009 \u00b7 Bust, Terror, Crisis", "driver": "Credit & banking", "lesson": "The crisis that broke trust in banks is the reason crypto exists."}, {"date": "2009-01-03", "title": "Bitcoin's genesis block", "lane": "crypto", "era": "2009\u20132016 \u00b7 Crypto Is Born", "driver": "Money & central banks", "lesson": "Every asset class starts as an idea nobody can price."}, {"date": "2010-05-06", "title": "Europe's debt crisis & the Flash Crash", "lane": "stocks", "era": "2009\u20132016 \u00b7 Crypto Is Born", "driver": "Credit & banking", "lesson": "Liquidity can disappear exactly when everyone wants it."}, {"date": "2014-02-24", "title": "Mt. Gox collapse", "lane": "crypto", "era": "2009\u20132016 \u00b7 Crypto Is Born", "driver": "Trust & custody", "lesson": "Not your keys, not your coins \u2014 crypto's first great lesson, learned the hard way."}, {"date": "2015-08-24", "title": "China devaluation shock", "lane": "both", "era": "2009\u20132016 \u00b7 Crypto Is Born", "driver": "Money & central banks", "lesson": "Globalization means a policy move in Beijing can gap down New York before breakfast."}, {"date": "2016-06-24", "title": "Brexit vote shocks markets", "lane": "both", "era": "2016\u20132019 \u00b7 Populism & Mania", "driver": "Policy & institutions", "lesson": "Political shocks are usually buying opportunities in hindsight and terrifying in real time."}, {"date": "2017-12-17", "title": "Wall Street opens Bitcoin futures \u2014 first mania, long winter", "lane": "crypto", "era": "2016\u20132019 \u00b7 Populism & Mania", "driver": "Policy & institutions", "lesson": "Parabolic moves end parabolically. The technology survived; the leverage didn't."}, {"date": "2018-02-05", "title": "Inflation scare \u2014 Volmageddon", "lane": "stocks", "era": "2016\u20132019 \u00b7 Populism & Mania", "driver": "Money & central banks", "lesson": "Shorting volatility is picking up pennies in front of a steamroller."}, {"date": "2020-03-12", "title": "COVID crash \u2014 everything sells", "lane": "both", "era": "2020\u20132021 \u00b7 Pandemic & Stimulus", "driver": "World shocks", "lesson": "In a liquidity crisis you sell what you can, not what you want. The recovery rewarded whoever survived."}, {"date": "2021-01-28", "title": "GameStop \u2014 the meme stock revolt", "lane": "both", "era": "2020\u20132021 \u00b7 Pandemic & Stimulus", "driver": "Policy & institutions", "lesson": "Positioning is a fundamental. Crowded shorts are fuel."}, {"date": "2021-11-10", "title": "Cheap money ends \u2014 inflation, Fed hikes & the crypto winter", "lane": "crypto", "era": "2022\u20132023 \u00b7 Inflation & Contagion", "driver": "Money & central banks", "lesson": "When liquidity drains, the most speculative assets drain first and furthest."}, {"date": "2022-05-09", "title": "Terra/Luna death spiral", "lane": "crypto", "era": "2022\u20132023 \u00b7 Inflation & Contagion", "driver": "Trust & custody", "lesson": "Yield that comes from nowhere is risk in disguise."}, {"date": "2022-11-11", "title": "FTX bankruptcy", "lane": "crypto", "era": "2022\u20132023 \u00b7 Inflation & Contagion", "driver": "Trust & custody", "lesson": "Mt. Gox's lesson, relearned at 100x scale: custody is the product."}, {"date": "2023-03-10", "title": "Silicon Valley Bank run", "lane": "both", "era": "2022\u20132023 \u00b7 Inflation & Contagion", "driver": "Credit & banking", "lesson": "Duration risk is real risk, even in 'safe' bonds \u2014 and runs now move at tweet speed."}, {"date": "2024-01-11", "title": "Spot Bitcoin ETFs launch", "lane": "crypto", "era": "2024\u2013Today \u00b7 Institutions Arrive", "driver": "Policy & institutions", "lesson": "Access is a catalyst. Wrapping an asset for Wall Street changes its buyer base forever."}, {"date": "2024-08-05", "title": "Yen carry-trade unwind", "lane": "both", "era": "2024\u2013Today \u00b7 Institutions Arrive", "driver": "Money & central banks", "lesson": "Hidden leverage in funding markets is the market's recurring jump-scare."}, {"date": "2025-04-03", "title": "'Liberation Day' tariff crash \u2014 and the pause rally", "lane": "both", "era": "2024\u2013Today \u00b7 Institutions Arrive", "driver": "Policy & institutions", "lesson": "Policy is a position. Markets can crash and melt up on the same man's signature within a week."}, {"date": "2025-05-12", "title": "Geneva tariff truce \u2014 Washington and Beijing step back", "lane": "both", "era": "2025\u2013Today \u00b7 Tariffs, War & the AI Listings", "driver": "Policy & institutions", "lesson": "The crash and the recovery had the same cause \u2014 one policy lever, pulled both ways. Relief rallies are policy trades too."}, {"date": "2025-06-13", "title": "The Twelve-Day War \u2014 Israel, Iran, and US bunker-busters", "lane": "both", "era": "2025\u2013Today \u00b7 Tariffs, War & the AI Listings", "driver": "War & geopolitics", "lesson": "War risk is priced on the chokepoint, not the battlefield. When Hormuz stayed open, the oil spike had nothing to stand on."}, {"date": "2025-07-18", "title": "GENIUS Act signed \u2014 stablecoins become federal law", "lane": "both", "era": "2025\u2013Today \u00b7 Tariffs, War & the AI Listings", "driver": "Policy & institutions", "lesson": "Legitimacy is a liquidity event. When the law names an asset class, institutional money can finally size it."}, {"date": "2025-09-17", "title": "The Fed finally cuts \u2014 easing resumes into record highs", "lane": "both", "era": "2025\u2013Today \u00b7 Tariffs, War & the AI Listings", "driver": "Money & central banks", "lesson": "The most dangerous moment in a cycle is often right after the good news lands \u2014 the top printed three weeks after the cut everyone waited for."}, {"date": "2025-10-01", "title": "The longest shutdown \u2014 Washington goes dark for 43 days", "lane": "both", "era": "2025\u2013Today \u00b7 Tariffs, War & the AI Listings", "driver": "Policy & institutions", "lesson": "When the referee stops publishing the score, positioning becomes guesswork \u2014 and guesswork is where leverage goes to die."}, {"date": "2025-10-10", "title": "10/10 \u2014 rare-earth controls, a 100% tariff threat, $19B liquidated", "lane": "both", "era": "2025\u2013Today \u00b7 Tariffs, War & the AI Listings", "driver": "Policy & institutions", "lesson": "24/7 markets absorb weekend policy shocks for everyone. Record leverage plus one headline equals a liquidation cascade no stop can outrun."}, {"date": "2026-01-20", "title": "'Sell America' \u2014 Europe tariff threat and gold at $5,600", "lane": "both", "era": "2025\u2013Today \u00b7 Tariffs, War & the AI Listings", "driver": "Policy & institutions", "lesson": "When the world's reserve issuer becomes the headline risk, the hedge is the oldest asset on this wall \u2014 and even it eventually gets sold."}, {"date": "2026-02-28", "title": "War on Iran \u2014 Hormuz disrupted, Brent to $119", "lane": "both", "era": "2025\u2013Today \u00b7 Tariffs, War & the AI Listings", "driver": "War & geopolitics", "lesson": "The Twelve-Day War priced a Hormuz closure that never happened. This time the disruption was real, and every asset repriced off one strait."}, {"date": "2026-05-22", "title": "Warsh takes the Fed \u2014 a hawk inherits the chair", "lane": "both", "era": "2025\u2013Today \u00b7 Tariffs, War & the AI Listings", "driver": "Money & central banks", "lesson": "A new chair is a regime change, not a personnel story. Markets had priced a cutter and got a hawk."}, {"date": "2026-06-12", "title": "SpaceX lists \u2014 the $75B IPO that drained the tape", "lane": "stocks", "era": "2025\u2013Today \u00b7 Tariffs, War & the AI Listings", "driver": "Technology & industry", "lesson": "Mega-IPOs are liquidity events for the whole market, not just the ticker. Somebody's buy is always somebody else's sell."}, {"date": "2026-09-15", "title": "Clarity Act fails \u2014 crypto's market-structure law dies 49\u201350", "lane": "crypto", "era": "2025\u2013Today \u00b7 Tariffs, War & the AI Listings", "driver": "Policy & institutions", "lesson": "GENIUS showed what a signature can give; Clarity showed what a vote can take away. Policy beta cuts both directions."}, {"date": "2026-09-16", "title": "The Fed hikes again \u2014 tightening into a falling tape", "lane": "both", "era": "2025\u2013Today \u00b7 Tariffs, War & the AI Listings", "driver": "Money & central banks", "lesson": "The thesis gate exists for this: when the central bank tightens into weakness, every long is fighting the referee."}, {"date": "2026-10-29", "title": "Binance hacked for $6.3B \u2014 the largest crypto theft on record", "lane": "crypto", "era": "2025\u2013Today \u00b7 Tariffs, War & the AI Listings", "driver": "Trust & custody", "lesson": "Mt. Gox, FTX, now Binance: custody failures scale with the industry. The lesson never changes, only the number of zeros."}, {"date": "2026-11-03", "title": "Midterms flip Congress \u2014 AI regulation fear hits the Nasdaq", "lane": "both", "era": "2025\u2013Today \u00b7 Tariffs, War & the AI Listings", "driver": "Policy & institutions", "lesson": "Elections move markets through the rules they threaten, not the speeches. The AI trade met its regulator."}, {"date": "2026-11-19", "title": "Anthropic's record IPO \u2014 the AI bubble's biggest listing", "lane": "stocks", "era": "2025\u2013Today \u00b7 Tariffs, War & the AI Listings", "driver": "Technology & industry", "lesson": "Two largest IPOs in history in one year is what a capex mania looks like from the tape. Size is a sentiment indicator."}, {"date": "2026-12-02", "title": "The quantum scare \u2014 Washington warns, Bitcoin reprices its own cryptography", "lane": "crypto", "era": "2025\u2013Today \u00b7 Tariffs, War & the AI Listings", "driver": "Technology & industry", "lesson": "An asset secured by math can be repriced by math. The defense \u2014 moving coins and upgrading signatures \u2014 became the trade itself."}];
+function renderTool(kind){
+ const box=$(kind+"Tool");if(!box)return;
+ if(!isFull()&&kind!=="desk"){box.innerHTML=toolShell(kind,`<p class="teaserMeta">🔒 Paid tool — join on Whop, same email, and Robissic activates you in Admin.</p>`);wireTool(box);return}
+ let inner="";
+ if(kind==="capital"){
+  inner=`<p class="teaserMeta">Intermarket capital flow, attached live — WTI rides the Hyperliquid xyz:CL perp, equity legs carry Alpha Vantage closes, every card source-tagged.</p>
+  <iframe title="Capital Flow" src="../intermarket-flow/" style="width:100%;height:78vh;border:2px solid var(--gold);border-radius:14px;background:#000" loading="lazy"></iframe>
+  <p class="stamp">If the frame ever refuses to load on your browser: <a href="../intermarket-flow/" target="_blank" rel="noopener">open Capital Flow full-screen ↗</a></p>`;
+ }else if(kind==="streams"){
+  inner=`<p class="teaserMeta">World event → market move → lesson. ${STREAM_EPISODES.length} episodes, 1792 to today. No world event, no marker — price alone never earns a spot.</p>
+  <div class="teaserRows">${[...STREAM_EPISODES].reverse().map(e=>`<div class="teaserRow" style="align-items:flex-start"><span>${e.lane==="crypto"?"🪙":e.lane==="both"?"🌊":"📈"} <b>${jdEsc(e.date.slice(0,4))}</b> · ${jdEsc(e.title)}<br><small class="dim">${jdEsc(e.era)} · ${jdEsc(e.driver)}<br>🎓 ${jdEsc(e.lesson)}</small></span></div>`).join("")}</div>`;
+ }else if(kind==="academy"){
+  const mods=[["1","What Is Crypto?","Money is a shared belief with rules · Bitcoin, Ethereum & the altcoin field · scams, hype & basic defense"],
+  ["2","Wallets & Self-Custody","What a wallet actually holds · hot vs cold · seed phrases & recovery discipline"],
+  ["3","Reading Charts Like a Story","Structure, levels, liquidity — pattern first, level second"],
+  ["4","The SwineHeadz Trading System","Themes, the 5% filter, level-to-level management"],
+  ["5","Risk Management","Stop caps 5K=$25 · 10K=$50 · 25K=$100 — size from the stop"],
+  ["6","Psychology & Discipline","Journal every trade, incidents honest, no revenge sizing"],
+  ["7","AI Trading Tools","Your choice of AI coach on your Journal — prompts, screenshots, review"],
+  ["8","From Paper to Live","Challenge phases, targets, loss limits, passing without blowing up"]];
+  inner=`<p class="teaserMeta">Learn the market. Trade with a system. Eight gates, one clear path — build judgment before position size.</p>
+  <div class="teaserRows">${mods.map(m=>`<div class="teaserRow"><span>🎓 Gate ${m[0]} · <b>${m[1]}</b><br><small class="dim">${m[2]}</small></span></div>`).join("")}</div>
+  <p class="teaserMeta" style="margin-top:14px">Full lessons + quizzes live in the Academy course lane — wiring the lesson reader into this view is the next data lane; the curriculum above is the real course map, not a placeholder.</p>
+  <a class="bGold fd" style="display:inline-block;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:900" href="${MEMBER}" target="_blank" rel="noreferrer">Open Academy in the member app ↗</a>`;
+ }else if(kind==="ticker"){
+  const qs=feed?.market?.quotes||[],a=feed?.alerts?.[0];
+  inner=`<p class="teaserMeta">🐷 SWINEHEADZ DESK LIVE TAPE — the stream overlay feed, attached. Snapshot as of ${feed?ct(feed.generatedAt):"—"}, page re-pulls every 60s.</p>
+  <div style="overflow:hidden;border:2px solid var(--gold);border-radius:14px;background:#000;padding:16px"><div class="tapeRow" style="animation-duration:40s">${qs.map(q=>`<span class="tapeItem fm"><span class="gold">${q.symbol}</span><span>${money(q.price)}</span><span class="${q.changePct>=0?"up":"dn"}">${q.changePct>=0?"🟢⬆️ +":"🔴⬇️ "}${q.changePct?.toFixed(2)}%</span></span>`).join("")}</div></div>
+  <div class="teaserRows">
+  ${a?`<div class="teaserRow"><span>🚨 Latest fire</span><b>${a.direction==="long"?"🟢⬆️":"🔴⬇️"} ${jdEsc(a.ticker)} ${jdEsc(String(a.direction).toUpperCase())} · ${ct(a.firedAtCT||a.firedAt)}</b></div>`:""}
+  <div class="teaserRow"><span>🎯 Tonight</span><b>${jdEsc(feed?.setups?.headline||"Daily Setups")} — ${jdEsc(feed?.setups?.verdictSummary||"")}</b></div>
+  <div class="teaserRow"><span>🥣 Slop</span><b>${jdEsc(feed?.slop?.headline||"The Slop Report")}</b></div></div>
+  <p class="stamp">Overlay levels stay in the paid Alert Board — this tape carries prices + headlines only.</p>`;
+ }else if(kind==="calendar"){
+  const ev=[["Tue Dec 30","Chicago PMI · crude inventories · FOMC minutes 1:00 PM CT"],
+  ["Wed Dec 31","Jobless claims · natural gas · last trading day of 2026"],
+  ["Thu Jan 1","Markets closed — New Year's Day"],
+  ["Fri Jan 8","Jobs report"],
+  ["Tue Jan 13","CPI — Kalshi CPI m/m closes 7:29 AM CT"],
+  ["Tue–Wed Jan 26–27","FOMC — Pen Fed markets close Jan 27"]];
+  inner=`<p class="teaserMeta">Macro dates that move our markets, CT. Cross-check the Pen vs The Crowd odds before every print — context, never a trigger.</p>
+  <div class="teaserRows">${ev.map(e=>`<div class="teaserRow"><span>🗓️ <b>${e[0]}</b></span><b>${e[1]}</b></div>`).join("")}</div>
+  <button class="bGold fd" style="padding:14px 22px;border-radius:999px;border:0;font-weight:900;min-height:52px;margin-top:14px" id="calPen">🎯 Open Pen vs The Crowd odds</button>
+  <p class="stamp">Calendar lane refreshes with the Slop/pack cycle; a live calendar API feed is the named next data lane.</p>`;
+ }else if(kind==="desk"){
+  const accts=journalDesk.accounts||[];
+  const active=accts.filter(a=>!/fail|park/i.test(a.status||a.phase||""));
+  const eq=accts.reduce((n,a)=>n+(Number(a.equity)||0),0);
+  const open=accts.reduce((n,a)=>n+((a.positions||[]).filter(p=>p.status!=="closed").length),0);
+  inner=`<p class="teaserMeta">${planOf()==="owner"?"👑 Owner desk summary — from your Journal Desk / cloud state on this account.":"💎 Your desk summary."}</p>
+  <div class="teaserRows">
+  <div class="teaserRow"><span>🪑 Accounts in journal</span><b>${accts.length} (${active.length} active)</b></div>
+  <div class="teaserRow"><span>💰 Combined equity (journal)</span><b>${jdMoney(eq)}</b></div>
+  <div class="teaserRow"><span>📈 Open positions (journal)</span><b>${open}</b></div>
+  <div class="teaserRow"><span>📌 Member Desk positions</span><b>${deskPositions.length}</b></div></div>
+  ${accts.length?`<div class="teaserRows">${accts.slice(0,12).map(a=>`<div class="teaserRow"><span>🪑 ${jdEsc(a.name||"Account")}<br><small class="dim">${jdEsc(a.theme||"")} ${jdEsc(a.phase||a.status||"")}</small></span><b>${jdMoney(Number(a.equity)||0)}</b></div>`).join("")}</div>`
+   :`<p class="teaserMeta" style="margin-top:14px">No journal accounts on this login yet — import or add them in Journal Desk and this summary fills in. Cloud sync carries it across devices.</p>`}
+  <button class="bGold fd" style="padding:14px 22px;border-radius:999px;border:0;font-weight:900;min-height:52px;margin-top:14px" id="deskOpenJournal">📓 Open Journal Desk</button>`;
+ }
+ box.innerHTML=toolShell(kind,inner);wireTool(box);
+ const cp=$("calPen");if(cp)cp.onclick=()=>showView("pen");
+ const dj=$("deskOpenJournal");if(dj)dj.onclick=()=>showView("journal")}
+
 const MODULES=[["📈 Supercharts",0,"Supercharts"],["🪑 The Desk",1,"The Desk"],["🚨 Alert Board",2,"Alert Board"],["🎯 Daily Setups",2,"Daily Setups"],["🥣 The Slop Report",2,"The Slop Report"],["🌊 Capital Flow",1,"Capital Flow"],["🎯 The Pen",1,"The Pen"],["🌊 Three Streams",1,"Three Streams"],["🎓 Academy",1,"Academy"],["📺 Stream Ticker",1,"Stream Ticker"],["📰 News Wire",0,"News Wire"],["🗓️ Economic Calendar",1,"Economic Calendar"],["👑 Member Desk",2,"Member Desk"]];
 function renderDock(){const u=currentUser();
  const BRICKS=[["#2ee6a8","#a7ffe0","#0b8a66"],["#e8b33c","#ffe9a3","#b87a00"],["#ff1f2d","#ffb3ba","#8f0f1a"],["#38bdf8","#bae6fd","#0369a1"],["#ff2e88","#ffb3d1","#9d0f52"],["#a855f7","#e2b8ff","#6d1bb8"],["#f0522e","#ffb59d","#9a2c12"],["#7CFC00","#d8ffb0","#3f7a00"]];
- $("dock").innerHTML=MODULES.map(([n,l,k],ix)=>{const sp=n.indexOf(" "),icon=sp>0?n.slice(0,sp):"🧱",label=sp>0?n.slice(sp+1):n,b=BRICKS[ix%BRICKS.length];return `<button class="mod fd ${l&&!(u&&l===2)?"locked":""}" data-m="${k}" style="--brick:${b[0]};--brickHi:${b[1]};--brickLo:${b[2]}"><span class="modIcon" aria-hidden="true">${icon}</span><span>${label} <small class="fm">${l===2?(u?"✨ FREE TEASER":l&&!(u&&l===2)?"🔒 SIGN UP FREE":""):l===1?"🔒 MEMBERS ONLY":"🟢 LIVE"}</small></span></button>`}).join("");
+ const plan=u?.plan||"free",full=plan==="paid"||plan==="owner";
+ $("dock").innerHTML=MODULES.map(([n,l,k],ix)=>{const sp=n.indexOf(" "),icon=sp>0?n.slice(0,sp):"🧱",label=sp>0?n.slice(sp+1):n,b=BRICKS[ix%BRICKS.length];
+  const locked=k==="The Pen"?!u:((l===1&&!full)||(l===2&&!u));
+  const tag=k==="The Pen"?(u?(full?(plan==="owner"?"👑 OWNER · OPEN":"💎 PAID · OPEN"):"✨ FREE · OPEN"):"🔒 SIGN UP FREE"):l===0?"🟢 LIVE":l===2?(u?(full?(plan==="owner"?"👑 OWNER":"💎 PAID"):"✨ FREE TEASER"):"🔒 SIGN UP FREE"):(full?(plan==="owner"?"👑 OWNER · OPEN":"💎 PAID · OPEN"):(u?"🔒 PAID MEMBERS":"🔒 MEMBERS ONLY"));
+  return `<button class="mod fd ${locked?"locked":""}" data-m="${k}" style="--brick:${b[0]};--brickHi:${b[1]};--brickLo:${b[2]}"><span class="modIcon" aria-hidden="true">${icon}</span><span>${label} <small class="fm">${tag}</small></span></button>`}).join("");
  document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{
   const m=b.dataset.m;
   if(m==="Supercharts"){showView("chart");render();return}
@@ -2069,10 +2176,18 @@ function renderDock(){const u=currentUser();
   if(m==="Alert Board"){openTeaser("alerts");return}
   if(m==="Daily Setups"){openTeaser("setups");return}
   if(m==="The Slop Report"){openTeaser("slop");return}
+  if(m==="The Desk"){openTool("desk");return}
+  if(m==="Capital Flow"){openTool("capital");return}
+  if(m==="Three Streams"){openTool("streams");return}
+  if(m==="Academy"){openTool("academy");return}
+  if(m==="Stream Ticker"){openTool("ticker");return}
+  if(m==="Economic Calendar"){openTool("calendar");return}
   if(m==="Member Desk"){
    if(!currentUser()){openAuth("signup","Sign up free to open your Member Desk, the teasers, and saving — right here, no payment.");return}
    showView("journal");return}
-  openModal("You tapped "+m+". "+(currentUser()?"Your free plan covers charts, news, saving, your desk, and the teasers — ":"Guests get charts and news only — ")+"paid membership opens every tool and the full feeds.")})}
+  const plan=currentUser()?.plan||"free";
+  if(plan==="paid"||plan==="owner"){showToast((plan==="owner"?"👑 Owner":"💎 Paid")+" — opening "+m+" in the full member app ↗");window.open(MEMBER,"_blank","noopener");return}
+  openModal("You tapped "+m+". "+(currentUser()?"Your free plan covers charts, news, saving, your desk, Pen and the teasers — ":"Guests get charts and news only — ")+m+" is a paid tool in the full member app. Paid membership opens every tool and the full feeds.")})}
 let sortMovers=false;
 function pctChip(ch){if(ch==null||!isFinite(ch))return `<span class="c dim">—</span>`;const a=Math.abs(ch);
  const up=[["#7dffc4","#d9fff0","#1d9e6c"],["#2ee6a8","#a7ffe0","#0b8a66"],["#7CFC00","#d8ffb0","#3f7a00"],["#c6e600","#f2ffb0","#6e7a00"],["#ffd400","#fff3a3","#8a6d00"],["#ffb300","#ffe9a3","#b87a00"]];
@@ -3187,6 +3302,14 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
     push: pushCloudState,
     pull: pullCloudState,
     openAdmin: openAdmin,
+    paidContent: function (kind) {
+      return ensureFreshSession().then(function (fresh) {
+        if (!fresh) return null;
+        return api("/rest/v1/paid_content?select=kind,edition_date,payload,created_at&kind=eq." +
+          encodeURIComponent(kind) + "&order=edition_date.desc&limit=1")
+          .then(function (rows) { return rows && rows[0] ? rows[0] : null; });
+      });
+    },
     isOwnerSession: isOwnerSession
   };
 })();
