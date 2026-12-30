@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="shz-build" content="2026-12-29-three-streams-wall-v29">
+<meta name="shz-build" content="2026-12-29-slop-report-v30">
 <title>SwineHeadz Trading Factory — Live Crypto Charts, Liquidity Levels + News Wire</title>
 <meta name="description" content="🏭 SwineHeadz Trading Factory — every tool, one roof. Live BTC/ETH/SOL and TradFi charts, yellow-glow liquidity levels, Tetris block candles for members, and the News Wire. Install free on phone or desktop. Education only, not financial advice, DYOR.">
 <meta name="theme-color" content="#000000">
@@ -573,6 +573,36 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 .teaserTap{cursor:pointer;text-align:left;width:100%;color:var(--text);background:#0b0b0e;border:1px solid #333;border-radius:14px;padding:14px 16px;margin:8px 0;font-size:17px}
 .teaserTap:hover{border-color:var(--gold)}
 .backBtn{min-height:52px;font-size:17px;font-weight:900}
+
+/* Slop Report — tonight's prep (Robissic screenshot Dec 29) */
+.slopWrap{margin-top:16px}
+.slopLive{color:#2ee6a8;font:800 15px "JetBrains Mono",monospace;letter-spacing:.04em;line-height:1.6;text-transform:uppercase}
+.slopTitle{font-size:clamp(32px,5.4vw,52px);line-height:1.1;margin:14px 0 8px;font-weight:900}
+.slopTitle .pink{color:#ff2e88}
+.slopMeta{color:var(--dim);font:800 15px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;line-height:1.7}
+.slopBar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:flex-end;margin:14px 0}
+.slopBar label{font-weight:900;font-size:18px}
+.slopBar select{background:#15151c;color:var(--text);border:1.5px solid #444;border-radius:10px;padding:12px 16px;font:800 17px "JetBrains Mono",monospace;min-height:52px}
+.slopSync{background:#15151c;color:var(--text);border:1.5px solid #333;border-radius:999px;padding:14px 24px;font-weight:900;font-size:18px;min-height:56px;cursor:pointer}
+.slopSync:hover{border-color:var(--gold)}
+.slopNfa{display:inline-block;border:1.5px solid var(--gold);color:var(--gold);border-radius:999px;padding:9px 20px;font:800 15px "JetBrains Mono",monospace;margin:6px 0 18px}
+.slopHead{font-size:clamp(28px,4.6vw,44px);line-height:1.2;font-weight:900;margin:0 0 22px}
+.slopCard{border:1.5px solid #2c2c38;background:#050507;border-radius:18px;padding:24px;margin:0 0 20px}
+.slopCard h3{font-size:clamp(24px,3.4vw,34px);font-weight:900;margin:0 0 8px}
+.slopCard .sub{color:var(--dim);font-size:18px;margin:0 0 18px;line-height:1.5}
+.slopGrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.slopBounce{background:#121218;border-radius:14px;padding:20px}
+.slopBounce .tk{color:#f0522e;font-weight:900;font-size:26px}
+.slopBounce .px{font:800 24px "JetBrains Mono",monospace;margin-left:10px}
+.slopBounce .pct{font-size:clamp(32px,4.4vw,44px);font-weight:900;line-height:1.15;margin:6px 0}
+.slopBounce .off{color:var(--dim);font:700 16px "JetBrains Mono",monospace;line-height:1.5}
+.slopFg{font-size:21px;line-height:1.7;margin:4px 0}
+.slopGoldNote{border:1.5px solid var(--gold);border-radius:16px;padding:20px 24px;color:var(--gold);font-weight:800;font-size:20px;line-height:1.55;margin:0 0 20px}
+.slopSec p,.slopSec li{font-size:19px;line-height:1.65;color:#e8e8ef}
+.slopSec ul{margin:8px 0;padding-left:22px}
+.slopSec li{margin:8px 0}
+.slopFoot{color:var(--dim);font-size:17px;line-height:1.6;margin:6px 0 20px}
+@media(max-width:640px){.slopGrid{grid-template-columns:1fr}.slopCard{padding:18px}.slopBar{justify-content:flex-start}}
 </style></head><body>
 <div id="brickLoader" role="status" aria-label="Loading SwineHeadz Trading Factory"><div class="fallField" aria-hidden="true">
 <div class="fall" style="left:22px;grid-template-columns:repeat(3,17px);animation-delay:0s"><i style="background-color:#e8b33c"></i><i style="background-color:#e8b33c"></i><i style="background-color:#e8b33c"></i><i></i><i style="background-color:#e8b33c"></i><i></i></div>
@@ -713,7 +743,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <footer>
 <span class="fname fd">🐷 <span class="gold">SwineHeadz</span> Trading Factory</span>
 <p class="guestLine" id="footerLine">You're viewing charts + news + the free Stream Ticker, normal candles. Sign up free to unlock 🧱 Tetris candles, save your work, open your desk, and unlock the teasers.</p>
-<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-three-streams-wall-v29 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
+<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-slop-report-v30 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
 </footer>
 </main>
 
@@ -769,7 +799,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <div id="toast" role="status"></div>
 
 <script>
-const SHZ_BUILD="2026-12-29-three-streams-wall-v29";
+const SHZ_BUILD="2026-12-29-slop-report-v30";
 try{if(location.protocol.startsWith("http")){fetch(location.pathname+"?cb="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="shz-build" content="([^"]+)"/);if(m&&m[1]!==SHZ_BUILD&&!sessionStorage.getItem("shz_reloaded_"+m[1])){sessionStorage.setItem("shz_reloaded_"+m[1],"1");location.replace(location.pathname+"?v="+encodeURIComponent(m[1])+location.hash)}}).catch(()=>{})}}catch(e){}
 const MEMBER="https://muse.ai/s/shz-terminal-xrz6xi9zhxct31/qhI7Pip4z1EzI2SnB1RfKaLnyOI_u9c-UsuGSDAuNwo";
 let feed=null,sym="BTC",tf="240",showRSI=true,showLiq=true,showBlue=true,tool="cursor",liqWin=null;
@@ -2106,6 +2136,7 @@ function teaserShell(kind,inner){
  ${teaserUpsell(kind)}`}
 function renderTeaser(kind){
  const box=$(kind+"Teaser");if(!box)return;
+ if(kind==="slop"){renderSlop(box);return}
  if(!currentUser()){box.innerHTML=teaserShell(kind,`<h2 class="fd teaserBig">${TEASER_META[kind].icon} ${TEASER_META[kind].name}</h2><p class="teaserMeta">Sign up free to open this teaser.</p>`);wireTeaser(box);return}
  if(!feed){box.innerHTML=teaserShell(kind,`<h2 class="fd teaserBig">${TEASER_META[kind].icon} ${TEASER_META[kind].name}</h2><p class="teaserMeta">Pulling the latest snapshot…</p>`);wireTeaser(box);return}
  let inner="";
@@ -2136,6 +2167,79 @@ function renderTeaser(kind){
    <p class="teaserMeta" style="margin-top:14px">Headline + sentiment free. The full Slop — macro, ETF flows, calendar, news read — is paid.</p>`;
  }
  box.innerHTML=teaserShell(kind,inner);wireTeaser(box);if(isFull())fillPaidFull(kind)}
+
+/* ---- Slop Report: tonight's prep (screenshot match Dec 29) ---- */
+let slopEdition=null,slopPaidCache={},slopPaidAt={},slopEditions=null,slopSyncing=false;
+const slopFmtPx=v=>v>=1000?"$"+Math.round(v).toLocaleString("en-US"):v>=10?"$"+v.toFixed(2):"$"+v.toFixed(4);
+const slopFmtAnchor=v=>v>=1000?"$"+Math.round(v).toLocaleString("en-US"):"$"+Number(v).toFixed(2);
+function slopMdInline(t){return jdEsc(t).replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>")}
+function slopSections(body){
+ const secs=[];let cur=null;
+ for(const line of String(body||"").split(/\n/)){
+  if(line.startsWith("## ")){cur={title:line.slice(3).trim(),lines:[]};secs.push(cur)}
+  else if(cur&&line.trim()&&!/^Not financial advice/i.test(line)&&!/^Pulled apart live/i.test(line))cur.lines.push(line.trim())}
+ return secs.filter(x=>x.lines.length)}
+const SLOP_SEC_ICON={"Market snapshot":"📊","Bounce off the bottom":"📈","Fear & Greed":"😱","Bitcoin ETF flows":"🏦","Economic calendar":"🗓️","Market news — what moved today":"📰","Crypto news":"🪙","Tonight's show angles":"🎙️"};
+function renderSlop(box){
+ const u=currentUser(),plan=u?.plan||"free",full=plan==="paid"||plan==="owner";
+ const z=feed?.slop||{},fg=z.fearGreed||{};
+ const edition=slopEdition||z.editionDate||new Date().toLocaleDateString("en-CA",{timeZone:"America/Chicago"});
+ const edDate=new Date(edition+"T12:00:00-06:00");
+ const dayLabel=isNaN(edDate)?edition:edDate.toLocaleDateString("en-US",{timeZone:"America/Chicago",weekday:"short",month:"short",day:"numeric"}).toUpperCase();
+ const dataAsOf=(z.subtitle||"").match(/data as of\s*~?([^·]+)/i)?.[1]?.trim();
+ const quotes={};(feed?.market?.quotes||[]).forEach(q=>quotes[q.symbol]=q);
+ const bounce=(feed?.bounce||z.bounce||[]).map(b=>{
+  const px=quotes[b.symbol]?.price,pct=(px&&b.anchor)?(px-b.anchor)/b.anchor*100:null;
+  return `<div class="slopBounce"><span class="tk">${jdEsc(b.symbol)}</span><span class="px">${px?slopFmtPx(px):"—"}</span>
+   <div class="pct" style="color:${pct==null?"var(--dim)":pct>=0?"#2ee6a8":"#ff4d4d"}">${pct==null?"—":(pct>=0?"+":"")+pct.toFixed(1)+"%"}</div>
+   <div class="off">off the ${slopFmtAnchor(b.anchor)} bottom (${jdEsc(b.anchorDate||"")})</div></div>`}).join("");
+ const fgRows=[fg.stocks?`<p class="slopFg">• Stocks: <b>${jdEsc(String(fg.stocks.value??"—"))} — ${jdEsc(fg.stocks.label||"")}</b></p>`:"",
+  fg.crypto?`<p class="slopFg">• Crypto: <b>${jdEsc(String(fg.crypto.value??"—"))} — ${jdEsc(fg.crypto.label||"")}</b></p>`:""].join("");
+ const dates=[...new Set([edition,z.editionDate,...(slopEditions||[])].filter(Boolean))].sort().reverse();
+ const paid=full?slopPaidCache[edition]:null;
+ let fullHtml="";
+ if(full){
+  if(paid===undefined||paid==="loading")fullHtml=`<section class="slopCard"><h3>🥣 Full edition</h3><p class="sub">Pulling the ${jdEsc(edition)} full Slop from the paid lane…</p></section>`;
+  else if(!paid)fullHtml=`<section class="slopCard"><h3>🥣 Full edition</h3><p class="sub">No full edition in the paid lane for ${jdEsc(edition)} yet — it lands here when the 7PM CT prep publishes.</p></section>`;
+  else{
+   const secs=slopSections(paid.payload?.body||"").filter(x=>!/^Bounce off the bottom$/i.test(x.title)&&!/^Fear & Greed$/i.test(x.title));
+   fullHtml=secs.map(x=>`<section class="slopCard slopSec"><h3>${SLOP_SEC_ICON[x.title]||"🥣"} ${jdEsc(x.title)}</h3><ul>${x.lines.map(l=>`<li>${slopMdInline(l.replace(/^[•\-]\s*/,""))}</li>`).join("")}</ul></section>`).join("")||
+    `<section class="slopCard slopSec"><p>${slopMdInline(paid.payload?.body||"")}</p></section>`}
+ }else{
+  fullHtml=`<div class="slopGoldNote">Headline, bounce, and Fear &amp; Greed above are live from the feed — the full sections for this edition are paid membership.</div>
+  <div class="teaserUpsell"><h3 class="fd" style="font-size:26px;margin:0 0 8px">🔒 Full Slop Report is paid membership</h3>
+  <p class="teaserMeta"><b class="gold">$5/mo launch special</b> · regular $12/mo on Whop. Same email as your Factory account — then Robissic activates you in Admin.</p>
+  <button class="bGold fd" style="padding:14px 22px;border-radius:999px;border:0;font-weight:900;min-height:52px" data-teaser-whop="1">💎 Join on Whop — $5 launch / $12 regular</button></div>`}
+ box.innerHTML=`<button class="pill fd backBtn" data-teaser-back="1">← Back to Home</button>
+ <div class="slopWrap">
+ <div class="slopLive">● Live · Prep for tonight's 8pm CST show${dataAsOf?` · Data as of ~${jdEsc(dataAsOf)}`:""} · Feed ${feed?ct(feed.generatedAt):"—"}</div>
+ <h2 class="fd slopTitle">🐷 The Slop Report <span class="pink">— tonight's prep</span></h2>
+ <div class="slopMeta">7PM CT Prep · ${jdEsc(dayLabel)} · Edition ${jdEsc(edition)} · ${full?(plan==="owner"?"👑 Owner":"💎 Paid"):"🆓 Free teaser"}</div>
+ <div class="slopBar"><label for="slopEditionSel">Edition</label>
+ <select id="slopEditionSel" aria-label="Slop edition">${dates.map(d=>`<option value="${d}"${d===edition?" selected":""}>${d}</option>`).join("")}</select>
+ <button class="slopSync fd" id="slopSyncBtn">↻ Sync tonight's Slop</button></div>
+ <div><span class="slopNfa">⚠ Not financial advice — education only, DYOR</span></div>
+ <h3 class="fd slopHead">${jdEsc(z.bigHeadline||z.headline||"The Slop Report")}</h3>
+ <section class="slopCard"><h3>📈 Bounce off the bottom</h3>
+ <p class="sub">% vs the standing anchors — anchors move only on Robissic's word, never auto-reset.</p>
+ <div class="slopGrid">${bounce||'<p class="sub">Bounce anchors pull with the next feed refresh.</p>'}</div></section>
+ <section class="slopCard"><h3>😱 Fear &amp; Greed split</h3>${fgRows||'<p class="slopFg">• Sentiment pulls with the next feed refresh.</p>'}</section>
+ ${fullHtml}
+ <p class="slopFoot">Not financial advice — education &amp; entertainment only, DYOR. Pulled apart live every night at 8pm CT on Kick.</p>
+ </div>`;
+ wireTeaser(box);
+ const sel=$("slopEditionSel");if(sel)sel.onchange=()=>{slopEdition=sel.value;renderSlop(box)};
+ const sb=$("slopSyncBtn");if(sb)sb.onclick=async()=>{if(slopSyncing)return;slopSyncing=true;sb.textContent="↻ Syncing…";
+  try{await pull(true);delete slopPaidCache[slopEdition||edition];slopEditions=null}catch(e){}
+  slopSyncing=false;if(currentView==="slop")renderSlop(box)};
+ if(full&&(slopPaidCache[edition]===undefined||(slopPaidCache[edition]===null&&Date.now()-(slopPaidAt[edition]||0)>15000))){
+  slopPaidCache[edition]="loading";slopPaidAt[edition]=Date.now();
+  const cloud=window.__shzCloud;
+  const done=row=>{slopPaidCache[edition]=row||null;if(currentView==="slop")renderSlop(box)};
+  if(cloud?.paidContent)cloud.paidContent("slop",edition).then(done).catch(()=>done(null));else done(null);
+  if(cloud?.paidEditions&&!slopEditions)cloud.paidEditions("slop").then(ds=>{slopEditions=ds||[];if(currentView==="slop"&&ds?.length)renderSlop(box)}).catch(()=>{slopEditions=[]});
+ }
+}
 function fillPaidFull(kind){
  const el=$("paidFull-"+kind);if(!el)return;
  const done=html=>{el.innerHTML=html};
@@ -3497,12 +3601,21 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
     push: pushCloudState,
     pull: pullCloudState,
     openAdmin: openAdmin,
-    paidContent: function (kind) {
+    paidContent: function (kind, editionDate) {
       return ensureFreshSession().then(function (fresh) {
         if (!fresh) return null;
         return api("/rest/v1/paid_content?select=kind,edition_date,payload,created_at&kind=eq." +
-          encodeURIComponent(kind) + "&order=edition_date.desc&limit=1")
+          encodeURIComponent(kind) + (editionDate ? "&edition_date=eq." + encodeURIComponent(editionDate) : "") +
+          "&order=edition_date.desc&limit=1")
           .then(function (rows) { return rows && rows[0] ? rows[0] : null; });
+      });
+    },
+    paidEditions: function (kind) {
+      return ensureFreshSession().then(function (fresh) {
+        if (!fresh) return [];
+        return api("/rest/v1/paid_content?select=edition_date&kind=eq." +
+          encodeURIComponent(kind) + "&order=edition_date.desc&limit=30")
+          .then(function (rows) { return (rows || []).map(function (r) { return r.edition_date; }); });
       });
     },
     isOwnerSession: isOwnerSession
