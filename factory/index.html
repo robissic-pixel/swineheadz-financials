@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="shz-build" content="2026-12-29-tip-the-pig-v35">
+<meta name="shz-build" content="2026-12-29-music-v36">
 <title>SwineHeadz Trading Factory — Live Crypto Charts, Liquidity Levels + News Wire</title>
 <meta name="description" content="🏭 SwineHeadz Trading Factory — every tool, one roof. Live BTC/ETH/SOL and TradFi charts, yellow-glow liquidity levels, Tetris block candles for members, and the News Wire. Install free on phone or desktop. Education only, not financial advice, DYOR.">
 <meta name="theme-color" content="#000000">
@@ -625,6 +625,36 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 .clubBadge{display:inline-block;background:linear-gradient(160deg,#ffe45c,#e8b33c 55%,#b87a00);color:#000;border-radius:999px;padding:4px 14px;font-weight:900;font-size:15px;margin-left:10px;vertical-align:middle}
 @media(max-width:640px){.setupCard .rows{grid-template-columns:1fr}.vPill{font-size:16px;padding:12px 16px}}
 
+/* 🎵 SwineHeadz Music (Robissic Dec 29) — gold/black, Tetris accents, phone-first */
+.musicCard{border:3px solid var(--gold);border-radius:20px;background:#050507;padding:22px 18px;margin-top:14px}
+.musicBricks{display:flex;gap:5px;margin:10px 0 4px}
+.musicBricks i{width:22px;height:22px;border-radius:5px;display:block;box-shadow:inset 0 3px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.35)}
+.musicTitle{font-size:clamp(30px,6vw,44px);font-weight:900;margin:6px 0 2px;line-height:1.1}
+.musicArtist{font-size:20px;color:var(--gold);font-weight:800;margin:0 0 14px}
+.musicBtns{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0}
+.musicBtn{min-width:64px;min-height:64px;border-radius:999px;border:2px solid var(--gold);background:#0b0b0e;color:var(--text);font-size:26px;font-weight:900;cursor:pointer}
+.musicPlay{min-width:92px;min-height:92px;font-size:40px;background:linear-gradient(160deg,#ffe45c,#e8b33c 55%,#b87a00);color:#000}
+.musicSeek{width:100%;height:36px;accent-color:#e8b33c;cursor:pointer}
+.musicTime{display:flex;justify-content:space-between;font:800 17px "JetBrains Mono",monospace;color:var(--dim)}
+.musicTrack{display:flex;width:100%;text-align:left;gap:12px;align-items:center;padding:16px;margin:10px 0;border:2px solid var(--border);border-radius:16px;background:#0b0b0e;color:var(--text);cursor:pointer;font-size:19px;font-weight:800;min-height:64px}
+.musicTrack.active{border-color:var(--gold);background:linear-gradient(160deg,#ffe45c,#e8b33c 60%,#b87a00);color:#000}
+.musicTrack small{display:block;font-size:16px;font-weight:700;opacity:.75}
+.musicTrack .dur{margin-left:auto;font:800 16px "JetBrains Mono",monospace}
+.musicInput{width:100%;box-sizing:border-box;min-height:56px;border-radius:14px;border:2px solid var(--border);background:#000;color:var(--text);padding:12px 16px;font-size:18px;font-weight:700;margin:6px 0 12px}
+.musicVol{display:flex;align-items:center;gap:12px;justify-content:center;margin:10px 0;font-size:20px;font-weight:900}
+.musicVol input{width:min(320px,60vw);height:32px;accent-color:#e8b33c;cursor:pointer}
+.musicToggles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0}
+.musicToggles button{min-height:56px;font-size:16px;font-weight:900}
+#musicStreamMode{display:none;position:fixed;inset:0;z-index:999;background:#000;color:#fff;text-align:center;padding:6vh 5vw;box-sizing:border-box}
+#musicStreamMode.on{display:block}
+#musicStreamMode .smBrand{font-size:clamp(18px,3vw,28px);font-weight:900;color:var(--gold);letter-spacing:2px}
+#musicStreamMode .smTitle{font-size:clamp(44px,9vw,110px);font-weight:900;line-height:1.05;margin:4vh 0 1vh}
+#musicStreamMode .smArtist{font-size:clamp(26px,5vw,54px);font-weight:800;color:var(--gold);margin:0 0 4vh}
+#musicStreamMode .smBar{height:14px;border-radius:999px;background:#222;overflow:hidden;max-width:900px;margin:0 auto}
+#musicStreamMode .smFill{height:100%;width:0;background:linear-gradient(90deg,#b87a00,#ffe45c)}
+#musicStreamMode .smTime{font:800 clamp(18px,3vw,28px) "JetBrains Mono",monospace;color:#bbb;margin:14px 0 3vh}
+.musicEmbed iframe{width:100%;height:320px;border:2px solid var(--gold);border-radius:14px;background:#000}
+
 </style></head><body>
 <div id="brickLoader" role="status" aria-label="Loading SwineHeadz Trading Factory"><div class="fallField" aria-hidden="true">
 <div class="fall" style="left:22px;grid-template-columns:repeat(3,17px);animation-delay:0s"><i style="background-color:#e8b33c"></i><i style="background-color:#e8b33c"></i><i style="background-color:#e8b33c"></i><i></i><i style="background-color:#e8b33c"></i><i></i></div>
@@ -695,7 +725,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 
 <section class="modules" aria-label="Modules">
 <h2 class="fd">🏭 Every tool. <span class="accent">One roof.</span></h2>
-<p class="sub">Tap <b class="gold">Chart</b> above for the full chart room. Guests: charts + news + Stream Ticker, free for everybody. Free email: saving, Journal Desk, Pen + teasers. Paid/owner: every tool unlocked.</p>
+<p class="sub">Tap <b class="gold">Chart</b> above for the full chart room. Guests: charts + news + Stream Ticker + 🎵 Music, free for everybody. Free email: saving, Journal Desk, Pen + teasers. Paid/owner: every tool unlocked.</p>
 <div class="dock" id="dock"></div>
 </section>
 
@@ -788,7 +818,74 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <section id="academyView" class="view" aria-label="Academy"><div id="academyTool"></div></section>
 <section id="tickerView" class="view" aria-label="Stream Ticker"><div id="tickerTool"></div></section>
 <section id="calendarView" class="view" aria-label="Economic Calendar"><div id="calendarTool"></div></section>
+<section id="musicView" class="view" aria-label="SwineHeadz Music"><div id="musicTool">
+<button class="pill fd backBtn" id="musicBack">← Back to Home</button>
+<section class="teaserHero"><div class="eyebrow fm">🟢 LIVE · FREE FOR EVERYBODY · ATTACHED ON SWINEHEADZ.COM</div>
+<h2 class="fd teaserBig">🎵 SwineHeadz <span class="accent">Music</span></h2>
+<p class="teaserMeta">Robissic's AI music + tracks from the group. Press play — free for everybody, no sign-in to listen. Got a track of your own? Submit it below and Robissic can add approved songs to the playlist.</p>
+<p class="teaserMeta" style="color:var(--gold);font-weight:800">🎙️ Stream-ready: the Mail Box Money tracks below are SwineHeadz originals — safe to play in the background on your Kick / YouTube streams and videos. Use 🔁 Loop + 🔀 Shuffle + ▶▶ Continuous play and 📺 Stream Mode for a clean now-playing screen. (Submitted group tracks only get that badge after the artist grants stream-use permission.)</p>
+<div class="musicCard" aria-label="Music player">
+<div class="musicBricks" aria-hidden="true"><i style="background:#38bdf8"></i><i style="background:#2ee6a8"></i><i style="background:#e8b33c"></i><i style="background:#ff2e88"></i><i style="background:#a855f7"></i><i style="background:#f0522e"></i><i style="background:#7CFC00"></i></div>
+<div class="musicTitle fd" id="musicNowTitle">—</div>
+<p class="musicArtist" id="musicNowArtist">—</p>
+<audio id="musicAudio" preload="metadata"></audio>
+<div class="musicEmbed" id="musicEmbed" style="display:none"></div>
+<input class="musicSeek" id="musicSeek" type="range" min="0" max="1000" value="0" aria-label="Seek">
+<div class="musicTime"><span id="musicCur">0:00</span><span id="musicDur">0:00</span></div>
+<div class="musicBtns">
+<button class="musicBtn" id="musicPrev" aria-label="Previous track">⏮</button>
+<button class="musicBtn musicPlay" id="musicPlay" aria-label="Play or pause">▶</button>
+<button class="musicBtn" id="musicNext" aria-label="Next track">⏭</button>
+</div>
+<div class="musicVol"><label for="musicVolume">🔊 Volume</label><input id="musicVolume" type="range" min="0" max="100" value="80" aria-label="Volume"><span id="musicVolPct" class="fm">80%</span></div>
+<div class="musicToggles">
+<button class="pill fd" id="musicLoop" style="background:var(--gold);color:#000;border-color:var(--gold)">🔁 Loop playlist: ON</button>
+<button class="pill fd" id="musicShuffle">🔀 Shuffle: OFF</button>
+<button class="pill fd" id="musicContinuous" style="background:var(--gold);color:#000;border-color:var(--gold)">▶▶ Continuous play: ON</button>
+<button class="pill fd" id="musicStreamBtn" style="background:linear-gradient(135deg,#ff2e88,#f0522e);color:#fff;border-color:var(--gold)">📺 Stream Mode</button>
+</div>
+<p id="musicNote" style="font-size:16px;font-weight:800;min-height:22px;text-align:center"></p>
+<h3 class="fd" style="font-size:26px;margin:18px 0 4px">🎧 Playlist</h3>
+<div id="musicList"></div>
+</div>
+<div class="musicCard" aria-label="Submit your track">
+<h3 class="fd" style="font-size:30px;margin:0 0 6px">🎤 Submit your track</h3>
+<p style="font-size:18px;line-height:1.5;margin:8px 0">Made a song? Send Robissic the title, artist name, and a link (YouTube, SoundCloud, Suno, Udio — anywhere it plays). Approved tracks get added to the playlist above.</p>
+<p style="font-size:17px;line-height:1.5;margin:8px 0;color:var(--gold);font-weight:800">⚖️ Only submit music you made yourself or own the rights to share — and only if you're OK with it playing on SwineHeadz streams/videos. No uploading somebody else's song.</p>
+<div id="musicGuest">
+<p style="font-size:18px;font-weight:800">🔒 Sign up free with your email to submit a track — listening stays free for everybody.</p>
+<button class="pill fd" id="musicSignup" style="background:var(--gold);color:#000;border-color:var(--gold);font-weight:900;min-height:56px;font-size:17px">✨ Sign up free / log in</button>
+</div>
+<div id="musicForm" style="display:none">
+<label style="font-size:17px;font-weight:900">🎵 Track title<input class="musicInput" id="musicSubTitle" maxlength="120" placeholder="e.g. Mail Box Money"></label>
+<label style="font-size:17px;font-weight:900">🎤 Artist name<input class="musicInput" id="musicSubArtist" maxlength="80" placeholder="Your artist name"></label>
+<label style="font-size:17px;font-weight:900">🔗 Link to the track<input class="musicInput" id="musicSubLink" maxlength="300" inputmode="url" placeholder="https://… (YouTube / SoundCloud / Suno / Udio)"></label>
+<label style="font-size:17px;font-weight:900">💬 Note for Robissic (optional)<textarea class="musicInput" id="musicSubNote" rows="3" maxlength="300" placeholder="Anything he should know about the track…"></textarea></label>
+<label style="display:flex;gap:12px;align-items:flex-start;font-size:17px;font-weight:800;line-height:1.45;margin:6px 0 14px;cursor:pointer"><input type="checkbox" id="musicSubRights" style="width:28px;height:28px;flex:none;accent-color:#e8b33c"> ✅ I confirm this is my original music (or I own the rights) AND I give SwineHeadz permission to play it on live streams, videos, and content.</label>
+<button class="pill fd" id="musicSubSend" style="background:var(--gold);color:#000;border-color:var(--gold);font-weight:900;min-height:60px;font-size:18px;width:100%">📨 Submit track for review</button>
+<p id="musicSubMsg" style="font-size:17px;font-weight:800;min-height:24px"></p>
+</div>
+</div>
+<p class="stamp" style="margin-top:14px">🎵 Music is free for everybody — a front-door hook, not a paid tool. ⚠ Not financial advice — education only, DYOR.</p>
+</section></div></section>
 
+
+
+<div id="musicStreamMode" aria-label="Stream Mode now playing">
+<div class="musicBricks" style="justify-content:center" aria-hidden="true"><i style="background:#38bdf8"></i><i style="background:#2ee6a8"></i><i style="background:#e8b33c"></i><i style="background:#ff2e88"></i><i style="background:#a855f7"></i><i style="background:#f0522e"></i><i style="background:#7CFC00"></i></div>
+<div class="smBrand fd">🐷 SWINEHEADZ MUSIC · NOW PLAYING</div>
+<div class="smTitle fd" id="smTitle">—</div>
+<p class="smArtist" id="smArtist">—</p>
+<div class="smBar"><div class="smFill" id="smFill"></div></div>
+<div class="smTime"><span id="smCur">0:00</span> / <span id="smDur">0:00</span></div>
+<div class="musicBtns">
+<button class="musicBtn" id="smPrev" aria-label="Previous track">⏮</button>
+<button class="musicBtn musicPlay" id="smPlay" aria-label="Play or pause">▶</button>
+<button class="musicBtn" id="smNext" aria-label="Next track">⏭</button>
+</div>
+<button class="pill fd" id="smExit" style="min-height:56px;font-size:17px;font-weight:900;background:var(--gold);color:#000;border-color:var(--gold)">✕ Exit Stream Mode</button>
+<p style="color:#888;font-size:15px;font-weight:700">📺 OBS-friendly: capture this screen for a clean now-playing display. Music keeps playing.</p>
+</div>
 
 <footer>
 <span class="fname fd">🐷 <span class="gold">SwineHeadz</span> Trading Factory</span>
@@ -875,7 +972,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <div id="toast" role="status"></div>
 
 <script>
-const SHZ_BUILD="2026-12-29-tip-the-pig-v35";
+const SHZ_BUILD="2026-12-29-music-v36";
 try{if(location.protocol.startsWith("http")){fetch(location.pathname+"?cb="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="shz-build" content="([^"]+)"/);if(m&&m[1]!==SHZ_BUILD&&!sessionStorage.getItem("shz_reloaded_"+m[1])){sessionStorage.setItem("shz_reloaded_"+m[1],"1");location.replace(location.pathname+"?v="+encodeURIComponent(m[1])+location.hash)}}).catch(()=>{})}}catch(e){}
 const MEMBER="https://muse.ai/s/shz-terminal-xrz6xi9zhxct31/qhI7Pip4z1EzI2SnB1RfKaLnyOI_u9c-UsuGSDAuNwo";
 let feed=null,sym="BTC",tf="240",showRSI=true,showLiq=true,showBlue=true,tool="cursor",liqWin=null;
@@ -887,16 +984,17 @@ let view={n:110,end:null,endF:null,yOff:0,yScale:1},hover=null,draft=null,select
 const drawings={}; // session only, per symbol
 const $=id=>document.getElementById(id);
 let currentView="home";
-function showView(v,push=true){if(!["home","chart","news","journal","pen","alerts","setups","slop","desk","capital","streams","academy","ticker","calendar"].includes(v))v="home";currentView=v;
- ["home","chart","news","journal","pen","alerts","setups","slop","desk","capital","streams","academy","ticker","calendar"].forEach(x=>{$(x+"View").classList.toggle("on",x===v)});
+function showView(v,push=true){if(!["home","chart","news","journal","pen","alerts","setups","slop","desk","capital","streams","academy","ticker","calendar","music"].includes(v))v="home";currentView=v;
+ ["home","chart","news","journal","pen","alerts","setups","slop","desk","capital","streams","academy","ticker","calendar","music"].forEach(x=>{$(x+"View").classList.toggle("on",x===v)});
  document.querySelectorAll("[data-view]").forEach(b=>{const on=b.dataset.view===v;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
- document.title=(v==="chart"?"Chart · ":v==="news"?"News · ":v==="journal"?"Journal Desk · ":v==="pen"?"The Pen · ":v==="alerts"?"Alert Board · ":v==="setups"?"Daily Setups · ":v==="slop"?"Slop Report · ":"")+"SwineHeadz Trading Factory — Guest Charts + News";
+ document.title=(v==="chart"?"Chart · ":v==="news"?"News · ":v==="journal"?"Journal Desk · ":v==="pen"?"The Pen · ":v==="alerts"?"Alert Board · ":v==="setups"?"Daily Setups · ":v==="slop"?"Slop Report · ":v==="music"?"Music · ":"")+"SwineHeadz Trading Factory — Guest Charts + News";
  if(push&&location.hash!=="#"+v)history.pushState(null,"","#"+v);
  if(v==="chart"&&typeof render==="function"&&feed)requestAnimationFrame(()=>render());
  if(v==="journal"&&typeof renderJournal==="function")renderJournal();
  if(v==="pen"&&typeof renderPen==="function")renderPen();
  if(["alerts","setups","slop"].includes(v)&&typeof renderTeaser==="function")renderTeaser(v);
  if(["desk","capital","streams","academy","ticker","calendar"].includes(v)&&typeof renderTool==="function")renderTool(v);
+ if(v==="music"&&typeof window.renderMusic==="function")window.renderMusic();
  scrollTo({top:0,behavior:"smooth"})}
 function routeFromHash(){showView((location.hash||"#home").slice(1),false)}
 document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>showView(b.dataset.view));
@@ -2619,13 +2717,13 @@ function wireStreams(box){
  const pv=box.querySelector("#tsPrev"),nx=box.querySelector("#tsNext");
  if(pv)pv.onclick=()=>step(-1);if(nx)nx.onclick=()=>step(1)}
 
-const MODULES=[["📈 Supercharts",0,"Supercharts"],["🪑 The Desk",1,"The Desk"],["🚨 Alert Board",2,"Alert Board"],["🎯 Daily Setups",2,"Daily Setups"],["🥣 The Slop Report",2,"The Slop Report"],["🌊 Capital Flow",1,"Capital Flow"],["🎯 The Pen",1,"The Pen"],["🌊 Three Streams",1,"Three Streams"],["🎓 Academy",1,"Academy"],["📺 Stream Ticker",0,"Stream Ticker"],["📰 News Wire",0,"News Wire"],["🗓️ Economic Calendar",1,"Economic Calendar"],["👑 Member Desk",2,"Member Desk"]];
+const MODULES=[["📈 Supercharts",0,"Supercharts"],["🪑 The Desk",1,"The Desk"],["🚨 Alert Board",2,"Alert Board"],["🎯 Daily Setups",2,"Daily Setups"],["🥣 The Slop Report",2,"The Slop Report"],["🌊 Capital Flow",1,"Capital Flow"],["🎯 The Pen",1,"The Pen"],["🌊 Three Streams",1,"Three Streams"],["🎓 Academy",1,"Academy"],["📺 Stream Ticker",0,"Stream Ticker"],["📰 News Wire",0,"News Wire"],["🗓️ Economic Calendar",1,"Economic Calendar"],["🎵 Music",0,"Music"],["👑 Member Desk",2,"Member Desk"]];
 function renderDock(){const u=currentUser();
  const BRICKS=[["#2ee6a8","#a7ffe0","#0b8a66"],["#e8b33c","#ffe9a3","#b87a00"],["#ff1f2d","#ffb3ba","#8f0f1a"],["#38bdf8","#bae6fd","#0369a1"],["#ff2e88","#ffb3d1","#9d0f52"],["#a855f7","#e2b8ff","#6d1bb8"],["#f0522e","#ffb59d","#9a2c12"],["#7CFC00","#d8ffb0","#3f7a00"]];
  const plan=u?.plan||"free",full=plan==="paid"||plan==="owner";
  $("dock").innerHTML=MODULES.map(([n,l,k],ix)=>{const sp=n.indexOf(" "),icon=sp>0?n.slice(0,sp):"🧱",label=sp>0?n.slice(sp+1):n,b=BRICKS[ix%BRICKS.length];
   const locked=k==="The Desk"?plan!=="owner":k==="The Pen"?!u:((l===1&&!full)||(l===2&&!u));
-  const tag=k==="The Desk"?(plan==="owner"?"👑 OWNER · OPEN":"🔒 OWNER ONLY"):k==="Stream Ticker"?"🟢 LIVE · FREE":k==="The Pen"?(u?(full?(plan==="owner"?"👑 OWNER · OPEN":"💎 PAID · OPEN"):"✨ FREE · OPEN"):"🔒 SIGN UP FREE"):l===0?"🟢 LIVE":l===2?(u?(full?(plan==="owner"?"👑 OWNER":"💎 PAID"):"✨ FREE TEASER"):"🔒 SIGN UP FREE"):(full?(plan==="owner"?"👑 OWNER · OPEN":"💎 PAID · OPEN"):(u?"🔒 PAID MEMBERS":"🔒 MEMBERS ONLY"));
+  const tag=k==="The Desk"?(plan==="owner"?"👑 OWNER · OPEN":"🔒 OWNER ONLY"):k==="Stream Ticker"||k==="Music"?"🟢 LIVE · FREE":k==="The Pen"?(u?(full?(plan==="owner"?"👑 OWNER · OPEN":"💎 PAID · OPEN"):"✨ FREE · OPEN"):"🔒 SIGN UP FREE"):l===0?"🟢 LIVE":l===2?(u?(full?(plan==="owner"?"👑 OWNER":"💎 PAID"):"✨ FREE TEASER"):"🔒 SIGN UP FREE"):(full?(plan==="owner"?"👑 OWNER · OPEN":"💎 PAID · OPEN"):(u?"🔒 PAID MEMBERS":"🔒 MEMBERS ONLY"));
   return `<button class="mod fd ${locked?"locked":""}" data-m="${k}" style="--brick:${b[0]};--brickHi:${b[1]};--brickLo:${b[2]}"><span class="modIcon" aria-hidden="true">${icon}</span><span>${label} <small class="fm">${tag}</small></span></button>`}).join("");
  document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{
   const m=b.dataset.m;
@@ -2641,6 +2739,7 @@ function renderDock(){const u=currentUser();
   if(m==="Academy"){openTool("academy");return}
   if(m==="Stream Ticker"){openTool("ticker");return}
   if(m==="Economic Calendar"){openTool("calendar");return}
+  if(m==="Music"){showView("music");return}
   if(m==="Member Desk"){
    if(!currentUser()){openAuth("signup","Sign up free to open your Member Desk, the teasers, and saving — right here, no payment.");return}
    showView("journal");return}
@@ -2973,7 +3072,8 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
 <div id="adminInvites"></div></section>
 <section style="border:2px solid var(--gold);border-radius:14px;padding:14px 16px;margin:12px 0;background:#0b0b0e">
 <h3 class="fd" style="font-size:24px;margin:0 0 6px">💡 Suggestion Box <span id="adminSuggBadge" style="font-size:16px;color:var(--gold)"></span></h3>
-<p class="stamp" style="margin:0 0 10px">Member recommendations, newest first. Mark read / done as you work them. Only you see these.</p>
+<p class="stamp" style="margin:0 0 10px">Member recommendations + 🎵 music submissions, newest first. Mark read / done as you work them. Only you see these.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px" role="group" aria-label="Filter suggestions"><button type="button" class="pill fd" data-admin-sugg-filter="all" style="min-height:48px;font-weight:900;background:var(--gold);color:#000;border-color:var(--gold)">💡 All</button><button type="button" class="pill fd" data-admin-sugg-filter="music" style="min-height:48px;font-weight:900">🎵 Music submissions</button><button type="button" class="pill fd" data-admin-sugg-filter="other" style="min-height:48px;font-weight:900">💬 Suggestions</button></div>
 <div id="adminSuggList"><p style="font-size:17px">Pulling suggestions…</p></div></section>
 <div id="adminList"><p style="font-size:17px">Pulling signups…</p></div>
 </div></div>
@@ -3442,6 +3542,7 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
 
   function updateAdminButton() {
     renderSuggBox();
+    if (typeof renderMusicAuth === "function") renderMusicAuth();
     var btn = $("adminBtn");
     if (btn) btn.style.display = isOwnerSession() ? "" : "none";
   }
@@ -3695,7 +3796,7 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
   /* ---------------- 💡 Suggestion Box ---------------- */
   var suggCategory = "new_tool", suggRows = [], suggMissing = false, suggLastSent = 0;
   var SUGG_CATS = { new_tool: "🆕 New tool", improve_tool: "🔧 Improve a tool",
-                    game_idea: "🎮 Game idea", other: "💬 Other" };
+                    game_idea: "🎮 Game idea", other: "💬 Other", music_submission: "🎵 Music submission" };
   var SUGG_STATUS = { "new": "🆕 NEW", read: "👀 READ", done: "✅ DONE" };
   function suggSignedIn() { var s = cloudSession(); return !!(s && s.user && s.user.id); }
   function renderSuggBox() {
@@ -3797,6 +3898,214 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
   }
 
 
+
+  /* ---------------- 🎵 SwineHeadz Music (Robissic Dec 29, 2026) ----------------
+     Free for everybody (front-door marketing hook, like Stream Ticker).
+     HOW ROBISSIC / SOOIE ADDS AN APPROVED TRACK — edit MUSIC_TRACKS below:
+       1) MP3 file: put the file in the repo at factory/music/<name>.mp3, then
+          add { title, artist, src: "music/<name>.mp3", duration: "2:30" }.
+       2) Link track (YouTube / SoundCloud / Suno / Udio): add
+          { title, artist, type: "youtube"|"soundcloud"|"suno"|"link",
+            url: "https://…", embed: "https://…/embed/…" (optional) }.
+          With embed it plays in-page; without, the player shows an open link.
+     Member submissions land in Admin → Suggestion Box, category
+     "music_submission" (🎵 Music submissions filter). Approve = add the
+     track here + publish; nothing auto-posts to the playlist. */
+  /* Hosting note (Dec 29): github push-files is UTF-8-only and rejects MP3
+     binaries, so these two stream from Robissic's Google Drive (anyone-with-
+     link, range-capable, hash-verified byte-identical). Local repo copies are
+     staged at factory/music/*.mp3 — after a GitHub web upload of those files,
+     swap each src back to "music/<name>.mp3". streamSafe:true = SwineHeadz
+     original, cleared for Kick/YouTube background play. */
+  var MUSIC_TRACKS = [
+    { title: "Mail Box Money", artist: "Swine Headz", streamSafe: true,
+      src: "https://drive.usercontent.google.com/download?id=1m1KQpvWt6IONTS3h_GInyQg6e7xDP4-O&export=download",
+      duration: "1:39" },
+    { title: "Mail Box Money (Mashup)", artist: "SwineHeadz x SwineHeadz", streamSafe: true,
+      src: "https://drive.usercontent.google.com/download?id=1SQLMuC7Ws30DyMBfoHgwo0nbT1v1-fbJ&export=download",
+      duration: "3:04" }
+  ];
+  var musicIdx = 0, musicWired = false, musicLoop = true, musicSeeking = false,
+      musicShuffle = false, musicContinuous = true;
+  function musicFmt(sec) {
+    if (!isFinite(sec) || sec == null) return "0:00";
+    sec = Math.max(0, Math.floor(sec));
+    return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
+  }
+  function renderMusicList() {
+    var box = $("musicList"); if (!box) return;
+    box.innerHTML = MUSIC_TRACKS.map(function (t, i) {
+      return '<button type="button" class="musicTrack' + (i === musicIdx ? " active" : "") +
+        '" data-music-track="' + i + '"><span>' + (i === musicIdx ? "▶ " : "🎵 ") +
+        esc(t.title) + '<small>' + esc(t.artist) + (t.streamSafe ? ' · ✅ stream-safe original' : '') + '</small></span>' +
+        '<span class="dur">' + esc(t.duration || (t.src ? "" : "🔗 link")) + '</span></button>';
+    }).join("");
+    box.querySelectorAll("[data-music-track]").forEach(function (b) {
+      b.onclick = function () { selectMusicTrack(+b.getAttribute("data-music-track"), true); };
+    });
+  }
+  function selectMusicTrack(i, autoplay) {
+    musicIdx = ((i % MUSIC_TRACKS.length) + MUSIC_TRACKS.length) % MUSIC_TRACKS.length;
+    var t = MUSIC_TRACKS[musicIdx], a = $("musicAudio"), emb = $("musicEmbed");
+    if (!t || !a) return;
+    $("musicNowTitle").textContent = t.title;
+    $("musicNowArtist").textContent = t.artist + (t.streamSafe ? " · ✅ stream-safe SwineHeadz original" : "");
+    if ($("smTitle")) { $("smTitle").textContent = t.title; $("smArtist").textContent = t.artist; }
+    $("musicSeek").value = 0; $("musicCur").textContent = "0:00";
+    $("musicDur").textContent = t.duration || "0:00";
+    if (t.src) {
+      emb.style.display = "none"; emb.innerHTML = "";
+      if (a.getAttribute("data-src") !== t.src) { a.src = t.src; a.setAttribute("data-src", t.src); }
+      if (autoplay) a.play().catch(function () { $("musicNote").textContent = "▶ Tap play to start the track."; });
+    } else {
+      a.pause(); a.removeAttribute("src"); a.removeAttribute("data-src"); a.load();
+      emb.style.display = "";
+      emb.innerHTML = t.embed
+        ? '<iframe title="' + esc(t.title) + '" src="' + esc(t.embed) + '" allow="autoplay; encrypted-media" allowfullscreen loading="lazy"></iframe>'
+        : '<p style="font-size:18px;font-weight:800">🔗 This track plays on its home page: <a href="' +
+          esc(t.url || "#") + '" target="_blank" rel="noopener" style="color:var(--gold)">open ' +
+          esc(t.title) + ' ↗</a></p>';
+      $("musicPlay").textContent = "▶";
+    }
+    renderMusicList();
+  }
+  function renderMusicAuth() {
+    var g = $("musicGuest"), f = $("musicForm");
+    if (!g || !f) return;
+    var on = suggSignedIn();
+    g.style.display = on ? "none" : "";
+    f.style.display = on ? "" : "none";
+    if (on && suggMissing) {
+      var m = $("musicSubMsg");
+      if (m && !m.textContent) m.textContent = "🎵 Submissions are warming up — check back soon, your track still counts.";
+    }
+  }
+  function sendMusicSubmission() {
+    var msg = $("musicSubMsg"), btn = $("musicSubSend");
+    if (!suggSignedIn()) { renderMusicAuth(); return; }
+    var title = ($("musicSubTitle").value || "").trim();
+    var artist = ($("musicSubArtist").value || "").trim();
+    var link = ($("musicSubLink").value || "").trim();
+    var note = ($("musicSubNote").value || "").trim();
+    if (!title || !artist || !link) { msg.textContent = "✍️ Title, artist, and link are all needed."; return; }
+    if (!/^https?:\/\/\S+$/i.test(link)) { msg.textContent = "🔗 Paste the full link starting with https://"; return; }
+    if (!$("musicSubRights").checked) { msg.textContent = "✅ Tick the box confirming it's your original music and SwineHeadz may play it on streams/videos."; return; }
+    var body = "🎵 MUSIC SUBMISSION\nTitle: " + title + "\nArtist: " + artist +
+      "\nLink: " + link + (note ? "\nNote: " + note : "") +
+      "\nRights: confirmed original + stream-use permission granted";
+    if (body.length > 1000) { msg.textContent = "✂️ Shorten the note a little and resend."; return; }
+    btn.disabled = true; msg.textContent = "📨 Sending to Robissic…";
+    ensureFreshSession().then(function () {
+      var s = cloudSession();
+      return api("/rest/v1/suggestions", {
+        method: "POST", headers: { "Prefer": "return=representation" },
+        body: { user_id: s.user.id, category: "music_submission", message: body }
+      });
+    }).then(function () {
+      $("musicSubTitle").value = ""; $("musicSubArtist").value = "";
+      $("musicSubLink").value = ""; $("musicSubNote").value = ""; $("musicSubRights").checked = false;
+      msg.textContent = "🎉 Submitted — Robissic reviews every track. Approved songs join the playlist above.";
+      if (typeof showToast === "function") showToast("🎵 Track submitted — thank you!");
+      return loadMySuggestions();
+    }).catch(function (err) {
+      if (err.status === 404 || /category|check/i.test(err.message || "")) {
+        suggMissing = true;
+        msg.textContent = "🎵 Submissions are warming up — check back soon, your track still counts.";
+      } else msg.textContent = "⚠ Could not send: " + err.message;
+    }).then(function () { btn.disabled = false; });
+  }
+  function renderMusic() {
+    if (!musicWired) {
+      musicWired = true;
+      var a = $("musicAudio");
+      $("musicBack").onclick = function () { if (typeof showView === "function") showView("home"); };
+      $("musicPlay").onclick = function () {
+        var t = MUSIC_TRACKS[musicIdx];
+        if (!t.src) { $("musicNote").textContent = "🔗 Use the player / link above for this track."; return; }
+        if (a.paused) a.play().catch(function () { $("musicNote").textContent = "▶ Tap play again to start."; });
+        else a.pause();
+      };
+      function musicNextIdx() {
+        if (musicShuffle && MUSIC_TRACKS.length > 1) {
+          var n = musicIdx;
+          while (n === musicIdx) n = Math.floor(Math.random() * MUSIC_TRACKS.length);
+          return n;
+        }
+        return musicIdx + 1;
+      }
+      window.__musicNextIdx = musicNextIdx;
+      $("musicPrev").onclick = function () { selectMusicTrack(musicIdx - 1, true); };
+      $("musicNext").onclick = function () { selectMusicTrack(musicNextIdx(), true); };
+      $("musicLoop").onclick = function () {
+        musicLoop = !musicLoop;
+        this.textContent = "🔁 Loop playlist: " + (musicLoop ? "ON" : "OFF");
+        this.style.background = musicLoop ? "var(--gold)" : "var(--surface2)";
+        this.style.color = musicLoop ? "#000" : "var(--text)";
+      };
+      function musicToggle(btn, on, label) {
+        btn.textContent = label + ": " + (on ? "ON" : "OFF");
+        btn.style.background = on ? "var(--gold)" : "var(--surface2)";
+        btn.style.color = on ? "#000" : "var(--text)";
+        btn.style.borderColor = on ? "var(--gold)" : "";
+      }
+      $("musicShuffle").onclick = function () {
+        musicShuffle = !musicShuffle; musicToggle(this, musicShuffle, "🔀 Shuffle");
+      };
+      $("musicContinuous").onclick = function () {
+        musicContinuous = !musicContinuous; musicToggle(this, musicContinuous, "▶▶ Continuous play");
+      };
+      var vol = $("musicVolume");
+      a.volume = vol.value / 100;
+      vol.addEventListener("input", function () {
+        a.volume = vol.value / 100;
+        $("musicVolPct").textContent = vol.value + "%";
+      });
+      $("musicStreamBtn").onclick = function () { $("musicStreamMode").classList.add("on"); };
+      $("smExit").onclick = function () { $("musicStreamMode").classList.remove("on"); };
+      $("smPrev").onclick = function () { $("musicPrev").click(); };
+      $("smNext").onclick = function () { $("musicNext").click(); };
+      $("smPlay").onclick = function () { $("musicPlay").click(); };
+      var seek = $("musicSeek");
+      seek.addEventListener("input", function () {
+        musicSeeking = true;
+        if (isFinite(a.duration) && a.duration > 0)
+          $("musicCur").textContent = musicFmt(seek.value / 1000 * a.duration);
+      });
+      seek.addEventListener("change", function () {
+        if (isFinite(a.duration) && a.duration > 0) a.currentTime = seek.value / 1000 * a.duration;
+        musicSeeking = false;
+      });
+      a.addEventListener("play", function () { $("musicPlay").textContent = "⏸"; if ($("smPlay")) $("smPlay").textContent = "⏸"; $("musicNote").textContent = ""; });
+      a.addEventListener("pause", function () { $("musicPlay").textContent = "▶"; if ($("smPlay")) $("smPlay").textContent = "▶"; });
+      a.addEventListener("loadedmetadata", function () { $("musicDur").textContent = musicFmt(a.duration); });
+      a.addEventListener("timeupdate", function () {
+        $("musicCur").textContent = musicFmt(a.currentTime);
+        if ($("smCur")) { $("smCur").textContent = musicFmt(a.currentTime);
+          $("smDur").textContent = musicFmt(a.duration);
+          $("smFill").style.width = (isFinite(a.duration) && a.duration > 0 ? a.currentTime / a.duration * 100 : 0) + "%"; }
+        if (!musicSeeking && isFinite(a.duration) && a.duration > 0)
+          seek.value = Math.round(a.currentTime / a.duration * 1000);
+      });
+      a.addEventListener("ended", function () {
+        if (!musicContinuous) { $("musicPlay").textContent = "▶"; return; }
+        var last = musicIdx >= MUSIC_TRACKS.length - 1 && !musicShuffle;
+        if (!last || musicLoop) selectMusicTrack(window.__musicNextIdx(), true);
+        else $("musicPlay").textContent = "▶";
+      });
+      $("musicSignup").onclick = function () {
+        if (typeof openAuth === "function")
+          openAuth("signup", "Sign up free to submit your track to 🎵 SwineHeadz Music — listening is free for everybody, no payment.");
+      };
+      $("musicSubSend").onclick = sendMusicSubmission;
+      selectMusicTrack(0, false); /* no autoplay — listener presses play */
+    }
+    renderMusicAuth();
+    if (suggSignedIn()) loadMySuggestions().then(renderMusicAuth);
+  }
+  window.renderMusic = renderMusic;
+  window.__shzMusic = { tracks: MUSIC_TRACKS, select: selectMusicTrack,
+    state: function () { return { idx: musicIdx, loop: musicLoop, shuffle: musicShuffle, continuous: musicContinuous, wired: musicWired }; } };
+
   /* ---------------- 🐷 Tip the Pig (Dec 29, 2026) ----------------
      Lanes: Cash App $swineheadz (Robissic-provided) · SHZ robflips · Whop store.
      Support only — no returns/access promised. */
@@ -3831,7 +4140,7 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
   })();
 
   /* ---- Admin: Suggestion Box triage (owner only) ---- */
-  var adminSuggRows = [], adminSuggMissing = false;
+  var adminSuggRows = [], adminSuggMissing = false, adminSuggFilter = "all";
   function renderAdminSuggestions() {
     var box = $("adminSuggList"), badge = $("adminSuggBadge");
     if (!box) return;
@@ -3844,11 +4153,18 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
     }
     var nNew = adminSuggRows.filter(function (r) { return r.status === "new"; }).length;
     if (badge) badge.textContent = nNew ? "(" + nNew + " new)" : "";
-    if (!adminSuggRows.length) {
-      box.innerHTML = '<p style="font-size:17px;color:var(--dim)">No suggestions yet — the box is open on Home.</p>';
+    var visRows = adminSuggRows.filter(function (r) {
+      return adminSuggFilter === "all" ? true :
+        adminSuggFilter === "music" ? r.category === "music_submission" :
+        r.category !== "music_submission";
+    });
+    if (!visRows.length) {
+      box.innerHTML = '<p style="font-size:17px;color:var(--dim)">' +
+        (adminSuggFilter === "music" ? "🎵 No music submissions yet — the submit form is on the Music tab." :
+         "No suggestions yet — the box is open on Home.") + '</p>';
       return;
     }
-    box.innerHTML = adminSuggRows.map(function (r) {
+    box.innerHTML = visRows.map(function (r) {
       var btns = ["read", "done"].filter(function (st) { return r.status !== st; }).map(function (st) {
         return '<button class="pill fd" data-sugg-status="' + esc(r.id) + '" data-next="' + st +
           '" style="background:' + (st === "done" ? "var(--gold)" : "var(--surface2)") +
@@ -3887,6 +4203,18 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
     if (csv) csv.onclick = exportAdminCsv;
     var addBtn = $("adminAddBtn");
     if (addBtn) addBtn.onclick = addMemberByEmail;
+    document.querySelectorAll("[data-admin-sugg-filter]").forEach(function (b) {
+      b.onclick = function () {
+        adminSuggFilter = b.getAttribute("data-admin-sugg-filter");
+        document.querySelectorAll("[data-admin-sugg-filter]").forEach(function (x) {
+          var on = x === b;
+          x.style.background = on ? "var(--gold)" : "";
+          x.style.color = on ? "#000" : "";
+          x.style.borderColor = on ? "var(--gold)" : "";
+        });
+        renderAdminSuggestions();
+      };
+    });
     var suggBox = $("adminSuggList");
     if (suggBox) suggBox.addEventListener("click", function (ev) {
       var b = ev.target.closest("[data-sugg-status]"); if (!b) return;
