@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="shz-build" content="2026-12-29-boombox-v37">
+<meta name="shz-build" content="2026-12-29-music-discover-v38">
 <title>SwineHeadz Trading Factory — Live Crypto Charts, Liquidity Levels + News Wire</title>
 <meta name="description" content="🏭 SwineHeadz Trading Factory — every tool, one roof. Live BTC/ETH/SOL and TradFi charts, yellow-glow liquidity levels, Tetris block candles for members, and the News Wire. Install free on phone or desktop. Education only, not financial advice, DYOR.">
 <meta name="theme-color" content="#000000">
@@ -626,6 +626,9 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 @media(max-width:640px){.setupCard .rows{grid-template-columns:1fr}.vPill{font-size:16px;padding:12px 16px}}
 
 /* 🎵 SwineHeadz Music (Robissic Dec 29) — gold/black, Tetris accents, phone-first */
+.newBadge{display:inline-block;background:#ff2e88;color:#fff;font-size:12px;font-weight:900;letter-spacing:.06em;padding:3px 9px;border-radius:999px;vertical-align:middle;margin-left:6px;box-shadow:0 0 0 2px #000,0 2px 8px rgba(255,46,136,.55)}
+.musicHomeCard{display:block;width:100%;text-align:left;cursor:pointer;border:3px solid var(--gold);border-radius:20px;background:linear-gradient(160deg,#1a1405,#050507 60%);color:var(--text);padding:20px 18px;margin-top:16px}
+.musicHomeCard h2{font-size:clamp(28px,5vw,38px);margin:0}
 .musicCard{border:3px solid var(--gold);border-radius:20px;background:#050507;padding:22px 18px;margin-top:14px}
 .musicBricks{display:flex;gap:5px;margin:10px 0 4px}
 .musicBricks i{width:22px;height:22px;border-radius:5px;display:block;box-shadow:inset 0 3px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.35)}
@@ -760,9 +763,14 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 
 <section class="modules" aria-label="Modules">
 <h2 class="fd">🏭 Every tool. <span class="accent">One roof.</span></h2>
-<p class="sub">Tap <b class="gold">Chart</b> above for the full chart room. Guests: charts + news + Stream Ticker + 🎵 Music, free for everybody. Free email: saving, Journal Desk, Pen + teasers. Paid/owner: every tool unlocked.</p>
+<p class="sub">Tap <b class="gold">Chart</b> above for the full chart room. Guests: charts + news + Stream Ticker + 📻 Music, free for everybody. Free email: saving, Journal Desk, Pen + teasers. Paid/owner: every tool unlocked.</p>
 <div class="dock" id="dock"></div>
 </section>
+
+<button class="musicHomeCard" id="musicHomeCard" aria-label="Open SwineHeadz Music boombox">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px"><h2 class="fd">📻 SwineHeadz <span class="accent">Music</span> — boombox</h2><span class="newBadge">NEW</span><span class="nfaTag fm">🟢 FREE FOR EVERYBODY</span></div>
+<p style="font-size:18px;line-height:1.45;margin:8px 0 0">Our original tracks on the old-school boombox — stream-safe background music for live streams, videos + content. Tap to play <b class="gold">Mail Box Money</b> ▶</p>
+</button>
 
 <section class="panel content" id="suggestionBox" aria-label="Suggestion Box" style="border:2px solid var(--gold);margin-top:16px">
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px"><h2 class="fd" style="font-size:clamp(28px,5vw,38px);margin:0">💡 Suggestion <span class="accent">Box</span></h2><span class="nfaTag fm">YOU BUILD IT WITH US</span></div>
@@ -947,9 +955,10 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <footer>
 <span class="fname fd">🐷 <span class="gold">SwineHeadz</span> Trading Factory</span>
 <p class="guestLine" id="footerLine">You're viewing charts + news + the free Stream Ticker, normal candles. Sign up free to unlock 🧱 Tetris candles, save your work, open your desk, and unlock the teasers.</p>
+<p style="font-size:18px;font-weight:900;margin:10px 0"><a href="#music" id="footerMusic" style="color:var(--gold)">📻 SwineHeadz Music — boombox <span class="newBadge">NEW</span></a></p>
 <p style="font-size:18px;font-weight:900;margin:10px 0"><a href="#suggestionBox" id="footerSugg" style="color:var(--gold)">💡 Suggestion Box — tell us what to build next</a></p>
 <p style="font-size:18px;font-weight:900;margin:10px 0"><a href="#tipPig" id="footerTip" style="color:var(--gold)">🐷 Tip the Pig — feed the pig, fuel the Factory</a></p>
-<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-tip-the-pig-v35 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
+<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-music-discover-v38 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
 </footer>
 </main>
 
@@ -1029,8 +1038,8 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <div id="toast" role="status"></div>
 
 <script>
-const SHZ_BUILD="2026-12-29-boombox-v37";
-try{if(location.protocol.startsWith("http")){fetch(location.pathname+"?cb="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="shz-build" content="([^"]+)"/);if(m&&m[1]!==SHZ_BUILD&&!sessionStorage.getItem("shz_reloaded_"+m[1])){sessionStorage.setItem("shz_reloaded_"+m[1],"1");location.replace(location.pathname+"?v="+encodeURIComponent(m[1])+location.hash)}}).catch(()=>{})}}catch(e){}
+const SHZ_BUILD="2026-12-29-music-discover-v38";
+try{if(location.protocol.startsWith("http")){let shzChecking=false;const shzBuildCheck=()=>{if(shzChecking||document.hidden)return;shzChecking=true;fetch(location.pathname+"?cb="+Date.now(),{cache:"no-store",headers:{"Cache-Control":"no-cache"}}).then(r=>r.text()).then(t=>{const m=t.match(/name="shz-build" content="([^"]+)"/);if(m&&m[1]!==SHZ_BUILD&&!sessionStorage.getItem("shz_reloaded_"+m[1])){sessionStorage.setItem("shz_reloaded_"+m[1],"1");location.replace(location.pathname+"?v="+encodeURIComponent(m[1])+"&cb="+Date.now()+location.hash)}}).catch(()=>{}).finally(()=>{shzChecking=false})};shzBuildCheck();setInterval(shzBuildCheck,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)shzBuildCheck()});addEventListener("pageshow",shzBuildCheck);addEventListener("focus",shzBuildCheck)}}catch(e){}
 const MEMBER="https://muse.ai/s/shz-terminal-xrz6xi9zhxct31/qhI7Pip4z1EzI2SnB1RfKaLnyOI_u9c-UsuGSDAuNwo";
 let feed=null,sym="BTC",tf="240",showRSI=true,showLiq=true,showBlue=true,tool="cursor",liqWin=null;
 let tetrisCandles=true;try{tetrisCandles=localStorage.getItem("shz_tetris_candles_v2")!=="0"}catch(e){} // Tetris ON by default for signed-up members (Robissic Dec 29); guests always normal green/red candles
@@ -2774,14 +2783,14 @@ function wireStreams(box){
  const pv=box.querySelector("#tsPrev"),nx=box.querySelector("#tsNext");
  if(pv)pv.onclick=()=>step(-1);if(nx)nx.onclick=()=>step(1)}
 
-const MODULES=[["📈 Supercharts",0,"Supercharts"],["🪑 The Desk",1,"The Desk"],["🚨 Alert Board",2,"Alert Board"],["🎯 Daily Setups",2,"Daily Setups"],["🥣 The Slop Report",2,"The Slop Report"],["🌊 Capital Flow",1,"Capital Flow"],["🎯 The Pen",1,"The Pen"],["🌊 Three Streams",1,"Three Streams"],["🎓 Academy",1,"Academy"],["📺 Stream Ticker",0,"Stream Ticker"],["📰 News Wire",0,"News Wire"],["🗓️ Economic Calendar",1,"Economic Calendar"],["🎵 Music",0,"Music"],["👑 Member Desk",2,"Member Desk"]];
+const MODULES=[["📻 Music",0,"Music"],["📈 Supercharts",0,"Supercharts"],["🪑 The Desk",1,"The Desk"],["🚨 Alert Board",2,"Alert Board"],["🎯 Daily Setups",2,"Daily Setups"],["🥣 The Slop Report",2,"The Slop Report"],["🌊 Capital Flow",1,"Capital Flow"],["🎯 The Pen",1,"The Pen"],["🌊 Three Streams",1,"Three Streams"],["🎓 Academy",1,"Academy"],["📺 Stream Ticker",0,"Stream Ticker"],["📰 News Wire",0,"News Wire"],["🗓️ Economic Calendar",1,"Economic Calendar"],["👑 Member Desk",2,"Member Desk"]];
 function renderDock(){const u=currentUser();
  const BRICKS=[["#2ee6a8","#a7ffe0","#0b8a66"],["#e8b33c","#ffe9a3","#b87a00"],["#ff1f2d","#ffb3ba","#8f0f1a"],["#38bdf8","#bae6fd","#0369a1"],["#ff2e88","#ffb3d1","#9d0f52"],["#a855f7","#e2b8ff","#6d1bb8"],["#f0522e","#ffb59d","#9a2c12"],["#7CFC00","#d8ffb0","#3f7a00"]];
  const plan=u?.plan||"free",full=plan==="paid"||plan==="owner";
  $("dock").innerHTML=MODULES.map(([n,l,k],ix)=>{const sp=n.indexOf(" "),icon=sp>0?n.slice(0,sp):"🧱",label=sp>0?n.slice(sp+1):n,b=BRICKS[ix%BRICKS.length];
   const locked=k==="The Desk"?plan!=="owner":k==="The Pen"?!u:((l===1&&!full)||(l===2&&!u));
   const tag=k==="The Desk"?(plan==="owner"?"👑 OWNER · OPEN":"🔒 OWNER ONLY"):k==="Stream Ticker"||k==="Music"?"🟢 LIVE · FREE":k==="The Pen"?(u?(full?(plan==="owner"?"👑 OWNER · OPEN":"💎 PAID · OPEN"):"✨ FREE · OPEN"):"🔒 SIGN UP FREE"):l===0?"🟢 LIVE":l===2?(u?(full?(plan==="owner"?"👑 OWNER":"💎 PAID"):"✨ FREE TEASER"):"🔒 SIGN UP FREE"):(full?(plan==="owner"?"👑 OWNER · OPEN":"💎 PAID · OPEN"):(u?"🔒 PAID MEMBERS":"🔒 MEMBERS ONLY"));
-  return `<button class="mod fd ${locked?"locked":""}" data-m="${k}" style="--brick:${b[0]};--brickHi:${b[1]};--brickLo:${b[2]}"><span class="modIcon" aria-hidden="true">${icon}</span><span>${label} <small class="fm">${tag}</small></span></button>`}).join("");
+  return `<button class="mod fd ${locked?"locked":""}" data-m="${k}" style="--brick:${b[0]};--brickHi:${b[1]};--brickLo:${b[2]}"><span class="modIcon" aria-hidden="true">${icon}</span><span>${label}${k==="Music"?' <span class="newBadge">NEW</span>':""} <small class="fm">${tag}</small></span></button>`}).join("");
  document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{
   const m=b.dataset.m;
   if(m==="Supercharts"){showView("chart");render();return}
@@ -3944,6 +3953,8 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
     });
     var send = $("suggSend"); if (send) send.onclick = sendSuggestion;
     var msg = $("suggMsg"); if (msg) msg.oninput = updateSuggCount;
+    var mh = $("musicHomeCard"); if (mh) mh.onclick = function () { if (typeof showView === "function") showView("music"); window.scrollTo(0,0); };
+    var fm = $("footerMusic"); if (fm) fm.onclick = function (ev) { ev.preventDefault(); if (typeof showView === "function") showView("music"); window.scrollTo(0,0); };
     var fl = $("footerSugg");
     if (fl) fl.onclick = function (ev) {
       ev.preventDefault();
