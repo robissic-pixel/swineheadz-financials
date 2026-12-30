@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="shz-build" content="2026-12-29-music-v36">
+<meta name="shz-build" content="2026-12-29-boombox-v37">
 <title>SwineHeadz Trading Factory — Live Crypto Charts, Liquidity Levels + News Wire</title>
 <meta name="description" content="🏭 SwineHeadz Trading Factory — every tool, one roof. Live BTC/ETH/SOL and TradFi charts, yellow-glow liquidity levels, Tetris block candles for members, and the News Wire. Install free on phone or desktop. Education only, not financial advice, DYOR.">
 <meta name="theme-color" content="#000000">
@@ -655,6 +655,41 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 #musicStreamMode .smTime{font:800 clamp(18px,3vw,28px) "JetBrains Mono",monospace;color:#bbb;margin:14px 0 3vh}
 .musicEmbed iframe{width:100%;height:320px;border:2px solid var(--gold);border-radius:14px;background:#000}
 
+/* 📻 SwineHeadz Boombox (Robissic Dec 29) — original CSS boombox, brand trio + gold */
+.boombox{--beat:0;position:relative;background:linear-gradient(180deg,#2a2a33,#111116 55%,#050507);border:3px solid #3a3a48;border-radius:26px;padding:18px 14px 16px;box-shadow:0 18px 40px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.14)}
+.boomHandle{height:26px;margin:-38px 12% 14px;border:7px solid #3a3a48;border-bottom:0;border-radius:22px 22px 0 0}
+.boomTop{display:flex;gap:12px;align-items:stretch}
+.boomLCD{flex:1;background:linear-gradient(180deg,#0a1b4d,#06102e);border:3px solid #38bdf8;border-radius:14px;padding:10px 14px;min-width:0;box-shadow:inset 0 0 24px rgba(56,189,248,.35)}
+.boomLCD .fm{color:#7dd3fc;font-size:13px;letter-spacing:2px}
+.boomLCD .musicTitle{color:#fff;font-size:clamp(26px,6vw,40px);margin:2px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.boomLCD .musicArtist{color:#ffe45c;font-size:clamp(16px,4vw,20px);margin:2px 0 4px}
+.boomDial{height:12px;border-radius:6px;background:repeating-linear-gradient(90deg,#f0522e 0 3px,transparent 3px 26px),linear-gradient(90deg,#ff2e88,#f0522e,#e8b33c);opacity:.9}
+.boomCoin{flex:none;width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3a3,#e8b33c 55%,#b87a00);border:4px solid #ffe45c;display:flex;align-items:center;justify-content:center;font-size:38px;box-shadow:0 6px 18px rgba(232,179,60,.45)}
+.boomMid{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:12px;align-items:center;margin:16px 0 6px}
+.boomSpeaker{text-align:center}
+.boomWoofer{width:min(30vw,168px);height:min(30vw,168px);margin:0 auto;border-radius:50%;background:radial-gradient(circle,#3a3a48 0 18%,#17171e 19% 34%,#26262f 35% 52%,#0b0b0e 53% 72%,#1c1c24 73%);border:6px solid #3a3a48;box-shadow:inset 0 0 0 6px #050507,inset 0 0 34px #000;transform:scale(calc(1 + var(--beat)*.09))}
+.boomSpeaker.left .boomWoofer{border-color:#f0522e}
+.boomSpeaker.right .boomWoofer{border-color:#ff2e88}
+.boomTweeter{width:44px;height:44px;margin:10px auto 0;border-radius:50%;background:radial-gradient(circle,#ffe45c 0 22%,#26262f 24% 60%,#0b0b0e 62%);border:4px solid #38bdf8}
+.boombox.playing .boomWoofer{animation:boomPulse .5s ease-in-out infinite alternate}
+.boombox.playing.beatLive .boomWoofer{animation:none}
+@keyframes boomPulse{from{transform:scale(1)}to{transform:scale(1.055)}}
+.boomCassette{background:linear-gradient(180deg,#1c1c24,#0b0b0e);border:3px solid #3a3a48;border-radius:16px;padding:12px 10px}
+.boomTape{background:linear-gradient(180deg,#2a1608,#120a04);border:3px solid #e8b33c;border-radius:12px;padding:12px 6px;display:flex;justify-content:space-around;align-items:center}
+.boomReel{width:min(17vw,84px);height:min(17vw,84px);border-radius:50%;background:repeating-conic-gradient(#f5f5f7 0 18deg,#26262f 18deg 60deg);border:5px solid #f5f5f7;box-shadow:inset 0 0 0 10px #0b0b0e}
+.boombox.playing .boomReel{animation:reelSpin 1.6s linear infinite}
+@keyframes reelSpin{to{transform:rotate(360deg)}}
+.boomEQ{display:flex;gap:4px;align-items:flex-end;height:44px;justify-content:center;margin-top:12px}
+.boomEQ i{width:12px;border-radius:3px 3px 0 0;background:linear-gradient(180deg,#ff2e88,#f0522e 45%,#e8b33c 75%,#2ee6a8);height:22%}
+.boombox.playing .boomEQ i{animation:eqBounce .42s ease-in-out infinite alternate}
+.boomEQ i:nth-child(2n){animation-delay:.09s}.boomEQ i:nth-child(3n){animation-delay:.17s}.boomEQ i:nth-child(4n){animation-delay:.05s}.boomEQ i:nth-child(5n){animation-delay:.23s}
+@keyframes eqBounce{from{height:16%}to{height:96%}}
+.boomKnobs{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;color:#bbb;font:800 13px "JetBrains Mono",monospace;letter-spacing:1px}
+.boomKnob{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#55555f,#17171e 70%);border:3px solid #3a3a48;position:relative}
+.boomKnob:after{content:"";position:absolute;left:50%;top:3px;width:4px;height:12px;margin-left:-2px;border-radius:2px;background:#ffe45c}
+@media(max-width:560px){.boomCoin{width:58px;height:58px;font-size:29px}.boomMid{gap:7px}.boomTweeter{width:34px;height:34px}}
+@media(prefers-reduced-motion:reduce){.boombox.playing .boomWoofer,.boombox.playing .boomReel,.boombox.playing .boomEQ i{animation:none}}
+
 </style></head><body>
 <div id="brickLoader" role="status" aria-label="Loading SwineHeadz Trading Factory"><div class="fallField" aria-hidden="true">
 <div class="fall" style="left:22px;grid-template-columns:repeat(3,17px);animation-delay:0s"><i style="background-color:#e8b33c"></i><i style="background-color:#e8b33c"></i><i style="background-color:#e8b33c"></i><i></i><i style="background-color:#e8b33c"></i><i></i></div>
@@ -824,11 +859,26 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <h2 class="fd teaserBig">🎵 SwineHeadz <span class="accent">Music</span></h2>
 <p class="teaserMeta">Robissic's AI music + tracks from the group. Press play — free for everybody, no sign-in to listen. Got a track of your own? Submit it below and Robissic can add approved songs to the playlist.</p>
 <p class="teaserMeta" style="color:var(--gold);font-weight:800">🎙️ Stream-ready: the Mail Box Money tracks below are SwineHeadz originals — safe to play in the background on your Kick / YouTube streams and videos. Use 🔁 Loop + 🔀 Shuffle + ▶▶ Continuous play and 📺 Stream Mode for a clean now-playing screen. (Submitted group tracks only get that badge after the artist grants stream-use permission.)</p>
-<div class="musicCard" aria-label="Music player">
-<div class="musicBricks" aria-hidden="true"><i style="background:#38bdf8"></i><i style="background:#2ee6a8"></i><i style="background:#e8b33c"></i><i style="background:#ff2e88"></i><i style="background:#a855f7"></i><i style="background:#f0522e"></i><i style="background:#7CFC00"></i></div>
+<div class="musicCard" aria-label="Music player" style="margin-top:44px">
+<div class="boombox" id="boombox" aria-label="SwineHeadz boombox">
+<div class="boomHandle" aria-hidden="true"></div>
+<div class="boomTop">
+<div class="boomLCD"><div class="fm">📻 SWINEHEADZ FM · NOW PLAYING</div>
 <div class="musicTitle fd" id="musicNowTitle">—</div>
 <p class="musicArtist" id="musicNowArtist">—</p>
-<audio id="musicAudio" preload="metadata"></audio>
+<div class="boomDial" aria-hidden="true"></div></div>
+<div class="boomCoin" aria-hidden="true" title="SHZ gold coin">🐷</div>
+</div>
+<div class="boomMid">
+<div class="boomSpeaker left" aria-hidden="true"><div class="boomWoofer"></div><div class="boomTweeter"></div></div>
+<div class="boomCassette" aria-hidden="true">
+<div class="boomTape"><div class="boomReel"></div><div class="boomReel"></div></div>
+<div class="boomEQ"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="boomKnobs"><span><span class="boomKnob" style="display:block"></span>BASS</span><span>SWINEHEADZ&nbsp;STEREO</span><span><span class="boomKnob" style="display:block"></span>TREBLE</span></div>
+</div>
+<div class="boomSpeaker right" aria-hidden="true"><div class="boomWoofer"></div><div class="boomTweeter"></div></div>
+</div>
+<audio id="musicAudio" preload="metadata" crossorigin="anonymous"></audio>
 <div class="musicEmbed" id="musicEmbed" style="display:none"></div>
 <input class="musicSeek" id="musicSeek" type="range" min="0" max="1000" value="0" aria-label="Seek">
 <div class="musicTime"><span id="musicCur">0:00</span><span id="musicDur">0:00</span></div>
@@ -874,6 +924,13 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <div id="musicStreamMode" aria-label="Stream Mode now playing">
 <div class="musicBricks" style="justify-content:center" aria-hidden="true"><i style="background:#38bdf8"></i><i style="background:#2ee6a8"></i><i style="background:#e8b33c"></i><i style="background:#ff2e88"></i><i style="background:#a855f7"></i><i style="background:#f0522e"></i><i style="background:#7CFC00"></i></div>
 <div class="smBrand fd">🐷 SWINEHEADZ MUSIC · NOW PLAYING</div>
+<div class="boombox" id="smBoombox" style="max-width:760px;margin:3vh auto 0;padding:14px" aria-hidden="true">
+<div class="boomMid" style="margin:0">
+<div class="boomSpeaker left"><div class="boomWoofer"></div></div>
+<div class="boomCassette"><div class="boomTape"><div class="boomReel"></div><div class="boomReel"></div></div>
+<div class="boomEQ"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="boomSpeaker right"><div class="boomWoofer"></div></div>
+</div></div>
 <div class="smTitle fd" id="smTitle">—</div>
 <p class="smArtist" id="smArtist">—</p>
 <div class="smBar"><div class="smFill" id="smFill"></div></div>
@@ -972,7 +1029,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <div id="toast" role="status"></div>
 
 <script>
-const SHZ_BUILD="2026-12-29-music-v36";
+const SHZ_BUILD="2026-12-29-boombox-v37";
 try{if(location.protocol.startsWith("http")){fetch(location.pathname+"?cb="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="shz-build" content="([^"]+)"/);if(m&&m[1]!==SHZ_BUILD&&!sessionStorage.getItem("shz_reloaded_"+m[1])){sessionStorage.setItem("shz_reloaded_"+m[1],"1");location.replace(location.pathname+"?v="+encodeURIComponent(m[1])+location.hash)}}).catch(()=>{})}}catch(e){}
 const MEMBER="https://muse.ai/s/shz-terminal-xrz6xi9zhxct31/qhI7Pip4z1EzI2SnB1RfKaLnyOI_u9c-UsuGSDAuNwo";
 let feed=null,sym="BTC",tf="240",showRSI=true,showLiq=true,showBlue=true,tool="cursor",liqWin=null;
@@ -4075,8 +4132,51 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
         if (isFinite(a.duration) && a.duration > 0) a.currentTime = seek.value / 1000 * a.duration;
         musicSeeking = false;
       });
-      a.addEventListener("play", function () { $("musicPlay").textContent = "⏸"; if ($("smPlay")) $("smPlay").textContent = "⏸"; $("musicNote").textContent = ""; });
-      a.addEventListener("pause", function () { $("musicPlay").textContent = "▶"; if ($("smPlay")) $("smPlay").textContent = "▶"; });
+      /* 📻 Boombox animation: speakers pulse + reels spin + EQ bounce while
+         playing. WebAudio analyser drives the woofer scale from the real
+         bass when available (Drive serves CORS *); any failure falls back
+         to the CSS pulse and never touches playback. */
+      var boomCtx = null, boomAnalyser = null, boomRAF = 0;
+      function boomBeat() {
+        if (!boomAnalyser) return;
+        var data = new Uint8Array(boomAnalyser.frequencyBinCount);
+        boomAnalyser.getByteFrequencyData(data);
+        var bass = 0, n = Math.min(12, data.length);
+        for (var i = 0; i < n; i++) bass += data[i];
+        var level = Math.min(1, (bass / n) / 200);
+        [$("boombox"), $("smBoombox")].forEach(function (b) {
+          if (b) b.style.setProperty("--beat", level.toFixed(3));
+        });
+        boomRAF = requestAnimationFrame(boomBeat);
+      }
+      function boomStart() {
+        [$("boombox"), $("smBoombox")].forEach(function (b) { if (b) b.classList.add("playing"); });
+        try {
+          if (!boomCtx && (window.AudioContext || window.webkitAudioContext)) {
+            boomCtx = new (window.AudioContext || window.webkitAudioContext)();
+            var srcNode = boomCtx.createMediaElementSource(a);
+            boomAnalyser = boomCtx.createAnalyser();
+            boomAnalyser.fftSize = 256;
+            srcNode.connect(boomAnalyser); boomAnalyser.connect(boomCtx.destination);
+            [$("boombox"), $("smBoombox")].forEach(function (b) { if (b) b.classList.add("beatLive"); });
+          }
+          if (boomCtx && boomCtx.state === "suspended") boomCtx.resume();
+          if (boomAnalyser && !boomRAF) boomBeat();
+        } catch (e) { boomAnalyser = null; /* CSS pulse fallback */ }
+      }
+      function boomStop() {
+        [$("boombox"), $("smBoombox")].forEach(function (b) {
+          if (b) { b.classList.remove("playing"); b.style.setProperty("--beat", "0"); }
+        });
+        if (boomRAF) { cancelAnimationFrame(boomRAF); boomRAF = 0; }
+      }
+      window.__boombox = { start: boomStart, stop: boomStop,
+        state: function () { var b = $("boombox"); return {
+          playing: !!(b && b.classList.contains("playing")),
+          beatLive: !!(b && b.classList.contains("beatLive")),
+          analyser: !!boomAnalyser }; } };
+      a.addEventListener("play", function () { $("musicPlay").textContent = "⏸"; if ($("smPlay")) $("smPlay").textContent = "⏸"; $("musicNote").textContent = ""; boomStart(); });
+      a.addEventListener("pause", function () { $("musicPlay").textContent = "▶"; if ($("smPlay")) $("smPlay").textContent = "▶"; boomStop(); });
       a.addEventListener("loadedmetadata", function () { $("musicDur").textContent = musicFmt(a.duration); });
       a.addEventListener("timeupdate", function () {
         $("musicCur").textContent = musicFmt(a.currentTime);
@@ -4259,6 +4359,7 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
   function boot() {
     wireAdmin();
     wireSuggestionBox();
+    if (location.hash === "#music") renderMusic(); /* direct #music link: cloud script loads after routeFromHash */
     /* The Factory script captured the original handlers by reference
        (authForm.onsubmit = submitAuth; logoutBtn.onclick = logout), so
        rebind them to the cloud-wrapped versions explicitly. Bare internal
