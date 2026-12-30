@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="shz-build" content="2026-12-29-economic-calendar-v28">
+<meta name="shz-build" content="2026-12-29-three-streams-wall-v29">
 <title>SwineHeadz Trading Factory — Live Crypto Charts, Liquidity Levels + News Wire</title>
 <meta name="description" content="🏭 SwineHeadz Trading Factory — every tool, one roof. Live BTC/ETH/SOL and TradFi charts, yellow-glow liquidity levels, Tetris block candles for members, and the News Wire. Install free on phone or desktop. Education only, not financial advice, DYOR.">
 <meta name="theme-color" content="#000000">
@@ -523,6 +523,47 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 .calPin{background:#121215;color:var(--text);border:1px solid var(--border);border-radius:999px;padding:13px 22px;font:800 17px Archivo,system-ui,sans-serif;cursor:pointer;min-height:50px;white-space:nowrap}
 .calPin.on{background:var(--gold);color:#000;border-color:var(--gold)}
 @media(max-width:640px){.calWrap{padding:18px}.calTime{min-width:96px;font-size:21px}.calName{font-size:21px}.calNext .cd{text-align:left}}
+
+/* Three Streams wall chart — Muse Factory screenshot match (Robissic Dec 29) */
+.tsWrap{border:1px solid var(--border);background:#000;border-radius:16px;padding:26px;margin-top:16px;overflow:hidden}
+.tsTitle{font-size:clamp(34px,5.6vw,58px);font-weight:900;letter-spacing:-.01em;margin:0;line-height:1.05;text-transform:uppercase}
+.tsTitle .o{color:var(--accent)}
+.tsLive{color:var(--green);font-family:"JetBrains Mono",monospace;font-weight:800;letter-spacing:.12em;font-size:17px;margin:14px 0 0}
+.tsIntro{color:#c9c9d4;font-size:19px;line-height:1.55;margin:16px 0 0;max-width:1100px}
+.tsScroll{overflow-x:auto;margin:26px -6px 0;padding:0 6px 8px;scrollbar-width:thin}
+.tsWall{min-width:920px}
+.tsEras{display:grid;grid-template-columns:repeat(7,1fr)}
+.tsEra{background:none;border:0;border-left:1px solid #26262e;color:var(--text);text-align:left;padding:4px 14px 10px;cursor:pointer;font-family:Archivo,system-ui,sans-serif}
+.tsEra:first-child{border-left:0;padding-left:2px}
+.tsEra .yrs{color:var(--gold);font-family:"JetBrains Mono",monospace;font-weight:800;font-size:17px}
+.tsEra .nm{color:#d7d7e0;font-size:16px;line-height:1.3;margin-top:3px;min-height:42px}
+.tsEra .ct{color:#d7d7e0;font-family:"JetBrains Mono",monospace;font-size:15px;margin-top:2px}
+.tsEra .bar{height:7px;border-radius:99px;margin-top:10px}
+.tsEra.on{background:#141018;outline:1.5px solid var(--gold);outline-offset:-1.5px;border-radius:10px}
+.tsDrivers{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:24px 0 4px}
+.tsDrivers .lab{font-family:"JetBrains Mono",monospace;font-weight:800;letter-spacing:.1em;color:#c9c9d4;font-size:16px}
+.tsDriver{background:#000;border:1.5px solid;border-radius:999px;padding:12px 22px;font:800 17px "JetBrains Mono",monospace;cursor:pointer;min-height:50px}
+.tsDriver.on{box-shadow:0 0 0 2px #000,0 0 14px currentColor;background:#16161c}
+.tsLane{position:relative;height:104px;margin-top:6px}
+.tsLane .laneLab{position:absolute;left:2px;top:2px;font-weight:900;letter-spacing:.08em;font-size:19px;z-index:3;text-shadow:0 2px 6px #000}
+.tsLane svg{position:absolute;inset:0;width:100%;height:100%}
+.tsDot{position:absolute;width:23px;height:23px;border-radius:50%;border:2px solid rgba(0,0,0,.55);transform:translate(-50%,-50%);cursor:pointer;padding:0;z-index:2;font-size:12px;line-height:1;color:#000;font-weight:900}
+.tsDot:hover{transform:translate(-50%,-50%) scale(1.25)}
+.tsDot.sel{width:34px;height:34px;border:3px solid #fff;box-shadow:0 0 16px currentColor;z-index:4;font-size:15px}
+.tsDot.dim{opacity:.1;pointer-events:none}
+.tsNav{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:20px 0 0}
+.tsPrev{background:#17171d;color:var(--text);border:1px solid var(--border);border-radius:999px;padding:16px 30px;font:900 20px Archivo,system-ui,sans-serif;cursor:pointer;min-height:58px}
+.tsNext{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:16px 34px;font:900 20px Archivo,system-ui,sans-serif;cursor:pointer;min-height:58px}
+.tsCount{font-family:"JetBrains Mono",monospace;font-weight:800;letter-spacing:.1em;color:#c9c9d4;font-size:17px}
+.tsCard{border:1.5px solid var(--gold);background:#070708;border-radius:14px;padding:22px 24px;margin-top:20px}
+.tsCard .when{font-family:"JetBrains Mono",monospace;color:var(--gold);font-weight:800;letter-spacing:.08em;font-size:16px}
+.tsCard h3{font-size:clamp(24px,3.4vw,34px);font-weight:900;line-height:1.15;margin:8px 0 10px}
+.tsCard .meta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.tsCard .meta span{border:1.5px solid;border-radius:999px;padding:7px 16px;font:800 15px "JetBrains Mono",monospace}
+.tsCard p{font-size:19px;line-height:1.55;margin:8px 0;color:#e8e8ef}
+.tsCard p b{color:var(--gold)}
+.tsCredit{color:var(--dim);font-size:15px;line-height:1.5;margin:18px 0 0}
+@media(max-width:640px){.tsWrap{padding:18px}.tsIntro{font-size:18px}}
 .teaserHero{border:2px solid var(--gold);background:#050505;border-radius:16px;padding:22px;margin-top:16px}
 .teaserBig{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:8px 0}
 .teaserMeta{font-size:18px;line-height:1.6}
@@ -672,7 +713,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <footer>
 <span class="fname fd">🐷 <span class="gold">SwineHeadz</span> Trading Factory</span>
 <p class="guestLine" id="footerLine">You're viewing charts + news + the free Stream Ticker, normal candles. Sign up free to unlock 🧱 Tetris candles, save your work, open your desk, and unlock the teasers.</p>
-<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-economic-calendar-v28 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
+<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-29-three-streams-wall-v29 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
 </footer>
 </main>
 
@@ -728,7 +769,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <div id="toast" role="status"></div>
 
 <script>
-const SHZ_BUILD="2026-12-29-economic-calendar-v28";
+const SHZ_BUILD="2026-12-29-three-streams-wall-v29";
 try{if(location.protocol.startsWith("http")){fetch(location.pathname+"?cb="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/name="shz-build" content="([^"]+)"/);if(m&&m[1]!==SHZ_BUILD&&!sessionStorage.getItem("shz_reloaded_"+m[1])){sessionStorage.setItem("shz_reloaded_"+m[1],"1");location.replace(location.pathname+"?v="+encodeURIComponent(m[1])+location.hash)}}).catch(()=>{})}}catch(e){}
 const MEMBER="https://muse.ai/s/shz-terminal-xrz6xi9zhxct31/qhI7Pip4z1EzI2SnB1RfKaLnyOI_u9c-UsuGSDAuNwo";
 let feed=null,sym="BTC",tf="240",showRSI=true,showLiq=true,showBlue=true,tool="cursor",liqWin=null;
@@ -2141,8 +2182,7 @@ function renderTool(kind){
   <iframe title="Capital Flow" src="../intermarket-flow/" style="width:100%;height:78vh;border:2px solid var(--gold);border-radius:14px;background:#000" loading="lazy"></iframe>
   <p class="stamp">If the frame ever refuses to load on your browser: <a href="../intermarket-flow/" target="_blank" rel="noopener">open Capital Flow full-screen ↗</a></p>`;
  }else if(kind==="streams"){
-  inner=`<p class="teaserMeta">World event → market move → lesson. ${STREAM_EPISODES.length} episodes, 1792 to today. No world event, no marker — price alone never earns a spot.</p>
-  <div class="teaserRows">${[...STREAM_EPISODES].reverse().map(e=>`<div class="teaserRow" style="align-items:flex-start"><span>${e.lane==="crypto"?"🪙":e.lane==="both"?"🌊":"📈"} <b>${jdEsc(e.date.slice(0,4))}</b> · ${jdEsc(e.title)}<br><small class="dim">${jdEsc(e.era)} · ${jdEsc(e.driver)}<br>🎓 ${jdEsc(e.lesson)}</small></span></div>`).join("")}</div>`;
+  inner=renderStreams();
  }else if(kind==="academy"){
   const mods=[["1","What Is Crypto?","Money is a shared belief with rules · Bitcoin, Ethereum & the altcoin field · scams, hype & basic defense"],
   ["2","Wallets & Self-Custody","What a wallet actually holds · hot vs cold · seed phrases & recovery discipline"],
@@ -2182,7 +2222,7 @@ function renderTool(kind){
    :`<p class="teaserMeta" style="margin-top:14px">No journal accounts on this login yet — import or add them in Journal Desk and this summary fills in. Cloud sync carries it across devices.</p>`}
   <button class="bGold fd" style="padding:14px 22px;border-radius:999px;border:0;font-weight:900;min-height:52px;margin-top:14px" id="deskOpenJournal">📓 Open Journal Desk</button>`;
  }
- box.innerHTML=kind==="calendar"?`<button class="pill fd backBtn" data-tool-back="1">← Back to Home</button>`+inner+`<p class="stamp" style="margin-top:14px">⚠ Not financial advice — education only, DYOR. Context, never a trigger — cross-check Pen vs The Crowd before every print.</p>`:toolShell(kind,inner);wireTool(box);if(kind==="calendar")wireCalendar(box);
+ box.innerHTML=(kind==="calendar"||kind==="streams")?`<button class="pill fd backBtn" data-tool-back="1">← Back to Home</button>`+inner+`<p class="stamp" style="margin-top:14px">⚠ Not financial advice — education only, DYOR.${kind==="calendar"?" Context, never a trigger — cross-check Pen vs The Crowd before every print.":""}</p>`:toolShell(kind,inner);wireTool(box);if(kind==="calendar")wireCalendar(box);if(kind==="streams")wireStreams(box);
  const dj=$("deskOpenJournal");if(dj)dj.onclick=()=>showView("journal")}
 
 // ---- Economic Calendar (screenshot match, Robissic Dec 29) ----
@@ -2239,6 +2279,80 @@ function wireCalendar(box){
  calTimer=setInterval(()=>{const el=document.getElementById("calCountdown");
   if(!el||currentView!=="calendar"){clearInterval(calTimer);return}
   el.textContent=calFmtDur(new Date(el.dataset.at)-Date.now())},30000)}
+
+
+// ---- Three Streams wall chart (screenshot match, Robissic Dec 29) ----
+let tsDriver=null,tsEra=null,tsIdx=STREAM_EPISODES.length-1;
+const TS_ERAS=[[1792,1861,"1792–1860","Founding & Panics","#c9a13b"],[1861,1914,"1861–1913","Railroads & Gold","#c94a24"],[1914,1945,"1914–1945","Wars & the Crash","#d61c69"],[1945,1971,"1945–1971","Postwar Boom → Bretton Woods End","#17b98a"],[1971,2009,"1971–2008","Fiat & Screens","#7d8aa5"],[2009,2025,"2009–2024","Crypto Era","#d61c69"],[2025,2028,"2025–today","Tariffs, War & the AI Listings","#c9a13b"]];
+const TS_DRIVERS=[["Money & central banks","#e8b33c"],["Credit & banking","#f0522e"],["Policy & institutions","#8fb4e8"],["War & geopolitics","#ff4d5e"],["Energy & commodities","#2ee6a8"],["Technology & industry","#b18cff"],["Trust & custody","#ff2e88"],["World shocks","#f4f1ea"]];
+const TS_LANES=[["both","WORLD","#e8b33c",0],["stocks","STOCKS","#f0522e",2.1],["crypto","CRYPTO","#ff2e88",4.0]];
+const tsYear=e=>Number(e.date.slice(0,4))+ (Number(e.date.slice(5,7))-1)/12;
+const tsEraOf=e=>TS_ERAS.findIndex(([a,b])=>tsYear(e)>=a&&tsYear(e)<b);
+function tsX(e){const i=Math.max(0,tsEraOf(e)),[a,b]=TS_ERAS[i];
+ return ((i+Math.min(1,Math.max(0,(tsYear(e)-a)/(b-a))))/7)*100}
+function tsWaveY(x,phase){return 54+24*Math.sin(x/100*4.4+phase)+8*Math.sin(x/100*9.1+phase*2)}
+function tsVisibleIdx(){return STREAM_EPISODES.map((e,i)=>i).filter(i=>{
+ const e=STREAM_EPISODES[i];
+ return (!tsDriver||e.driver===tsDriver)&&(tsEra===null||tsEraOf(e)===tsEra)})}
+function renderStreams(){
+ const eps=STREAM_EPISODES,sel=eps[tsIdx],vis=new Set(tsVisibleIdx());
+ const eraHtml=TS_ERAS.map(([a,b,label,name,color],i)=>{
+  const n=eps.filter(e=>tsEraOf(e)===i).length;
+  return `<button class="tsEra${tsEra===i?" on":""}" data-tsera="${i}" aria-pressed="${tsEra===i}">
+   <div class="yrs">${label}</div><div class="nm">${name}</div><div class="ct">${n} eps</div>
+   <div class="bar" style="background:${color}"></div></button>`}).join("");
+ const driverHtml=TS_DRIVERS.map(([name,color])=>{
+  const n=eps.filter(e=>e.driver===name).length;
+  return `<button class="tsDriver${tsDriver===name?" on":""}" data-tsdriver="${jdEsc(name)}" aria-pressed="${tsDriver===name}" style="color:${color};border-color:${color}">${jdEsc(name)} · ${n}</button>`}).join("");
+ const laneHtml=TS_LANES.map(([lane,label,color,phase])=>{
+  let pts="";for(let x=0;x<=100;x+=2)pts+=`${x*10},${tsWaveY(x,phase).toFixed(1)} `;
+  const dots=eps.map((e,i)=>({e,i})).filter(({e})=>e.lane===lane).map(({e,i})=>{
+   const x=tsX(e);
+   return `<button class="tsDot${i===tsIdx?" sel":""}${vis.has(i)?"":" dim"}" data-tsdot="${i}" title="${jdEsc(e.date.slice(0,4))} · ${jdEsc(e.title)}" aria-label="Episode ${i+1}: ${jdEsc(e.title)}" style="left:${x.toFixed(2)}%;top:${tsWaveY(x,phase).toFixed(1)}px;background:${color};color:${color}">${e.lane==="both"?"✦":""}</button>`}).join("");
+  return `<div class="tsLane"><div class="laneLab" style="color:${color}">${label}</div>
+   <svg viewBox="0 0 1000 104" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="5" stroke-linejoin="round" opacity=".92"/></svg>${dots}</div>`}).join("");
+ const laneName=sel.lane==="both"?"🌍 World ✦ stocks + crypto colliding":sel.lane==="crypto"?"🪙 Crypto stream":"📈 Stocks stream";
+ const dColor=(TS_DRIVERS.find(([n])=>n===sel.driver)||[])[1]||"#e8b33c";
+ return `<section class="tsWrap">
+  <h2 class="tsTitle">Three Streams <span class="o">1792 → Today</span></h2>
+  <p class="tsLive">● LIVE · ${eps.length} EPISODES LOADED · CT</p>
+  <p class="tsIntro">World, Stocks, and Crypto flowing side by side for 234 years. Every marker starts with a world economic event — war, money, credit, policy, energy, technology — and shows how it moved the markets. Price movement alone never earns a marker. Tap a marker, filter by event driver or era, or step through all ${eps.length} with Prev / Next. Gold ✦ = streams colliding.</p>
+  <div class="tsScroll"><div class="tsWall">
+   <div class="tsEras">${eraHtml}</div>
+   ${laneHtml}
+  </div></div>
+  <div class="tsDrivers"><span class="lab">WORLD EVENT →</span>${driverHtml}</div>
+  ${(tsDriver||tsEra!==null)?`<p class="tsCount" style="margin-top:14px">SHOWING ${vis.size} OF ${eps.length} EPISODES — tap the lit filter again to clear</p>`:""}
+  <div class="tsNav">
+   <button class="tsPrev" id="tsPrev">◀ Prev episode</button>
+   <span class="tsCount">EPISODE ${tsIdx+1} OF ${eps.length}</span>
+   <button class="tsNext" id="tsNext">Next episode ▶</button>
+  </div>
+  <article class="tsCard">
+   <div class="when">${jdEsc(sel.date)} · EPISODE ${tsIdx+1} OF ${eps.length}</div>
+   <h3>${jdEsc(sel.title)}</h3>
+   <div class="meta"><span style="color:${dColor};border-color:${dColor}">🌍 ${jdEsc(sel.driver)}</span><span style="color:#e8b33c;border-color:#e8b33c">${jdEsc(sel.era)}</span><span style="color:#f4f1ea;border-color:#555">${laneName}</span></div>
+   <p><b>🌍 Cause →</b> a ${jdEsc(sel.driver.toLowerCase())} event: ${jdEsc(sel.title.split("—")[0].trim())}.</p>
+   <p><b>📈 Market →</b> ${sel.lane==="both"?"stocks and crypto moved together — streams colliding ✦":sel.lane==="crypto"?"the crypto stream carried the move":"the stocks stream carried the move"}.</p>
+   <p><b>🎓 Lesson →</b> ${jdEsc(sel.lesson)}</p>
+  </article>
+  <p class="tsCredit">Board inspired by the Adams &amp; Century synchronological chart — original SHZ build, inspiration credited here. Event-first since Dec 28, 2026: the old price-only auto-adds came off the board. Pre-1971 episodes carry the documented story without invented numbers.</p>
+ </section>`}
+function wireStreams(box){
+ box.querySelectorAll("[data-tsdot]").forEach(b=>b.onclick=()=>{tsIdx=Number(b.dataset.tsdot);renderTool("streams")});
+ box.querySelectorAll("[data-tsdriver]").forEach(b=>b.onclick=()=>{
+  tsDriver=tsDriver===b.dataset.tsdriver?null:b.dataset.tsdriver;
+  const vis=tsVisibleIdx();if(vis.length&&!vis.includes(tsIdx))tsIdx=vis[0];
+  renderTool("streams")});
+ box.querySelectorAll("[data-tsera]").forEach(b=>b.onclick=()=>{
+  const i=Number(b.dataset.tsera);tsEra=tsEra===i?null:i;
+  const vis=tsVisibleIdx();if(vis.length&&!vis.includes(tsIdx))tsIdx=vis[0];
+  renderTool("streams")});
+ const step=d=>{const vis=tsVisibleIdx();if(!vis.length)return;
+  let p=vis.indexOf(tsIdx);if(p<0)p=0;
+  tsIdx=vis[(p+d+vis.length)%vis.length];renderTool("streams")};
+ const pv=box.querySelector("#tsPrev"),nx=box.querySelector("#tsNext");
+ if(pv)pv.onclick=()=>step(-1);if(nx)nx.onclick=()=>step(1)}
 
 const MODULES=[["📈 Supercharts",0,"Supercharts"],["🪑 The Desk",1,"The Desk"],["🚨 Alert Board",2,"Alert Board"],["🎯 Daily Setups",2,"Daily Setups"],["🥣 The Slop Report",2,"The Slop Report"],["🌊 Capital Flow",1,"Capital Flow"],["🎯 The Pen",1,"The Pen"],["🌊 Three Streams",1,"Three Streams"],["🎓 Academy",1,"Academy"],["📺 Stream Ticker",0,"Stream Ticker"],["📰 News Wire",0,"News Wire"],["🗓️ Economic Calendar",1,"Economic Calendar"],["👑 Member Desk",2,"Member Desk"]];
 function renderDock(){const u=currentUser();
