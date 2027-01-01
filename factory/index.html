@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="shz-build" content="2026-12-31-pencil-v45">
+<meta name="shz-build" content="2026-12-31-v46-v2">
 <title>SwineHeadz Trading Factory — Live Crypto Charts, Liquidity Levels + News Wire</title>
-<meta name="description" content="🏭 SwineHeadz Trading Factory — every tool, one roof. Live BTC/ETH/SOL and TradFi charts, yellow-glow liquidity levels, Tetris block candles for members, and the News Wire. Install free on phone or desktop. Education only, not financial advice, DYOR.">
+<meta name="description" content="🏭 SwineHeadz Trading Factory — every tool, one roof. Live BTC/ETH/SOL and TradFi charts, water-blue liquidity levels, Tetris block candles for members, and the News Wire. Install free on phone or desktop. Education only, not financial advice, DYOR.">
 <meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -786,6 +786,38 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 @media(max-width:560px){.boomCoin{width:58px;height:58px;font-size:29px}.boomMid{gap:7px}.boomTweeter{width:34px;height:34px}}
 @media(prefers-reduced-motion:reduce){.boombox.playing .boomWoofer,.boombox.playing .boomReel,.boombox.playing .boomEQ i{animation:none}}
 
+
+/* ===== v46-v2: Arcade / Slop Market / Tetris Alerts + water-blue liquidity ===== */
+.v2Frame{width:100%;border:2px solid var(--border);border-radius:18px;background:#050505;display:block}
+#arcadeFrame{height:min(82dvh,920px);min-height:560px}
+#shopFrame,#tetrisFrame{height:min(82dvh,920px);min-height:600px}
+.v2Bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.v2Note{font-size:17px;line-height:1.5;color:var(--dim);font-weight:700}
+/* Liquidity water-blue: deep navy -> bright cyan (bands/lines/pills/panel/totals/legend/toggle).
+   Tetris candle palette untouched. */
+#liqCard{border-color:#0b3d66!important;box-shadow:0 14px 36px rgba(0,0,0,.7),0 0 26px rgba(0,140,220,.28)}
+.liqHead h2 .lsym,#chartView .liqHead h2 .lsym{color:#38d6ff}
+.liqEst,#chartView .liqEst{background:linear-gradient(135deg,#062a4d,#008fd6 60%,#38d6ff);color:#eaf9ff;border:1px solid #38d6ff}
+.liqWin.on,#chartView .liqWin.on{background:linear-gradient(135deg,#0a4d80,#00a8e8);color:#fff}
+.liqToggleBig,#chartView .liqToggleBig{background:linear-gradient(135deg,#062a4d,#008fd6 60%,#38d6ff);color:#eaf9ff}
+.liqToggleBig .sw::after,#chartView .liqToggleBig .sw::after{background:#aef1ff}
+.liqToggleBig.off{background:#101826;color:#7d93ad}
+.liqMagnet b,#chartView .liqMagnet b{color:#38d6ff}
+.liqScale .grad,#chartView .liqScale .grad{background:linear-gradient(90deg,#062a4d,#005a9e,#008fd6,#00c8f0,#aef1ff);box-shadow:0 0 12px rgba(0,180,240,.45)}
+#chartView .liqBar{background:#04182e;border-color:#0b3d66}
+#chartView .liqBar i{background:linear-gradient(90deg,#062a4d,#00a8e8,#aef1ff);box-shadow:0 0 12px rgba(0,180,240,.55)}
+.liqCol h3,#chartView .liqCol h3{color:#38d6ff}
+.liqTot{color:#aef1ff}
+.liqRow .lp,#chartView .liqRow .lp{color:#38d6ff}
+.liqRow .la{color:#dff6ff}
+.liqBar{background:#04182e}
+.liqBar i{background:linear-gradient(90deg,#062a4d,#00a8e8,#aef1ff);box-shadow:0 0 12px rgba(0,180,240,.55)}
+.liqEqLbl b,#chartView .liqEqLbl b{color:#38d6ff}
+.liqMeta .g,#chartView .liqMeta .g{color:#38d6ff}
+.liqProv{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.liqProv span{border:1.5px solid #0b5a8a;background:linear-gradient(135deg,#04182e,#063a5e);color:#aef1ff;border-radius:999px;padding:6px 14px;font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:800}
+.chip.liqToggle,#chartView .chip.liqToggle,.big .chip.liqToggle{border-color:#0b5a8a;background:#04182e;color:#aef1ff}
+.chip.liqToggle.on,#chartView .chip.liqToggle.on,.big .chip.liqToggle.on{background:linear-gradient(90deg,#062a4d,#008fd6,#38d6ff);color:#eaf9ff;border-color:#38d6ff;box-shadow:0 0 14px rgba(0,180,240,.55)}
 </style></head><body>
 <div id="brickLoader" role="status" aria-label="Loading SwineHeadz Trading Factory"><div class="fallField" aria-hidden="true">
 <div class="fall" style="left:22px;grid-template-columns:repeat(3,17px);animation-delay:0s"><i style="background-color:#e8b33c"></i><i style="background-color:#e8b33c"></i><i style="background-color:#e8b33c"></i><i></i><i style="background-color:#e8b33c"></i><i></i></div>
@@ -861,7 +893,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 
 <section class="modules" aria-label="Modules">
 <h2 class="fd">🏭 Every tool. <span class="accent">One roof.</span></h2>
-<p class="sub">Tap <b class="gold">Chart</b> above for the full chart room. Guests: charts + news + Stream Ticker + 📻 Music + 💬 Live Chat watching, free for everybody. Free email: saving, Journal Desk, Pen + teasers. Paid/owner: every tool unlocked.</p>
+<p class="sub">Tap <b class="gold">Chart</b> above for the full chart room. Guests: charts + news + Stream Ticker + 📻 Music + 💬 Live Chat watching + 🕹️ Arcade (Call the Close) + 🛍️ Slop Market browsing + 🧱 Tetris Alerts teaser bricks, free for everybody. Free email: saving (incl. game stats), Journal Desk, Pen + teasers. Paid/owner: every tool + full alert levels + 1 Slop Market featured slot / 7 days.</p>
 <div class="dock" id="dock"></div>
 </section>
 
@@ -992,6 +1024,34 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <section id="academyView" class="view" aria-label="Academy"><div id="academyTool"></div></section>
 <section id="tickerView" class="view" aria-label="Stream Ticker"><div id="tickerTool"></div></section>
 <section id="calendarView" class="view" aria-label="Economic Calendar"><div id="calendarTool"></div></section>
+
+<section id="arcadeView" class="view" aria-label="Arcade — Call the Close">
+<button class="pill fd backBtn" data-v2-back="1">← Back to Home</button>
+<section class="teaserHero"><div class="eyebrow fm">🕹️ ARCADE · 🟢 FREE TO PLAY TONIGHT</div>
+<h2 class="fd teaserBig">🎮 Call the <span class="accent">Close</span></h2>
+<p class="teaserMeta">Read 40 Tetris candles of real history, call the next 5 — 🟢⬆️ UP, 🟣↔️ SIDEWAYS, 🔴⬇️ DOWN. Guests play free; sign up free with email to save score, streak + stats. Educational game only — NFA, DYOR.</p>
+<div class="v2Bar"><button class="pill fd" id="arcadeFull" style="background:linear-gradient(135deg,#ff2e88,#f0522e);color:#fff;border-color:#e8b33c;font-weight:900;min-height:52px">⛶ Full screen</button><span class="v2Note" id="arcadeNote"></span></div>
+<iframe class="v2Frame" id="arcadeFrame" title="Call the Close arcade game" loading="lazy" allow="fullscreen"></iframe>
+<p class="stamp" style="margin-top:14px">⚠ Not financial advice — education only, DYOR. Past candles never promise the next five.</p></section></section>
+
+<section id="shopView" class="view" aria-label="The Slop Market">
+<button class="pill fd backBtn" data-v2-back="1">← Back to Home</button>
+<section class="teaserHero"><div class="eyebrow fm">🛍️ SLOP MARKET · 🟢 BROWSE FREE</div>
+<h2 class="fd teaserBig">🐷 The Slop <span class="accent">Market</span></h2>
+<p class="teaserMeta">Snap-to-List + Whatnot plug-in: photo → AI research → your price. Browse free as a guest; 💎 paid members feature <b>1 product, 7-day rotation</b>, house @swineheadz first, every member item through the Admin queue. SAMPLE items carry sample prices — never fake listings. House merch lists only after Ronda approves it.</p>
+<div class="v2Bar"><span class="v2Note" id="shopNote"></span></div>
+<iframe class="v2Frame" id="shopFrame" title="The Slop Market — Snap-to-List" loading="lazy"></iframe>
+<p class="stamp" style="margin-top:14px">Buyers transact on Whatnot (link-out) — the Factory never holds member sale money.</p></section></section>
+
+<section id="tetrisView" class="view" aria-label="Tetris Alerts">
+<button class="pill fd backBtn" data-v2-back="1">← Back to Home</button>
+<section class="teaserHero"><div class="eyebrow fm">🧱 TETRIS ALERTS · ✨ FREE TEASER BRICKS</div>
+<h2 class="fd teaserBig">🧱 Tetris <span class="accent">Alerts</span></h2>
+<p class="teaserMeta">Every fire drops as a Tetris brick — green ⬆ long, red ⬇ short. Free teaser: <b>direction, ticker + time</b>. Trigger, target + invalidation levels are 💎 paid/owner and load only from the paid lane — they never ride the public feed.</p>
+<div class="v2Bar"><span class="v2Note" id="tetrisNote"></span></div>
+<iframe class="v2Frame" id="tetrisFrame" title="Tetris Alerts" loading="lazy"></iframe>
+<p class="stamp" style="margin-top:14px">⚠ Not financial advice — education only, DYOR.</p></section></section>
+
 <section id="musicView" class="view" aria-label="SwineHeadz Music"><div id="musicTool">
 <button class="pill fd backBtn" id="musicBack">← Back to Home</button>
 <section class="teaserHero"><div class="eyebrow fm">🟢 LIVE · FREE FOR EVERYBODY · ATTACHED ON SWINEHEADZ.COM</div>
@@ -1090,7 +1150,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <p style="font-size:18px;font-weight:900;margin:10px 0"><a href="#music" id="footerMusic" style="color:var(--gold)">📻 SwineHeadz Music — boombox <span class="newBadge">NEW</span></a></p>
 <p style="font-size:18px;font-weight:900;margin:10px 0"><a href="#suggestionBox" id="footerSugg" style="color:var(--gold)">💡 Suggestion Box — tell us what to build next</a></p>
 <p style="font-size:18px;font-weight:900;margin:10px 0"><a href="#tipPig" id="footerTip" style="color:var(--gold)">🐷 Tip the Pig — feed the pig, fuel the Factory</a></p>
-<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-31-pencil-v45 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
+<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-31-v46-v2 (pencil + COPPER + chat-media carried; Call the Close Arcade, Slop Market, Tetris Alerts teaser, water-blue liquidity; installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
 </footer>
 </main>
 
@@ -1189,10 +1249,10 @@ const PENCIL_COLORS=[["#f0522e","Retro orange"],["#ec4899","Hot pink"],["#2563eb
 const drawings={}; // session only, per symbol
 const $=id=>document.getElementById(id);
 let currentView="home";
-function showView(v,push=true){if(!["home","chart","news","journal","pen","alerts","setups","slop","desk","capital","streams","academy","ticker","calendar","music","chat"].includes(v))v="home";currentView=v;try{window.shzTrack("tool_open",v)}catch(e){}
- ["home","chart","news","journal","pen","alerts","setups","slop","desk","capital","streams","academy","ticker","calendar","music","chat"].forEach(x=>{$(x+"View").classList.toggle("on",x===v)});
+function showView(v,push=true){if(!["home","chart","news","journal","pen","alerts","setups","slop","desk","capital","streams","academy","ticker","calendar","music","chat","arcade","shop","tetris"].includes(v))v="home";currentView=v;try{window.shzTrack("tool_open",v)}catch(e){}
+ ["home","chart","news","journal","pen","alerts","setups","slop","desk","capital","streams","academy","ticker","calendar","music","chat","arcade","shop","tetris"].forEach(x=>{$(x+"View").classList.toggle("on",x===v)});
  document.querySelectorAll("[data-view]").forEach(b=>{const on=b.dataset.view===v;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
- document.title=(v==="chart"?"Chart · ":v==="news"?"News · ":v==="journal"?"Journal Desk · ":v==="pen"?"The Pen · ":v==="alerts"?"Alert Board · ":v==="setups"?"Daily Setups · ":v==="slop"?"Slop Report · ":v==="music"?"Music · ":v==="chat"?"Live Chat · ":"")+"SwineHeadz Trading Factory — Guest Charts + News";
+ document.title=(v==="chart"?"Chart · ":v==="news"?"News · ":v==="journal"?"Journal Desk · ":v==="pen"?"The Pen · ":v==="alerts"?"Alert Board · ":v==="setups"?"Daily Setups · ":v==="slop"?"Slop Report · ":v==="music"?"Music · ":v==="chat"?"Live Chat · ":v==="arcade"?"Arcade · Call the Close · ":v==="shop"?"Slop Market · ":v==="tetris"?"Tetris Alerts · ":"")+"SwineHeadz Trading Factory — Guest Charts + News";
  if(push&&location.hash!=="#"+v)history.pushState(null,"","#"+v);
  if(v==="chart"&&typeof render==="function"&&feed)requestAnimationFrame(()=>render());
  if(v==="journal"&&typeof renderJournal==="function")renderJournal();
@@ -1200,6 +1260,7 @@ function showView(v,push=true){if(!["home","chart","news","journal","pen","alert
  if(["alerts","setups","slop"].includes(v)&&typeof renderTeaser==="function")renderTeaser(v);
  if(["desk","capital","streams","academy","ticker","calendar"].includes(v)&&typeof renderTool==="function")renderTool(v);
  if(v==="music"&&typeof window.renderMusic==="function")window.renderMusic();
+ if(["arcade","shop","tetris"].includes(v)&&typeof renderV2==="function")renderV2(v);
  if(["chat","home","chart","pen"].includes(v)&&typeof window.renderChat==="function")window.renderChat();
  scrollTo({top:0,behavior:"smooth"})}
 function routeFromHash(){showView((location.hash||"#home").slice(1),false)}
@@ -1209,8 +1270,8 @@ document.addEventListener("click",e=>{const b=e.target.closest?.("[data-teaser-g
 const fmt=v=>v==null||!isFinite(v)?"—":(Math.abs(v)<1?Number(v).toPrecision(4):Number(v).toLocaleString("en-US",{maximumFractionDigits:Math.abs(v)<100?3:2}));
 const money=v=>v==null?"—":"$"+fmt(v);
 const fmtUsd=v=>v==null||!isFinite(v)?"—":Math.abs(v)>=1e9?"$"+(v/1e9).toFixed(2)+"B":Math.abs(v)>=1e6?"$"+(v/1e6).toFixed(v>=1e7?1:2)+"M":Math.abs(v)>=1e3?"$"+Math.round(v/1e3)+"K":"$"+Math.round(v);
-// LIQ glow color by amount: yellow, dim amber -> bright yellow-white (higher amount = brighter; Robissic Dec 29)
-const LIQ_STOPS=[[0,[110,78,0]],[.35,[170,120,0]],[.6,[225,165,0]],[.82,[255,205,40]],[1,[255,240,170]]];
+// LIQ glow color by amount: water-blue, deep navy -> bright cyan (higher amount = brighter cyan; Robissic Dec 31)
+const LIQ_STOPS=[[0,[6,42,77]],[.35,[0,90,158]],[.6,[0,143,214]],[.82,[0,200,240]],[1,[174,241,255]]];
 const liqRGB=st=>{st=Math.max(0,Math.min(1,st||0));for(let i=1;i<LIQ_STOPS.length;i++){const[a,ca]=LIQ_STOPS[i-1],[b,cb]=LIQ_STOPS[i];
  if(st<=b){const t=(st-a)/Math.max(1e-9,b-a);return ca.map((v,k)=>Math.round(v+(cb[k]-v)*t))}}return LIQ_STOPS.at(-1)[1]};
 const liqCol=(st,a)=>{const c=liqRGB(st);return `rgba(${c[0]},${c[1]},${c[2]},${a})`};
@@ -1612,8 +1673,8 @@ function drawShape(x,g,d,q){const rows=g.rows;
    badge(Math.min(a[0],b[0]),Math.min(a[1],b[1])-14,fmt(d.pts[0].p)+" → "+fmt(d.pts[1].p)+" · "+(pc>=0?"+":"")+pc.toFixed(2)+"%"+(Math.abs(pc)>=5?" · 5% CLUB":""))}}
  x.lineWidth=1}
 function draw(cv){const g=geom(cv);if(!g)return;
- const dpr=devicePixelRatio||1;cv.width=g.W*dpr;cv.height=g.H*dpr;
- const x=cv.getContext("2d");x.scale(dpr,dpr);x.fillStyle="#000";x.fillRect(0,0,g.W,g.H);
+ const dpr=Math.min(2,devicePixelRatio||1),cw=Math.round(g.W*dpr),chh=Math.round(g.H*dpr);if(cv.width!==cw||cv.height!==chh){cv.width=cw;cv.height=chh} // DPR cap + size guard: no realloc/repaint churn on crosshair moves
+ const x=cv.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);x.fillStyle="#000";x.fillRect(0,0,g.W,g.H);
  const{vis,start,rows}=g,bw=Math.max(.35,(g.W-g.padL-g.padR)/view.n*.68); // tiny min width: 720 bars still read on phone
  x.font="11px 'JetBrains Mono',monospace";x.strokeStyle="rgba(255,255,255,0.14)";x.fillStyle="#c9c9d6";
  for(let i=0;i<=5;i++){const p=g.lo+(g.hi-g.lo)*i/5,y=g.Y(p);
@@ -1933,7 +1994,7 @@ function jdOnboardPrompt(platform="Bitfunded"){
 
 ABOUT THE FACTORY
 - Home / Chart / News are guest-open. Free email signup unlocks Tetris block candles (color = candle body size, brighter up / darker down), saving drawings/watchlist, the Journal Desk and The Pen board.
-- Chart: black/grey room, green/red or Tetris candles, yellow liquidation glow (brighter = bigger estimated liquidation cluster), liquidity equalizer with estimated $ per level. Liquidity is estimated context, never a trigger.
+- Chart: black/grey room, green/red or Tetris candles, water-blue liquidation glow (deep navy = weaker, bright cyan = bigger estimated liquidation cluster), liquidity equalizer with estimated $ per level. Liquidity is estimated context, never a trigger.
 - Paid membership opens every tool/full feeds (Alert Board, Daily Setups, Slop Report, Pen odds, Capital Flow, Three Streams).
 
 MY JOURNAL DESK
@@ -2535,9 +2596,9 @@ window.__fdAuth={currentUser,openAuth,logout,submitAuth};window.__journalDesk=()
 
 function renderLiqPanel(q,s){
  const liq=feed.market.liquidity.find(l=>l.symbol===sym),win=liqWindowLabel();
- let above=[],below=[],price=q?.price,asOf=feed.generatedAt,perp=null,derived=false,estBasis=null;
+ let above=[],below=[],price=q?.price,asOf=feed.generatedAt,perp=null,derived=false,estBasis=null,liqVenues=null,combinedOi=null,liqWinObj=null;
  if(liq){const w=liq.windows.find(w=>w.label===win)||liq.windows[0];
-  above=w?.above||[];below=w?.below||[];price=liq.price;asOf=liq.asOf;perp=liq.perp;estBasis=w?.estBasis}
+  above=w?.above||[];below=w?.below||[];price=liq.price;asOf=liq.asOf;perp=liq.perp;estBasis=w?.estBasis||liq.estBasis;liqWinObj=w;liqVenues=w?.venues||liq.venues||null;combinedOi=w?.combinedOpenInterestUsd??w?.combinedOiUsd??liq.combinedOpenInterestUsd??liq.combinedOiUsd??null}
  else{derived=true;const dl=derivedLiq(s?.rows,q?.price);
   above=dl.filter(l=>l.distPct>=0).sort((a,b)=>a.price-b.price);
   below=dl.filter(l=>l.distPct<0).sort((a,b)=>b.price-a.price)}
@@ -2545,6 +2606,12 @@ function renderLiqPanel(q,s){
  const near=all.length?all.reduce((a,b)=>Math.abs(b.distPct)<Math.abs(a.distPct)?b:a):null;
  const eq=arr=>arr.length?`<div class="liqEq" role="img" aria-label="Liquidity equalizer bars by level">${[...arr].sort((a,b)=>a.price-b.price).map((l,i)=>{const st=Math.max(.08,Math.min(1,l.strength||0));
    return `<div class="liqEqCol"><span class="liqEqAmt">${fmtUsd(l.estUsd)}</span><div class="liqEqBar" title="${money(l.price)} · ~${fmtUsd(l.estUsd)} est." style="height:${Math.round(18+82*st)}%;background:linear-gradient(180deg,${liqCol(st,1)},${liqCol(st,.35)});box-shadow:0 0 ${6+16*st}px ${liqCol(st,.75)};animation-delay:${(i%7)*.14}s"></div><span class="liqEqLbl"><b>${money(Math.round(l.price))}</b><br>${l.distPct>=0?"+":""}${l.distPct.toFixed(1)}%</span></div>`}).join("")}</div>`:"";
+
+ const venueNames=Array.isArray(liqVenues)?liqVenues.map(v=>typeof v==="string"?v:(v?.name||v?.venue||"")).filter(Boolean):[];
+ const venueOi=Array.isArray(liqVenues)?liqVenues.reduce((a,v)=>a+(Number(v?.openInterestUsd||v?.oiUsd)||0),0):0;
+ if(combinedOi==null&&venueOi>0)combinedOi=venueOi;
+ const basisLabel=derived?"volume-profile derived (TradFi lane)":estBasis==="multi-venue-open-interest"?"multi-venue open interest":estBasis==="kraken-futures-open-interest"?"Kraken Futures open interest":estBasis==="bitget-open-interest"?"Bitget COPPERUSDT open interest":estBasis?String(estBasis).replace(/-/g," "):"estimated from candle dollar-volume";
+ const provHtml=`<div class="liqProv"><span>💧 ESTIMATED CLUSTERS — zones, not exact orders</span><span>Basis: ${jdEsc(basisLabel)}</span>${venueNames.length?`<span>Venues: ${jdEsc(venueNames.join(" + "))}</span>`:""}${combinedOi?`<span>Combined OI ~${fmtUsd(combinedOi)} est.</span>`:perp?.openInterestUsd?`<span>Open interest ~${fmtUsd(perp.openInterestUsd)}</span>`:""}</div>`;
  const totAbove=above.reduce((a,l)=>a+(l.estUsd||0),0),totBelow=below.reduce((a,l)=>a+(l.estUsd||0),0);
  const row=l=>{const pct=Math.round((l.strength||0)*100);
   return `<div class="liqRow"><span class="lp">${money(Math.round(l.price*100)/100)}</span><span class="ld">${l.distPct>=0?"+":""}${l.distPct.toFixed(2)}%</span><span class="liqBar"><i style="width:${Math.max(4,pct)}%;background:linear-gradient(90deg,${liqCol((l.strength||0)*.55,1)},${liqCol(l.strength||0,1)});box-shadow:0 0 ${4+14*(l.strength||0)}px ${liqCol(l.strength||0,.8)}"></i></span><span class="la">${fmtUsd(l.estUsd)}<small>EST.</small></span><span class="ls">${pct}%${Math.abs(l.distPct)>=5?` ·<br>5%+ ✓`:""}</span></div>`};
@@ -2553,7 +2620,8 @@ function renderLiqPanel(q,s){
    <div class="liqWins">${["12H","24H","3D","1W","1M"].map(w=>`<button class="liqWin${w===win?" on":""}" data-liqwin="${w}" aria-pressed="${w===win}">${w}</button>`).join("")}
    <button class="liqToggleBig${showLiq?"":" off"}" id="liqPanelToggle" aria-pressed="${showLiq}" aria-label="Liquidity on chart, currently ${showLiq?"on":"off"}">LIQUIDITY ${showLiq?"ON":"OFF"}<span class="sw"></span></button></div></div>
   ${near?`<p class="liqMagnet">Nearest magnet: <b>${money(Math.round(near.price))} (${near.distPct>=0?"+":""}${near.distPct.toFixed(2)}% ${near.distPct>=0?"above":"below"}) · ~${fmtUsd(near.estUsd)} est.</b> — ${near.distPct>=0?"shorts get squeezed there first; fuel for a leg up.":"longs get flushed there first; fuel for a leg down."}</p>`:`<p class="liqMagnet">No estimated clusters for ${sym} in the ${win} window.</p>`}
-  <div class="liqScale"><span>Weak cluster</span><span class="grad"></span><span>Strongest magnet</span></div>
+  ${provHtml}
+  <div class="liqScale"><span>Weak cluster · deep navy</span><span class="grad"></span><span>Strongest magnet · bright cyan</span></div>
   <div class="liqCols">
    <div class="liqCol"><h3>Short liquidations above <span>· upside fuel</span> <span class="liqTot">~${fmtUsd(totAbove)} shown</span></h3>${eq(above)}${above.map(row).join("")||'<p class="dim">None above in this window.</p>'}</div>
    <div class="liqCol"><h3>Long liquidations below <span>· downside fuel</span> <span class="liqTot">~${fmtUsd(totBelow)} shown</span></h3>${eq(below)}${below.map(row).join("")||'<p class="dim">None below in this window.</p>'}</div>
@@ -3020,14 +3088,55 @@ function wireStreams(box){
  const pv=box.querySelector("#tsPrev"),nx=box.querySelector("#tsNext");
  if(pv)pv.onclick=()=>step(-1);if(nx)nx.onclick=()=>step(1)}
 
-const MODULES=[["📻 Music",0,"Music"],["💬 Live Chat",0,"Live Chat"],["📈 Supercharts",0,"Supercharts"],["🪑 The Desk",1,"The Desk"],["🚨 Alert Board",2,"Alert Board"],["🎯 Daily Setups",2,"Daily Setups"],["🥣 The Slop Report",2,"The Slop Report"],["🌊 Capital Flow",1,"Capital Flow"],["🎯 The Pen",1,"The Pen"],["🌊 Three Streams",1,"Three Streams"],["🎓 Academy",1,"Academy"],["📺 Stream Ticker",0,"Stream Ticker"],["📰 News Wire",0,"News Wire"],["🗓️ Economic Calendar",1,"Economic Calendar"],["👑 Member Desk",2,"Member Desk"]];
+const MODULES=[["📻 Music",0,"Music"],["💬 Live Chat",0,"Live Chat"],["🕹️ Arcade",0,"Arcade"],["🧱 Tetris Alerts",0,"Tetris Alerts"],["🛍️ Slop Market",0,"Slop Market"],["📈 Supercharts",0,"Supercharts"],["🪑 The Desk",1,"The Desk"],["🚨 Alert Board",2,"Alert Board"],["🎯 Daily Setups",2,"Daily Setups"],["🥣 The Slop Report",2,"The Slop Report"],["🌊 Capital Flow",1,"Capital Flow"],["🎯 The Pen",1,"The Pen"],["🌊 Three Streams",1,"Three Streams"],["🎓 Academy",1,"Academy"],["📺 Stream Ticker",0,"Stream Ticker"],["📰 News Wire",0,"News Wire"],["🗓️ Economic Calendar",1,"Economic Calendar"],["👑 Member Desk",2,"Member Desk"]];
+
+/* ---- v46-v2 modules: Arcade / Slop Market / Tetris Alerts ---- */
+const V2_SRC={arcade:"games/call-the-close.html",shop:"shop/slop-market.html",tetris:"alerts/tetris-alerts.html"};
+let tetrisPaidCache=null,tetrisPaidTried=false;
+function v2Plan(){return currentUser()?.plan||"guest"}
+function renderV2(kind){
+ const plan=v2Plan(),full=plan==="paid"||plan==="owner",frame=$(kind+"Frame");
+ if(frame&&frame.dataset.plan!==plan){frame.dataset.plan=plan;frame.src=V2_SRC[kind]+"?plan="+encodeURIComponent(plan)+"&v=v46-v2"}
+ const note=$(kind+"Note");
+ if(note)note.textContent=kind==="arcade"?(plan==="guest"?"👀 Guest play free tonight — free email saves score/streak/stats.":"✨ Signed in — score, streak + stats save on this device.")
+  :kind==="shop"?(full?"💎 Paid/owner: 1 featured slot, 7-day rotation, house first, Admin queue.":plan==="guest"?"👀 Browse free as a guest — SAMPLE = sample prices, not real listings.":"✨ Free member: browse free; featuring is the paid 1-slot / 7-day lane.")
+  :(full?"💎 Paid/owner: full levels load from the paid lane below.":"✨ Free teaser bricks: direction / ticker / time — levels are paid/owner.");
+ if(kind==="tetris")sendTetrisBricks();
+}
+function tetrisTeaserAlerts(){
+ /* Teaser ONLY: strip every level field before it leaves this page. */
+ return (feed?.alerts||[]).slice(0,12).map(a=>({ticker:a.ticker,direction:a.direction==="short"?"short":"long",kind:a.kind||"alert",fired_at:a.firedAtCT||a.firedAt||null,teaser:true}));
+}
+function postTetris(alerts,full,note){
+ const frame=$("tetrisFrame");if(!frame?.contentWindow)return;
+ const send=()=>{try{frame.contentWindow.postMessage({type:"shz-tetris-alerts",alerts,full:!!full,note},"*")}catch(e){}};
+ if(frame.dataset.ready==="1")send();else{frame.addEventListener("load",()=>{frame.dataset.ready="1";send()},{once:true});setTimeout(send,1200)}
+}
+function sendTetrisBricks(){
+ const plan=v2Plan(),full=plan==="paid"||plan==="owner";
+ if(!full){postTetris(tetrisTeaserAlerts(),false);return}
+ if(tetrisPaidCache){postTetris(tetrisPaidCache.alerts,true,tetrisPaidCache.note);return}
+ postTetris(tetrisTeaserAlerts(),false,"💎 Pulling full bricks from the paid lane…");
+ if(tetrisPaidTried||!window.__shzCloud?.paidContent)return;
+ tetrisPaidTried=true;
+ window.__shzCloud.paidContent("alerts").then(row=>{
+  const pay=row?.payload||{},arr=Array.isArray(pay.alerts)?pay.alerts:Array.isArray(pay.items)?pay.items.filter(i=>i&&i.ticker):[];
+  if(arr.length){tetrisPaidCache={alerts:arr.map(a=>({ticker:a.ticker,direction:a.direction==="short"?"short":"long",kind:a.kind||"alert",fired_at:a.fired_at||a.firedAtCT||a.firedAt||null,fractal_level:a.fractal_level??a.triggerLevel??a.level,break_close:a.break_close??a.priceAtFire,target_4h:a.target_4h??a.target,potential_pct:a.potential_pct??a.potentialPct,invalidation:typeof a.invalidation==="number"?a.invalidation:undefined,account:a.account,message:a.message})),note:"💎 Full bricks from the paid lane — levels included."};
+   if(currentView==="tetris")postTetris(tetrisPaidCache.alerts,true,tetrisPaidCache.note)}
+  else if(currentView==="tetris")postTetris(tetrisTeaserAlerts(),false,"💎 Paid lane attached — full Tetris bricks publish here with the next Alert Board edition; teaser bricks meanwhile, full board in the Alert Board tool.");
+ }).catch(()=>{if(currentView==="tetris")postTetris(tetrisTeaserAlerts(),false,"💎 Paid lane not switched on yet — teaser bricks here, full levels in the member app.")});
+}
+document.addEventListener("click",e=>{
+ if(e.target.closest?.("[data-v2-back]")){showView("home");return}
+ if(e.target.closest?.("#arcadeFull")){const f=$("arcadeFrame");try{(f.requestFullscreen||f.webkitRequestFullscreen)?.call(f)}catch(err){}}
+});
 function renderDock(){const u=currentUser();
  const BRICKS=[["#2ee6a8","#a7ffe0","#0b8a66"],["#e8b33c","#ffe9a3","#b87a00"],["#ff1f2d","#ffb3ba","#8f0f1a"],["#38bdf8","#bae6fd","#0369a1"],["#ff2e88","#ffb3d1","#9d0f52"],["#a855f7","#e2b8ff","#6d1bb8"],["#f0522e","#ffb59d","#9a2c12"],["#7CFC00","#d8ffb0","#3f7a00"]];
  const plan=u?.plan||"free",full=plan==="paid"||plan==="owner";
  $("dock").innerHTML=MODULES.map(([n,l,k],ix)=>{const sp=n.indexOf(" "),icon=sp>0?n.slice(0,sp):"🧱",label=sp>0?n.slice(sp+1):n,b=BRICKS[ix%BRICKS.length];
   const locked=k==="The Desk"?plan!=="owner":k==="The Pen"?!u:((l===1&&!full)||(l===2&&!u));
-  const tag=k==="The Desk"?(plan==="owner"?"👑 OWNER · OPEN":"🔒 OWNER ONLY"):k==="Stream Ticker"||k==="Music"||k==="Live Chat"?"🟢 LIVE · FREE":k==="The Pen"?(u?(full?(plan==="owner"?"👑 OWNER · OPEN":"💎 PAID · OPEN"):"✨ FREE · OPEN"):"🔒 SIGN UP FREE"):l===0?"🟢 LIVE":l===2?(u?(full?(plan==="owner"?"👑 OWNER":"💎 PAID"):"✨ FREE TEASER"):"🔒 SIGN UP FREE"):(full?(plan==="owner"?"👑 OWNER · OPEN":"💎 PAID · OPEN"):(u?"🔒 PAID MEMBERS":"🔒 MEMBERS ONLY"));
-  return `<button class="mod fd ${locked?"locked":""}" data-m="${k}" style="--brick:${b[0]};--brickHi:${b[1]};--brickLo:${b[2]}"><span class="modIcon" aria-hidden="true">${icon}</span><span>${label}${k==="Music"||k==="Live Chat"?' <span class="newBadge">NEW</span>':""} <small class="fm">${tag}</small></span></button>`}).join("");
+  const tag=k==="Arcade"?"🟢 FREE TO PLAY":k==="Tetris Alerts"?(full?"💎 FULL LEVELS":"✨ FREE TEASER"):k==="Slop Market"?(full?"💎 1 SLOT / 7D":"🟢 BROWSE FREE"):k==="The Desk"?(plan==="owner"?"👑 OWNER · OPEN":"🔒 OWNER ONLY"):k==="Stream Ticker"||k==="Music"||k==="Live Chat"?"🟢 LIVE · FREE":k==="The Pen"?(u?(full?(plan==="owner"?"👑 OWNER · OPEN":"💎 PAID · OPEN"):"✨ FREE · OPEN"):"🔒 SIGN UP FREE"):l===0?"🟢 LIVE":l===2?(u?(full?(plan==="owner"?"👑 OWNER":"💎 PAID"):"✨ FREE TEASER"):"🔒 SIGN UP FREE"):(full?(plan==="owner"?"👑 OWNER · OPEN":"💎 PAID · OPEN"):(u?"🔒 PAID MEMBERS":"🔒 MEMBERS ONLY"));
+  return `<button class="mod fd ${locked?"locked":""}" data-m="${k}" style="--brick:${b[0]};--brickHi:${b[1]};--brickLo:${b[2]}"><span class="modIcon" aria-hidden="true">${icon}</span><span>${label}${["Music","Live Chat","Arcade","Tetris Alerts","Slop Market"].includes(k)?' <span class="newBadge">NEW</span>':""} <small class="fm">${tag}</small></span></button>`}).join("");
  document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{
   const m=b.dataset.m;
   if(m==="Supercharts"){showView("chart");render();return}
@@ -3042,6 +3151,9 @@ function renderDock(){const u=currentUser();
   if(m==="Academy"){openTool("academy");return}
   if(m==="Stream Ticker"){openTool("ticker");return}
   if(m==="Economic Calendar"){openTool("calendar");return}
+  if(m==="Arcade"){showView("arcade");return}
+  if(m==="Tetris Alerts"){showView("tetris");return}
+  if(m==="Slop Market"){showView("shop");return}
   if(m==="Music"){showView("music");return}
   if(m==="Live Chat"){showView("chat");return}
   if(m==="Member Desk"){
@@ -3273,7 +3385,7 @@ function interact(cv){const ptrs=new Map();let drag=null,pinch=null,lastTap=0,mo
   zoom(e.deltaY>0?1.3:.77,g.invX(p.x))},{passive:false});
  cv.addEventListener("dblclick",()=>{resetView();drawAll()})}
 interact($("chart"));interact($("bchart"));
-addEventListener("resize",drawAll);
+addEventListener("resize",drawSoon); // rAF-coalesced resize repaint
 async function pull(manual){try{
  const r=await fetch("../factory-feed.json?cb="+Date.now(),{cache:"no-store"});
  if(!r.ok)throw new Error("HTTP "+r.status);const d=await r.json();

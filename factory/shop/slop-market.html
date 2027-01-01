@@ -1,0 +1,190 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Slop Market — Snap-to-List · SwineHeadz Trading Factory</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a0a0c;color:#eee;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:12px;background:#111;border-bottom:3px solid #f0522e}h1{margin:0;font-size:22px}h1 span{color:#f0522e}
+.sub{color:#aaa;font-size:13px;margin-top:4px}.wrap{max-width:560px;margin:auto;padding:12px 12px 60px}
+.ticker{background:#000;border-block:2px solid #ffd60a;overflow:hidden;white-space:nowrap;padding:12px 0;font-weight:700}
+.ticker .track{display:inline-block;animation:scroll 28s linear infinite}.ticker:hover .track{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.titem{display:inline-flex;align-items:center;gap:7px;margin:0 9px;cursor:pointer;vertical-align:middle;
+ padding:9px 14px;border-radius:7px;color:#fff;font-weight:900;font-size:14px;letter-spacing:.2px;
+ background-color:var(--brick,#38bdf8);
+ background-image:radial-gradient(circle at 50% 50%,rgba(255,255,255,.4) 0 3px,transparent 4px),repeating-linear-gradient(90deg,transparent 0 30px,rgba(0,0,0,.55) 30px 33px),linear-gradient(180deg,rgba(255,255,255,.35),transparent 45%,rgba(0,0,0,.35));
+ background-size:33px 100%,auto,auto;
+ border:2px solid rgba(0,0,0,.65);box-shadow:inset 0 3px 0 rgba(255,255,255,.55),inset 0 -4px 0 rgba(0,0,0,.4),0 3px 8px rgba(0,0,0,.6);
+ text-shadow:0 1px 3px rgba(0,0,0,.75)}
+.titem .nm{background:rgba(0,0,0,.55);padding:3px 10px;border-radius:99px;white-space:nowrap;font-size:15px}
+.ltr{position:relative;display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;margin:0;border-radius:0;
+ color:#000;font-weight:900;font-size:15px;text-transform:uppercase;
+ background:linear-gradient(180deg,rgba(255,255,255,.38),transparent 42%,rgba(0,0,0,.38)),var(--c,#38bdf8);
+ border:1.5px solid rgba(0,0,0,.7);margin-left:-1.5px;
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -4px 0 rgba(0,0,0,.42);
+ text-shadow:0 1px 0 rgba(255,255,255,.45)}
+.ltr:first-child{margin-left:0}.shape{display:inline-flex;flex-direction:column;vertical-align:middle}.srow{display:flex}
+.lsp{display:inline-block;width:9px}
+.titem b{color:#ffd60a;background:rgba(0,0,0,.6);padding:2px 8px;border-radius:99px}.badge{font-size:11px;padding:2px 7px;border-radius:99px;vertical-align:2px;display:inline-flex;align-items:center;gap:3px}
+.house{background:#f0522e;color:#fff}.member{background:#2e6bff;color:#fff}.titem .badge{background:transparent!important;padding:0;border-radius:0}.sample{background:#ffd60a;color:#000}
+.card{background:#15151a;border:1px solid #333;border-radius:16px;padding:14px;margin:14px 0}
+.card h2{margin:0 0 8px;font-size:17px}.step{color:#ff8a00;font-weight:900}
+label{display:block;font-size:13px;color:#bbb;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #444;background:#0d0d10;color:#fff;font-size:16px}
+button{width:100%;padding:14px;border:0;border-radius:12px;background:#f0522e;color:#fff;font-size:16px;font-weight:800;margin-top:10px;cursor:pointer}
+button.alt{background:#23232b;border:1px solid #555}button.blue{background:#2e6bff}button.gold{background:#ffd60a;color:#000}
+.row{display:flex;gap:8px}.row>*{flex:1}
+#photoPreview{width:100%;max-height:320px;object-fit:contain;background:#000;border-radius:12px;display:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prod{background:#101014;border:1px solid #333;border-radius:14px;padding:10px}.prod img{width:100%;height:110px;object-fit:cover;border-radius:10px;background:#222}
+.prod .nm{font-weight:800;margin-top:6px}.prod .pr{color:#ffd60a;font-size:19px;font-weight:900}
+.orig{color:#999;text-decoration:line-through;font-size:13px}.off{color:#39ff88;font-weight:800;font-size:13px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #26262e;font-size:14px}
+.kv b{text-align:right}.conf{color:#39ff88;font-weight:800}.warn{color:#ffd60a}
+#price{font-size:30px;font-weight:900;text-align:center;border:2px solid #ffd60a}
+#deal{text-align:center;font-size:17px;font-weight:800;margin-top:8px;min-height:24px}
+pre{white-space:pre-wrap;background:#000;border:1px solid #333;border-radius:10px;padding:10px;font-size:12.5px}
+.queueItem{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #26262e;font-size:14px}
+.queueItem button{width:auto;padding:8px 12px;margin:0;font-size:13px}
+.note{color:#aaa;font-size:13px;line-height:1.45}.tetris{height:10px;background:repeating-linear-gradient(90deg,#38bdf8 0 26px,#2dd4bf 26px 52px,#4dff88 52px 78px,#fde047 78px 104px,#fb923c 104px 130px,#f472b6 130px 156px,#c084fc 156px 182px,#ff4d5e 182px 208px)}
+</style></head><body>
+<header><h1>🐷 The Slop Market <span>· Snap-to-List</span></h1>
+<div class="sub">🛍️ Browse free as a guest — photo → AI research → your price → Factory Shop + Whatnot. Items marked <b>SAMPLE</b> are samples (sample prices, not real listings); nothing is posted anywhere from this page.</div><div class="sub" id="planNote"></div></header>
+<div class="tetris"></div>
+<div class="ticker"><div class="track" id="tickerTrack"></div></div>
+
+<div class="wrap">
+<div class="card"><h2><span class="step">STEP 1</span> · Snap the item</h2>
+<label>Take / upload a photo</label>
+<input type="file" id="photo" accept="image/*" capture="environment">
+<img id="photoPreview" alt="Item photo preview">
+<p class="note">Honesty: your own photo shows the flow with fields marked <b>UNVERIFIED</b> for you to fill — live AI vision ID + web research runs server-side when switched on. Or tap a sample to see a finished AI research card (SAMPLE data):</p>
+<div class="row"><button class="alt" onclick="loadSample(0)">🃏 Sample card</button><button class="alt" onclick="loadSample(1)">🎨 Sample print</button><button class="alt" onclick="loadSample(2)">👟 Sample shoes</button></div>
+</div>
+
+<div class="card" id="researchCard" style="display:none"><h2><span class="step">STEP 2</span> · AI research <span class="badge sample" id="sampleTag">SAMPLE</span></h2>
+<div id="research"></div>
+<label>Condition (confirm — AI grades from photo, you verify)</label>
+<select id="condition"><option>New / sealed</option><option>Like new</option><option selected>Good — light wear</option><option>Fair — visible wear</option><option>For parts / as-is</option></select>
+<label>Shipping weight (Whatnot shipping profile)</label>
+<select id="ship"><option>0–3 oz</option><option selected>4–7 oz</option><option>8–11 oz</option><option>12–15 oz</option><option>1–2 lb</option><option>2–5 lb</option></select>
+</div>
+
+<div class="card" id="priceCard" style="display:none"><h2><span class="step">STEP 3</span> · Your selling price — that's all we need</h2>
+<label>Our selling price (USD)</label><input id="price" type="number" min="1" step="0.01" placeholder="0.00" oninput="updateDeal()">
+<div id="deal"></div>
+<div class="row"><div><label>Qty</label><input id="qty" type="number" value="1" min="1"></div>
+<div><label>Lane</label><select id="lane"><option>Factory + Whatnot</option><option>Factory only</option><option>Whatnot only</option><option>Auction (live)</option></select></div></div>
+</div>
+
+<div class="card" id="previewCard" style="display:none"><h2><span class="step">STEP 4</span> · Listing preview — exactly how it shows</h2>
+<label>In the items ticker</label><div class="ticker" style="border-radius:10px"><span class="titem" id="tickerPreview"></span></div>
+<label>In the shop grid</label><div class="grid"><div class="prod" id="gridPreview"></div></div>
+<button class="gold" onclick="addToFactory()">🏭 Add to Factory Shop</button>
+<button class="blue" onclick="whatnotPack()">🟣 Whatnot listing pack</button>
+<button class="alt" onclick="copyListing()">📋 Copy listing text</button>
+<div id="packOut"></div>
+</div>
+
+<div class="card"><h2>🏭 Factory Shop grid</h2><p class="note">Browse free. SAMPLE = sample item + sample price, not a real listing. House merch only lists after Ronda approves the art/merch.</p><div class="grid" id="shopGrid"></div></div>
+
+<div class="card"><h2>🔌 Plug in your Whatnot</h2>
+<p class="note">Any member with a Whatnot account can feature a product in the Factory items ticker. Tap → buy sheet → <b>transact on Whatnot</b> (link-out; Factory never holds member sale money). House items <span class="badge house">🏠 @swineheadz</span> get priority rotation; member items carry a clear <span class="badge member">🔌 @seller</span> badge so house vs member is never confused.</p>
+<label>Your Whatnot username</label><input id="wnUser" placeholder="@yourname">
+<label>Featured product title</label><input id="wnTitle" placeholder="What are you featuring?">
+<div class="row"><div><label>Price (USD)</label><input id="wnPrice" type="number" min="1" placeholder="25"></div>
+<div><label>Whatnot product/show link</label><input id="wnLink" placeholder="whatnot.com/..."></div></div>
+<button class="blue" onclick="plugIn()">🔌 Feature my product</button>
+<p class="note">💎 <b>Paid members: 1 featured slot, 7-day rotation</b> — house items always first in each loop. Guests + free members browse/watch/buy free. Every member item passes the Admin moderation queue below before it scrolls.</p>
+<h2 style="margin-top:16px">👑 Admin moderation queue</h2><p class="note">Queue is local to this device tonight — approved items scroll in the ticker above; transact on Whatnot (link-out).</p><div id="queue"></div>
+</div>
+<p class="note">Whatnot connection, honestly: Whatnot's Seller API (live since Oct 2026) can create products, set inventory, and publish to profile shop / shows with the seller's own access token — house lane can be fully automated once @swineheadz seller verification + token exist. Member plug-in lane is link-out only (their account, their token, their money).</p>
+</div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+function shzPlan(){try{var q=new URLSearchParams(location.search).get("plan");var e=localStorage.getItem("shz_fd_session_v1");var u=JSON.parse(localStorage.getItem("shz_fd_users_v1")||"{}");if(e&&u[e])return u[e].plan||"free";if(q)return q}catch(err){}return "guest"}
+
+const SHZ_PLAN=shzPlan(), SHZ_MEMBER=SHZ_PLAN!=="guest", SHZ_PAID=SHZ_PLAN==="paid"||SHZ_PLAN==="owner", SHZ_OWNER=SHZ_PLAN==="owner";
+(function(){var el=document.getElementById("planNote");if(el)el.textContent=SHZ_OWNER?"👑 Owner — moderation queue controls on.":SHZ_PAID?"💎 Paid member — your 1 featured slot (7-day rotation) is open below.":SHZ_MEMBER?"✨ Free member — browse free; featuring a product is the paid 1-slot / 7-day lane.":"👀 Guest — browse free; sign up free to save, paid members feature 1 product for 7 days."})();
+
+const SAMPLES=[
+{name:"2023 Panini Prizm — Silver Prizm Rookie Card (SAMPLE)",brand:"Panini Prizm",cat:"Sports Cards",orig:120,comp:"$68–$95 sold",conf:"High 92%",desc:"Silver Prizm parallel rookie, pack-fresh, penny sleeve + top loader. Centering clean in photo.",tags:"prizm, rookie, silver, nba",emoji:"🃏",src:"SAMPLE — live version cites source links"},
+{name:"SwineHeadz Gen 01 Art Print 11×17 (SAMPLE)",brand:"SwineHeadz / SIC Art",cat:"Art & Prints",orig:65,comp:"$40–$60",conf:"High 95%",desc:"Original Gen 01 character print, signed. Ronda merch gate applies before listing.",tags:"swineheadz, print, signed, gen01",emoji:"🎨",src:"SAMPLE — house catalog price"},
+{name:"Nike Air Force 1 '07 Triple White, US 10.5 (SAMPLE)",brand:"Nike",cat:"Sneakers",orig:115,comp:"$55–$80 used",conf:"Medium 78% — verify size tag",desc:"Classic triple-white AF1. Light creasing visible; soles clean in photo.",tags:"nike, af1, sneakers",emoji:"👟",src:"SAMPLE — live version cites retail + sold comps"}];
+let current=null,photoURL="";
+let tickerItems=[
+{name:"Mail Box Money Tee (SAMPLE)",price:35,seller:"@swineheadz",house:true,emoji:"👕",sample:true},
+{name:"Gen 01 Print (SAMPLE)",price:45,seller:"@swineheadz",house:true,emoji:"🎨",sample:true},
+{name:"Prizm Rookie (SAMPLE)",price:75,seller:"@cardplug214",house:false,emoji:"🃏",sample:true},
+{name:"Factory Membership $5 launch",price:5,seller:"@swineheadz",house:true,emoji:"🏭"},
+{name:"Vintage Cap (SAMPLE)",price:28,seller:"@thriftpig",house:false,emoji:"🧢",sample:true}];
+let shopItems=[{name:"Mail Box Money Tee (SAMPLE)",price:35,orig:45,seller:"@swineheadz",house:true,emoji:"👕",sample:true}];
+let queue=[{name:"Sealed booster box (SAMPLE)",price:140,seller:"@boxbreaker99",sample:true}];
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+const BRICKS=["#38bdf8","#2dd4bf","#4dff88","#fde047","#fb923c","#f472b6","#c084fc","#ff4d5e"];
+function brickName(nm,off){const L=[...String(nm).replace(/ /g,"")],c=BRICKS[off%BRICKS.length],cell=ch=>`<span class="ltr" style="--c:${c}">${esc(ch)}</span>`;
+ const row=(a,pad=0)=>`<span class="srow" style="margin-left:${pad*21.5}px">${a.map(cell).join("")}</span>`;
+ const n=L.length,shape=off%5;let rows;
+ if(shape===0||n<4)rows=[row(L)];                                        // I piece — straight bar
+ else if(shape===1){const k=Math.ceil(n/2);rows=[row(L.slice(0,k)),row(L.slice(k))]} // O piece — block
+ else if(shape===2)rows=[row(L.slice(0,n-2)),row(L.slice(n-2),n-4)];    // L piece — foot at the end
+ else if(shape===3){const k=Math.ceil(n/2);rows=[row(L.slice(0,k)),row(L.slice(k),Math.floor(k/2))]} // T piece — stem
+ else{const k=Math.ceil(n/2);rows=[row(L.slice(0,k),2),row(L.slice(k))]} // S piece — stagger
+ return `<span class="shape">${rows.join("")}</span>`}
+function brick(i,idx){return `<span class="titem" style="--brick:#15151a" onclick="alert('Buy sheet: ${esc(i.name)} — $${i.price}\\nSeller ${esc(i.seller)}${i.house?"":"\\nTransact on Whatnot (link-out)"}')">${i.emoji} <span class="nm">${esc(i.name)}</span>${i.sample?' <span class="badge sample">SAMPLE</span>':""} <b>$${i.price}</b> <span class="badge ${i.house?"house":"member"}">${i.house?"🏠":"🔌"} ${brickName(i.seller,[...i.seller].reduce((a,ch)=>a+ch.charCodeAt(0),0))}</span></span>`}
+function renderTicker(){const house=tickerItems.filter(i=>i.house),mem=tickerItems.filter(i=>!i.house);
+ const rot=[];let h=0,m=0;while(h<house.length||m<mem.length){if(h<house.length)rot.push(house[h++]);if(h<house.length)rot.push(house[h++]);if(m<mem.length)rot.push(mem[m++])}
+ const html=rot.map((i,idx)=>brick(i,idx)).join("");
+ $("tickerTrack").innerHTML=html+html}
+function renderShop(){$("shopGrid").innerHTML=shopItems.map(i=>`<div class="prod">${photoURL&&i.mine?`<img src="${photoURL}">`:`<div style="font-size:52px;text-align:center;padding:18px">${i.emoji}</div>`}<div class="nm">${esc(i.name)}</div><span class="badge ${i.house?"house":"member"}">${i.house?"🏠":"🔌"} ${esc(i.seller)}</span>${i.sample?' <span class="badge sample">SAMPLE</span>':""}<div class="pr">$${i.price}${i.sample?' <small style="font-size:12px;color:#aaa">sample price</small>':""}</div>${i.orig?`<span class="orig">$${i.orig} orig</span> <span class="off">${Math.round((1-i.price/i.orig)*100)}% off</span>`:""}</div>`).join("")}
+function renderQueue(){$("queue").innerHTML=queue.length?queue.map((q,i)=>`<div class="queueItem"><span>${esc(q.name)} · <b>$${q.price}</b> <span class="badge member">🔌 ${esc(q.seller)}</span></span>${SHZ_OWNER?`<span><button class="gold" onclick="approve(${i})">Approve</button> <button class="alt" onclick="queue.splice(${i},1);renderQueue()">Remove</button></span>`:'<span class="badge sample">PENDING ADMIN</span>'}</div>`).join(""):'<p class="note">Queue empty — approved items scroll in the ticker above.</p>'}
+function approve(i){const q=queue.splice(i,1)[0];tickerItems.push({name:q.name,price:q.price,seller:q.seller,house:false,emoji:"🛍️"});renderTicker();renderQueue()}
+
+$("photo").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;photoURL=URL.createObjectURL(f);
+ const img=$("photoPreview");img.src=photoURL;img.style.display="block";
+ current={name:"",brand:"",cat:"",orig:null,comp:"",conf:"UNVERIFIED — live AI researches your photo when switched on",desc:"",tags:"",emoji:"📦",src:"No source yet — never invent an original price"};
+ showResearch(true)});
+function loadSample(i){current={...SAMPLES[i]};photoURL="";$("photoPreview").style.display="none";showResearch(false)}
+function showResearch(editable){$("researchCard").style.display="block";$("priceCard").style.display="block";$("previewCard").style.display="block";
+ $("sampleTag").textContent=editable?"UNVERIFIED":"SAMPLE";
+ const f=(k,label)=>`<div class="kv"><span>${label}</span><b>${current[k]??"—"}</b></div>`;
+ $("research").innerHTML=
+ (editable?`<label>Exact item name</label><input id="rName" placeholder="AI fills this live — type it here" oninput="current.name=this.value;updateDeal()">
+ <label>Brand / model</label><input oninput="current.brand=this.value">
+ <label>Category</label><input oninput="current.cat=this.value">
+ <label>Original / retail price (only with a source)</label><input type="number" placeholder="Leave blank if unverified" oninput="current.orig=parseFloat(this.value)||null;updateDeal()">`
+ :f("name","Exact item")+f("brand","Brand / model")+f("cat","Category")+
+  `<div class="kv"><span>Original / retail</span><b>$${current.orig}</b></div>`+f("comp","Current comps"))
+ +`<div class="kv"><span>AI confidence</span><b class="${editable?"warn":"conf"}">${current.conf}</b></div>
+ <div class="kv"><span>Price source</span><b>${current.src}</b></div>`
+ +(editable?"":`<p class="note">${current.desc}<br>Tags: ${current.tags}</p>`);
+ updateDeal()}
+function updateDeal(){if(!current)return;const p=parseFloat($("price").value);
+ $("deal").innerHTML=!p?"":current.orig?(p<current.orig?`🔥 ${Math.round((1-p/current.orig)*100)}% below original $${current.orig} — that's the pitch`:`⚠️ At/above original $${current.orig} — buyers will see it`):`$${p} — no verified original price, listing shows price only (honest)`;
+ const nm=current.name||"Your item";
+ $("tickerPreview").outerHTML=brick({name:nm,price:p||"—",seller:"@swineheadz",house:true,emoji:current.emoji},tickerItems.length).replace('class="titem"','class="titem" id="tickerPreview"');
+ $("gridPreview").innerHTML=`${photoURL?`<img src="${photoURL}">`:`<div style="font-size:52px;text-align:center;padding:18px">${current.emoji}</div>`}<div class="nm">${esc(nm)}</div><span class="badge house">🏠 @swineheadz</span><div class="pr">$${p||"—"}</div>${current.orig&&p?`<span class="orig">$${current.orig} orig</span> <span class="off">${Math.round((1-p/current.orig)*100)}% off</span>`:""}`}
+function needPrice(){const p=parseFloat($("price").value);if(!current||!p){alert("Snap an item and enter your selling price first.");return null}return p}
+function addToFactory(){if(!SHZ_MEMBER){alert("👀 Guests browse free — sign up free with email in the Factory to list/save. House merch also needs Ronda\u2019s approval before it lists.");return}const p=needPrice();if(!p)return;
+ shopItems.unshift({name:current.name||"Your item",price:p,orig:current.orig,seller:"@swineheadz",house:true,emoji:current.emoji,mine:true});
+ tickerItems.unshift({name:current.name||"Your item",price:p,seller:"@swineheadz",house:true,emoji:current.emoji});
+ renderShop();renderTicker();alert("🏭 Added on this device + items ticker. House merch lists publicly only after Ronda approves it.")}
+function listingText(p){return `${current.name||"Item"} — $${p}\n${current.desc||""}\nCondition: ${$("condition").value} · Qty ${$("qty").value}${current.orig?`\nOriginal retail $${current.orig} — save ${Math.round((1-p/current.orig)*100)}%`:""}\nTags: ${current.tags||""}\nSeller: @swineheadz · SwineHeadz Trading Factory`}
+function copyListing(){const p=needPrice();if(!p)return;navigator.clipboard&&navigator.clipboard.writeText(listingText(p));alert("📋 Listing text copied.")}
+function whatnotPack(){const p=needPrice();if(!p)return;
+ const csv=["Title,Description,Category,Condition,Price,Quantity,Shipping Profile,Type",
+ `"${(current.name||"Item").replace(/"/g,'""')}","${(current.desc||"").replace(/"/g,'""')}","${current.cat||""}","${$("condition").value}",${p},${$("qty").value},"${$("ship").value}","${$("lane").value.includes("Auction")?"Auction":"Buy it Now"}"`].join("\n");
+ $("packOut").innerHTML=`<label>Whatnot listing pack (nothing posted from here)</label><pre>${esc(listingText(p))}\n\n— Bulk-import CSV row —\n${esc(csv)}</pre>
+ <p class="note">Live lanes: <b>(1) Seller API</b> — create product + publish to profile shop/show with @swineheadz's own token (needs seller verification finished first). <b>(2) CSV bulk import</b> in Seller Hub → Inventory (rows land as drafts, photos via public links). <b>(3) Copy-paste</b> into Create Product. This page posts nothing — pack only.</p>
+ <button class="alt" onclick="navigator.clipboard&&navigator.clipboard.writeText(\`${csv.replace(/`/g,"")}\`);alert('CSV row copied')">📋 Copy CSV row</button>`}
+function plugIn(){if(!SHZ_PAID){alert(SHZ_MEMBER?"💎 Featuring is the paid lane: 1 featured slot, 7-day rotation, house items first. Your free plan browses/watches/buys free.":"👀 Guests browse free. Paid members feature 1 product for 7 days — sign up free first, then paid opens your slot.");return}
+ const u=$("wnUser").value.trim(),t=$("wnTitle").value.trim(),p=parseFloat($("wnPrice").value);
+ if(!u||!t||!p){alert("Whatnot username, product title, and price needed.");return}
+ const seller=u.startsWith("@")?u:"@"+u;
+ const mine=[...queue,...tickerItems].filter(i=>!i.house&&String(i.seller).toLowerCase()===seller.toLowerCase()).length;
+ if(mine>=1&&!SHZ_OWNER){alert("🔌 Your 1 featured slot is already in rotation/queue for this 7-day cycle — one slot per paid member. It frees up when the rotation ends.");return}
+ queue.unshift({name:t,price:p,seller:seller,link:$("wnLink").value.trim()});renderQueue();
+ alert("🔌 Sent to the Admin moderation queue. Approved items scroll in the ticker with your seller badge for 7 days (house first); buyers transact on your Whatnot.")}
+renderTicker();renderShop();renderQueue();
+</script></body></html>

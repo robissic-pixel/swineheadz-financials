@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tetris Alerts — SwineHeadz Trading Factory</title>
+<!-- Tetris Alerts: teaser bricks (direction/ticker/time) free; full levels paid/owner via paid lane. SAMPLE bricks are tagged SAMPLE. NFA/DYOR. -->
+<style>
+  :root{
+    --ta-bg:#0b0b0f; --ta-panel:#14141c; --ta-panel2:#1b1b26; --ta-line:#2a2a3a;
+    --ta-text:#f2f2f5; --ta-muted:#9a9ab0; --ta-gold:#f5c542;
+    --ta-long:#22c55e; --ta-short:#ef4444;
+    --ta-cyan:#22d3ee; --ta-yellow:#facc15; --ta-purple:#a855f7; --ta-green:#22c55e;
+    --ta-red:#ef4444; --ta-blue:#3b82f6; --ta-orange:#f97316; --ta-pink:#ec4899;
+    --ta-cell:22px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--ta-bg);color:var(--ta-text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+    background-size:28px 28px;}
+  .ta-wrap{max-width:760px;margin:0 auto;padding:14px 14px 90px}
+  .ta-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .ta-title{font-size:26px;font-weight:900;letter-spacing:.5px;margin:0}
+  .ta-title .o{color:var(--ta-orange)} .ta-title .p{color:var(--ta-pink)} .ta-title .b{color:var(--ta-blue)}
+  .ta-badge{font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;
+    border:1px solid var(--ta-gold);color:var(--ta-gold);letter-spacing:1px}
+  .ta-sub{color:var(--ta-muted);font-size:13px;margin:6px 0 14px;line-height:1.45}
+
+  /* ---------- controls ---------- */
+  .ta-controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .ta-btn{appearance:none;border:1px solid var(--ta-line);background:var(--ta-panel2);
+    color:var(--ta-text);font-weight:800;font-size:14px;padding:11px 14px;border-radius:12px;
+    cursor:pointer;min-height:44px}
+  .ta-btn:active{transform:translateY(1px)}
+  .ta-btn.ta-fire{background:linear-gradient(180deg,#f97316,#ea580c);border-color:#9a3412;color:#fff;
+    box-shadow:0 4px 0 #7c2d12}
+  .ta-btn.ta-on{border-color:var(--ta-green);color:var(--ta-green)}
+  .ta-seg{display:flex;border:1px solid var(--ta-line);border-radius:12px;overflow:hidden}
+  .ta-seg button{appearance:none;border:0;background:var(--ta-panel);color:var(--ta-muted);
+    font-weight:800;padding:11px 13px;min-height:44px;cursor:pointer;font-size:14px}
+  .ta-seg button.ta-sel{background:var(--ta-panel2);color:var(--ta-text)}
+  .ta-seg button.ta-sel[data-f="long"]{color:var(--ta-long)}
+  .ta-seg button.ta-sel[data-f="short"]{color:var(--ta-short)}
+
+  /* ---------- the well (stacking board) ---------- */
+  .ta-wellbox{background:var(--ta-panel);border:1px solid var(--ta-line);border-radius:16px;
+    padding:12px;margin-bottom:16px}
+  .ta-wellhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .ta-wellhead b{font-size:13px;letter-spacing:1.5px;color:var(--ta-muted)}
+  .ta-score{font-variant-numeric:tabular-nums;font-weight:900;color:var(--ta-gold);font-size:14px}
+  .ta-well{position:relative;height:176px;border-radius:10px;overflow:hidden;
+    background:#08080d;border:1px solid #23233a;
+    background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:var(--ta-cell) var(--ta-cell);background-position:bottom left}
+  .ta-well-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    color:var(--ta-muted);font-size:13px;font-weight:700;letter-spacing:.5px;text-align:center;padding:0 20px}
+  .ta-brick{position:absolute;width:calc(var(--ta-cell)*4);height:calc(var(--ta-cell)*2);
+    transition:none;will-change:transform}
+  .ta-brick .ta-cell{position:absolute;width:var(--ta-cell);height:var(--ta-cell);border-radius:4px;
+    border:2px solid rgba(0,0,0,.45);
+    box-shadow:inset 2px 2px 0 rgba(255,255,255,.45),inset -2px -2px 0 rgba(0,0,0,.35)}
+  .ta-brick .ta-blabel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    text-align:center;font-size:9.5px;font-weight:900;color:#fff;letter-spacing:0;text-overflow:ellipsis;
+    background:rgba(0,0,0,.68);border:1px solid rgba(255,255,255,.55);border-radius:999px;
+    padding:1px 6px;line-height:1.2;white-space:nowrap;max-width:calc(var(--ta-cell)*4 - 6px);overflow:hidden;
+    text-shadow:0 1px 2px rgba(0,0,0,.9);box-shadow:0 2px 8px rgba(0,0,0,.55);pointer-events:none;z-index:2}
+  @keyframes ta-drop{0%{transform:translateY(-190px)}72%{transform:translateY(0)}
+    84%{transform:translateY(-7px)}100%{transform:translateY(0)}}
+  .ta-brick.ta-falling{animation:ta-drop .55s cubic-bezier(.3,.7,.4,1) both}
+  @keyframes ta-clearflash{0%{filter:brightness(2.4)}100%{filter:brightness(1);opacity:0}}
+  .ta-brick.ta-clearing{animation:ta-clearflash .45s ease-out both}
+
+  /* ---------- alert cards (the Tetris block each alert lands in) ---------- */
+  .ta-feed{display:flex;flex-direction:column;gap:14px}
+  .ta-card{position:relative;background:var(--ta-panel);border:1px solid var(--ta-line);
+    border-radius:16px;padding:34px 14px 14px;overflow:hidden}
+  .ta-card.ta-long{border-left:6px solid var(--ta-long)}
+  .ta-card.ta-short{border-left:6px solid var(--ta-short)}
+  @keyframes ta-carddrop{0%{transform:translateY(-46px);opacity:0}
+    70%{transform:translateY(3px);opacity:1}100%{transform:translateY(0);opacity:1}}
+  .ta-card.ta-new{animation:ta-carddrop .5s cubic-bezier(.3,.7,.4,1) both}
+  /* tetromino strip across the card top */
+  .ta-strip{position:absolute;top:8px;left:12px;display:flex;gap:3px}
+  .ta-strip i{width:18px;height:18px;border-radius:4px;border:2px solid rgba(0,0,0,.45);
+    box-shadow:inset 2px 2px 0 rgba(255,255,255,.45),inset -2px -2px 0 rgba(0,0,0,.35)}
+  .ta-strip i.ta-hole{background:transparent;border-color:transparent;box-shadow:none}
+  .ta-sample{position:absolute;top:9px;right:12px;font-size:10px;font-weight:900;letter-spacing:1.5px;
+    color:#0b0b0f;background:var(--ta-yellow);padding:3px 7px;border-radius:6px}
+  .ta-row1{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+  .ta-dir{font-size:15px;font-weight:900;padding:4px 10px;border-radius:9px;color:#0b0b0f}
+  .ta-long .ta-dir{background:var(--ta-long)} .ta-short .ta-dir{background:var(--ta-short);color:#fff}
+  .ta-ticker{font-size:24px;font-weight:900;letter-spacing:.5px}
+  .ta-kind{color:var(--ta-muted);font-weight:700;font-size:13px}
+  .ta-time{margin-left:auto;color:var(--ta-muted);font-size:12px;font-variant-numeric:tabular-nums}
+  .ta-msg{margin:9px 0 11px;font-size:14.5px;line-height:1.5;color:#e6e6ee}
+  .ta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .ta-stat{background:var(--ta-panel2);border:1px solid var(--ta-line);border-radius:11px;padding:8px 10px}
+  .ta-stat small{display:block;color:var(--ta-muted);font-size:10px;font-weight:900;letter-spacing:1.2px}
+  .ta-stat b{font-size:16px;font-variant-numeric:tabular-nums}
+  .ta-stat.ta-tgt b{color:var(--ta-gold)}
+  .ta-foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:11px;
+    color:var(--ta-muted);font-size:12.5px;font-weight:700}
+  .ta-acct{border:1px solid var(--ta-line);border-radius:999px;padding:3px 9px}
+  .ta-pot{font-weight:900} .ta-long .ta-pot{color:var(--ta-long)} .ta-short .ta-pot{color:var(--ta-short)}
+  .ta-link{margin-left:auto;color:var(--ta-cyan);text-decoration:none;font-weight:800;padding:6px 2px}
+  .ta-x{appearance:none;border:1px solid var(--ta-line);background:transparent;color:var(--ta-muted);
+    border-radius:8px;width:34px;height:34px;font-size:15px;cursor:pointer}
+  .ta-empty{color:var(--ta-muted);text-align:center;padding:26px 10px;font-weight:700}
+  .ta-nfa{color:var(--ta-muted);font-size:12px;text-align:center;margin-top:20px;line-height:1.5}
+
+  /* ---------- pop-in toast (Factory float demo) ---------- */
+  .ta-toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;z-index:90;
+    width:min(330px,calc(100vw - 24px));background:var(--ta-panel);border:1px solid var(--ta-line);
+    border-radius:16px;padding:30px 13px 12px;box-shadow:0 14px 40px rgba(0,0,0,.6);
+    transform:translateY(-140%);transition:transform .45s cubic-bezier(.3,.7,.4,1)}
+  .ta-toast.ta-show{transform:translateY(0)}
+  .ta-toast.ta-long{border-left:6px solid var(--ta-long)}
+  .ta-toast.ta-short{border-left:6px solid var(--ta-short)}
+
+  @media (prefers-reduced-motion:reduce){
+    .ta-brick.ta-falling,.ta-card.ta-new{animation:none}
+    .ta-toast{transition:none}
+  }
+  @media (max-width:430px){
+    .ta-grid{grid-template-columns:repeat(3,1fr)}
+    .ta-stat b{font-size:14px} .ta-ticker{font-size:21px}
+    :root{--ta-cell:19px}
+  }
+</style>
+</head>
+<body>
+<div class="ta-wrap">
+  <div class="ta-head">
+    <h1 class="ta-title"><span class="o">TETRIS</span> <span class="p">ALERTS</span> <span class="b">🧱</span></h1>
+    <span class="ta-badge" id="taPlanBadge">FREE TEASER</span>
+  </div>
+  <p class="ta-sub">Every alert drops in as a Tetris brick — <b style="color:var(--ta-long)">green ⬆ long</b>,
+    <b style="color:var(--ta-short)">red ⬇ short</b> — and stacks in the well. <b>Free teaser:</b> direction, ticker + time.
+    Trigger, target + invalidation levels are <b>paid/owner</b> and load only from the paid lane. Sample bricks are tagged SAMPLE.</p>
+  <p class="ta-sub" id="taLaneNote">🧱 Showing SAMPLE bricks until the Factory feed lands.</p>
+
+  <div class="ta-controls">
+    <button class="ta-btn ta-fire" id="taFireBtn">🧱 Fire next SAMPLE brick</button>
+    <button class="ta-btn" id="taAutoBtn" aria-pressed="false">▶ Auto-fire</button>
+    <button class="ta-btn" id="taClearBtn">✨ Line clear</button>
+    <div class="ta-seg" role="group" aria-label="Filter alerts">
+      <button data-f="all" class="ta-sel">All</button>
+      <button data-f="long">🟢 Long</button>
+      <button data-f="short">🔴 Short</button>
+    </div>
+  </div>
+
+  <div class="ta-wellbox">
+    <div class="ta-wellhead"><b>ALERT WELL — TODAY'S STACK</b><span class="ta-score" id="taScore">0 bricks</span></div>
+    <div class="ta-well" id="taWell">
+      <div class="ta-well-empty" id="taWellEmpty">No bricks yet — fire a sample alert and watch it drop 🧱</div>
+    </div>
+  </div>
+
+  <div class="ta-feed" id="taFeed"></div>
+  <p class="ta-nfa">SwineHeadz Desk — education only, not financial advice. Always DYOR.<br>
+    Free teaser = direction / ticker / time · full levels paid/owner only.</p>
+</div>
+
+<div class="ta-toast" id="taToast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ================= Tetris Alerts module =================
+   Data shape = alert fire fields (matches ~/workspace/alerts/fire_log.jsonl):
+   { fired_at, trigger_id, ticker, kind, direction:"long"|"short",
+     fractal_level (trigger), break_close / price_at_fire, target_4h,
+     potential_pct, invalidation, account, message, discordUrl }
+   Missing fields degrade gracefully (stat cells hide, message auto-built). */
+(function(){
+  var PALETTE = ["var(--ta-cyan)","var(--ta-yellow)","var(--ta-purple)","var(--ta-green)",
+                 "var(--ta-red)","var(--ta-blue)","var(--ta-orange)","var(--ta-pink)"];
+  /* tetromino cell maps [col,row] in a 4x2 box — original arrangements */
+  var SHAPES = {
+    I:[[0,1],[1,1],[2,1],[3,1]], O:[[1,0],[2,0],[1,1],[2,1]],
+    T:[[1,0],[0,1],[1,1],[2,1]], S:[[1,0],[2,0],[0,1],[1,1]],
+    Z:[[0,0],[1,0],[1,1],[2,1]], J:[[0,0],[0,1],[1,1],[2,1]],
+    L:[[2,0],[0,1],[1,1],[2,1]]
+  };
+  var SHAPE_KEYS = Object.keys(SHAPES);
+  var state = { alerts:[], filter:"all", stack:[], autoTimer:null, sampleIdx:0 };
+
+  function hash(s){ var h=0; for(var i=0;i<s.length;i++) h=(h*31 + s.charCodeAt(i))>>>0; return h; }
+  function shapeFor(a){ return SHAPE_KEYS[hash(a.ticker||"?") % SHAPE_KEYS.length]; }
+  function colorFor(a){
+    if(a.direction==="long")  return "var(--ta-green)";
+    if(a.direction==="short") return "var(--ta-red)";
+    return PALETTE[hash(a.ticker||"?") % PALETTE.length];
+  }
+  function fmt(n){
+    if(n==null || n==="" || isNaN(+n)) return null;
+    n=+n;
+    if(Math.abs(n)>=1000) return n.toLocaleString("en-US",{maximumFractionDigits:1});
+    if(Math.abs(n)>=10)   return n.toLocaleString("en-US",{maximumFractionDigits:2});
+    if(Math.abs(n)>=1)    return n.toLocaleString("en-US",{maximumFractionDigits:3});
+    return n.toLocaleString("en-US",{maximumFractionDigits:5});
+  }
+  function timeCT(iso){
+    try{ return new Date(iso).toLocaleTimeString("en-US",
+      {hour:"numeric",minute:"2-digit",timeZone:"America/Chicago"}) + " CT"; }
+    catch(e){ return ""; }
+  }
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+  function stripHTML(a){
+    var cells = SHAPES[shapeFor(a)], lit = {};
+    cells.forEach(function(c){ if(c[1]===1) lit[c[0]]=1; });
+    var out = '<div class="ta-strip" aria-hidden="true">';
+    for(var i=0;i<4;i++)
+      out += lit[i] ? '<i style="background:'+colorFor(a)+'"></i>' : '<i class="ta-hole"></i>';
+    /* top-row cells of the shape ride as a second mini-row via title only — keep strip clean */
+    return out + "</div>";
+  }
+
+  function cardHTML(a, isNew){
+    var dir = a.direction==="short" ? "short" : "long";
+    if(a.teaser){ /* free teaser: direction/ticker/time ONLY — levels never render here */
+      return '<article class="ta-card ta-'+dir+(isNew?" ta-new":"")+'" data-dir="'+dir+'">'
+      + stripHTML(a)
+      + '<div class="ta-row1"><span class="ta-dir">'+(dir==="long"?"🟢⬆️ LONG":"🔴⬇️ SHORT")+"</span>"
+      + '<span class="ta-ticker">'+esc(a.ticker)+'</span>'
+      + '<span class="ta-kind">'+esc({fbreak:"15m fractal break",rsi:"RSI regime flip",price:"level cross",grab:"liquidity grab"}[a.kind]||a.kind||"alert")+"</span>"
+      + '<span class="ta-time">'+esc(timeCT(a.fired_at))+"</span></div>"
+      + '<p class="ta-msg">Free teaser brick — trigger, target + invalidation levels are 🔒 paid/owner.</p>'
+      + '<div class="ta-foot"><span class="ta-acct">✨ FREE TEASER</span>'
+      + '<button class="ta-x" title="Dismiss (line clear)" aria-label="Dismiss alert">✕</button>'
+      + "</div></article>";
+    }
+    var trig = fmt(a.fractal_level!=null ? a.fractal_level : a.level);
+    var px   = fmt(a.break_close!=null ? a.break_close : a.price_at_fire);
+    var tgt  = fmt(a.target_4h!=null ? a.target_4h : a.target);
+    var inv  = fmt(a.invalidation);
+    var pot  = (a.potential_pct!=null && !isNaN(+a.potential_pct))
+               ? (+a.potential_pct).toFixed(1)+"%" : null;
+    var kindLabel = {fbreak:"15m fractal break", rsi:"RSI regime flip",
+                     price:"level cross", grab:"liquidity grab"}[a.kind] || (a.kind||"alert");
+    var msg = a.message || (a.ticker+" "+dir+" — "+kindLabel+
+      (trig ? ", trigger "+trig : "") + (tgt ? ", target "+tgt : "") + ".");
+    var stats = "";
+    if(trig) stats += '<div class="ta-stat"><small>TRIGGER</small><b>'+trig+"</b></div>";
+    if(px)   stats += '<div class="ta-stat"><small>FIRED AT</small><b>'+px+"</b></div>";
+    if(tgt)  stats += '<div class="ta-stat ta-tgt"><small>TARGET</small><b>'+tgt+"</b></div>";
+    if(inv)  stats += '<div class="ta-stat"><small>INVALIDATION</small><b>'+inv+"</b></div>";
+    return '<article class="ta-card ta-'+dir+(isNew?" ta-new":"")+'" data-dir="'+dir+'">'
+      + stripHTML(a)
+      + (a.sample ? '<span class="ta-sample">SAMPLE</span>' : "")
+      + '<div class="ta-row1"><span class="ta-dir">'+(dir==="long"?"🟢⬆️ LONG":"🔴⬇️ SHORT")+"</span>"
+      + '<span class="ta-ticker">'+esc(a.ticker)+'</span>'
+      + '<span class="ta-kind">'+esc(kindLabel)+"</span>"
+      + '<span class="ta-time">'+esc(timeCT(a.fired_at))+"</span></div>"
+      + '<p class="ta-msg">'+esc(msg)+"</p>"
+      + (stats ? '<div class="ta-grid">'+stats+"</div>" : "")
+      + '<div class="ta-foot">'
+      + (a.account ? '<span class="ta-acct">'+esc(a.account)+"</span>" : "")
+      + (pot ? '<span class="ta-pot">'+pot+" to target</span>" : "")
+      + (a.discordUrl ? '<a class="ta-link" href="'+esc(a.discordUrl)+'" target="_blank" rel="noopener">Discord ↗</a>' : "")
+      + '<button class="ta-x" title="Dismiss (line clear)" aria-label="Dismiss alert">✕</button>'
+      + "</div></article>";
+  }
+
+  /* ---- the well: bricks drop + stack in columns ---- */
+  function dropBrick(a){
+    var well = document.getElementById("taWell");
+    if(!well) return;
+    var empty = document.getElementById("taWellEmpty");
+    if(empty) empty.remove();
+    var cell = parseFloat(getComputedStyle(document.documentElement)
+                 .getPropertyValue("--ta-cell")) || 22;
+    var cols = Math.max(1, Math.floor(well.clientWidth / (cell*4)));
+    var heights = [];
+    state.stack.forEach(function(b){ heights[b.col]=(heights[b.col]||0)+1; });
+    var col = 0;
+    for(var i=1;i<cols;i++) if((heights[i]||0) < (heights[col]||0)) col = i;
+    var row = heights[col]||0;
+    if(row >= 4){ /* well full → line clear the bottom, shift stack down */
+      clearWell(true);
+      row = 0; col = 0;
+    }
+    var brick = document.createElement("div");
+    brick.className = "ta-brick ta-falling";
+    brick.style.left = (col*cell*4 + 2) + "px";
+    brick.style.bottom = (row*cell*2 + 2) + "px";
+    var cells = SHAPES[shapeFor(a)], colr = colorFor(a), html = "";
+    cells.forEach(function(c){
+      html += '<span class="ta-cell" style="left:'+(c[0]*cell)+'px;top:'+(c[1]*cell)
+            + 'px;background:'+colr+'"></span>';
+    });
+    html += '<span class="ta-blabel">'+esc(String(a.ticker).slice(0,8))+" "+(a.direction==="short"?"⬇":"⬆")+"</span>";
+    brick.innerHTML = html;
+    brick.title = a.ticker+" "+a.direction+(a.sample?" (SAMPLE)":"");
+    well.appendChild(brick);
+    state.stack.push({el:brick, col:col});
+    updateScore();
+  }
+  function updateScore(){
+    var el = document.getElementById("taScore");
+    if(el) el.textContent = state.stack.length + (state.stack.length===1?" brick":" bricks")
+      + " · " + state.alerts.length + " alerts";
+  }
+  function clearWell(keepAlerts){
+    state.stack.forEach(function(b){ b.el.classList.add("ta-clearing"); });
+    var old = state.stack; state.stack = [];
+    setTimeout(function(){ old.forEach(function(b){ b.el.remove(); }); }, 480);
+    if(!keepAlerts){
+      state.alerts = []; renderFeed();
+      var well = document.getElementById("taWell");
+      if(well && !document.getElementById("taWellEmpty")){
+        var d = document.createElement("div");
+        d.className="ta-well-empty"; d.id="taWellEmpty";
+        d.textContent="Line clear ✨ — fire a sample alert and watch it drop 🧱";
+        well.appendChild(d);
+      }
+    }
+    updateScore();
+  }
+
+  /* ---- feed + pop-in ---- */
+  function renderFeed(){
+    var feed = document.getElementById("taFeed");
+    if(!feed) return;
+    var list = state.alerts.filter(function(a){
+      return state.filter==="all" || a.direction===state.filter; });
+    feed.innerHTML = list.length
+      ? list.map(function(a){ return cardHTML(a,false); }).join("")
+      : '<div class="ta-empty">No '+(state.filter==="all"?"":state.filter+" ")
+        +'alerts on the board yet 🧱</div>';
+    wireDismiss(feed);
+  }
+  function wireDismiss(root){
+    root.querySelectorAll(".ta-x").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var card = btn.closest(".ta-card");
+        card.style.transition="opacity .35s, transform .35s";
+        card.style.opacity="0"; card.style.transform="translateX(24px)";
+        setTimeout(function(){ card.remove(); }, 360);
+      });
+    });
+  }
+  var toastTimer = null;
+  function popIn(a){
+    var t = document.getElementById("taToast");
+    if(!t) return;
+    var dir = a.direction==="short" ? "short" : "long";
+    t.className = "ta-toast ta-"+dir;
+    t.innerHTML = stripHTML(a)
+      + (a.sample ? '<span class="ta-sample">SAMPLE</span>' : "")
+      + '<div class="ta-row1"><span class="ta-dir">'+(dir==="long"?"🟢⬆️ LONG":"🔴⬇️ SHORT")+"</span>"
+      + '<span class="ta-ticker" style="font-size:20px">'+esc(a.ticker)+"</span></div>"
+      + '<p class="ta-msg" style="margin:7px 0 2px;font-size:13.5px">'
+      + esc(a.message || (a.ticker+" "+dir+" alert fired.")) + "</p>";
+    requestAnimationFrame(function(){ t.classList.add("ta-show"); });
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("ta-show"); }, 5200);
+    t.onclick = function(){ t.classList.remove("ta-show"); };
+  }
+
+  /* ---- public API ---- */
+  function fire(a){
+    if(!a || !a.ticker) return null;
+    a.direction = a.direction==="short" ? "short" : "long";
+    a.fired_at = a.fired_at || new Date().toISOString();
+    state.alerts.unshift(a);
+    dropBrick(a);
+    var feed = document.getElementById("taFeed");
+    if(feed && (state.filter==="all" || state.filter===a.direction)){
+      var empty = feed.querySelector(".ta-empty");
+      if(empty) empty.remove();
+      feed.insertAdjacentHTML("afterbegin", cardHTML(a,true));
+      wireDismiss(feed);
+    }
+    popIn(a);
+    updateScore();
+    return a;
+  }
+  function renderBoard(el, alerts){
+    if(!el) return;
+    el.innerHTML = (alerts||[]).map(function(a){ return cardHTML(a,false); }).join("")
+      || '<div class="ta-empty">No alerts yet 🧱</div>';
+    wireDismiss(el);
+  }
+
+  /* ---- SAMPLE alerts (realistic current-ish levels, clearly tagged) ---- */
+  var SAMPLES = [
+    {sample:true,ticker:"ZEC",kind:"fbreak",direction:"short",trigger_id:"zec_15m_short",
+     fractal_level:930.03,break_close:928.92,target_4h:793.55,potential_pct:14.7,
+     invalidation:930,account:"Scalp lane",
+     message:"ZEC 15m fractal BREAKOUT — confirmed close below $928.9 (4H target $793.5, ~14.7%). Invalidation: 15m close back above $930."},
+    {sample:true,ticker:"VVV",kind:"fbreak",direction:"long",trigger_id:"vvv_15m_long",
+     fractal_level:36.317,break_close:36.433,target_4h:38.899,potential_pct:7.1,
+     invalidation:36.32,account:"Scalp lane",
+     message:"VVV 15m fractal BREAKOUT — confirmed close above $36.43 (4H target $38.90, ~7.1%). Invalidation: 15m close back below $36.32."},
+    {sample:true,ticker:"ETH",kind:"rsi",direction:"long",trigger_id:"eth_rsi55",
+     price_at_fire:1572.73,account:"Watch only",
+     message:"ETH 4H RSI crossed above 55 — momentum LONG playbook active. (ETH 4H RSI now 56.2)"},
+    {sample:true,ticker:"SOL",kind:"rsi",direction:"long",trigger_id:"sol_rsi55",
+     price_at_fire:60.31,account:"Watch only",
+     message:"SOL 4H RSI crossed above 55 — momentum LONG playbook active. (SOL 4H RSI now 55.2)"},
+    {sample:true,ticker:"NEAR",kind:"fbreak",direction:"short",trigger_id:"near_15m_short",
+     fractal_level:2.3073,break_close:2.2967,target_4h:2.2272,potential_pct:3.5,
+     invalidation:2.3073,account:"Proving Ground lane",
+     message:"NEAR 15m fractal BREAKOUT — confirmed close below $2.297 (4H target $2.227, ~3.5%). Invalidation: 15m close back above $2.307."},
+    {sample:true,ticker:"BTC",kind:"price",direction:"long",trigger_id:"btc_watch_sample",
+     fractal_level:49247.9,price_at_fire:48670.4,target_4h:51340,potential_pct:5.5,
+     invalidation:48643.4,account:"Level to Level lane",
+     message:"BTC watch — reclaim of the $49,248 fractal high opens the $51,340 range high. Pattern first, level second."},
+    {sample:true,ticker:"DOGE",kind:"fbreak",direction:"long",trigger_id:"doge_15m_long",
+     fractal_level:0.0462333,break_close:0.0463879,target_4h:0.0478029,potential_pct:3.4,
+     invalidation:0.04623,account:"Scalp lane",
+     message:"DOGE 15m fractal BREAKOUT — confirmed close above $0.04639 (4H target $0.04780, ~3.4%)."},
+    {sample:true,ticker:"LTC",kind:"fbreak",direction:"long",trigger_id:"ltc_15m_long",
+     fractal_level:39.48,break_close:39.65,target_4h:40.92,potential_pct:3.7,
+     invalidation:39.48,account:"Scalp lane",
+     message:"LTC 15m fractal BREAKOUT — confirmed close above $39.65 (4H target $40.92, ~3.7%)."}
+  ];
+
+  /* ---- demo wiring ---- */
+  function fireNextSample(){
+    var a = JSON.parse(JSON.stringify(SAMPLES[state.sampleIdx % SAMPLES.length]));
+    state.sampleIdx++;
+    a.fired_at = new Date().toISOString();
+    fire(a);
+  }
+  document.addEventListener("DOMContentLoaded", function(){
+    renderFeed(); updateScore();
+    var fireBtn = document.getElementById("taFireBtn");
+    var autoBtn = document.getElementById("taAutoBtn");
+    var clearBtn = document.getElementById("taClearBtn");
+    if(fireBtn) fireBtn.addEventListener("click", fireNextSample);
+    if(clearBtn) clearBtn.addEventListener("click", function(){ clearWell(false); });
+    if(autoBtn) autoBtn.addEventListener("click", function(){
+      if(state.autoTimer){
+        clearInterval(state.autoTimer); state.autoTimer=null;
+        autoBtn.textContent="▶ Auto-fire"; autoBtn.classList.remove("ta-on");
+        autoBtn.setAttribute("aria-pressed","false");
+      } else {
+        fireNextSample();
+        state.autoTimer = setInterval(fireNextSample, 3400);
+        autoBtn.textContent="⏸ Auto-firing…"; autoBtn.classList.add("ta-on");
+        autoBtn.setAttribute("aria-pressed","true");
+      }
+    });
+    document.querySelectorAll(".ta-seg button").forEach(function(b){
+      b.addEventListener("click", function(){
+        document.querySelectorAll(".ta-seg button").forEach(function(x){
+          x.classList.remove("ta-sel"); });
+        b.classList.add("ta-sel");
+        state.filter = b.getAttribute("data-f");
+        renderFeed();
+      });
+    });
+    /* opening stack so the well reads alive on first paint */
+    setTimeout(function(){if(!laneLive)fireNextSample()}, 900);
+    setTimeout(function(){if(!laneLive)fireNextSample()}, 1700);
+  });
+
+  var laneLive=false;
+  window.addEventListener("message",function(ev){
+    if(ev.origin && ev.origin!==location.origin && location.protocol!=="file:") return;
+    var d=ev.data||{}; if(d.type!=="shz-tetris-alerts"||!Array.isArray(d.alerts)) return;
+    laneLive=true;
+    if(state.autoTimer){clearInterval(state.autoTimer);state.autoTimer=null;
+      var ab=document.getElementById("taAutoBtn");if(ab){ab.textContent="▶ Auto-fire";ab.classList.remove("ta-on");ab.setAttribute("aria-pressed","false");}}
+    state.alerts=[]; state.stack.forEach(function(b){b.el.remove()}); state.stack=[];
+    var well=document.getElementById("taWell");
+    if(well&&!document.getElementById("taWellEmpty")){var e=document.createElement("div");e.className="ta-well-empty";e.id="taWellEmpty";e.textContent="No bricks yet 🧱";well.appendChild(e);}
+    renderFeed(); updateScore();
+    var badge=document.getElementById("taPlanBadge");
+    if(badge)badge.textContent=d.full?"💎 FULL LEVELS — PAID LANE":"✨ FREE TEASER";
+    var note=document.getElementById("taLaneNote");
+    if(note)note.textContent=d.note||(d.full?"💎 Full bricks from the paid lane.":"✨ Live teaser bricks from the Factory feed — direction/ticker/time free, levels paid.");
+    d.alerts.slice().reverse().forEach(function(a){fire(a)});
+    if(!d.alerts.length&&note)note.textContent="No fires in the latest Factory snapshot yet — SAMPLE bricks below the well button still work.";
+  });
+  window.TetrisAlerts = { fire:fire, renderBoard:renderBoard,
+                          clear:function(){ clearWell(false); },
+                          samples:SAMPLES, _state:state };
+})();
+</script>
+</body>
+</html>
