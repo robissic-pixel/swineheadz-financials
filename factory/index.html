@@ -2247,7 +2247,7 @@ function renderJournal(){
   img.onerror=()=>{shotStatus.textContent="Could not read that image — try a PNG/JPG screenshot."};
   img.src=url};
  const jdFillFromText=()=>{const t=$("jdShotText").value||"",f=$("jdTradeForm");if(!f)return;
-  const tickers=["BTC","ETH","SOL","ZEC","HYPE","UNI","LINK","NEAR","SUI","FIL","VVV","DOGE","XRP","TSLA","NVDA","GOOGL","SPCX","CL","XAU","XAG"];
+  const tickers=["BTC","ETH","SOL","ZEC","HYPE","UNI","LINK","NEAR","SUI","FIL","VVV","DOGE","XRP","TSLA","NVDA","GOOGL","SPCX","CL","XAU","XAG","COPPER"];
   const tk=tickers.find(x=>new RegExp("\\b"+x+"\\b","i").test(t));if(tk)f.elements.ticker.value=tk;
   if(/\bshort\b/i.test(t))f.elements.direction.value="short";else if(/\blong\b/i.test(t))f.elements.direction.value="long";
   const grab=(re)=>{const m=t.match(re);return m?m[1].replace(/,/g,""):null};
@@ -2428,7 +2428,7 @@ function renderLiqPanel(q,s){
    <div class="liqCol"><h3>Long liquidations below <span>· downside fuel</span> <span class="liqTot">~${fmtUsd(totBelow)} shown</span></h3>${eq(below)}${below.map(row).join("")||'<p class="dim">None below in this window.</p>'}</div>
   </div>
   <div class="liqMeta">Price <b>${money(price)}</b>${perp?`&nbsp;&nbsp; Kraken Futures open interest <span class="g">$${fmt(perp.openInterestUsd/1e6)}M</span>&nbsp;&nbsp; Perp 24h volume <span class="g">$${fmt(perp.vol24hUsd/1e6)}M</span>`:""}<br>as of ${ct(asOf)} · window ${win}${derived?" · volume-profile derived (TradFi lane)":""}</div>
-  <p class="liqNote">Estimated clusters: Kraken candle dollar-volume treated as leveraged positions opened at each candle's typical price (10x/25x/50x/100x tiers), kept only while price hasn't traded through them. Zones, not exact orders — not CoinGlass exchange data. ${derived?"Dollar amounts are each cluster\u2019s share of sampled candle dollar-volume (derived TradFi lane, no open-interest feed).":estBasis==="kraken-futures-open-interest"?"Dollar amounts scale each cluster\u2019s weight to Kraken Futures open interest, so shown levels together stay within that OI — an estimate of liquidation size at the level, not exact orders.":"Dollar amounts are the model\u2019s candle dollar-volume assigned to each cluster (no open-interest feed for this ticker)."} Strength = cluster size vs the biggest in this window. Context for the map, never a trigger — the 5% filter still decides.</p>
+  <p class="liqNote">Estimated clusters: Kraken candle dollar-volume treated as leveraged positions opened at each candle's typical price (10x/25x/50x/100x tiers), kept only while price hasn't traded through them. Zones, not exact orders — not CoinGlass exchange data. ${derived?"Dollar amounts are each cluster\u2019s share of sampled candle dollar-volume (derived TradFi lane, no open-interest feed).":estBasis==="kraken-futures-open-interest"?"Dollar amounts scale each cluster\u2019s weight to Kraken Futures open interest, so shown levels together stay within that OI — an estimate of liquidation size at the level, not exact orders.":estBasis==="bitget-open-interest"?"Dollar amounts scale each cluster\u2019s weight to Bitget COPPERUSDT open interest, so shown levels together stay within that OI — an estimate of liquidation size at the level, not exact orders.":"Dollar amounts are the model\u2019s candle dollar-volume assigned to each cluster (no open-interest feed for this ticker)."} Strength = cluster size vs the biggest in this window. Context for the map, never a trigger — the 5% filter still decides.</p>
  </div>`;
  document.querySelectorAll("[data-liqwin]").forEach(b=>b.onclick=()=>{liqWin=b.dataset.liqwin;render()});
  const tg=$("liqPanelToggle");if(tg)tg.onclick=()=>{showLiq=!showLiq;render()}}
@@ -2437,7 +2437,7 @@ function hideBrickLoader(){const el=$("brickLoader");if(el&&!el.classList.contai
 function render(){if(!feed)return;hideBrickLoader();const q=quote(),c=chartEntry(),s=series();
  $("sym").textContent=$("bsym").textContent=$("sym2").textContent=sym;
  $("price").textContent=$("bprice").textContent=$("price2").textContent=money(q?.price);
- $("symMeta").textContent=sym+" \u00b7 "+(q?.kind==="crypto"?(q?.source||"Coinbase").toUpperCase()+" \u00b7 24/7":"TRADFI \u00b7 "+(q?.source||"").toUpperCase()) +(q?.live?" \u00b7 🟢 LIVE":(q?.delayedSec>300?" \u00b7 DELAYED "+Math.round(q.delayedSec/60)+"M":" \u00b7 SNAPSHOT"));
+ $("symMeta").textContent=sym+" \u00b7 "+((q?.kind==="crypto"||q?.kind==="perp")?(q?.source||"Coinbase").toUpperCase()+" \u00b7 24/7":"TRADFI \u00b7 "+(q?.source||"").toUpperCase()) +(q?.live?" \u00b7 🟢 LIVE":(q?.delayedSec>300?" \u00b7 DELAYED "+Math.round(q.delayedSec/60)+"M":" \u00b7 SNAPSHOT"));
  const chgEl=$("chg");chgEl.innerHTML=(q?.changePct==null?"\u2014":(q.changePct>=0?"+":"")+q.changePct.toFixed(2)+"%")+" <small>"+(q?.kind==="crypto"?"today":"session")+"</small>";
  chgEl.style.color=(q?.changePct??0)>=0?"var(--green)":"var(--red)";
  $("hl").textContent="H "+money(q?.high)+" \u00b7 L "+money(q?.low)+" \u00b7 ticker as of "+ct(q?.asOf||feed.generatedAt)+(c?.lastCandleAt?" \u00b7 chart candle "+ct(c.lastCandleAt):"");
@@ -3137,15 +3137,20 @@ let liveAt=null;
 // every 30s and nudges the last candle. TradFi has no CORS lane —
 // it stays snapshot with honest per-ticker as-of/delayed stamps.
 async function liveQuotes(){if(!feed?.market?.quotes)return;
- const cryptos=feed.market.quotes.filter(q=>q.kind==="crypto");
+ const cryptos=feed.market.quotes.filter(q=>q.kind==="crypto"||q.symbol==="COPPER");
  let updated=0;
  await Promise.all(cryptos.map(async q=>{try{
-  const r=await fetch("https://api.exchange.coinbase.com/products/"+q.symbol+"-USD/stats",{cache:"no-store"});
-  if(!r.ok)return;const d=await r.json();const last=parseFloat(d.last);if(!isFinite(last))return;
-  q.price=last;q.open=parseFloat(d.open)||q.open;
-  q.high=Math.max(parseFloat(d.high)||0,last);q.low=Math.min(parseFloat(d.low)||last,last);
+  let last,open,high,low,src;
+  if(q.symbol==="COPPER"){const r=await fetch("https://api.bitget.com/api/v2/mix/market/ticker?symbol=COPPERUSDT&productType=USDT-FUTURES",{cache:"no-store"});
+   if(!r.ok)return;const t=(await r.json())?.data?.[0];if(!t)return;
+   last=parseFloat(t.lastPr);open=parseFloat(t.open24h);high=parseFloat(t.high24h);low=parseFloat(t.low24h);src="Bitget COPPERUSDT perp"}
+  else{const r=await fetch("https://api.exchange.coinbase.com/products/"+q.symbol+"-USD/stats",{cache:"no-store"});
+   if(!r.ok)return;const d=await r.json();last=parseFloat(d.last);open=parseFloat(d.open);high=parseFloat(d.high);low=parseFloat(d.low);src="Coinbase"}
+  if(!isFinite(last))return;
+  q.price=last;q.open=open||q.open;
+  q.high=Math.max(high||0,last);q.low=Math.min(low||last,last);
   q.changePct=q.open?Math.round((last-q.open)/q.open*100000)/1000:q.changePct;
-  q.asOf=new Date().toISOString();q.live=true;q.source="Coinbase";updated++;
+  q.asOf=new Date().toISOString();q.live=true;q.source=src;updated++;
   const c=feed.market.charts?.find(x=>x.symbol===q.symbol);
   if(c)for(const k of ["15","60","240","1440"]){const sr=c.series?.[k];if(!sr?.rows)continue;
    for(let i=sr.rows.length-1;i>=0;i--){const row=sr.rows[i];if(!row)continue;
