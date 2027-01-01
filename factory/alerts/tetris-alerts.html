@@ -63,10 +63,10 @@
     border:2px solid rgba(0,0,0,.45);
     box-shadow:inset 2px 2px 0 rgba(255,255,255,.45),inset -2px -2px 0 rgba(0,0,0,.35)}
   .ta-brick .ta-blabel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-    text-align:center;font-size:9.5px;font-weight:900;color:#fff;letter-spacing:0;text-overflow:ellipsis;
+    text-align:center;font-size:11px;font-weight:900;color:#fff;letter-spacing:.3px;text-overflow:ellipsis;
     background:rgba(0,0,0,.68);border:1px solid rgba(255,255,255,.55);border-radius:999px;
     padding:1px 6px;line-height:1.2;white-space:nowrap;max-width:calc(var(--ta-cell)*4 - 6px);overflow:hidden;
-    text-shadow:0 1px 2px rgba(0,0,0,.9);box-shadow:0 2px 8px rgba(0,0,0,.55);pointer-events:none;z-index:2}
+    text-shadow:0 1px 2px #000,0 0 3px #000,-1px 0 0 #000,1px 0 0 #000;box-shadow:0 2px 8px rgba(0,0,0,.55);pointer-events:none;z-index:2}
   @keyframes ta-drop{0%{transform:translateY(-190px)}72%{transform:translateY(0)}
     84%{transform:translateY(-7px)}100%{transform:translateY(0)}}
   .ta-brick.ta-falling{animation:ta-drop .55s cubic-bezier(.3,.7,.4,1) both}
