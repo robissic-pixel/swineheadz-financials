@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="shz-build" content="2026-12-30-chat-float-v43">
+<meta name="shz-build" content="2026-12-31-chat-media-v44">
 <title>SwineHeadz Trading Factory — Live Crypto Charts, Liquidity Levels + News Wire</title>
 <meta name="description" content="🏭 SwineHeadz Trading Factory — every tool, one roof. Live BTC/ETH/SOL and TradFi charts, yellow-glow liquidity levels, Tetris block candles for members, and the News Wire. Install free on phone or desktop. Education only, not financial advice, DYOR.">
 <meta name="theme-color" content="#000000">
@@ -657,6 +657,23 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 .chatInput{flex:1;min-width:0;min-height:56px;border-radius:14px;border:2px solid var(--border);background:#000;color:var(--text);padding:12px 16px;font-size:18px;font-family:inherit}
 .chatSend{min-height:56px;border-radius:999px;border:2px solid #2ee6a8;background:#2ee6a8;color:#000;font-weight:900;font-size:17px;cursor:pointer;padding:0 24px}
 .chatSend:disabled{opacity:.45;cursor:wait}
+.chatAttach{min-width:56px;min-height:56px;border-radius:14px;border:2px solid var(--gold);background:#141005;color:#fff;font-size:24px;cursor:pointer;padding:0 10px}
+.chatAttach:disabled{opacity:.4;cursor:not-allowed}
+.chatComposer.chatDragOver{outline:3px dashed var(--gold);outline-offset:-6px;background:#171106}
+.chatMediaPreview{display:none;margin:0 0 10px;padding:10px;border:2px solid var(--gold);border-radius:14px;background:#0b0b0e}
+.chatMediaPreview.on{display:flex;gap:12px;align-items:center}
+.chatMediaPreview img,.chatMediaPreview video{width:84px;height:64px;object-fit:cover;border-radius:10px;background:#000;flex:none}
+.chatMediaMeta{flex:1;min-width:0;font-size:15px;font-weight:800;overflow-wrap:anywhere}
+.chatMediaBar{height:10px;border-radius:999px;background:#26262e;overflow:hidden;margin-top:6px;display:none}
+.chatMediaBar.on{display:block}.chatMediaBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#2ee6a8)}
+.chatMediaRemove{min-width:48px;min-height:48px;border-radius:999px;border:2px solid var(--border);background:#14141a;color:var(--text);font-size:18px;font-weight:900;cursor:pointer}
+.chatAdminMediaNote{display:none;margin:0 0 8px;font-size:15px;font-weight:800;color:var(--gold);line-height:1.4}
+.chatAdminMediaNote.on{display:block}
+.chatMediaBtn{display:block;margin:10px 0 4px;padding:0;border:2px solid var(--gold);border-radius:16px;overflow:hidden;background:#000;cursor:zoom-in;max-width:640px}
+.chatMediaImg{display:block;width:100%;max-height:480px;object-fit:contain;background:#000}
+.chatMediaVideo{display:block;width:100%;max-width:640px;max-height:520px;margin:10px 0 4px;border:2px solid var(--gold);border-radius:16px;background:#000}
+#chatLightbox{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.94);align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+#chatLightbox.on{display:flex}#chatLightbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px}
 /* 💬 Live Chat dropdowns — Home / Chart / Pen (Robissic Dec 30) */
 .chatDrop{margin-top:16px;border:3px solid #2ee6a8;border-radius:20px;background:#050507;overflow:hidden}
 .chatDropHead{display:flex;width:100%;box-sizing:border-box;align-items:center;gap:12px;min-height:72px;padding:14px 16px;background:linear-gradient(160deg,#04140d,#0b0b0e 65%);color:var(--text);border:0;cursor:pointer;text-align:left;font-family:inherit}
@@ -1058,7 +1075,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <p style="font-size:18px;font-weight:900;margin:10px 0"><a href="#music" id="footerMusic" style="color:var(--gold)">📻 SwineHeadz Music — boombox <span class="newBadge">NEW</span></a></p>
 <p style="font-size:18px;font-weight:900;margin:10px 0"><a href="#suggestionBox" id="footerSugg" style="color:var(--gold)">💡 Suggestion Box — tell us what to build next</a></p>
 <p style="font-size:18px;font-weight:900;margin:10px 0"><a href="#tipPig" id="footerTip" style="color:var(--gold)">🐷 Tip the Pig — feed the pig, fuel the Factory</a></p>
-<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-30-chat-float-v43 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
+<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-31-chat-media-v44 (installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
 </footer>
 </main>
 
@@ -1138,7 +1155,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <div id="toast" role="status"></div>
 
 <script>
-const SHZ_BUILD="2026-12-30-chat-float-v43";
+const SHZ_BUILD="2026-12-31-chat-media-v44";
 /* 📊 Own analytics queue stub (v40): hooks fire before the cloud block
    loads; it drains this queue. Anonymous session + referrer domain only,
    no fingerprinting, no third-party trackers. */
@@ -4704,6 +4721,11 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
   var chatPollTimer = null, chatPresenceTimer = null, chatWs = null;
   var chatPlayed = {}; /* video msg ids user tapped to play (non-autoplay) */
   var chatLoadedOnce = false;
+  /* 👑 Admin media drop (Dec 31): owner-only 📷 attach/drag/paste.
+     chatMediaReady: null=probing, true=chat-media.sql ran, false=not yet
+     (attach stays visible-but-disabled for owner with the switch note). */
+  var chatMediaReady = null;
+  var chatPendingMedia = {}; /* composer key -> {file,type,name,url} */
   /* Dropdowns in Home/Chart/Pen share this one room + poll. Open state
      remembered per view; unread counts while collapsed/off-view. */
   var chatDrops = {
@@ -4727,7 +4749,7 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
   function chatFloatToast() {
     var t = $("chatFloatToast"); if (!t || chatDrops.float.open || !chatRows.length) return;
     var last = chatRows[chatRows.length - 1];
-    t.textContent = "💬 " + last.display_name + ": " + String(last.body).slice(0, 90);
+    t.textContent = "💬 " + last.display_name + ": " + chatPreviewText(last).slice(0, 90);
     t.className = "on";
     if (chatFloatToastTimer) clearTimeout(chatFloatToastTimer);
     chatFloatToastTimer = setTimeout(function () { t.className = ""; }, 4500);
@@ -4797,7 +4819,7 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
       if (vp) return { kind: "iframe", label: "▶ Vimeo", url: url,
                        embed: "https://player.vimeo.com/video/" + vp[1] };
     }
-    if (/\.mp4($|\?)/i.test(u.pathname + u.search))
+    if (/\.(mp4|webm|mov)($|\?)/i.test(u.pathname + u.search))
       return { kind: "mp4", label: "▶ Video", url: url, src: url };
     return null;
   }
@@ -4823,12 +4845,39 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
       if (chatRows[i].pinned && !chatRows[i].deleted) return chatRows[i];
     return chatPinnedRow._extra || null;
   }
+  function chatPreviewText(r) {
+    if (r && r.body) return String(r.body);
+    if (r && r.media_type === "image") return "📷 Photo";
+    if (r && r.media_type === "video") return "🎥 Video";
+    return "";
+  }
+  function chatMediaOk(r) {
+    return !!(r && r.plan === "owner" && r.media_url &&
+      String(r.media_url).indexOf(SUPABASE_URL +
+        "/storage/v1/object/public/chat-media/") === 0 &&
+      (r.media_type === "image" || r.media_type === "video"));
+  }
+  function chatMediaHtml(r, autoplay) {
+    if (!chatMediaOk(r)) return "";
+    if (r.media_type === "image")
+      return '<button type="button" class="chatMediaBtn" data-chat-img="' +
+        esc(r.media_url) + '" aria-label="Enlarge photo from ROBISSIC">' +
+        '<img class="chatMediaImg" loading="lazy" src="' + esc(r.media_url) +
+        '" alt="Photo dropped by ROBISSIC"></button>';
+    return '<div style="position:relative;max-width:640px">' +
+      '<video class="chatMediaVideo" data-chat-video="' + esc(r.id) +
+      '" src="' + esc(r.media_url) + '"' +
+      (autoplay ? " autoplay muted loop" : "") +
+      ' controls playsinline preload="metadata"></video>' +
+      (autoplay ? '<button class="chatUnmute fd" data-chat-unmute="' + esc(r.id) +
+        '">🔊 Tap to unmute</button>' : "") + "</div>";
+  }
   function chatAutoplayId() {
     var pin = chatPinnedRow();
-    if (pin && pin.plan === "owner" && chatVideo(pin.body)) return "pin:" + pin.id;
+    if (pin && pin.plan === "owner" && (chatVideo(pin.body) || (chatMediaOk(pin) && pin.media_type === "video"))) return "pin:" + pin.id;
     for (var i = chatRows.length - 1; i >= 0; i--) {
       var r = chatRows[i];
-      if (r.plan === "owner" && !r.deleted && chatVideo(r.body)) return r.id;
+      if (r.plan === "owner" && !r.deleted && (chatVideo(r.body) || (chatMediaOk(r) && r.media_type === "video"))) return r.id;
     }
     return null;
   }
@@ -4865,28 +4914,31 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
       mod = '<span class="chatMod">' +
         '<button data-chat-pin="' + esc(r.id) + '" title="Pin above chat">📌</button> ' +
         '<button data-chat-hide="' + esc(r.id) + '" title="Hide message">🗑</button></span>';
-    var video = (r.plan === "owner") ? chatVideoHtml(r, autoplayId === r.id) : "";
+    var video = chatMediaOk(r) ? chatMediaHtml(r, autoplayId === r.id)
+      : (r.plan === "owner") ? chatVideoHtml(r, autoplayId === r.id) : "";
     return '<div class="chatMsg" data-chat-msg="' + esc(r.id) + '">' +
       '<span class="chatTime">' + chatTime(r.created_at) + " CT</span>" +
       '<span class="' + nameCls + '"' + nameStyle + ">" + badge + esc(r.display_name) + ":</span>" +
-      "<span>" + chatBodyHtml(r) + "</span>" + mod + video + "</div>";
+      (r.body ? "<span>" + chatBodyHtml(r) + "</span>" : "") + mod + video + "</div>";
   }
   function renderChatRoom() {
     var box = $("chatMsgs"); if (!box) return;
     var pin = chatPinnedRow(), autoplayId = chatViewNow() === "chat" ? chatAutoplayId() : null;
     var pinBox = $("chatPin"), feat = $("chatFeatured");
     if (pin) {
-      var pinVideo = pin.plan === "owner" ? chatVideo(pin.body) : null;
+      var pinVideo = pin.plan === "owner" ? (chatVideo(pin.body) || chatMediaOk(pin)) : null;
       if (pinVideo && feat) {
         feat.innerHTML = '<div style="border:3px solid var(--gold);border-radius:20px;padding:14px 16px;margin:0 0 14px;background:#0b0b0e">' +
           '<div class="fd" style="font-size:22px;font-weight:900">📌 Featured video — 👑 ROBISSIC</div>' +
           '<div style="font-size:18px;margin:6px 0">' + chatBodyHtml(pin) + "</div>" +
-          chatVideoHtml(pin, autoplayId === "pin:" + pin.id) + "</div>";
+          (chatMediaOk(pin) ? chatMediaHtml(pin, autoplayId === "pin:" + pin.id)
+                            : chatVideoHtml(pin, autoplayId === "pin:" + pin.id)) + "</div>";
         if (pinBox) { pinBox.className = "chatPin"; pinBox.innerHTML = ""; }
       } else if (pinBox) {
         if (feat) feat.innerHTML = "";
         pinBox.className = "chatPin on";
-        pinBox.innerHTML = "📌 <b>" + esc(pin.display_name) + ":</b> " + chatBodyHtml(pin) +
+        pinBox.innerHTML = "📌 <b>" + esc(pin.display_name) + ":</b> " +
+          (pin.body ? chatBodyHtml(pin) : chatPreviewText(pin)) + chatMediaHtml(pin, false) +
           (isOwnerSession() ? ' <span class="chatMod"><button data-chat-unpin="' + esc(pin.id) + '">✕ Unpin</button></span>' : "");
       }
     } else {
@@ -4915,6 +4967,7 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
       form.style.display = on ? "" : "none";
     }
     renderChatDrops();
+    chatRefreshAttach();
     if (chatStick) box.scrollTop = box.scrollHeight;
     var pill = $("chatNewPill");
     if (pill) {
@@ -4986,13 +5039,14 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
       var sendIt = function () {
         sendChat(input, el.querySelector("[data-chat-drop-note]"),
                  el.querySelector("[data-chat-drop-send]"),
-                 el.querySelector("[data-chat-drop-count]"));
+                 el.querySelector("[data-chat-drop-count]"), key);
       };
       el.querySelector("[data-chat-drop-send]").onclick = sendIt;
       input.oninput = function () {
         el.querySelector("[data-chat-drop-count]").textContent = input.value.length + " / 280";
       };
       input.onkeydown = function (ev) { if (ev.key === "Enter") { ev.preventDefault(); sendIt(); } };
+      chatWireMedia(el, key, input, el.querySelector("[data-chat-drop-note]"));
     });
   }
   function renderChatDropHead(el, key) {
@@ -5007,7 +5061,7 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
     if (pv) {
       if (chatRows.length) {
         var last = chatRows[chatRows.length - 1];
-        pv.textContent = last.display_name + ": " + String(last.body).slice(0, 80);
+        pv.textContent = last.display_name + ": " + chatPreviewText(last).slice(0, 80);
       } else pv.textContent = chatMissing ?
         "Room warming up — sign up free so you're ready" :
         "Everybody talking live — tap to open the room";
@@ -5030,7 +5084,7 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
       if (pinBox) {
         if (pin) {
           pinBox.className = "chatPin on";
-          pinBox.innerHTML = "📌 <b>" + esc(pin.display_name) + ":</b> " + chatBodyHtml(pin);
+          pinBox.innerHTML = "📌 <b>" + esc(pin.display_name) + ":</b> " + (pin.body ? chatBodyHtml(pin) : chatPreviewText(pin)) + chatMediaHtml(pin, false);
         } else { pinBox.className = "chatPin"; pinBox.innerHTML = ""; }
       }
       /* Owner video autoplays only in ONE visible expanded copy:
@@ -5227,15 +5281,20 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
     chatById = keep;
     return fresh;
   }
+  function chatCols() {
+    return "id,display_name,plan,body,pinned,deleted,created_at" +
+      (chatMediaReady === false ? "" : ",media_url,media_type");
+  }
   function loadChat() {
-    return api("/rest/v1/chat_messages?select=id,display_name,plan,body,pinned,deleted,created_at" +
+    return api("/rest/v1/chat_messages?select=" + chatCols() +
                "&deleted=eq.false&order=created_at.desc&limit=100")
       .then(function (rows) {
         var wasMissing = chatMissing;
         chatMissing = false;
+        if (chatMediaReady === null) chatMediaReady = true;
         var fresh = chatMerge((rows || []).slice().reverse(), true);
         /* Pinned message may be older than the last 100 — fetch it too. */
-        return api("/rest/v1/chat_messages?select=id,display_name,plan,body,pinned,deleted,created_at" +
+        return api("/rest/v1/chat_messages?select=" + chatCols() +
                    "&pinned=eq.true&deleted=eq.false&limit=1")
           .then(function (pins) {
             chatPinnedRow._extra = (pins && pins[0]) || null;
@@ -5249,6 +5308,11 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
           });
       })
       .catch(function (err) {
+        /* Pre-chat-media.sql the media columns 400 — fall back to the
+           classic select so chat never breaks; attach shows the note. */
+        if (err.status === 400 && chatMediaReady !== false) {
+          chatMediaReady = false; return loadChat();
+        }
         if (err.status === 404 || err.status === 400) chatMissing = true;
         renderChatRoom();
       });
@@ -5305,12 +5369,223 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
       chatWs.onerror = function () { try { chatWs.close(); } catch (e) {} };
     } catch (e) { chatWs = null; }
   }
-  function sendChat(input, note, btn, countEl) {
+  /* ---- 👑 Admin media drop: attach / drag / paste, preview, upload ---- */
+  var CHAT_MEDIA_TYPES = {
+    "image/jpeg": ["image", "jpg"], "image/png": ["image", "png"],
+    "image/webp": ["image", "webp"], "image/gif": ["image", "gif"],
+    "video/mp4": ["video", "mp4"], "video/webm": ["video", "webm"],
+    "video/quicktime": ["video", "mov"]
+  };
+  function chatRefreshAttach() {
+    var owner = isOwnerSession();
+    document.querySelectorAll("[data-chat-attach]").forEach(function (b) {
+      b.style.display = owner ? "" : "none";
+      b.disabled = chatMediaReady === false;
+      b.title = chatMediaReady === false
+        ? "Media drop needs one switch: run chat-media.sql in Supabase once, then reload"
+        : "Drop a pic or video in the chat (admin only)";
+    });
+    document.querySelectorAll("[data-chat-media-note]").forEach(function (n) {
+      var on = owner && chatMediaReady === false;
+      n.className = "chatAdminMediaNote" + (on ? " on" : "");
+      if (on) n.textContent = "👑 Media drop is built — flip one switch to light it: " +
+        "run factory-cloud/chat-media.sql once in Supabase SQL Editor, then reload this page.";
+    });
+  }
+  function chatMediaPreview(key) {
+    var pend = chatPendingMedia[key];
+    document.querySelectorAll('[data-chat-media-preview="' + key + '"]')
+      .forEach(function (box) {
+        if (!pend) { box.className = "chatMediaPreview"; box.innerHTML = ""; return; }
+        box.className = "chatMediaPreview on";
+        box.innerHTML =
+          (pend.type === "image"
+            ? '<img src="' + pend.url + '" alt="Attached photo preview">'
+            : '<video src="' + pend.url + '" muted playsinline preload="metadata"></video>') +
+          '<div class="chatMediaMeta">' + (pend.type === "image" ? "📷 " : "🎥 ") +
+          esc(pend.name) + "<br><small>" + (pend.file.size / 1048576).toFixed(1) +
+          ' MB — add a caption or just hit Send</small>' +
+          '<div class="chatMediaBar" data-chat-media-bar><i></i></div></div>' +
+          '<button type="button" class="chatMediaRemove" data-chat-media-remove="' +
+          key + '" aria-label="Remove attachment">✕</button>';
+        box.querySelector("[data-chat-media-remove]").onclick = function () {
+          chatClearPending(key);
+        };
+      });
+  }
+  function chatClearPending(key) {
+    var pend = chatPendingMedia[key];
+    if (pend && pend.url) { try { URL.revokeObjectURL(pend.url); } catch (e) {} }
+    delete chatPendingMedia[key];
+    chatMediaPreview(key);
+  }
+  function chatSetPending(key, file, note) {
+    if (!isOwnerSession()) {
+      if (note) note.textContent = "👑 Media drops are admin only.";
+      return;
+    }
+    if (chatMediaReady === false) { chatRefreshAttach(); return; }
+    if (!file) return;
+    var info = CHAT_MEDIA_TYPES[file.type];
+    if (!info) {
+      var msg = "⚠ That file type won't drop — pics jpg/png/webp/gif, videos mp4/webm/mov.";
+      if (note) note.textContent = msg;
+      if (typeof showToast === "function") showToast(msg);
+      return;
+    }
+    var cap = info[0] === "image" ? 8 * 1048576 : 50 * 1048576;
+    if (file.size > cap) {
+      var msg2 = "⚠ Too big — " + (info[0] === "image" ? "pics up to 8 MB" : "videos up to 50 MB") + ".";
+      if (note) note.textContent = msg2;
+      if (typeof showToast === "function") showToast(msg2);
+      return;
+    }
+    chatClearPending(key);
+    chatPendingMedia[key] = { file: file, type: info[0], ext: info[1],
+      name: file.name || ("drop." + info[1]), url: URL.createObjectURL(file) };
+    chatMediaPreview(key);
+    if (note) note.textContent = "";
+  }
+  function chatWireMedia(scope, key, input, note) {
+    if (!scope || !input || scope.querySelector('[data-chat-attach="' + key + '"]')) return;
+    var row = input.closest(".chatInputRow") || input.parentNode;
+    var form = row.parentNode;
+    var preview = document.createElement("div");
+    preview.className = "chatMediaPreview";
+    preview.setAttribute("data-chat-media-preview", key);
+    var adminNote = document.createElement("div");
+    adminNote.className = "chatAdminMediaNote";
+    adminNote.setAttribute("data-chat-media-note", key);
+    form.insertBefore(adminNote, row);
+    form.insertBefore(preview, row);
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "chatAttach fd";
+    btn.setAttribute("data-chat-attach", key);
+    btn.setAttribute("aria-label", "Attach a pic or video (admin only)");
+    btn.textContent = "📷";
+    var picker = document.createElement("input");
+    picker.type = "file"; picker.style.display = "none";
+    picker.accept = "image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime,.mov";
+    btn.onclick = function () { picker.click(); };
+    picker.onchange = function () {
+      chatSetPending(key, picker.files && picker.files[0], note);
+      picker.value = "";
+    };
+    row.insertBefore(btn, input);
+    row.appendChild(picker);
+    var composer = scope.closest ? (scope.querySelector(".chatComposer") || form) : form;
+    ["dragenter", "dragover"].forEach(function (evName) {
+      composer.addEventListener(evName, function (ev) {
+        if (!isOwnerSession()) return;
+        ev.preventDefault(); composer.classList.add("chatDragOver");
+      });
+    });
+    ["dragleave", "drop"].forEach(function (evName) {
+      composer.addEventListener(evName, function (ev) {
+        composer.classList.remove("chatDragOver");
+        if (evName !== "drop" || !isOwnerSession()) return;
+        ev.preventDefault();
+        var f = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
+        if (f) chatSetPending(key, f, note);
+      });
+    });
+    input.addEventListener("paste", function (ev) {
+      if (!isOwnerSession()) return;
+      var items = (ev.clipboardData && ev.clipboardData.files) || [];
+      if (items.length) { ev.preventDefault(); chatSetPending(key, items[0], note); }
+    });
+    chatRefreshAttach();
+    chatMediaPreview(key);
+  }
+  /* Shrink big pics client-side (max 1920px, webp/jpeg) so drops are fast.
+     GIFs pass through untouched (animation). */
+  function chatCompressImage(pend) {
+    if (pend.type !== "image" || pend.file.type === "image/gif" ||
+        pend.file.size < 1500000) return Promise.resolve(pend);
+    return new Promise(function (resolve) {
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var scale = Math.min(1, 1920 / Math.max(img.naturalWidth, img.naturalHeight));
+          var c = document.createElement("canvas");
+          c.width = Math.max(1, Math.round(img.naturalWidth * scale));
+          c.height = Math.max(1, Math.round(img.naturalHeight * scale));
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          var done = function (blob, ext) {
+            if (blob && blob.size < pend.file.size) {
+              pend.file = new File([blob], pend.name.replace(/\.[^.]+$/, "") + "." + ext,
+                { type: blob.type });
+              pend.ext = ext;
+            }
+            resolve(pend);
+          };
+          if (c.toBlob) c.toBlob(function (b) {
+            if (b && b.type === "image/webp") done(b, "webp");
+            else c.toBlob(function (b2) { done(b2, "jpg"); }, "image/jpeg", 0.82);
+          }, "image/webp", 0.82);
+          else resolve(pend);
+        } catch (e) { resolve(pend); }
+      };
+      img.onerror = function () { resolve(pend); };
+      img.src = pend.url;
+    });
+  }
+  function chatUploadMedia(key, pend, note) {
+    return chatCompressImage(pend).then(function () {
+      return ensureFreshSession();
+    }).then(function () {
+      var s = cloudSession();
+      if (!s || !s.access_token) throw new Error("sign in as admin to drop media");
+      var path = "owner/" + Date.now().toString(36) + "-" +
+        Math.random().toString(36).slice(2, 10) + "." + pend.ext;
+      return new Promise(function (resolve, reject) {
+        var xhr = new XMLHttpRequest();
+        xhr.open("PUT", SUPABASE_URL.replace(/\/$/, "") +
+          "/storage/v1/object/chat-media/" + path);
+        xhr.setRequestHeader("apikey", SUPABASE_ANON_KEY);
+        xhr.setRequestHeader("Authorization", "Bearer " + s.access_token);
+        xhr.setRequestHeader("Content-Type", pend.file.type);
+        xhr.setRequestHeader("x-upsert", "false");
+        xhr.upload.onprogress = function (ev) {
+          if (!ev.lengthComputable) return;
+          var pct = Math.round(ev.loaded / ev.total * 100);
+          if (note) note.textContent = "⬆ Uploading " + pct + "%…";
+          document.querySelectorAll('[data-chat-media-preview="' + key + '"] [data-chat-media-bar]')
+            .forEach(function (bar) {
+              bar.className = "chatMediaBar on";
+              bar.firstChild.style.width = pct + "%";
+            });
+        };
+        xhr.onload = function () {
+          if (xhr.status >= 200 && xhr.status < 300) {
+            resolve(SUPABASE_URL.replace(/\/$/, "") +
+              "/storage/v1/object/public/chat-media/" + path);
+          } else {
+            var msg = "upload failed (" + xhr.status + ")";
+            try {
+              var d = JSON.parse(xhr.responseText);
+              msg = d.message || d.error || msg;
+              if (/bucket not found/i.test(msg))
+                msg = "media switch not flipped yet — run chat-media.sql in Supabase once";
+            } catch (e) {}
+            reject(new Error(msg));
+          }
+        };
+        xhr.onerror = function () { reject(new Error("upload failed — connection dropped")); };
+        xhr.send(pend.file);
+      });
+    });
+  }
+  function sendChat(input, note, btn, countEl, key) {
     input = input || $("chatInput"); note = note || $("chatNote");
     btn = btn || $("chatSend");
+    key = key || "main";
     var body = (input.value || "").trim().replace(/\s+/g, " ");
+    var pend = chatPendingMedia[key] || null;
     if (!chatSignedIn()) { renderChatRoom(); return; }
-    if (!body) { note.textContent = "✍️ Type a message first."; return; }
+    if (pend && !isOwnerSession()) { note.textContent = "👑 Media drops are admin only."; return; }
+    if (pend && chatMediaReady === false) { chatRefreshAttach(); return; }
+    if (!body && !pend) { note.textContent = "✍️ Type a message first."; return; }
     if (body.length > 280) { note.textContent = "✂️ Keep it under 280 characters."; return; }
     var plan = chatPlan();
     if (plan === "free" && /(https?:\/\/|www\.|[a-z0-9-]+\.(com|net|org|io|gg|xyz|fun|site|online)\b)/i.test(body)) {
@@ -5329,15 +5604,24 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
         return;
       }
     }
-    btn.disabled = true; note.textContent = "Sending…";
-    ensureFreshSession().then(function () {
+    btn.disabled = true; note.textContent = pend ? "⬆ Uploading…" : "Sending…";
+    var mediaUrl = null;
+    (pend ? chatUploadMedia(key, pend, note) : Promise.resolve(null))
+    .then(function (url) {
+      mediaUrl = url;
+      if (pend) note.textContent = "Sending…";
+      return ensureFreshSession();
+    }).then(function () {
       var s = cloudSession();
+      var payload = { user_id: s.user.id, body: body };
+      if (pend) { payload.media_url = mediaUrl; payload.media_type = pend.type; }
       return api("/rest/v1/chat_messages", {
         method: "POST",
         headers: { "Prefer": "return=representation" },
-        body: { user_id: s.user.id, body: body }
+        body: payload
       });
     }).then(function (rows) {
+      if (pend) chatClearPending(key);
       chatLastSent = Date.now(); chatLastBody = body;
       input.value = "";
       if (countEl) countEl.textContent = "0 / 280"; else updateChatCount();
@@ -5351,7 +5635,10 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
       if (err.status === 404) {
         chatMissing = true; renderChatRoom();
         note.textContent = "💬 Chat is warming up — check back soon.";
-      } else note.textContent = "⚠ " + err.message;
+      } else {
+        note.textContent = "⚠ " + err.message;
+        if (typeof showToast === "function") showToast("⚠ " + err.message);
+      }
     }).then(function () { btn.disabled = false; });
   }
   function updateChatCount() {
@@ -5370,7 +5657,7 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
   /* ---- Admin: Live Chat moderation (owner only) ---- */
   function loadAdminChat() {
     var box = $("adminChatList"); if (!box) return Promise.resolve();
-    return api("/rest/v1/chat_messages?select=id,display_name,plan,body,pinned,deleted,created_at&order=created_at.desc&limit=50")
+    return api("/rest/v1/chat_messages?select=" + chatCols() + "&order=created_at.desc&limit=50")
       .then(function (rows) {
         if (!rows || !rows.length) {
           box.innerHTML = '<p style="font-size:17px;color:var(--dim)">No chat messages yet — the room is open on the 💬 Live Chat tab.</p>';
@@ -5384,7 +5671,8 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
             '<div style="font-size:17px"><b>' + badge + " " + esc(r.display_name) + "</b> " +
             '<span style="color:var(--dim);font-size:14px">' + chatTime(r.created_at) + " CT" +
             (r.pinned ? " · 📌 PINNED" : "") + (r.deleted ? " · 🗑 HIDDEN" : "") + "</span></div>" +
-            '<div style="font-size:18px;line-height:1.4;margin:4px 0 8px">' + chatBodyHtml(r) + "</div>" +
+            '<div style="font-size:18px;line-height:1.4;margin:4px 0 8px">' +
+            (r.body ? chatBodyHtml(r) : chatPreviewText(r)) + chatMediaHtml(r, false) + "</div>" +
             '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
             '<button class="pill fd" data-admin-chat-pin="' + esc(r.id) + '" data-next="' + (r.pinned ? "0" : "1") +
             '" style="min-height:48px;font-weight:900;background:' + (r.pinned ? "var(--surface2)" : "var(--gold)") +
@@ -5415,6 +5703,8 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
     };
     var send = $("chatSend"); if (send) send.onclick = function () { sendChat(); };
     var input = $("chatInput");
+    if (input) chatWireMedia(document.querySelector("#chatView .chatRoom") || document,
+      "main", input, $("chatNote"));
     if (input) {
       input.oninput = updateChatCount;
       input.onkeydown = function (ev) { if (ev.key === "Enter") { ev.preventDefault(); sendChat(); } };
@@ -5433,6 +5723,19 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
     document.addEventListener("click", function (ev) {
       var t = ev.target.closest ? ev.target : null;
       if (!t) return;
+      var imgBtn = t.closest("[data-chat-img]");
+      if (imgBtn) {
+        var lb = $("chatLightbox");
+        if (!lb) {
+          lb = document.createElement("div"); lb.id = "chatLightbox";
+          lb.setAttribute("role", "dialog"); lb.setAttribute("aria-label", "Enlarged photo — tap to close");
+          lb.onclick = function () { lb.className = ""; lb.innerHTML = ""; };
+          document.body.appendChild(lb);
+        }
+        lb.innerHTML = '<img src="' + imgBtn.getAttribute("data-chat-img") + '" alt="Photo dropped by ROBISSIC">';
+        lb.className = "on";
+        return;
+      }
       var play = t.closest("[data-chat-play]");
       if (play) { chatPlayed[play.getAttribute("data-chat-play")] = true; renderChatRoom(); return; }
       var un = t.closest("[data-chat-unmute]");
@@ -5478,7 +5781,7 @@ setInterval(()=>{if(showLiq&&feed&&!document.hidden&&!matchMedia("(prefers-reduc
   window.__shzChat = {
     merge: chatMerge, video: chatVideo, rows: function () { return chatRows; },
     load: loadChat, render: renderChatRoom,
-    state: function () { return { missing: chatMissing, online: chatOnline, unseen: chatUnseen, drops: chatDrops }; },
+    state: function () { return { missing: chatMissing, online: chatOnline, unseen: chatUnseen, drops: chatDrops, mediaReady: chatMediaReady }; },
     fresh: chatFresh, renderDrops: renderChatDrops
   };
 
