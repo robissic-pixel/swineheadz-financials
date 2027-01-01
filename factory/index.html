@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="shz-build" content="2026-12-31-v46-v2">
+<meta name="shz-build" content="2026-12-31-v48-gameroom">
 <title>SwineHeadz Trading Factory — Live Crypto Charts, Liquidity Levels + News Wire</title>
 <meta name="description" content="🏭 SwineHeadz Trading Factory — every tool, one roof. Live BTC/ETH/SOL and TradFi charts, water-blue liquidity levels, Tetris block candles for members, and the News Wire. Install free on phone or desktop. Education only, not financial advice, DYOR.">
 <meta name="theme-color" content="#000000">
@@ -787,12 +787,39 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 @media(prefers-reduced-motion:reduce){.boombox.playing .boomWoofer,.boombox.playing .boomReel,.boombox.playing .boomEQ i{animation:none}}
 
 
-/* ===== v46-v2: Arcade / Slop Market / Tetris Alerts + water-blue liquidity ===== */
+/* ===== v46-v2: Game Room / Slop Market / Tetris Alerts + water-blue liquidity ===== */
 .v2Frame{width:100%;border:2px solid var(--border);border-radius:18px;background:#050505;display:block}
 #arcadeFrame{height:min(82dvh,920px);min-height:560px}
 #shopFrame,#tetrisFrame{height:min(82dvh,920px);min-height:600px}
 .v2Bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
 .v2Note{font-size:17px;line-height:1.5;color:var(--dim);font-weight:700}
+/* ===== v48-gameroom: 🕹️ Game Room hub (tile next to the Pen) ===== */
+.topNav button[data-view="arcade"]{background-image:radial-gradient(rgba(0,0,0,.25) 1.2px,transparent 1.8px),linear-gradient(160deg,#6d1bb8,#3a0a63 55%,#15032b);background-size:11px 11px,100% 100%}
+.topNav button[data-view="arcade"].on{background-image:radial-gradient(rgba(0,0,0,.22) 1.2px,transparent 1.8px),linear-gradient(160deg,#e9c6ff,#a855f7 48%,#6d1bb8);background-size:11px 11px,100% 100%;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);box-shadow:inset 0 3px 3px rgba(255,255,255,.8),inset 0 -5px 6px rgba(0,0,0,.4),0 0 20px rgba(168,85,247,.75)}
+.grGrid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px}
+@media(min-width:760px){.grGrid{grid-template-columns:1fr 1fr}}
+.grCard{border:2px solid var(--border);border-radius:22px;overflow:hidden;background:#0a0a10;text-align:left;box-shadow:0 14px 36px rgba(0,0,0,.65)}
+.grArt{height:230px;position:relative;overflow:hidden;background:#07031f}.grArt svg{display:block;width:100%;height:100%}
+.grArt::after{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.9px);background-size:12px 12px;pointer-events:none}
+.grBody{padding:16px 18px 18px}
+.grBody h3{margin:0;font-size:30px;line-height:1.05}
+.grHow{color:var(--dim);font-weight:700;font-size:17px;line-height:1.45;margin:8px 0 0}
+.grBest{margin-top:12px;font-weight:900;color:#ffe9a3;font-size:17px}
+.grTop{margin-top:6px;font-weight:800;color:#f4f1ea;font-size:17px;line-height:1.4}
+.grBtns{display:flex;gap:10px;margin-top:16px}
+.grPlay{flex:1.4;min-height:58px;border:0;border-radius:14px;background:linear-gradient(135deg,#ffe9a3,#e8b33c 55%,#f0522e);color:#000;font-family:Archivo,system-ui,sans-serif;font-weight:900;font-size:20px;cursor:pointer}
+.grBoardBtn{flex:1;min-height:58px;border:2px solid var(--gold);border-radius:14px;background:#14100a;color:#ffe9a3;font-family:Archivo,system-ui,sans-serif;font-weight:900;font-size:18px;cursor:pointer}
+.grPlay:active,.grBoardBtn:active{transform:scale(.97)}
+#grBoardPanel{margin-top:18px;border:2px solid var(--gold);border-radius:22px;background:#0a0a10;padding:18px}
+#grBoardPanel h3{margin:0 0 4px;font-size:28px}
+.grRow{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;margin:7px 0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+.grRow.me{background:linear-gradient(135deg,rgba(232,179,60,.32),rgba(240,82,46,.22));border:2px solid var(--gold)}
+.grRank{font-size:22px;font-weight:900;min-width:40px;text-align:center}
+.grName{flex:1;min-width:0;font-weight:900;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grMeta{font-size:14px;color:var(--dim);font-weight:700;white-space:normal}
+.grScore{font-weight:900;font-size:21px;color:#ffe9a3}
+.grPlayerBar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.grPlayerTitle{flex:1;min-width:170px;font-size:28px;font-weight:900}
 /* Liquidity water-blue: deep navy -> bright cyan (bands/lines/pills/panel/totals/legend/toggle).
    Tetris candle palette untouched. */
 #liqCard{border-color:#0b3d66!important;box-shadow:0 14px 36px rgba(0,0,0,.7),0 0 26px rgba(0,140,220,.28)}
@@ -846,6 +873,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <button type="button" role="tab" data-view="news" aria-selected="false">📰 News</button>
 <button type="button" role="tab" data-view="journal" aria-selected="false">📓 Journal</button>
 <button type="button" role="tab" data-view="pen" aria-selected="false">🎯 Pen</button>
+<button type="button" role="tab" data-view="arcade" aria-selected="false">🕹️ Game Room</button>
 </nav>
 
 <div id="homeView" class="view on">
@@ -893,7 +921,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 
 <section class="modules" aria-label="Modules">
 <h2 class="fd">🏭 Every tool. <span class="accent">One roof.</span></h2>
-<p class="sub">Tap <b class="gold">Chart</b> above for the full chart room. Guests: charts + news + Stream Ticker + 📻 Music + 💬 Live Chat watching + 🕹️ Arcade (Call the Close) + 🛍️ Slop Market browsing + 🧱 Tetris Alerts teaser bricks, free for everybody. Free email: saving (incl. game stats), Journal Desk, Pen + teasers. Paid/owner: every tool + full alert levels + 1 Slop Market featured slot / 7 days.</p>
+<p class="sub">Tap <b class="gold">Chart</b> above for the full chart room. Guests: charts + news + Stream Ticker + 📻 Music + 💬 Live Chat watching + 🕹️ Game Room (Call the Close + THE POOL HALL, public top scores) + 🛍️ Slop Market browsing + 🧱 Tetris Alerts teaser bricks, free for everybody. Free email: saving (incl. game stats), Journal Desk, Pen + teasers. Paid/owner: every tool + full alert levels + 1 Slop Market featured slot / 7 days.</p>
 <div class="dock" id="dock"></div>
 </section>
 
@@ -1025,14 +1053,122 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <section id="tickerView" class="view" aria-label="Stream Ticker"><div id="tickerTool"></div></section>
 <section id="calendarView" class="view" aria-label="Economic Calendar"><div id="calendarTool"></div></section>
 
-<section id="arcadeView" class="view" aria-label="Arcade — Call the Close">
+<section id="arcadeView" class="view" aria-label="Game Room — all arcade games">
 <button class="pill fd backBtn" data-v2-back="1">← Back to Home</button>
-<section class="teaserHero"><div class="eyebrow fm">🕹️ ARCADE · 🟢 FREE TO PLAY TONIGHT</div>
-<h2 class="fd teaserBig">🎮 Call the <span class="accent">Close</span></h2>
-<p class="teaserMeta">Read 40 Tetris candles of real history, call the next 5 — 🟢⬆️ UP, 🟣↔️ SIDEWAYS, 🔴⬇️ DOWN. Guests play free; sign up free with email to save score, streak + stats. Educational game only — NFA, DYOR.</p>
-<div class="v2Bar"><button class="pill fd" id="arcadeFull" style="background:linear-gradient(135deg,#ff2e88,#f0522e);color:#fff;border-color:#e8b33c;font-weight:900;min-height:52px">⛶ Full screen</button><span class="v2Note" id="arcadeNote"></span></div>
-<iframe class="v2Frame" id="arcadeFrame" title="Call the Close arcade game" loading="lazy" allow="fullscreen"></iframe>
-<p class="stamp" style="margin-top:14px">⚠ Not financial advice — education only, DYOR. Past candles never promise the next five.</p></section></section>
+<section class="teaserHero"><div class="eyebrow fm">🕹️ GAME ROOM · 🟢 FREE TO PLAY · 🏆 TOP SCORES PUBLIC</div>
+<h2 class="fd teaserBig">🕹️ GAME <span class="accent">ROOM</span></h2>
+<p class="teaserMeta">Both SwineHeadz arcade games, one room, right next to the Pen. Guests play free and <b>everyone can view top scores</b> — sign up free with email and your score logs to the member board automatically at game over. 👑 Crown sits on #1 in every game. Educational games only — NFA, DYOR.</p>
+<div class="v2Bar"><span class="v2Note" id="arcadeNote"></span></div>
+<div id="grHub">
+<div class="grGrid" id="grGrid">
+<article class="grCard"><div class="grArt"><svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Neon Highway 67 skyline with rising chart candles and a gold SHZ coin">
+<defs>
+<linearGradient id="ctcSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07031f"/><stop offset=".38" stop-color="#2a0a4a"/><stop offset=".62" stop-color="#7a1458"/><stop offset=".82" stop-color="#e63a5e"/><stop offset="1" stop-color="#f0522e"/></linearGradient>
+<radialGradient id="ctcCoin" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fff6c8"/><stop offset=".35" stop-color="#ffe873"/><stop offset=".68" stop-color="#e8b33c"/><stop offset="1" stop-color="#8a5d00"/></radialGradient>
+<radialGradient id="ctcGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd60a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd60a" stop-opacity="0"/></radialGradient>
+<linearGradient id="ctcRoad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0b2e"/><stop offset="1" stop-color="#03030a"/></linearGradient>
+<linearGradient id="ctcUp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a7ffe0"/><stop offset="1" stop-color="#0b8a66"/></linearGradient>
+<linearGradient id="ctcDn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb3ba"/><stop offset="1" stop-color="#c9183a"/></linearGradient>
+</defs>
+<rect width="800" height="520" fill="url(#ctcSky)"/>
+<g fill="#fff"><circle cx="60" cy="50" r="2.4" opacity=".9"/><circle cx="150" cy="110" r="1.8" opacity=".7"/><circle cx="240" cy="40" r="2.2"/><circle cx="330" cy="90" r="1.6" opacity=".6"/><circle cx="430" cy="46" r="2.4"/><circle cx="520" cy="120" r="1.7" opacity=".7"/><circle cx="700" cy="42" r="2.2"/><circle cx="760" cy="130" r="1.8" opacity=".8"/><circle cx="110" cy="180" r="1.5" opacity=".5"/><circle cx="620" cy="70" r="1.5" opacity=".6"/></g>
+<circle cx="648" cy="128" r="118" fill="url(#ctcGlow)"/>
+<g><circle cx="648" cy="128" r="72" fill="url(#ctcCoin)" stroke="#fff0a6" stroke-width="4"/>
+<circle cx="648" cy="128" r="56" fill="none" stroke="#8a5d00" stroke-width="3" stroke-dasharray="5 6" opacity=".75"/>
+<text x="648" y="124" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-size="34" font-weight="900" fill="#6b4500">SHZ</text>
+<text x="648" y="152" text-anchor="middle" font-size="24">🐷</text></g>
+<g fill="#160a33" opacity=".82"><rect x="-10" y="250" width="90" height="190"/><rect x="92" y="205" width="70" height="235"/><rect x="175" y="275" width="96" height="165"/><rect x="285" y="225" width="64" height="215"/><rect x="470" y="240" width="84" height="200"/><rect x="565" y="290" width="70" height="150"/><rect x="700" y="255" width="110" height="185"/></g>
+<g fill="#ffd60a" opacity=".85"><rect x="108" y="230" width="10" height="13"/><rect x="130" y="262" width="10" height="13"/><rect x="108" y="300" width="10" height="13"/><rect x="300" y="252" width="9" height="12"/><rect x="492" y="268" width="10" height="13"/><rect x="520" y="302" width="10" height="13"/><rect x="728" y="284" width="11" height="14"/><rect x="758" y="320" width="11" height="14"/><rect x="200" y="302" width="10" height="13"/></g>
+<g fill="#05030f"><rect x="20" y="330" width="120" height="130"/><rect x="160" y="360" width="90" height="100"/><rect x="540" y="345" width="120" height="115"/><rect x="680" y="320" width="130" height="140"/></g>
+<g fill="#7df9ff" opacity=".9"><rect x="48" y="356" width="12" height="15"/><rect x="82" y="392" width="12" height="15"/><rect x="186" y="384" width="11" height="14"/><rect x="572" y="370" width="12" height="15"/><rect x="606" y="404" width="12" height="15"/><rect x="714" y="350" width="12" height="15"/><rect x="748" y="388" width="12" height="15"/></g>
+<g stroke-linecap="round">
+<line x1="118" y1="352" x2="118" y2="402" stroke="#2ee6a8" stroke-width="6"/><rect x="94" y="362" width="48" height="30" rx="6" fill="url(#ctcUp)" stroke="#a7ffe0" stroke-width="2"/>
+<line x1="208" y1="322" x2="208" y2="378" stroke="#ff4d5e" stroke-width="6"/><rect x="184" y="332" width="48" height="36" rx="6" fill="url(#ctcDn)" stroke="#ffb3ba" stroke-width="2"/>
+<line x1="298" y1="282" x2="298" y2="348" stroke="#2ee6a8" stroke-width="6"/><rect x="274" y="294" width="48" height="42" rx="6" fill="url(#ctcUp)" stroke="#a7ffe0" stroke-width="2"/>
+<line x1="388" y1="238" x2="388" y2="312" stroke="#2ee6a8" stroke-width="6"/><rect x="364" y="252" width="48" height="48" rx="6" fill="url(#ctcUp)" stroke="#a7ffe0" stroke-width="2"/>
+<line x1="478" y1="196" x2="478" y2="272" stroke="#ff4d5e" stroke-width="6"/><rect x="454" y="210" width="48" height="50" rx="6" fill="url(#ctcDn)" stroke="#ffb3ba" stroke-width="2"/>
+<line x1="568" y1="150" x2="568" y2="232" stroke="#2ee6a8" stroke-width="6"/><rect x="544" y="164" width="48" height="56" rx="6" fill="url(#ctcUp)" stroke="#a7ffe0" stroke-width="2"/>
+</g>
+<polyline points="70,392 208,340 298,306 388,262 478,228 568,182 648,140" fill="none" stroke="#ffd60a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/>
+<polyline points="70,392 208,340 298,306 388,262 478,228 568,182 648,140" fill="none" stroke="#fff6c8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g><rect x="352" y="330" width="96" height="96" rx="18" fill="#0a1b4d" stroke="#7df9ff" stroke-width="5"/>
+<rect x="362" y="340" width="76" height="76" rx="12" fill="none" stroke="#ff2e88" stroke-width="3"/>
+<text x="400" y="368" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-size="17" font-weight="900" fill="#7df9ff" letter-spacing="2">HWY</text>
+<text x="400" y="406" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-size="42" font-weight="900" fill="#fff">67</text></g>
+<polygon points="0,520 250,440 550,440 800,520" fill="url(#ctcRoad)"/>
+<g stroke="#ffd60a" stroke-width="7" stroke-linecap="round" opacity=".9"><line x1="400" y1="452" x2="400" y2="472"/><line x1="400" y1="486" x2="400" y2="516"/></g>
+<g stroke="#ff2e88" stroke-width="5" opacity=".8"><line x1="252" y1="442" x2="6" y2="518"/><line x1="548" y1="442" x2="794" y2="518"/></g>
+</svg></div><div class="grBody">
+<h3 class="fd">Call the Close</h3><p class="grHow">Read 40 Tetris candles of real history, call the next 5 — 🟢⬆️ UP, 🟣↔️ SIDEWAYS, 🔴⬇️ DOWN.</p>
+<div class="grBest" id="grBest-call">🏆 Your best: —</div><div class="grTop" id="grTop-call">👑 Top score: loading…</div>
+<div class="grBtns"><button class="grPlay" data-gr-play="call">▶ PLAY</button><button class="grBoardBtn" data-gr-board="call">🏆 BOARD</button></div></div></article>
+<article class="grCard"><div class="grArt"><svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Dim pool hall with hanging lamps over a glowing table and racked balls">
+<defs>
+<linearGradient id="phWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05070f"/><stop offset=".55" stop-color="#10182e"/><stop offset="1" stop-color="#1c0f14"/></linearGradient>
+<radialGradient id="phLampGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".8"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+<linearGradient id="phCone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".42"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient>
+<linearGradient id="phFelt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#19c2ff"/><stop offset=".45" stop-color="#0e7fd6"/><stop offset="1" stop-color="#073a7d"/></linearGradient>
+<linearGradient id="phWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a4a1f"/><stop offset=".5" stop-color="#5a2c10"/><stop offset="1" stop-color="#2a1408"/></linearGradient>
+<radialGradient id="phEight" cx=".35" cy=".28" r=".9"><stop offset="0" stop-color="#6b7280"/><stop offset=".35" stop-color="#23232e"/><stop offset="1" stop-color="#000"/></radialGradient>
+<radialGradient id="phGold" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fff6c8"/><stop offset=".4" stop-color="#ffe873"/><stop offset="1" stop-color="#8a5d00"/></radialGradient>
+</defs>
+<rect width="800" height="520" fill="url(#phWall)"/>
+<g stroke="#ffffff" stroke-opacity=".05" stroke-width="2"><line x1="0" y1="90" x2="800" y2="90"/><line x1="0" y1="170" x2="800" y2="170"/><line x1="120" y1="0" x2="120" y2="260"/><line x1="680" y1="0" x2="680" y2="260"/></g>
+<g><rect x="56" y="66" width="150" height="104" rx="10" fill="#0a0f22" stroke="#2456ff" stroke-width="3"/>
+<polyline points="70,148 104,120 130,132 162,92 192,104" fill="none" stroke="#2ee6a8" stroke-width="5" stroke-linecap="round"/>
+<g stroke-linecap="round"><line x1="92" y1="128" x2="92" y2="152" stroke="#2ee6a8" stroke-width="4"/><rect x="82" y="134" width="20" height="14" rx="3" fill="#0b8a66"/><line x1="140" y1="104" x2="140" y2="132" stroke="#ff4d5e" stroke-width="4"/><rect x="130" y="110" width="20" height="16" rx="3" fill="#c9183a"/></g></g>
+<g><circle cx="676" cy="112" r="58" fill="none" stroke="#ff2e88" stroke-width="5" opacity=".9"/>
+<circle cx="676" cy="112" r="46" fill="none" stroke="#7df9ff" stroke-width="3" opacity=".85"/>
+<text x="676" y="106" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-size="21" font-weight="900" fill="#ffe9a8">SHZ</text>
+<text x="676" y="132" text-anchor="middle" font-size="20">🐷</text></g>
+<g>
+<polygon points="210,118 150,330 270,330" fill="url(#phCone)"/>
+<polygon points="400,104 310,345 490,345" fill="url(#phCone)"/>
+<polygon points="590,118 530,330 650,330" fill="url(#phCone)"/>
+<line x1="210" y1="0" x2="210" y2="86" stroke="#3a3a4a" stroke-width="5"/>
+<line x1="400" y1="0" x2="400" y2="72" stroke="#3a3a4a" stroke-width="5"/>
+<line x1="590" y1="0" x2="590" y2="86" stroke="#3a3a4a" stroke-width="5"/>
+<path d="M168 118 L210 78 L252 118 Z" fill="#0d5c3a" stroke="#2ee6a8" stroke-width="3"/>
+<path d="M352 106 L400 62 L448 106 Z" fill="#0d5c3a" stroke="#2ee6a8" stroke-width="3"/>
+<path d="M548 118 L590 78 L632 118 Z" fill="#0d5c3a" stroke="#2ee6a8" stroke-width="3"/>
+<circle cx="210" cy="122" r="34" fill="url(#phLampGlow)"/><circle cx="400" cy="110" r="40" fill="url(#phLampGlow)"/><circle cx="590" cy="122" r="34" fill="url(#phLampGlow)"/>
+<circle cx="210" cy="118" r="9" fill="#fff6c8"/><circle cx="400" cy="106" r="10" fill="#fff6c8"/><circle cx="590" cy="118" r="9" fill="#fff6c8"/>
+</g>
+<ellipse cx="400" cy="300" rx="330" ry="34" fill="#9be7ff" opacity=".07"/>
+<polygon points="96,520 196,330 604,330 704,520" fill="url(#phWood)"/>
+<polygon points="140,500 224,352 576,352 660,500" fill="url(#phFelt)"/>
+<polygon points="140,500 224,352 576,352 660,500" fill="none" stroke="#7df9ff" stroke-opacity=".45" stroke-width="3"/>
+<g fill="#050508"><circle cx="222" cy="350" r="17"/><circle cx="578" cy="350" r="17"/><circle cx="138" cy="502" r="19"/><circle cx="662" cy="502" r="19"/><circle cx="400" cy="346" r="14"/></g>
+<g fill="#ffe9a8"><circle cx="400" cy="338" r="5"/><circle cx="262" cy="344" r="4"/><circle cx="538" cy="344" r="4"/><circle cx="180" cy="430" r="4"/><circle cx="620" cy="430" r="4"/></g>
+<g font-family="Archivo,system-ui,sans-serif" font-weight="900" text-anchor="middle">
+<circle cx="400" cy="402" r="30" fill="url(#phEight)"/><circle cx="400" cy="402" r="16" fill="#f4f1ea"/><text x="400" y="410" font-size="21" fill="#0a0a12">8</text>
+<circle cx="352" cy="428" r="24" fill="#f5c542"/><circle cx="352" cy="428" r="12" fill="#fff"/><text x="352" y="434" font-size="16" fill="#0a0a12">1</text>
+<circle cx="448" cy="428" r="24" fill="#2456ff"/><circle cx="448" cy="428" r="12" fill="#fff"/><text x="448" y="434" font-size="16" fill="#0a0a12">2</text>
+<circle cx="306" cy="462" r="25" fill="#e63946"/><circle cx="306" cy="462" r="12" fill="#fff"/><text x="306" y="468" font-size="16" fill="#0a0a12">3</text>
+<circle cx="494" cy="462" r="25" fill="#7b2cbf"/><circle cx="494" cy="462" r="12" fill="#fff"/><text x="494" y="468" font-size="16" fill="#0a0a12">4</text>
+<circle cx="400" cy="472" r="26" fill="#f0522e"/><circle cx="400" cy="472" r="13" fill="#fff"/><text x="400" y="478" font-size="16" fill="#0a0a12">5</text>
+<circle cx="262" cy="402" r="21" fill="#0d9b6c"/><circle cx="262" cy="402" r="10" fill="#fff"/><text x="262" y="407" font-size="14" fill="#0a0a12">6</text>
+<circle cx="538" cy="402" r="21" fill="#8a3324"/><circle cx="538" cy="402" r="10" fill="#fff"/><text x="538" y="407" font-size="14" fill="#0a0a12">7</text>
+<circle cx="228" cy="468" r="23" fill="#f4f1ea"/><circle cx="220" cy="460" r="7" fill="#fff"/>
+</g>
+<g fill="#fff" opacity=".85"><circle cx="388" cy="390" r="6"/><circle cx="343" cy="419" r="4"/><circle cx="439" cy="419" r="4"/><circle cx="297" cy="453" r="4"/><circle cx="485" cy="453" r="4"/></g>
+<g transform="rotate(24 640 430)"><rect x="632" y="250" width="13" height="300" rx="6" fill="#d9a05b"/><rect x="632" y="250" width="13" height="52" rx="6" fill="#2456ff"/><rect x="632" y="512" width="13" height="38" rx="6" fill="#1a1a24"/></g>
+<circle cx="118" cy="452" r="30" fill="url(#phGold)" stroke="#fff0a6" stroke-width="3"/>
+<text x="118" y="460" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-size="16" font-weight="900" fill="#6b4500">SHZ</text>
+</svg></div><div class="grBody">
+<h3 class="fd">THE POOL HALL</h3><p class="grHow">Vertical table, Blackout 8-ball last. Solo runs, challenges, and async Play-a-Friend — shoot now, they shoot later.</p>
+<div class="grBest" id="grBest-pool">🏆 Your best: —</div><div class="grTop" id="grTop-pool">👑 King of the Table: loading…</div><div class="grTop" id="grTurn-pool"></div>
+<div class="grBtns"><button class="grPlay" data-gr-play="pool">▶ PLAY</button><button class="grBoardBtn" data-gr-board="pool">👑 KING</button></div></div></article>
+</div>
+<div id="grBoardPanel" hidden></div>
+</div>
+<div id="grPlayer" hidden>
+<div class="grPlayerBar"><button class="pill fd backBtn" id="grBack" style="min-height:52px">← Back to Game Room</button>
+<div class="grPlayerTitle fd" id="grTitle">🕹️ Game</div>
+<button class="pill fd" id="arcadeFull" style="background:linear-gradient(135deg,#ff2e88,#f0522e);color:#fff;border-color:#e8b33c;font-weight:900;min-height:52px">⛶ Full screen</button></div>
+<iframe class="v2Frame" id="arcadeFrame" title="Game Room game" loading="lazy" allow="fullscreen"></iframe>
+</div>
+<p class="stamp" style="margin-top:14px">👀 Guests play free + view every board · ✨ free email logs your scores · ⚠ Not financial advice — education only, DYOR. In-game SHZ has no cash value.</p></section></section>
 
 <section id="shopView" class="view" aria-label="The Slop Market">
 <button class="pill fd backBtn" data-v2-back="1">← Back to Home</button>
@@ -1150,7 +1286,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <p style="font-size:18px;font-weight:900;margin:10px 0"><a href="#music" id="footerMusic" style="color:var(--gold)">📻 SwineHeadz Music — boombox <span class="newBadge">NEW</span></a></p>
 <p style="font-size:18px;font-weight:900;margin:10px 0"><a href="#suggestionBox" id="footerSugg" style="color:var(--gold)">💡 Suggestion Box — tell us what to build next</a></p>
 <p style="font-size:18px;font-weight:900;margin:10px 0"><a href="#tipPig" id="footerTip" style="color:var(--gold)">🐷 Tip the Pig — feed the pig, fuel the Factory</a></p>
-<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-31-v47-topscores (Call the Close public Top Scores board anyone can view; pencil + COPPER + chat-media carried; Call the Close Arcade, Slop Market, Tetris Alerts teaser, water-blue liquidity; installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
+<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-31-v48-gameroom (🕹️ Game Room tile next to the Pen: Call the Close + THE POOL HALL, both top-score boards public for everyone incl. guests, signed-in scores auto-log; pencil + COPPER + chat-media + Call the Close public Top Scores carried; Slop Market, Tetris Alerts teaser, water-blue liquidity; installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
 </footer>
 </main>
 
@@ -1249,10 +1385,10 @@ const PENCIL_COLORS=[["#f0522e","Retro orange"],["#ec4899","Hot pink"],["#2563eb
 const drawings={}; // session only, per symbol
 const $=id=>document.getElementById(id);
 let currentView="home";
-function showView(v,push=true){if(!["home","chart","news","journal","pen","alerts","setups","slop","desk","capital","streams","academy","ticker","calendar","music","chat","arcade","shop","tetris"].includes(v))v="home";currentView=v;try{window.shzTrack("tool_open",v)}catch(e){}
+function showView(v,push=true){if(v==="gameroom")v="arcade";if(!["home","chart","news","journal","pen","alerts","setups","slop","desk","capital","streams","academy","ticker","calendar","music","chat","arcade","shop","tetris"].includes(v))v="home";currentView=v;try{window.shzTrack("tool_open",v)}catch(e){}
  ["home","chart","news","journal","pen","alerts","setups","slop","desk","capital","streams","academy","ticker","calendar","music","chat","arcade","shop","tetris"].forEach(x=>{$(x+"View").classList.toggle("on",x===v)});
  document.querySelectorAll("[data-view]").forEach(b=>{const on=b.dataset.view===v;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
- document.title=(v==="chart"?"Chart · ":v==="news"?"News · ":v==="journal"?"Journal Desk · ":v==="pen"?"The Pen · ":v==="alerts"?"Alert Board · ":v==="setups"?"Daily Setups · ":v==="slop"?"Slop Report · ":v==="music"?"Music · ":v==="chat"?"Live Chat · ":v==="arcade"?"Arcade · Call the Close · ":v==="shop"?"Slop Market · ":v==="tetris"?"Tetris Alerts · ":"")+"SwineHeadz Trading Factory — Guest Charts + News";
+ document.title=(v==="chart"?"Chart · ":v==="news"?"News · ":v==="journal"?"Journal Desk · ":v==="pen"?"The Pen · ":v==="alerts"?"Alert Board · ":v==="setups"?"Daily Setups · ":v==="slop"?"Slop Report · ":v==="music"?"Music · ":v==="chat"?"Live Chat · ":v==="arcade"?"🕹️ Game Room · ":v==="shop"?"Slop Market · ":v==="tetris"?"Tetris Alerts · ":"")+"SwineHeadz Trading Factory — Guest Charts + News";
  if(push&&location.hash!=="#"+v)history.pushState(null,"","#"+v);
  if(v==="chart"&&typeof render==="function"&&feed)requestAnimationFrame(()=>render());
  if(v==="journal"&&typeof renderJournal==="function")renderJournal();
@@ -3088,20 +3224,175 @@ function wireStreams(box){
  const pv=box.querySelector("#tsPrev"),nx=box.querySelector("#tsNext");
  if(pv)pv.onclick=()=>step(-1);if(nx)nx.onclick=()=>step(1)}
 
-const MODULES=[["📻 Music",0,"Music"],["💬 Live Chat",0,"Live Chat"],["🕹️ Arcade",0,"Arcade"],["🧱 Tetris Alerts",0,"Tetris Alerts"],["🛍️ Slop Market",0,"Slop Market"],["📈 Supercharts",0,"Supercharts"],["🪑 The Desk",1,"The Desk"],["🚨 Alert Board",2,"Alert Board"],["🎯 Daily Setups",2,"Daily Setups"],["🥣 The Slop Report",2,"The Slop Report"],["🌊 Capital Flow",1,"Capital Flow"],["🎯 The Pen",1,"The Pen"],["🌊 Three Streams",1,"Three Streams"],["🎓 Academy",1,"Academy"],["📺 Stream Ticker",0,"Stream Ticker"],["📰 News Wire",0,"News Wire"],["🗓️ Economic Calendar",1,"Economic Calendar"],["👑 Member Desk",2,"Member Desk"]];
+const MODULES=[["📻 Music",0,"Music"],["💬 Live Chat",0,"Live Chat"],["🧱 Tetris Alerts",0,"Tetris Alerts"],["🛍️ Slop Market",0,"Slop Market"],["📈 Supercharts",0,"Supercharts"],["🪑 The Desk",1,"The Desk"],["🚨 Alert Board",2,"Alert Board"],["🎯 Daily Setups",2,"Daily Setups"],["🥣 The Slop Report",2,"The Slop Report"],["🌊 Capital Flow",1,"Capital Flow"],["🎯 The Pen",1,"The Pen"],["🕹️ Game Room",0,"Game Room"],["🌊 Three Streams",1,"Three Streams"],["🎓 Academy",1,"Academy"],["📺 Stream Ticker",0,"Stream Ticker"],["📰 News Wire",0,"News Wire"],["🗓️ Economic Calendar",1,"Economic Calendar"],["👑 Member Desk",2,"Member Desk"]];
 
-/* ---- v46-v2 modules: Arcade / Slop Market / Tetris Alerts ---- */
+/* ---- v46-v2 modules: Game Room / Slop Market / Tetris Alerts ---- */
 const V2_SRC={arcade:"games/call-the-close.html",shop:"shop/slop-market.html",tetris:"alerts/tetris-alerts.html"};
 let tetrisPaidCache=null,tetrisPaidTried=false;
 function v2Plan(){return currentUser()?.plan||"guest"}
 function renderV2(kind){
+ if(kind==="arcade"){renderGameRoom();return}
  const plan=v2Plan(),full=plan==="paid"||plan==="owner",frame=$(kind+"Frame");
  if(frame&&frame.dataset.plan!==plan){frame.dataset.plan=plan;frame.src=V2_SRC[kind]+"?plan="+encodeURIComponent(plan)+"&v=v46-v2"}
  const note=$(kind+"Note");
- if(note)note.textContent=kind==="arcade"?(plan==="guest"?"👀 Guest play free tonight — free email saves score/streak/stats.":"✨ Signed in — score, streak + stats save on this device.")
-  :kind==="shop"?(full?"💎 Paid/owner: 1 featured slot, 7-day rotation, house first, Admin queue.":plan==="guest"?"👀 Browse free as a guest — SAMPLE = sample prices, not real listings.":"✨ Free member: browse free; featuring is the paid 1-slot / 7-day lane.")
+ if(note)note.textContent=kind==="shop"?(full?"💎 Paid/owner: 1 featured slot, 7-day rotation, house first, Admin queue.":plan==="guest"?"👀 Browse free as a guest — SAMPLE = sample prices, not real listings.":"✨ Free member: browse free; featuring is the paid 1-slot / 7-day lane.")
   :(full?"💎 Paid/owner: full levels load from the paid lane below.":"✨ Free teaser bricks: direction / ticker / time — levels are paid/owner.");
  if(kind==="tetris")sendTetrisBricks();
+}
+/* ---- 🕹️ GAME ROOM hub: Call the Close + THE POOL HALL, public top scores, member logging ---- */
+const GR_SB_URL="https://iuboqtzacnbudrmtkcyx.supabase.co";
+const GR_SB_KEY="sb_publishable_YCLsiiDITl0wnlJRWbRGMg_5IOMoaF5";
+const GR_GAMES={
+ call:{file:"games/call-the-close.html",title:"📈 Call the Close",db:"call-close"},
+ pool:{file:"games/pool.html",title:"🎱 THE POOL HALL",db:"pool"}};
+let grBoards={},grKing=null,grBoardsAt=0,grCurrent=null;
+function grEsc(s){return String(s==null?"":s).replace(/[&<>\"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function grSession(){try{const s=JSON.parse(localStorage.getItem("shz_cloud_session_v1")||"null");
+ return s&&s.access_token&&s.user&&s.user.id?s:null}catch(e){return null}}
+function grFetch(path){
+ const s=grSession();
+ return fetch(GR_SB_URL+path,{headers:{apikey:GR_SB_KEY,Authorization:"Bearer "+(s?s.access_token:GR_SB_KEY)}})
+ .then(r=>r.text().then(t=>{let d=null;try{d=JSON.parse(t)}catch(e){}
+  if(!r.ok)throw new Error((d&&(d.code||d.message))||("HTTP "+r.status));return d}))}
+function grNum(key){try{const v=localStorage.getItem(key);if(v==null)return null;
+ const n=Number(JSON.parse(v));return Number.isFinite(n)?n:null}catch(e){
+ try{const n=Number(localStorage.getItem(key));return Number.isFinite(n)?n:null}catch(e2){return null}}}
+function grLocalBests(){
+ const out={call:"—",pool:"—"};
+ try{const c=JSON.parse(localStorage.getItem("ctc_stats")||"null");
+  if(c&&c.calls)out.call=Number(c.score).toLocaleString()+" pts · 🔥 best streak "+c.best}catch(e){}
+ const pool=grNum("shz-pool-best"),wins=grNum("shz-pool-wins");
+ if(pool!=null||wins!=null)out.pool=(pool!=null?pool.toLocaleString()+" pts":"—")+(wins?" · 🏆 "+wins+" table runs":"");
+ Object.keys(out).forEach(k=>{const el=$("grBest-"+k);if(el)el.textContent="🏆 Your best: "+out[k]});
+}
+function grTopText(key){
+ const el=$("grTop-"+key);if(!el)return;
+ if(key==="pool"&&grKing&&grKing.length){
+  const k=grKing[0];
+  el.innerHTML="👑 King of the Table: <b>"+grEsc(k.display_name)+"</b> · 🏆 "+k.wins+"W · 🎱 "+k.balls_sunk+" sunk";return}
+ const rows=grBoards[GR_GAMES[key].db];
+ if(rows&&rows.length){
+  el.innerHTML=(key==="pool"?"👑 Top table run: ":"👑 Top score: ")+"<b>"+grEsc(rows[0].display_name)+"</b> — "+Number(rows[0].score).toLocaleString();return}
+ if(rows){el.textContent=key==="pool"?"👑 King of the Table: no crown yet — first async wins take it.":"👑 Top score: no scores yet — be the first name up.";return}
+ el.textContent="👑 Top scores light up once the board backend switch is flipped — local bests save meanwhile.";
+}
+function grLoadBoards(force){
+ grLocalBests();
+ if(!force&&Date.now()-grBoardsAt<30000){Object.keys(GR_GAMES).forEach(grTopText);return}
+ grBoardsAt=Date.now();
+ grFetch("/rest/v1/game_scores?select=game,display_name,score,meta,user_id,created_at&order=score.desc,created_at.asc&limit=500")
+ .then(rows=>{
+  const next={};Object.values(GR_GAMES).forEach(g=>next[g.db]=[]);
+  const seen=new Set();
+  (Array.isArray(rows)?rows:[]).forEach(r=>{
+   if(!r||!next[r.game])return;const id=r.game+"|"+r.user_id;
+   if(seen.has(id))return;seen.add(id);next[r.game].push(r)});
+  grBoards=next;Object.keys(GR_GAMES).forEach(grTopText);
+ })
+ .catch(()=>{
+  /* Pre-SQL graceful: Call the Close public board + Pool King still read
+     their shipped tables; the rest show the lights-up note. */
+  grFetch("/rest/v1/call_close_scores?select=display_name,score,best_streak,hits,rounds,user_id&order=score.desc&limit=25")
+  .then(rows=>{grBoards["call-close"]=(Array.isArray(rows)?rows:[]).map(r=>({display_name:r.display_name,
+    score:r.score,user_id:r.user_id,meta:{best_streak:r.best_streak,hits:r.hits,rounds:r.rounds}}));grTopText("call")})
+  .catch(()=>grTopText("call"));
+  grTopText("pool");
+ });
+ grFetch("/rest/v1/pool_stats?select=display_name,wins,losses,balls_sunk,best_run,current_streak,user_id&order=wins.desc,balls_sunk.desc&limit=25")
+ .then(rows=>{grKing=Array.isArray(rows)?rows:[];grTopText("pool")})
+ .catch(()=>{grKing=null;grTopText("pool")});
+ /* 🎱 Unlimited concurrent async games: your-turn badge on the card. */
+ const turnEl=$("grTurn-pool"),sess=grSession();
+ if(turnEl){
+  if(!sess||!sess.user)turnEl.textContent="🎱 Async vs members — run unlimited games at once; sign in free to play.";
+  else grFetch("/rest/v1/pool_games?or=(host_id.eq."+sess.user.id+",guest_id.eq."+sess.user.id+")&status=eq.active&select=room_code,turn_user_id,last_shot_at")
+   .then(rows=>{
+    const mine=(Array.isArray(rows)?rows:[]).filter(g=>g.turn_user_id===sess.user.id).length;
+    const total=Array.isArray(rows)?rows.length:0;
+    turnEl.innerHTML=mine?("🔴 <b>"+mine+" game"+(mine===1?"":"s")+" — YOUR SHOT</b>"+(total>mine?" · "+total+" active total":""))
+     :total?("🎱 "+total+" active game"+(total===1?"":"s")+" — waiting on opponents. Start another?")
+     :"🎱 No active games — create a room or join a member, run as many at once as you want.";
+   })
+   .catch(()=>{turnEl.textContent="🎱 Async vs members — unlimited games at once, every table holds."});
+ }
+}
+function grMetaText(m){
+ if(!m||typeof m!=="object")return "";
+ const p=[];
+ if(m.mode)p.push(m.mode==="async"?"🎱 async":m.mode==="challenge"?"🏆 challenge L"+(m.level||"?"):"🎱 table run");
+ if(m.won===true)p.push("won");else if(m.won===false)p.push("lost");
+ if(m.level&&m.mode!=="challenge")p.push("level "+m.level);
+ if(m.best_streak!=null)p.push("🔥 best streak "+m.best_streak);
+ if(m.rounds!=null)p.push((m.hits!=null?m.hits+"/":"")+m.rounds+" calls");
+ if(m.balls_sunk!=null)p.push("🎱 "+m.balls_sunk+" sunk");
+ if(m.shots!=null)p.push(m.shots+" shots");
+ return p.join(" · ")}
+function grRowsHtml(rows,scoreLabel){
+ const s=grSession(),myId=s&&s.user?s.user.id:null;
+ const myIx=myId?rows.findIndex(r=>r.user_id===myId):-1;
+ let h=rows.slice(0,10).map((r,i)=>{
+  const me=myId&&r.user_id===myId,mt=grMetaText(r.meta);
+  return `<div class="grRow${me?" me":""}"><div class="grRank">${i===0?"👑":i+1}</div>
+   <div class="grName">${i===0?"👑 ":""}${grEsc(r.display_name)}${me?' <span style="color:#ffe9a3">(you)</span>':""}
+   ${mt?`<div class="grMeta">${grEsc(mt)}</div>`:""}</div>
+   <div class="grScore">${Number(r.score).toLocaleString()}${scoreLabel||""}</div></div>`}).join("");
+ if(myIx>=10)h+=`<p class="v2Note">Your rank: #${myIx+1} — ${Number(rows[myIx].score).toLocaleString()} pts. Keep climbing. 🐷</p>`;
+ else if(myIx>=0)h+=`<p class="v2Note">Your rank: #${myIx+1}${myIx===0?" — 👑 you wear the crown.":""}</p>`;
+ else if(!s)h+=`<p class="v2Note">👀 Guest view — everyone can see the board. Sign in free to log your score.</p>`;
+ return h}
+function grShowBoard(key){
+ const panel=$("grBoardPanel");if(!panel)return;
+ panel.hidden=false;
+ const g=GR_GAMES[key];
+ const close=`<div class="v2Bar"><button class="pill fd backBtn" data-gr-close-board="1">← Close board</button></div>`;
+ if(key==="pool"){
+  const kingRows=(grKing||[]).map(r=>({display_name:r.display_name,score:r.wins,user_id:r.user_id,
+   meta:{balls_sunk:r.balls_sunk}}));
+  panel.innerHTML=`<h3 class="fd">👑 King of the Table</h3>
+   <p class="v2Note">Members ranked by async Play-a-Friend wins, then balls sunk. Everyone can view — sign in free to log wins.</p>`
+   +(kingRows.length?grRowsHtml(kingRows," W"):`<p class="v2Note">👑 No crowned king yet — finish a Play-a-Friend game and the throne is yours to take.</p>`)
+   +`<h3 class="fd" style="margin-top:20px">🎱 Top Table-Run Scores</h3>`
+   +((grBoards.pool&&grBoards.pool.length)?grRowsHtml(grBoards.pool)
+     :grBoards.pool?`<p class="v2Note">No table-run scores posted yet — clear the table, Blackout 8-ball last.</p>`
+     :`<p class="v2Note">🏆 Table-run scores light up once the board backend switch is flipped.</p>`)
+   +close;
+ }else{
+  const rows=grBoards[g.db];
+  panel.innerHTML=`<h3 class="fd">${g.title} — 🏆 Top Scores</h3>
+   <p class="v2Note">Best score per player · 👑 crown on #1 · everyone can view, sign in free to post.</p>`
+   +(rows&&rows.length?grRowsHtml(rows)
+     :rows?`<p class="v2Note">👑 No scores posted yet — be the first name on the board.</p>`
+     :`<p class="v2Note">🏆 Top scores light up once the board backend switch is flipped — your best still saves on this device meanwhile.</p>`)
+   +close;
+ }
+ panel.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function grOpenGame(key){
+ const g=GR_GAMES[key];if(!g)return;
+ grCurrent=key;
+ $("grHub").hidden=true;$("grPlayer").hidden=false;
+ $("grTitle").textContent=g.title;
+ const frame=$("arcadeFrame"),plan=v2Plan();
+ frame.title=g.title+" — Game Room";
+ frame.src=g.file+"?plan="+encodeURIComponent(plan)+"&v=v48-gameroom";
+ try{window.shzTrack("tool_open","gameroom-"+key)}catch(e){}
+ $("grPlayer").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function grCloseGame(){
+ grCurrent=null;
+ const frame=$("arcadeFrame");
+ try{frame.src="about:blank"}catch(e){}
+ frame.removeAttribute("src");
+ $("grPlayer").hidden=true;$("grHub").hidden=false;
+ grLoadBoards(true);
+ $("arcadeView").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function renderGameRoom(){
+ const plan=v2Plan(),note=$("arcadeNote");
+ if(note)note.textContent=plan==="guest"
+  ?"👀 Guest play free + every top-score board public — free email logs your scores automatically."
+  :"✨ Signed in — scores log to the member boards automatically at game over. 👑 Chase the crown.";
+ if(!grCurrent)grLoadBoards(false);
 }
 function tetrisTeaserAlerts(){
  /* Teaser ONLY: strip every level field before it leaves this page. */
@@ -3128,6 +3419,10 @@ function sendTetrisBricks(){
 }
 document.addEventListener("click",e=>{
  if(e.target.closest?.("[data-v2-back]")){showView("home");return}
+ const grPlay=e.target.closest?.("[data-gr-play]");if(grPlay){grOpenGame(grPlay.dataset.grPlay);return}
+ const grBoard=e.target.closest?.("[data-gr-board]");if(grBoard){grShowBoard(grBoard.dataset.grBoard);return}
+ if(e.target.closest?.("[data-gr-close-board]")){$("grBoardPanel").hidden=true;return}
+ if(e.target.closest?.("#grBack")){grCloseGame();return}
  if(e.target.closest?.("#arcadeFull")){const f=$("arcadeFrame");try{(f.requestFullscreen||f.webkitRequestFullscreen)?.call(f)}catch(err){}}
 });
 function renderDock(){const u=currentUser();
@@ -3135,8 +3430,8 @@ function renderDock(){const u=currentUser();
  const plan=u?.plan||"free",full=plan==="paid"||plan==="owner";
  $("dock").innerHTML=MODULES.map(([n,l,k],ix)=>{const sp=n.indexOf(" "),icon=sp>0?n.slice(0,sp):"🧱",label=sp>0?n.slice(sp+1):n,b=BRICKS[ix%BRICKS.length];
   const locked=k==="The Desk"?plan!=="owner":k==="The Pen"?!u:((l===1&&!full)||(l===2&&!u));
-  const tag=k==="Arcade"?"🟢 FREE TO PLAY":k==="Tetris Alerts"?(full?"💎 FULL LEVELS":"✨ FREE TEASER"):k==="Slop Market"?(full?"💎 1 SLOT / 7D":"🟢 BROWSE FREE"):k==="The Desk"?(plan==="owner"?"👑 OWNER · OPEN":"🔒 OWNER ONLY"):k==="Stream Ticker"||k==="Music"||k==="Live Chat"?"🟢 LIVE · FREE":k==="The Pen"?(u?(full?(plan==="owner"?"👑 OWNER · OPEN":"💎 PAID · OPEN"):"✨ FREE · OPEN"):"🔒 SIGN UP FREE"):l===0?"🟢 LIVE":l===2?(u?(full?(plan==="owner"?"👑 OWNER":"💎 PAID"):"✨ FREE TEASER"):"🔒 SIGN UP FREE"):(full?(plan==="owner"?"👑 OWNER · OPEN":"💎 PAID · OPEN"):(u?"🔒 PAID MEMBERS":"🔒 MEMBERS ONLY"));
-  return `<button class="mod fd ${locked?"locked":""}" data-m="${k}" style="--brick:${b[0]};--brickHi:${b[1]};--brickLo:${b[2]}"><span class="modIcon" aria-hidden="true">${icon}</span><span>${label}${["Music","Live Chat","Arcade","Tetris Alerts","Slop Market"].includes(k)?' <span class="newBadge">NEW</span>':""} <small class="fm">${tag}</small></span></button>`}).join("");
+  const tag=k==="Game Room"?"🟢 FREE TO PLAY · 🏆 PUBLIC SCORES":k==="Tetris Alerts"?(full?"💎 FULL LEVELS":"✨ FREE TEASER"):k==="Slop Market"?(full?"💎 1 SLOT / 7D":"🟢 BROWSE FREE"):k==="The Desk"?(plan==="owner"?"👑 OWNER · OPEN":"🔒 OWNER ONLY"):k==="Stream Ticker"||k==="Music"||k==="Live Chat"?"🟢 LIVE · FREE":k==="The Pen"?(u?(full?(plan==="owner"?"👑 OWNER · OPEN":"💎 PAID · OPEN"):"✨ FREE · OPEN"):"🔒 SIGN UP FREE"):l===0?"🟢 LIVE":l===2?(u?(full?(plan==="owner"?"👑 OWNER":"💎 PAID"):"✨ FREE TEASER"):"🔒 SIGN UP FREE"):(full?(plan==="owner"?"👑 OWNER · OPEN":"💎 PAID · OPEN"):(u?"🔒 PAID MEMBERS":"🔒 MEMBERS ONLY"));
+  return `<button class="mod fd ${locked?"locked":""}" data-m="${k}" style="--brick:${b[0]};--brickHi:${b[1]};--brickLo:${b[2]}"><span class="modIcon" aria-hidden="true">${icon}</span><span>${label}${["Music","Live Chat","Game Room","Tetris Alerts","Slop Market"].includes(k)?' <span class="newBadge">NEW</span>':""} <small class="fm">${tag}</small></span></button>`}).join("");
  document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{
   const m=b.dataset.m;
   if(m==="Supercharts"){showView("chart");render();return}
@@ -3151,7 +3446,7 @@ function renderDock(){const u=currentUser();
   if(m==="Academy"){openTool("academy");return}
   if(m==="Stream Ticker"){openTool("ticker");return}
   if(m==="Economic Calendar"){openTool("calendar");return}
-  if(m==="Arcade"){showView("arcade");return}
+  if(m==="Game Room"){showView("arcade");return}
   if(m==="Tetris Alerts"){showView("tetris");return}
   if(m==="Slop Market"){showView("shop");return}
   if(m==="Music"){showView("music");return}

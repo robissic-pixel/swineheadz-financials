@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Call the Close — SwineHeadz Arcade</title>
+<title>Call the Close — SwineHeadz Game Room</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#050508;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden}
@@ -167,13 +167,60 @@ body[data-screen="board"] #boardScreen{display:flex}
 .boardMeta{font-size:12px;color:#cfd3e6}
 .boardScore{font-size:21px;font-weight:1000;color:#ffd60a;text-align:right}
 #boardNote{text-align:center}
+
+/* ===== PREMIUM FRONT PAGE (Robissic 2026-12-31): original painted-style
+   Highway 67 hero — skyline, Tetris candles, gold SHZ coin. Local text. */
+.heroArt{position:relative;border-radius:24px;overflow:hidden;border:2px solid rgba(255,214,10,.8);
+ box-shadow:0 0 0 4px rgba(0,0,0,.55),0 24px 54px rgba(0,0,0,.8),0 0 44px rgba(255,46,136,.35)}
+.heroArt svg{display:block;width:100%;height:auto;aspect-ratio:800/520}
+.heroTitle{padding:12px 16px 16px;text-align:center;background:linear-gradient(180deg,#160a33,#03030a)}
+.heroTitle h1{font-size:clamp(46px,13vw,76px)}
+.heroTitle .sub{font-size:16px;margin-top:6px}
+#menuScreen{justify-content:flex-start;padding-top:calc(14px + env(safe-area-inset-top))}
 </style></head><body data-screen="menu">
 <div id="paintBg"></div><div id="sky"></div><canvas id="stars"></canvas>
 <svg class="layer" id="cityFar" viewBox="0 0 1000 300" preserveAspectRatio="none"></svg>
 <svg class="layer" id="cityNear" viewBox="0 0 1000 220" preserveAspectRatio="none"></svg>
 <div id="street"></div>
 <section class="screen panelScreen" id="menuScreen">
-<header style="justify-content:center"><div><h1>CALL<br>THE CLOSE</h1><div class="sub">🐷 Highway 67 · Neon Arcade<br>read it, call it, watch it print</div></div></header>
+<div class="heroArt"><svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Neon Highway 67 skyline with rising chart candles and a gold SHZ coin">
+<defs>
+<linearGradient id="ctcSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07031f"/><stop offset=".38" stop-color="#2a0a4a"/><stop offset=".62" stop-color="#7a1458"/><stop offset=".82" stop-color="#e63a5e"/><stop offset="1" stop-color="#f0522e"/></linearGradient>
+<radialGradient id="ctcCoin" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fff6c8"/><stop offset=".35" stop-color="#ffe873"/><stop offset=".68" stop-color="#e8b33c"/><stop offset="1" stop-color="#8a5d00"/></radialGradient>
+<radialGradient id="ctcGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd60a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd60a" stop-opacity="0"/></radialGradient>
+<linearGradient id="ctcRoad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0b2e"/><stop offset="1" stop-color="#03030a"/></linearGradient>
+<linearGradient id="ctcUp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a7ffe0"/><stop offset="1" stop-color="#0b8a66"/></linearGradient>
+<linearGradient id="ctcDn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb3ba"/><stop offset="1" stop-color="#c9183a"/></linearGradient>
+</defs>
+<rect width="800" height="520" fill="url(#ctcSky)"/>
+<g fill="#fff"><circle cx="60" cy="50" r="2.4" opacity=".9"/><circle cx="150" cy="110" r="1.8" opacity=".7"/><circle cx="240" cy="40" r="2.2"/><circle cx="330" cy="90" r="1.6" opacity=".6"/><circle cx="430" cy="46" r="2.4"/><circle cx="520" cy="120" r="1.7" opacity=".7"/><circle cx="700" cy="42" r="2.2"/><circle cx="760" cy="130" r="1.8" opacity=".8"/><circle cx="110" cy="180" r="1.5" opacity=".5"/><circle cx="620" cy="70" r="1.5" opacity=".6"/></g>
+<circle cx="648" cy="128" r="118" fill="url(#ctcGlow)"/>
+<g><circle cx="648" cy="128" r="72" fill="url(#ctcCoin)" stroke="#fff0a6" stroke-width="4"/>
+<circle cx="648" cy="128" r="56" fill="none" stroke="#8a5d00" stroke-width="3" stroke-dasharray="5 6" opacity=".75"/>
+<text x="648" y="124" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-size="34" font-weight="900" fill="#6b4500">SHZ</text>
+<text x="648" y="152" text-anchor="middle" font-size="24">🐷</text></g>
+<g fill="#160a33" opacity=".82"><rect x="-10" y="250" width="90" height="190"/><rect x="92" y="205" width="70" height="235"/><rect x="175" y="275" width="96" height="165"/><rect x="285" y="225" width="64" height="215"/><rect x="470" y="240" width="84" height="200"/><rect x="565" y="290" width="70" height="150"/><rect x="700" y="255" width="110" height="185"/></g>
+<g fill="#ffd60a" opacity=".85"><rect x="108" y="230" width="10" height="13"/><rect x="130" y="262" width="10" height="13"/><rect x="108" y="300" width="10" height="13"/><rect x="300" y="252" width="9" height="12"/><rect x="492" y="268" width="10" height="13"/><rect x="520" y="302" width="10" height="13"/><rect x="728" y="284" width="11" height="14"/><rect x="758" y="320" width="11" height="14"/><rect x="200" y="302" width="10" height="13"/></g>
+<g fill="#05030f"><rect x="20" y="330" width="120" height="130"/><rect x="160" y="360" width="90" height="100"/><rect x="540" y="345" width="120" height="115"/><rect x="680" y="320" width="130" height="140"/></g>
+<g fill="#7df9ff" opacity=".9"><rect x="48" y="356" width="12" height="15"/><rect x="82" y="392" width="12" height="15"/><rect x="186" y="384" width="11" height="14"/><rect x="572" y="370" width="12" height="15"/><rect x="606" y="404" width="12" height="15"/><rect x="714" y="350" width="12" height="15"/><rect x="748" y="388" width="12" height="15"/></g>
+<g stroke-linecap="round">
+<line x1="118" y1="352" x2="118" y2="402" stroke="#2ee6a8" stroke-width="6"/><rect x="94" y="362" width="48" height="30" rx="6" fill="url(#ctcUp)" stroke="#a7ffe0" stroke-width="2"/>
+<line x1="208" y1="322" x2="208" y2="378" stroke="#ff4d5e" stroke-width="6"/><rect x="184" y="332" width="48" height="36" rx="6" fill="url(#ctcDn)" stroke="#ffb3ba" stroke-width="2"/>
+<line x1="298" y1="282" x2="298" y2="348" stroke="#2ee6a8" stroke-width="6"/><rect x="274" y="294" width="48" height="42" rx="6" fill="url(#ctcUp)" stroke="#a7ffe0" stroke-width="2"/>
+<line x1="388" y1="238" x2="388" y2="312" stroke="#2ee6a8" stroke-width="6"/><rect x="364" y="252" width="48" height="48" rx="6" fill="url(#ctcUp)" stroke="#a7ffe0" stroke-width="2"/>
+<line x1="478" y1="196" x2="478" y2="272" stroke="#ff4d5e" stroke-width="6"/><rect x="454" y="210" width="48" height="50" rx="6" fill="url(#ctcDn)" stroke="#ffb3ba" stroke-width="2"/>
+<line x1="568" y1="150" x2="568" y2="232" stroke="#2ee6a8" stroke-width="6"/><rect x="544" y="164" width="48" height="56" rx="6" fill="url(#ctcUp)" stroke="#a7ffe0" stroke-width="2"/>
+</g>
+<polyline points="70,392 208,340 298,306 388,262 478,228 568,182 648,140" fill="none" stroke="#ffd60a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/>
+<polyline points="70,392 208,340 298,306 388,262 478,228 568,182 648,140" fill="none" stroke="#fff6c8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g><rect x="352" y="330" width="96" height="96" rx="18" fill="#0a1b4d" stroke="#7df9ff" stroke-width="5"/>
+<rect x="362" y="340" width="76" height="76" rx="12" fill="none" stroke="#ff2e88" stroke-width="3"/>
+<text x="400" y="368" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-size="17" font-weight="900" fill="#7df9ff" letter-spacing="2">HWY</text>
+<text x="400" y="406" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-size="42" font-weight="900" fill="#fff">67</text></g>
+<polygon points="0,520 250,440 550,440 800,520" fill="url(#ctcRoad)"/>
+<g stroke="#ffd60a" stroke-width="7" stroke-linecap="round" opacity=".9"><line x1="400" y1="452" x2="400" y2="472"/><line x1="400" y1="486" x2="400" y2="516"/></g>
+<g stroke="#ff2e88" stroke-width="5" opacity=".8"><line x1="252" y1="442" x2="6" y2="518"/><line x1="548" y1="442" x2="794" y2="518"/></g>
+</svg><div class="heroTitle"><h1>CALL THE CLOSE</h1><div class="sub">🐷 Highway 67 · Neon Arcade — read it, call it, watch it print</div></div></div>
 <div class="tetris"></div>
 <div id="menuBest"></div>
 <button class="bigBtn" id="playBtn">▶️ PLAY</button>
@@ -574,7 +621,7 @@ document.addEventListener("keydown",e=>{if(document.body.dataset.screen!=="play"
  else if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();makeCall("SIDEWAYS")}});
 
 /* ===== 🏆 TOP SCORES — public leaderboard (Robissic 2026-12-31) =====
-   Anyone (guest/free/paid) can VIEW. Signed-in Factory members post
+   Anyone (guest/free/paid) can VIEW all Game Room boards. Signed-in Factory members post
    their best automatically; guests keep local/session score + prompt. */
 const CTC_SB_URL="https://iuboqtzacnbudrmtkcyx.supabase.co";
 const CTC_SB_KEY="sb_publishable_YCLsiiDITl0wnlJRWbRGMg_5IOMoaF5";
@@ -588,35 +635,58 @@ function ctcSubmitScore(){
  if(!stats.calls||stats.score<=ctcLastPosted)return;
  clearTimeout(ctcPostTimer);
  ctcPostTimer=setTimeout(()=>{
-  const body={user_id:s.user.id,display_name:ctcName(),score:Math.floor(stats.score),
-   best_streak:Math.floor(stats.best),hits:Math.floor(stats.wins),rounds:Math.floor(stats.calls)};
-  fetch(CTC_SB_URL+"/rest/v1/call_close_scores?on_conflict=user_id",{method:"POST",
+  const score=Math.floor(stats.score);
+  const meta={best_streak:Math.floor(stats.best),hits:Math.floor(stats.wins),rounds:Math.floor(stats.calls)};
+  /* Unified Game Room board first (game_scores, public read);
+     call_close_scores upsert stays as the pre-SQL fallback. */
+  fetch(CTC_SB_URL+"/rest/v1/game_scores",{method:"POST",
    headers:{apikey:CTC_SB_KEY,Authorization:"Bearer "+s.access_token,"Content-Type":"application/json",
-    Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify(body)})
-  .then(r=>{if(r.ok)ctcLastPosted=body.score}).catch(()=>{});
+    Prefer:"return=minimal"},
+   body:JSON.stringify({game:"call-close",user_id:s.user.id,display_name:ctcName(),score:score,meta:meta})})
+  .then(r=>{if(r.ok){ctcLastPosted=score;return;}
+   const body={user_id:s.user.id,display_name:ctcName(),score:score,
+    best_streak:meta.best_streak,hits:meta.hits,rounds:meta.rounds};
+   return fetch(CTC_SB_URL+"/rest/v1/call_close_scores?on_conflict=user_id",{method:"POST",
+    headers:{apikey:CTC_SB_KEY,Authorization:"Bearer "+s.access_token,"Content-Type":"application/json",
+     Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify(body)})
+   .then(r2=>{if(r2.ok)ctcLastPosted=score});})
+  .catch(()=>{});
  },1200);
 }
+function ctcRenderBoard(rows){
+ const list=$("boardList"),s=ctcCloud(),myId=s&&s.user?s.user.id:null;
+ if(!rows.length){list.innerHTML='<p class="note">No scores posted yet — be the first name on the board. 👑</p>';return;}
+ list.innerHTML=rows.map((r,i)=>{
+  const hit=r.rounds?Math.round(r.hits/r.rounds*100)+"%":"—";
+  const when=r.when?new Date(r.when).toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"America/Chicago"}):"";
+  return '<div class="boardRow'+(myId&&r.user_id===myId?" me":"")+'"><div class="boardRank">'+(i===0?"👑":(i+1))+'</div>'+
+   '<div><div class="boardName">'+(i===0?"👑 ":"")+ctcEsc(r.display_name)+(myId&&r.user_id===myId?' <span style="color:#ffe9a3">(you)</span>':"")+'</div><div class="boardMeta">🔥 best streak '+(r.best_streak||0)+' · '+hit+' hit rate · '+(r.rounds||0)+' calls'+(when?" · "+when:"")+'</div></div>'+
+   '<div class="boardScore">'+Number(r.score).toLocaleString()+'</div></div>'}).join("");
+}
+function ctcFetchJson(path,token){
+ return fetch(CTC_SB_URL+path,{headers:{apikey:CTC_SB_KEY,Authorization:"Bearer "+(token||CTC_SB_KEY)}})
+ .then(r=>r.text().then(t=>{let d=null;try{d=JSON.parse(t)}catch(e){}
+   if(!r.ok)throw new Error((d&&(d.code||d.message))||("HTTP "+r.status));return d}));}
 function ctcLoadBoard(){
  const list=$("boardList"),note=$("boardNote");if(!list)return;
  const s=ctcCloud();
  const local=stats.calls?("Your score: "+stats.score+" · best streak "+stats.best+" · "+Math.round(stats.wins/stats.calls*100)+"% hit rate"):"Play a round and put a score up.";
- note.textContent=s&&s.access_token?local+" · signed in — your best posts automatically.":local+" · 👀 guests can view the board — sign in free to post your score.";
+ note.textContent=s&&s.access_token?local+" · signed in — your best posts automatically.":local+" · 👀 everyone can view the board — sign in free to post your score.";
  list.innerHTML='<p class="note">Loading the board…</p>';
- fetch(CTC_SB_URL+"/rest/v1/call_close_scores?select=display_name,score,best_streak,hits,rounds,updated_at,user_id&order=score.desc,best_streak.desc,updated_at.asc&limit=25",
-  {headers:{apikey:CTC_SB_KEY,Authorization:"Bearer "+CTC_SB_KEY}})
- .then(r=>r.text().then(t=>{let d=null;try{d=JSON.parse(t)}catch(e){}
-   if(!r.ok)throw new Error((d&&(d.code||d.message))||("HTTP "+r.status));return d}))
+ /* Unified game_scores (public read, guests too); best per player. */
+ ctcFetchJson("/rest/v1/game_scores?select=display_name,score,meta,created_at,user_id&game=eq.call-close&order=score.desc,created_at.asc&limit=200",s&&s.access_token)
  .then(rows=>{
-  if(!Array.isArray(rows)||!rows.length){list.innerHTML='<p class="note">No scores posted yet — be the first name on the board. 👑</p>';return}
-  const myId=s&&s.user?s.user.id:null;
-  list.innerHTML=rows.map((r,i)=>{
-   const hit=r.rounds?Math.round(r.hits/r.rounds*100)+"%":"—";
-   const when=r.updated_at?new Date(r.updated_at).toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"America/Chicago"}):"";
-   return '<div class="boardRow'+(myId&&r.user_id===myId?" me":"")+'"><div class="boardRank">'+(i===0?"👑":(i+1))+'</div>'+
-    '<div><div class="boardName">'+ctcEsc(r.display_name)+'</div><div class="boardMeta">🔥 best streak '+r.best_streak+' · '+hit+' hit rate · '+r.rounds+' calls'+(when?" · "+when:"")+'</div></div>'+
-    '<div class="boardScore">'+Number(r.score).toLocaleString()+'</div></div>'}).join("");
+  const seen={},best=[];
+  (Array.isArray(rows)?rows:[]).forEach(r=>{if(r&&r.user_id&&!seen[r.user_id]){seen[r.user_id]=1;
+   const m=r.meta||{};best.push({display_name:r.display_name,score:r.score,user_id:r.user_id,
+    best_streak:m.best_streak||0,hits:m.hits||0,rounds:m.rounds||0,when:r.created_at});}});
+  if(best.length){ctcRenderBoard(best.slice(0,25));return;}
+  throw new Error("empty");
  })
- .catch(()=>{list.innerHTML='<p class="note">🏆 The public board lights up once its backend switch is flipped — your score still saves on this device meanwhile.</p>'});
+ .catch(()=>ctcFetchJson("/rest/v1/call_close_scores?select=display_name,score,best_streak,hits,rounds,updated_at,user_id&order=score.desc,best_streak.desc,updated_at.asc&limit=25",s&&s.access_token)
+  .then(rows=>ctcRenderBoard((Array.isArray(rows)?rows:[]).map(r=>({display_name:r.display_name,score:r.score,
+   user_id:r.user_id,best_streak:r.best_streak,hits:r.hits,rounds:r.rounds,when:r.updated_at}))))
+  .catch(()=>{list.innerHTML='<p class="note">🏆 The public board lights up once its backend switch is flipped — your score still saves on this device meanwhile.</p>'}));
 }
 $("boardBtn").onclick=()=>{save();showScreen("board");ctcLoadBoard()};
 $("boardRefreshBtn").onclick=ctcLoadBoard;
