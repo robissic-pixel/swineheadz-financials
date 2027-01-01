@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="shz-build" content="2026-12-31-v49-squares-pen">
+<meta name="shz-build" content="2027-01-01-v53-alert-well">
 <title>SwineHeadz Trading Factory — Live Crypto Charts, Liquidity Levels + News Wire</title>
 <meta name="description" content="🏭 SwineHeadz Trading Factory — every tool, one roof. Live BTC/ETH/SOL and TradFi charts, water-blue liquidity levels, Tetris block candles for members, and the News Wire. Install free on phone or desktop. Education only, not financial advice, DYOR.">
 <meta name="theme-color" content="#000000">
@@ -794,6 +794,39 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 #shopFrame,#tetrisFrame{height:min(82dvh,920px);min-height:600px}
 .v2Bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
 .v2Note{font-size:17px;line-height:1.5;color:var(--dim);font-weight:700}
+/* ===== v53-alert-well: Tetris Alert Well in Alert Board (tester match) ===== */
+.awWrap{margin:18px 0}
+.awPanel{border:2px solid var(--border);border-radius:22px;background:#101018;padding:18px 18px 14px;box-shadow:0 18px 44px rgba(0,0,0,.55)}
+.awHead{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.awHead b{letter-spacing:.14em;color:#c9c9d6;font-size:15px}
+.awCount{color:#ffb300;font-weight:900;font-family:"JetBrains Mono",monospace}
+.awWell{position:relative;height:250px;margin-top:14px;border:2px solid #262633;border-radius:18px;overflow:hidden;background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px),radial-gradient(ellipse at 50% 110%,#1a1a28,#08080f 70%);background-size:28px 28px,28px 28px,100% 100%}
+.awBrick{position:relative;display:block;width:74px;height:50px}
+.awCell{position:absolute;width:24px;height:24px;border-radius:4px;border:2px solid rgba(255,255,255,.35);box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.35)}
+.awBrick.long .awCell,.awMini.long .awCell{background:linear-gradient(180deg,#3dff8e,#12b76a)}
+.awBrick.short .awCell,.awMini.short .awCell{background:linear-gradient(180deg,#ff6b7a,#d81f36)}
+.awPill{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.82);color:#fff;border:2px solid #fff;border-radius:999px;padding:2px 9px;font-weight:900;font-size:13px;white-space:nowrap;text-shadow:0 1px 2px #000;z-index:2}
+.awEmpty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--dim);font-weight:800;padding:20px;text-align:center}
+.awCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px}
+.awCard{position:relative;border:2px solid var(--border);border-left:8px solid #12b76a;border-radius:20px;background:#14141f;padding:18px;overflow:hidden}
+.awCard.short{border-left-color:#ff3348}
+.awCardTop{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.awMini{position:relative;width:74px;height:50px;flex:0 0 74px}
+.awDir{border-radius:12px;padding:8px 14px;font-weight:900;color:#06130c;background:linear-gradient(180deg,#3dff8e,#12b76a)}
+.awCard.short .awDir{background:linear-gradient(180deg,#ff6b7a,#d81f36);color:#fff}
+.awTicker{font-size:34px;font-weight:900;letter-spacing:.02em}
+.awKind{color:#b9b9c9;font-weight:800;margin:10px 0 4px}
+.awTime{color:#9a9ab0;font-family:"JetBrains Mono",monospace;text-align:right}
+.awBadge{display:inline-block;margin-top:10px;border-radius:999px;padding:6px 14px;font-weight:900;background:#2a2a38;color:#d8d8e6}
+.awBadge.club{background:linear-gradient(180deg,#ffd95e,#e8a812);color:#2a1d04}
+.awMsg{font-size:19px;line-height:1.55;margin:14px 0}
+.awFoot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.awTo{color:#2ee6a8;font-weight:900}.awCard.short .awTo{color:#ff6b7a}
+.awTrig{color:#9a9ab0;font-family:"JetBrains Mono",monospace}
+.awDiscord{color:#38bdf8;font-weight:900;text-decoration:none}
+.awLock{color:#ffb300;font-weight:900;margin:14px 0}
+@media(max-width:560px){.awWell{height:210px}.awPanel{padding:14px 12px}.awTicker{font-size:28px}.awMsg{font-size:17px}}
+
 /* ===== v49-squares-pen: 🏈 Squares in the Pen (Super Bowl LXI) ===== */
 .sqSection{margin:0 0 18px;border:2px solid #d8c77e;border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 50% -10%,#2e7d46 0,#17482a 42%,#0b2919 72%,#06120b 100%);box-shadow:0 18px 44px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.35);position:relative}
 .sqSection::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(182,255,184,.16) 46%,rgba(255,255,255,.10) 52%,transparent 66%);pointer-events:none}
@@ -1327,7 +1360,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <p style="font-size:18px;font-weight:900;margin:10px 0"><a href="#music" id="footerMusic" style="color:var(--gold)">📻 SwineHeadz Music — boombox <span class="newBadge">NEW</span></a></p>
 <p style="font-size:18px;font-weight:900;margin:10px 0"><a href="#suggestionBox" id="footerSugg" style="color:var(--gold)">💡 Suggestion Box — tell us what to build next</a></p>
 <p style="font-size:18px;font-weight:900;margin:10px 0"><a href="#tipPig" id="footerTip" style="color:var(--gold)">🐷 Tip the Pig — feed the pig, fuel the Factory</a></p>
-<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2027-01-01-v52-tetris-toggle-front (✕ EXIT always visible in every game + Squares, fullscreen keeps back bar, browser-back closes game; v49 Squares in Pen carried) (🏈 Squares live in the Pen: Super Bowl LXI glossy-green board, secret unlock, hidden secret-compartment payment, theme switcher, owner admin ?admin=1 — backend paused, sample-safe, no square claimed until Whop checkout + owner confirmation; 🕹️ Game Room, pencil + COPPER + chat-media, Slop Market, Tetris Alerts teaser, water-blue liquidity carried; installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
+<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2027-01-01-v53-alert-well (🧱 Alert Well in the Alert Board: today's stack bricks + cards, guest teaser direction/ticker/time, paid/owner full levels; v52 Tetris toggle front carried) (✕ EXIT always visible in every game + Squares, fullscreen keeps back bar, browser-back closes game; v49 Squares in Pen carried) (🏈 Squares live in the Pen: Super Bowl LXI glossy-green board, secret unlock, hidden secret-compartment payment, theme switcher, owner admin ?admin=1 — backend paused, sample-safe, no square claimed until Whop checkout + owner confirmation; 🕹️ Game Room, pencil + COPPER + chat-media, Slop Market, Tetris Alerts teaser, water-blue liquidity carried; installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
 </footer>
 </main>
 
@@ -1407,7 +1440,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <div id="toast" role="status"></div>
 
 <script>
-const SHZ_BUILD="2026-12-31-pencil-v45";
+const SHZ_BUILD="2027-01-01-v53-alert-well";
 /* 📊 Own analytics queue stub (v40): hooks fire before the cloud block
    loads; it drains this queue. Anonymous session + referrer domain only,
    no fingerprinting, no third-party trackers. */
@@ -2841,7 +2874,7 @@ function render(){if(!feed)return;hideBrickLoader();document.body.classList.togg
 // ---- Teaser views: each module tile goes to ITS OWN teaser (Robissic Dec 29) ----
 const TEASER_META={alerts:{icon:"🚨",name:"Alert Board"},setups:{icon:"🎯",name:"Daily Setups"},slop:{icon:"🥣",name:"The Slop Report"}};
 function openTeaser(kind){
- if(!currentUser()){openAuth("signup","Sign up free to open the "+TEASER_META[kind].name+" teaser, your Member Desk, and saving — right here, no payment.");return}
+ if(kind!=="alerts"&&!currentUser()){openAuth("signup","Sign up free to open the "+TEASER_META[kind].name+" teaser, your Member Desk, and saving — right here, no payment.");return}
  showView(kind)}
 function teaserUpsell(kind){
  const u=currentUser(),plan=u?.plan||"free",paid=plan==="paid"||plan==="owner";
@@ -2856,22 +2889,53 @@ function teaserShell(kind,inner){
  <section class="teaserHero"><div class="eyebrow fm">✨ FREE TEASER · ${currentUser()?.plan==="paid"?"💎 PAID":currentUser()?.plan==="owner"?"👑 OWNER":"🆓 FREE PLAN"}</div>${inner}
  <p class="stamp" style="margin-top:14px">⚠ Not financial advice — education only, DYOR. Snapshot as of ${feed?ct(feed.generatedAt):"—"} · refreshes every 15 min.</p></section>
  ${teaserUpsell(kind)}`}
+
+/* ---- 🧱 ALERT WELL (v53): tester-matching stack in the Alert Board ---- */
+function awTeaserAlerts(){
+ const t=(feed?.alertsTeaser&&feed.alertsTeaser.length)?feed.alertsTeaser:(feed?.alerts||[]);
+ return t.slice(-24).map(a=>({ticker:a.ticker,direction:a.direction==="short"?"short":"long",kind:a.kind||"alert",triggerId:a.triggerId||a.trigger_id||"",firedAtCT:a.firedAtCT||a.fired_at||a.firedAt||null}));
+}
+function awTime(t){if(!t)return"—";const d=new Date(t);return isNaN(d)?"—":d.toLocaleString("en-US",{timeZone:"America/Chicago",month:"short",day:"numeric"})+" at "+d.toLocaleString("en-US",{timeZone:"America/Chicago",hour:"numeric",minute:"2-digit"})+" CT"}
+function awKind(k){return k==="fbreak"?"15m fractal break":k==="rsi"?"4H RSI cross":k==="grab"?"liquidity grab":k==="price"?"price cross":String(k||"alert")}
+const AW_SHAPES=[[[0,1],[1,1],[2,1],[1,0]],[[0,0],[1,0],[1,1],[2,1]],[[0,1],[1,1],[1,0],[2,0]],[[0,0],[0,1],[1,1],[2,1]],[[1,0],[1,1],[2,1],[0,1]],[[0,0],[1,0],[0,1],[1,1]]];
+function awBrick(a,mini){
+ let h=0;const t=String(a.ticker||"");for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;
+ const cells=AW_SHAPES[h%AW_SHAPES.length].map(([x,y])=>`<span class="awCell" style="left:${x*24}px;top:${y*24}px"></span>`).join("");
+ return `<span class="${mini?"awMini":"awBrick"} ${a.direction}" aria-hidden="true">${cells}<span class="awPill">${jdEsc(t)}${a.direction==="long"?"⬆":"⬇"}</span></span>`;
+}
+function awFmtPx(v){const n=Number(v);return isFinite(n)?"$"+(Math.abs(n)>=100?n.toLocaleString("en-US",{maximumFractionDigits:2}):n.toFixed(4).replace(/0+$/,"").replace(/\.$/,"")):"—"}
+function awCard(a,full){
+ const pot=a.potential_pct??a.potentialPct;
+ const msg=a.message||(full?`${a.ticker} ${awKind(a.kind)} — confirmed close ${a.direction==="long"?"above":"below"} ${awFmtPx(a.break_close??a.priceAtFire)} (4H target ${awFmtPx(a.target_4h??a.target)}${pot!=null?", ~"+Number(pot).toFixed(2)+"%":""}).`:"");
+ const acct=a.account?String(a.account).replace(/\s*#\d{6,}\b/g,""):"";
+ return `<article class="awCard ${a.direction}"><div class="awCardTop">${awBrick(a,true)}<span class="awDir">${a.direction==="long"?"🟢⬆️ LONG":"🔴⬇️ SHORT"}</span><span class="awTicker">${jdEsc(a.ticker)}</span></div>
+ <div class="awKind">${jdEsc(awKind(a.kind))}</div><div class="awTime">${awTime(a.firedAtCT||a.fired_at||a.firedAt)}</div>
+ ${full&&pot!=null?`<span class="awBadge ${Number(pot)>=5?"club":""}">${Number(pot)>=5?"⭐ 5% CLUB":Number(pot).toFixed(2)+"% potential · under 5% filter"}</span>`:""}
+ ${full?`<p class="awMsg">${jdEsc(String(msg).replace(/\s*#\d{6,}\b/g,""))}</p>`:`<p class="awLock">🔒 Direction, ticker + time free — entry, target + invalidation levels are paid/owner.</p>`}
+ <div class="awFoot">${acct?`<span class="awBadge">${jdEsc(acct)}</span>`:""}${full&&pot!=null?`<span class="awTo">${Number(pot).toFixed(1)}% to target</span>`:""}${a.triggerId||a.trigger_id?`<span class="awTrig">[${jdEsc(a.triggerId||a.trigger_id)}]</span>`:""}${full&&(a.discord_url||a.discordUrl)?`<a class="awDiscord" href="${jdEsc(a.discord_url||a.discordUrl)}" target="_blank" rel="noreferrer">Discord ↗</a>`:""}</div></article>`;
+}
+function alertWellHtml(alerts,full){
+ const list=(alerts||[]).slice(-24);
+ const bricks=list.map((a,i)=>{const col=i%4,row=Math.floor(i/4);
+  return `<span style="position:absolute;left:${12+col*24}%;bottom:${12+row*56}px;transform:translateX(-50%)">${awBrick(a,false)}</span>`}).join("");
+ const cards=[...list].reverse().map(a=>awCard(a,full)).join("");
+ return `<div class="awWrap" id="awWrap"><section class="awPanel" aria-label="Alert Well — today's stack">
+ <div class="awHead"><b>ALERT WELL — TODAY'S STACK</b><span class="awCount">${list.length} brick${list.length===1?"":"s"} · ${list.length} alert${list.length===1?"":"s"}</span></div>
+ <div class="awWell">${list.length?bricks:`<div class="awEmpty">No bricks yet today — the next fire drops here 🧱</div>`}</div></section>
+ ${cards?`<div class="awCards">${cards}</div>`:""}</div>`;
+}
 function renderTeaser(kind){
  const box=$(kind+"Teaser");if(!box)return;
  if(kind==="slop"){renderSlop(box);return}
  if(kind==="setups"){renderSetups(box);return}
- if(!currentUser()){box.innerHTML=teaserShell(kind,`<h2 class="fd teaserBig">${TEASER_META[kind].icon} ${TEASER_META[kind].name}</h2><p class="teaserMeta">Sign up free to open this teaser.</p>`);wireTeaser(box);return}
+ if(kind!=="alerts"&&!currentUser()){box.innerHTML=teaserShell(kind,`<h2 class="fd teaserBig">${TEASER_META[kind].icon} ${TEASER_META[kind].name}</h2><p class="teaserMeta">Sign up free to open this teaser.</p>`);wireTeaser(box);return}
  if(!feed){box.innerHTML=teaserShell(kind,`<h2 class="fd teaserBig">${TEASER_META[kind].icon} ${TEASER_META[kind].name}</h2><p class="teaserMeta">Pulling the latest snapshot…</p>`);wireTeaser(box);return}
  let inner="";
  if(kind==="alerts"){
-  const a=feed.alerts?.[0];
-  inner=a?`<h2 class="fd teaserBig">🚨 Latest fire</h2>
-   <div class="teaserBig ${a.direction==="long"?"up":"dn"}">${a.direction==="long"?"🟢⬆️":"🔴⬇️"} ${jdEsc(a.ticker)} ${jdEsc(String(a.direction||"").toUpperCase())}</div>
-   <p class="teaserMeta">🕐 Fired ${ct(a.firedAtCT||a.firedAt)}${a.kind?` · ${jdEsc(a.kind==="fbreak"?"15m fractal break":a.kind)}`:""}${a.potentialPct?` · ~${Number(a.potentialPct).toFixed(1)}% measured potential`:""}</p>
-   <p class="teaserMeta">That's the free teaser — direction, ticker, time. Entry levels, invalidation and every fire on the board are paid.</p>
-   <div class="teaserRows"><div class="teaserRow"><span>🚨 Fires on the board</span><b>${feed.alertCount??feed.alerts.length}</b></div>
-   <div class="teaserRow"><span>🕐 Latest fire</span><b>${ct(feed.latestFireAtCT||a.firedAtCT||a.firedAt)}</b></div></div>`
-  :`<h2 class="fd teaserBig">🚨 Alert Board</h2><p class="teaserMeta">No fire in the latest snapshot yet — next 15-min refresh carries it.</p>`;
+  const full=isFull();
+  inner=`<h2 class="fd teaserBig">🚨 Alert <span class="accent">Board</span></h2>
+   <p class="teaserMeta">Every fire drops a brick in the Well — green ⬆ long, red ⬇ short. ${full?"💎 Full levels on every card below.":"✨ Free teaser: <b>direction, ticker + time</b>. Entry levels, invalidation and targets are paid/owner."}</p>`
+   +alertWellHtml(awTeaserAlerts(),false);
  }else if(kind==="setups"){
   const z=feed.setups||{};
   inner=`<h2 class="fd teaserBig">🎯 ${jdEsc(z.headline||"Daily Trade Setups")}</h2>
@@ -3045,6 +3109,11 @@ function fillPaidFull(kind){
  window.__shzCloud.paidContent(kind).then(row=>{
   if(!row){done(`<p class="teaserMeta">Paid lane is attached — tonight's full edition publishes here once the publisher lane is switched on. Until then: member app.</p><a class="bGold fd" style="display:inline-block;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:900" href="${MEMBER}" target="_blank" rel="noreferrer">Open full member app ↗</a>`);return}
   const pay=row.payload||{};
+  if(kind==="alerts"&&Array.isArray(pay.alerts)&&pay.alerts.length){
+   const wrap=document.getElementById("awWrap");
+   const fullAlerts=pay.alerts.map(a=>({...a,triggerId:a.trigger_id||a.triggerId||"",firedAtCT:a.fired_at||a.firedAtCT}));
+   if(wrap)wrap.outerHTML=alertWellHtml(fullAlerts,true);
+   done(`<p class="teaserMeta"><b class="gold">${jdEsc(pay.headline||"Full Alert Board")}</b> · ${jdEsc(row.edition_date||"")} — full levels on the cards above.</p>`);return}
   const body=pay.body||pay.text||"";
   const items=Array.isArray(pay.items)?pay.items:[];
   done(`<p class="teaserMeta"><b class="gold">${jdEsc(pay.headline||TEASER_META[kind].name)}</b> · ${jdEsc(row.edition_date||"")}</p>`+
@@ -3441,7 +3510,7 @@ function renderGameRoom(){
 }
 function tetrisTeaserAlerts(){
  /* Teaser ONLY: strip every level field before it leaves this page. */
- return (feed?.alerts||[]).slice(0,12).map(a=>({ticker:a.ticker,direction:a.direction==="short"?"short":"long",kind:a.kind||"alert",fired_at:a.firedAtCT||a.firedAt||null,teaser:true}));
+ return awTeaserAlerts().slice(-12).map(a=>({ticker:a.ticker,direction:a.direction==="short"?"short":"long",kind:a.kind||"alert",fired_at:a.firedAtCT||a.firedAt||null,teaser:true}));
 }
 function postTetris(alerts,full,note){
  const frame=$("tetrisFrame");if(!frame?.contentWindow)return;
@@ -3477,8 +3546,8 @@ function renderDock(){const u=currentUser();
  const BRICKS=[["#2ee6a8","#a7ffe0","#0b8a66"],["#e8b33c","#ffe9a3","#b87a00"],["#ff1f2d","#ffb3ba","#8f0f1a"],["#38bdf8","#bae6fd","#0369a1"],["#ff2e88","#ffb3d1","#9d0f52"],["#a855f7","#e2b8ff","#6d1bb8"],["#f0522e","#ffb59d","#9a2c12"],["#7CFC00","#d8ffb0","#3f7a00"]];
  const plan=u?.plan||"free",full=plan==="paid"||plan==="owner";
  $("dock").innerHTML=MODULES.map(([n,l,k],ix)=>{const sp=n.indexOf(" "),icon=sp>0?n.slice(0,sp):"🧱",label=sp>0?n.slice(sp+1):n,b=BRICKS[ix%BRICKS.length];
-  const locked=k==="The Desk"?plan!=="owner":k==="The Pen"?!u:((l===1&&!full)||(l===2&&!u));
-  const tag=k==="Game Room"?"🟢 FREE TO PLAY · 🏆 PUBLIC SCORES":k==="Tetris Alerts"?(full?"💎 FULL LEVELS":"✨ FREE TEASER"):k==="Slop Market"?(full?"💎 1 SLOT / 7D":"🟢 BROWSE FREE"):k==="The Desk"?(plan==="owner"?"👑 OWNER · OPEN":"🔒 OWNER ONLY"):k==="Stream Ticker"||k==="Music"||k==="Live Chat"?"🟢 LIVE · FREE":k==="The Pen"?(u?(full?(plan==="owner"?"👑 OWNER · OPEN":"💎 PAID · OPEN"):"✨ FREE · OPEN"):"🔒 SIGN UP FREE"):l===0?"🟢 LIVE":l===2?(u?(full?(plan==="owner"?"👑 OWNER":"💎 PAID"):"✨ FREE TEASER"):"🔒 SIGN UP FREE"):(full?(plan==="owner"?"👑 OWNER · OPEN":"💎 PAID · OPEN"):(u?"🔒 PAID MEMBERS":"🔒 MEMBERS ONLY"));
+  const locked=k==="The Desk"?plan!=="owner":k==="The Pen"?!u:k==="Alert Board"?false:((l===1&&!full)||(l===2&&!u));
+  const tag=k==="Game Room"?"🟢 FREE TO PLAY · 🏆 PUBLIC SCORES":k==="Tetris Alerts"||k==="Alert Board"?(full?"💎 FULL LEVELS":"✨ FREE TEASER"):k==="Slop Market"?(full?"💎 1 SLOT / 7D":"🟢 BROWSE FREE"):k==="The Desk"?(plan==="owner"?"👑 OWNER · OPEN":"🔒 OWNER ONLY"):k==="Stream Ticker"||k==="Music"||k==="Live Chat"?"🟢 LIVE · FREE":k==="The Pen"?(u?(full?(plan==="owner"?"👑 OWNER · OPEN":"💎 PAID · OPEN"):"✨ FREE · OPEN"):"🔒 SIGN UP FREE"):l===0?"🟢 LIVE":l===2?(u?(full?(plan==="owner"?"👑 OWNER":"💎 PAID"):"✨ FREE TEASER"):"🔒 SIGN UP FREE"):(full?(plan==="owner"?"👑 OWNER · OPEN":"💎 PAID · OPEN"):(u?"🔒 PAID MEMBERS":"🔒 MEMBERS ONLY"));
   return `<button class="mod fd ${locked?"locked":""}" data-m="${k}" style="--brick:${b[0]};--brickHi:${b[1]};--brickLo:${b[2]}"><span class="modIcon" aria-hidden="true">${icon}</span><span>${label}${["Music","Live Chat","Game Room","Tetris Alerts","Slop Market"].includes(k)?' <span class="newBadge">NEW</span>':""} <small class="fm">${tag}</small></span></button>`}).join("");
  document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{
   const m=b.dataset.m;
