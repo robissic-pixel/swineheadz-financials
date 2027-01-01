@@ -840,6 +840,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 .grName{flex:1;min-width:0;font-weight:900;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .grMeta{font-size:14px;color:var(--dim);font-weight:700;white-space:normal}
 .grScore{font-weight:900;font-size:21px;color:#ffe9a3}
+#grPlayer:fullscreen,#sqPlayer:fullscreen{background:#050505;overflow:auto;padding:10px}#grPlayer:fullscreen .v2Frame,#sqPlayer:fullscreen .v2Frame{height:calc(100dvh - 96px)!important}
 .grPlayerBar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
 .grPlayerTitle{flex:1;min-width:170px;font-size:28px;font-weight:900}
 /* Liquidity water-blue: deep navy -> bright cyan (bands/lines/pills/panel/totals/legend/toggle).
@@ -1071,7 +1072,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <h2 class="fd">SWINEHEADZ <span class="sqGold">SQUARES</span></h2>
 <p class="sqMeta">Secure your square. Support the network. Win every quarter. Tap the secret squares on the locked board to unlock prices &amp; the live board — then claim on Whop.</p>
 <div class="sqTickets"><span class="sqTicket sqSilver">🥈 SILVER BOARD · $10 / SQUARE</span><span class="sqTicket sqGoldT">🥇 GOLD BOARD · $20 / SQUARE</span></div>
-<div class="sqBtns"><button type="button" class="sqOpen" id="sqOpen">▶ OPEN SQUARES</button><a class="sqGhost" href="pen/squares.html?v=v49-squares-pen" target="_blank" rel="noopener">⛶ Full-screen board ↗</a><a class="sqGhost" href="pen/squares.html?admin=1&amp;v=v49-squares-pen" target="_blank" rel="noopener">👑 Owner admin</a></div>
+<div class="sqBtns"><button type="button" class="sqOpen" id="sqOpen">▶ OPEN SQUARES</button><a class="sqGhost" href="pen/squares.html?v=v50-exit" target="_blank" rel="noopener">⛶ Full-screen board ↗</a><a class="sqGhost" href="pen/squares.html?admin=1&amp;v=v49-squares-pen" target="_blank" rel="noopener">👑 Owner admin</a></div>
 </div>
 <div id="sqPlayer" hidden>
 <div class="sqPlayerBar"><button class="pill fd backBtn" id="sqBack" style="min-height:52px">← Back to the Pen</button>
@@ -1325,7 +1326,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <p style="font-size:18px;font-weight:900;margin:10px 0"><a href="#music" id="footerMusic" style="color:var(--gold)">📻 SwineHeadz Music — boombox <span class="newBadge">NEW</span></a></p>
 <p style="font-size:18px;font-weight:900;margin:10px 0"><a href="#suggestionBox" id="footerSugg" style="color:var(--gold)">💡 Suggestion Box — tell us what to build next</a></p>
 <p style="font-size:18px;font-weight:900;margin:10px 0"><a href="#tipPig" id="footerTip" style="color:var(--gold)">🐷 Tip the Pig — feed the pig, fuel the Factory</a></p>
-<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-31-v49-squares-pen (🏈 Squares live in the Pen: Super Bowl LXI glossy-green board, secret unlock, Silver $10 / Gold $20 Whop claim links, theme switcher, owner admin ?admin=1 — backend paused, sample-safe, no square claimed until Whop checkout + owner confirmation; 🕹️ Game Room, pencil + COPPER + chat-media, Slop Market, Tetris Alerts teaser, water-blue liquidity carried; installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
+<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-31-v50-game-exit (✕ EXIT always visible in every game + Squares, fullscreen keeps back bar, browser-back closes game; v49 Squares in Pen carried) (🏈 Squares live in the Pen: Super Bowl LXI glossy-green board, secret unlock, Silver $10 / Gold $20 Whop claim links, theme switcher, owner admin ?admin=1 — backend paused, sample-safe, no square claimed until Whop checkout + owner confirmation; 🕹️ Game Room, pencil + COPPER + chat-media, Slop Market, Tetris Alerts teaser, water-blue liquidity carried; installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
 </footer>
 </main>
 
@@ -3413,11 +3414,15 @@ function grOpenGame(key){
  $("grTitle").textContent=g.title;
  const frame=$("arcadeFrame"),plan=v2Plan();
  frame.title=g.title+" — Game Room";
- frame.src=g.file+"?plan="+encodeURIComponent(plan)+"&v=v48-gameroom";
+ frame.src=g.file+"?plan="+encodeURIComponent(plan)+"&v=v50-exit";
  try{window.shzTrack("tool_open","gameroom-"+key)}catch(e){}
+ try{history.pushState({shzGame:key},"","#gameroom")}catch(e){}
  $("grPlayer").scrollIntoView({behavior:"smooth",block:"start"});
 }
+window.addEventListener("message",e=>{if(e.data&&e.data.shzExitGame){if(grCurrent){grCloseGame()}else{try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen()}catch(err){}const p=$("sqPlayer");if(p&&!p.hidden)p.hidden=true}}});
+window.addEventListener("popstate",()=>{if(grCurrent)grCloseGame()});
 function grCloseGame(){
+ try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen()}catch(e){}
  grCurrent=null;
  const frame=$("arcadeFrame");
  try{frame.src="about:blank"}catch(e){}
@@ -3462,10 +3467,10 @@ document.addEventListener("click",e=>{
  const grBoard=e.target.closest?.("[data-gr-board]");if(grBoard){grShowBoard(grBoard.dataset.grBoard);return}
  if(e.target.closest?.("[data-gr-close-board]")){$("grBoardPanel").hidden=true;return}
  if(e.target.closest?.("#grBack")){grCloseGame();return}
- if(e.target.closest?.("#sqOpen")){const p=$("sqPlayer"),f=$("sqFrame");if(p&&f){p.hidden=false;if(!f.getAttribute("src"))f.src="pen/squares.html?v=v49-squares-pen";p.scrollIntoView({behavior:"smooth",block:"start"})}return}
- if(e.target.closest?.("#sqBack")){const p=$("sqPlayer");if(p)p.hidden=true;return}
- if(e.target.closest?.("#sqFull")){const f=$("sqFrame");try{(f.requestFullscreen||f.webkitRequestFullscreen)?.call(f)}catch(err){}return}
- if(e.target.closest?.("#arcadeFull")){const f=$("arcadeFrame");try{(f.requestFullscreen||f.webkitRequestFullscreen)?.call(f)}catch(err){}}
+ if(e.target.closest?.("#sqOpen")){const p=$("sqPlayer"),f=$("sqFrame");if(p&&f){p.hidden=false;if(!f.getAttribute("src"))f.src="pen/squares.html?v=v50-exit";p.scrollIntoView({behavior:"smooth",block:"start"})}return}
+ if(e.target.closest?.("#sqBack")){try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen()}catch(err){}const p=$("sqPlayer");if(p)p.hidden=true;return}
+ if(e.target.closest?.("#sqFull")){const f=$("sqPlayer");try{(f.requestFullscreen||f.webkitRequestFullscreen)?.call(f)}catch(err){}return}
+ if(e.target.closest?.("#arcadeFull")){const f=$("grPlayer");try{(f.requestFullscreen||f.webkitRequestFullscreen)?.call(f)}catch(err){}}
 });
 function renderDock(){const u=currentUser();
  const BRICKS=[["#2ee6a8","#a7ffe0","#0b8a66"],["#e8b33c","#ffe9a3","#b87a00"],["#ff1f2d","#ffb3ba","#8f0f1a"],["#38bdf8","#bae6fd","#0369a1"],["#ff2e88","#ffb3d1","#9d0f52"],["#a855f7","#e2b8ff","#6d1bb8"],["#f0522e","#ffb59d","#9a2c12"],["#7CFC00","#d8ffb0","#3f7a00"]];

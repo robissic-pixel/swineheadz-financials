@@ -1779,4 +1779,8 @@ window.SHZScores=(function(){
 })();
 </script>
 <script></script>
+
+<style>#shzExitBtn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:10px;z-index:2147483647;min-height:48px;padding:10px 16px;border:2px solid #ffe9a3;border-radius:999px;background:rgba(10,10,16,.92);color:#ffe9a3;font:900 16px Archivo,system-ui,sans-serif;box-shadow:0 6px 22px rgba(0,0,0,.65);cursor:pointer;touch-action:manipulation}#shzExitBtn:active{transform:scale(.96)}</style>
+<button id="shzExitBtn" type="button" aria-label="Exit game, back to site">✕ EXIT</button>
+<script>(function(){var b=document.getElementById('shzExitBtn');b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen()}catch(_){}if(window.self!==window.top){try{window.parent.postMessage({shzExitGame:true},'*')}catch(_){}}else if(history.length>1){history.back()}else{location.href='../#gameroom'}},true)})();</script>
 </body></html>
