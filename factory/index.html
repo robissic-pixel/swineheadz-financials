@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta name="shz-build" content="2026-12-31-v48-gameroom">
+<meta name="shz-build" content="2026-12-31-v49-squares-pen">
 <title>SwineHeadz Trading Factory — Live Crypto Charts, Liquidity Levels + News Wire</title>
 <meta name="description" content="🏭 SwineHeadz Trading Factory — every tool, one roof. Live BTC/ETH/SOL and TradFi charts, water-blue liquidity levels, Tetris block candles for members, and the News Wire. Install free on phone or desktop. Education only, not financial advice, DYOR.">
 <meta name="theme-color" content="#000000">
@@ -793,6 +793,28 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 #shopFrame,#tetrisFrame{height:min(82dvh,920px);min-height:600px}
 .v2Bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
 .v2Note{font-size:17px;line-height:1.5;color:var(--dim);font-weight:700}
+/* ===== v49-squares-pen: 🏈 Squares in the Pen (Super Bowl LXI) ===== */
+.sqSection{margin:0 0 18px;border:2px solid #d8c77e;border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 50% -10%,#2e7d46 0,#17482a 42%,#0b2919 72%,#06120b 100%);box-shadow:0 18px 44px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.35);position:relative}
+.sqSection::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(182,255,184,.16) 46%,rgba(255,255,255,.10) 52%,transparent 66%);pointer-events:none}
+.sqTile{position:relative;padding:20px 18px 16px;text-align:center}
+.sqEyebrow{color:#ffe9a8;font-weight:900;letter-spacing:.14em;font-size:12px}
+.sqTile h2{margin:6px 0 4px;font-size:clamp(34px,8vw,56px);line-height:1;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.45),0 0 26px rgba(255,217,77,.35)}
+.sqTile h2 .sqGold{background:linear-gradient(180deg,#fff,#ffe9a8 45%,#e6c65c 70%,#8a6414);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sqMeta{color:#e8f3df;font-weight:700;font-size:16px;line-height:1.5;max-width:720px;margin:8px auto 0}
+.sqTickets{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.sqTicket{padding:10px 16px;border-radius:12px;font-weight:900;font-family:Archivo,system-ui,sans-serif;box-shadow:inset 0 1px 0 #fff,0 8px 18px rgba(0,0,0,.45)}
+.sqSilver{background:linear-gradient(160deg,#f4f4eb,#c9cec4 55%,#a9afa8);color:#1c241c}
+.sqGoldT{background:linear-gradient(160deg,#f7e39a,#e8ce83 50%,#98712a);color:#2a1d04}
+.sqBtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.sqOpen{flex:1 1 220px;max-width:360px;min-height:58px;border:0;border-radius:14px;background:linear-gradient(180deg,#fff3b0,#e6c65c 50%,#a67c24);color:#241a04;font-family:Archivo,system-ui,sans-serif;font-weight:900;font-size:20px;cursor:pointer;box-shadow:0 5px #61471a,0 12px 28px rgba(0,0,0,.55),inset 0 1px 0 #fff}
+.sqOpen:active{transform:scale(.97)}
+.sqGhost{min-height:58px;padding:0 18px;border:2px solid rgba(255,233,168,.75);border-radius:14px;background:rgba(4,21,11,.65);color:#ffe9a8;font-family:Archivo,system-ui,sans-serif;font-weight:900;font-size:16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.sqNote{position:relative;color:#cfe3c2;font-size:13px;font-weight:700;line-height:1.55;padding:0 18px 16px;text-align:center;max-width:760px;margin:0 auto}
+#sqPlayer{position:relative;padding:0 12px 14px}
+.sqPlayerBar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 12px}
+.sqPlayerTitle{flex:1;text-align:center;font-weight:900;font-size:20px;color:#ffe9a8}
+#sqFrame{height:min(86dvh,980px);min-height:620px;background:#06120b}
+@media(max-width:560px){.sqTile{padding:16px 12px 12px}#sqFrame{min-height:560px;height:84dvh}.sqGhost{flex:1;justify-content:center}}
 /* ===== v48-gameroom: 🕹️ Game Room hub (tile next to the Pen) ===== */
 .topNav button[data-view="arcade"]{background-image:radial-gradient(rgba(0,0,0,.25) 1.2px,transparent 1.8px),linear-gradient(160deg,#6d1bb8,#3a0a63 55%,#15032b);background-size:11px 11px,100% 100%}
 .topNav button[data-view="arcade"].on{background-image:radial-gradient(rgba(0,0,0,.22) 1.2px,transparent 1.8px),linear-gradient(160deg,#e9c6ff,#a855f7 48%,#6d1bb8);background-size:11px 11px,100% 100%;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);box-shadow:inset 0 3px 3px rgba(255,255,255,.8),inset 0 -5px 6px rgba(0,0,0,.4),0 0 20px rgba(168,85,247,.75)}
@@ -1042,7 +1064,24 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 </section>
 
 <section id="journalView" class="view" aria-label="Journal Desk"><div id="journalDesk"></div></section>
-<section id="penView" class="view" aria-label="The Pen"><div id="penBoard"></div><div class="chatDrop" data-chat-drop="pen" aria-label="Factory Live Chat dropdown"></div></section>
+<section id="penView" class="view" aria-label="The Pen">
+<section class="sqSection" aria-label="SwineHeadz Squares — Super Bowl LXI">
+<div class="sqTile">
+<div class="sqEyebrow fm">🏈 THE PEN · 🏆 SUPER BOWL LXI · 100 SQUARES · WINNER EVERY QUARTER</div>
+<h2 class="fd">SWINEHEADZ <span class="sqGold">SQUARES</span></h2>
+<p class="sqMeta">Secure your square. Support the network. Win every quarter. Tap the secret squares on the locked board to unlock prices &amp; the live board — then claim on Whop.</p>
+<div class="sqTickets"><span class="sqTicket sqSilver">🥈 SILVER BOARD · $10 / SQUARE</span><span class="sqTicket sqGoldT">🥇 GOLD BOARD · $20 / SQUARE</span></div>
+<div class="sqBtns"><button type="button" class="sqOpen" id="sqOpen">▶ OPEN SQUARES</button><a class="sqGhost" href="pen/squares.html?v=v49-squares-pen" target="_blank" rel="noopener">⛶ Full-screen board ↗</a><a class="sqGhost" href="pen/squares.html?admin=1&amp;v=v49-squares-pen" target="_blank" rel="noopener">👑 Owner admin</a></div>
+</div>
+<div id="sqPlayer" hidden>
+<div class="sqPlayerBar"><button class="pill fd backBtn" id="sqBack" style="min-height:52px">← Back to the Pen</button>
+<div class="sqPlayerTitle fd">🏈 Squares · Super Bowl LXI</div>
+<button class="pill fd" id="sqFull" style="background:linear-gradient(135deg,#2e7d46,#e6c65c);color:#241a04;border-color:#ffe9a8;font-weight:900;min-height:52px">⛶ Full screen</button></div>
+<iframe class="v2Frame" id="sqFrame" title="SwineHeadz Squares — Super Bowl LXI" loading="lazy" allow="fullscreen"></iframe>
+</div>
+<p class="sqNote">⚠️ Backend paused, sample-safe: board taps hold on your device only and admin names are labeled SAMPLE — no square is claimed until Whop checkout + owner confirmation. Theme switcher inside: 🏆 Super Bowl LXI (default) / 🏈 Classic Silver-Gold.</p>
+</section>
+<div id="penBoard"></div><div class="chatDrop" data-chat-drop="pen" aria-label="Factory Live Chat dropdown"></div></section>
 <section id="alertsView" class="view" aria-label="Alert Board teaser"><div id="alertsTeaser"></div></section>
 <section id="setupsView" class="view" aria-label="Daily Setups teaser"><div id="setupsTeaser"></div></section>
 <section id="slopView" class="view" aria-label="Slop Report teaser"><div id="slopTeaser"></div></section>
@@ -1286,7 +1325,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <p style="font-size:18px;font-weight:900;margin:10px 0"><a href="#music" id="footerMusic" style="color:var(--gold)">📻 SwineHeadz Music — boombox <span class="newBadge">NEW</span></a></p>
 <p style="font-size:18px;font-weight:900;margin:10px 0"><a href="#suggestionBox" id="footerSugg" style="color:var(--gold)">💡 Suggestion Box — tell us what to build next</a></p>
 <p style="font-size:18px;font-weight:900;margin:10px 0"><a href="#tipPig" id="footerTip" style="color:var(--gold)">🐷 Tip the Pig — feed the pig, fuel the Factory</a></p>
-<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-31-v48-gameroom (🕹️ Game Room tile next to the Pen: Call the Close + THE POOL HALL, both top-score boards public for everyone incl. guests, signed-in scores auto-log; pencil + COPPER + chat-media + Call the Close public Top Scores carried; Slop Market, Tetris Alerts teaser, water-blue liquidity; installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
+<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2026-12-31-v49-squares-pen (🏈 Squares live in the Pen: Super Bowl LXI glossy-green board, secret unlock, Silver $10 / Gold $20 Whop claim links, theme switcher, owner admin ?admin=1 — backend paused, sample-safe, no square claimed until Whop checkout + owner confirmation; 🕹️ Game Room, pencil + COPPER + chat-media, Slop Market, Tetris Alerts teaser, water-blue liquidity carried; installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
 </footer>
 </main>
 
@@ -3423,6 +3462,9 @@ document.addEventListener("click",e=>{
  const grBoard=e.target.closest?.("[data-gr-board]");if(grBoard){grShowBoard(grBoard.dataset.grBoard);return}
  if(e.target.closest?.("[data-gr-close-board]")){$("grBoardPanel").hidden=true;return}
  if(e.target.closest?.("#grBack")){grCloseGame();return}
+ if(e.target.closest?.("#sqOpen")){const p=$("sqPlayer"),f=$("sqFrame");if(p&&f){p.hidden=false;if(!f.getAttribute("src"))f.src="pen/squares.html?v=v49-squares-pen";p.scrollIntoView({behavior:"smooth",block:"start"})}return}
+ if(e.target.closest?.("#sqBack")){const p=$("sqPlayer");if(p)p.hidden=true;return}
+ if(e.target.closest?.("#sqFull")){const f=$("sqFrame");try{(f.requestFullscreen||f.webkitRequestFullscreen)?.call(f)}catch(err){}return}
  if(e.target.closest?.("#arcadeFull")){const f=$("arcadeFrame");try{(f.requestFullscreen||f.webkitRequestFullscreen)?.call(f)}catch(err){}}
 });
 function renderDock(){const u=currentUser();
