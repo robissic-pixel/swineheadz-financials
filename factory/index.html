@@ -95,6 +95,7 @@ h2{font-size:24px;font-weight:900;margin:0}
 .chip.zm{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;font-weight:800;min-height:44px;min-width:44px;border-radius:8px;padding:6px 10px}
 .chip.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:800}
 .chip:disabled{opacity:.35;cursor:not-allowed}
+.chip.tetrisToggle{font-family:Archivo,system-ui,sans-serif;font-size:15px;font-weight:900;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--gold);background:#171106;color:#ffd76a;letter-spacing:.03em;white-space:nowrap}.chip.tetrisToggle.on{background:linear-gradient(90deg,#f0522e,#ff2e88);color:#fff;border-color:var(--gold);box-shadow:0 0 12px rgba(255,46,136,.65)}#chartView .chip.tetrisToggle{font-size:15px;min-height:44px;padding:8px 16px}.bigTop .chip.tetrisToggle{order:-1;position:sticky;left:0;z-index:4;font-size:13px;min-height:36px;padding:6px 12px}
 .chip.liqToggle{font-family:Archivo,system-ui,sans-serif;font-size:14px;font-weight:900;min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid var(--pink);background:#1a0510;color:#ffb3d1;letter-spacing:.02em}
 .chip.liqToggle.on{background:linear-gradient(90deg,var(--pink),var(--accent));color:#fff;border-color:var(--gold);box-shadow:0 0 10px rgba(255,46,136,.6)}
 .chip.liqToggle:not(.on){opacity:.8}
@@ -1326,7 +1327,7 @@ body:has(#chartView.on) .topNav button.on{background-image:radial-gradient(rgba(
 <p style="font-size:18px;font-weight:900;margin:10px 0"><a href="#music" id="footerMusic" style="color:var(--gold)">📻 SwineHeadz Music — boombox <span class="newBadge">NEW</span></a></p>
 <p style="font-size:18px;font-weight:900;margin:10px 0"><a href="#suggestionBox" id="footerSugg" style="color:var(--gold)">💡 Suggestion Box — tell us what to build next</a></p>
 <p style="font-size:18px;font-weight:900;margin:10px 0"><a href="#tipPig" id="footerTip" style="color:var(--gold)">🐷 Tip the Pig — feed the pig, fuel the Factory</a></p>
-<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2027-01-01-v51-squares-secret-pay (✕ EXIT always visible in every game + Squares, fullscreen keeps back bar, browser-back closes game; v49 Squares in Pen carried) (🏈 Squares live in the Pen: Super Bowl LXI glossy-green board, secret unlock, hidden secret-compartment payment, theme switcher, owner admin ?admin=1 — backend paused, sample-safe, no square claimed until Whop checkout + owner confirmation; 🕹️ Game Room, pencil + COPPER + chat-media, Slop Market, Tetris Alerts teaser, water-blue liquidity carried; installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
+<p class="src fm">Guest front door · same-origin factory snapshot refreshed every 15 min, page re-pulls every 60s · crypto Kraken/Coinbase snapshot, TradFi Yahoo snapshot — source + as-of stamped on the chart, aggregated timeframes marked * · News Wire headlines from the snapshot wire · Liquidity clusters estimated from Kraken volume (not CoinGlass data), open interest from Kraken Futures · Membership on Whop · Stale data is labeled, never dressed up as live. Build 2027-01-01-v52-tetris-toggle-front (✕ EXIT always visible in every game + Squares, fullscreen keeps back bar, browser-back closes game; v49 Squares in Pen carried) (🏈 Squares live in the Pen: Super Bowl LXI glossy-green board, secret unlock, hidden secret-compartment payment, theme switcher, owner admin ?admin=1 — backend paused, sample-safe, no square claimed until Whop checkout + owner confirmation; 🕹️ Game Room, pencil + COPPER + chat-media, Slop Market, Tetris Alerts teaser, water-blue liquidity carried; installable app: add to home screen; Tetris candles members-only, free email signup unlocks). ⚠ Not financial advice — education only, DYOR.</p>
 </footer>
 </main>
 
@@ -1596,6 +1597,12 @@ function controls(el,big){const c=chartEntry();el.innerHTML="";
  const sel=document.createElement("select");sel.setAttribute("aria-label","Ticker picker");
  (feed?.market?.quotes||[]).forEach(q=>{const o=document.createElement("option");o.value=q.symbol;o.textContent=q.symbol+(q.kind?" · "+q.kind:"");if(q.symbol===sym)o.selected=true;sel.appendChild(o)});
  sel.onchange=()=>{sym=sel.value;liqWin=null;resetView();draft=null;render()};el.appendChild(sel);
+ const tetMember=tetrisMember(),tetActive=tetrisOn();
+ const tetBtn=chip(tetMember?(tetrisCandles?"🧱 TETRIS ON":"🧱 TETRIS OFF"):"🧱 TETRIS 🔒",tetActive,()=>{
+   if(!tetrisMember()){openAuth("signup","🧱 Tetris block candles are for signed-up members — sign up free with your email to unlock them (paid members: log in with the same email). Guests keep normal green/red candles.");return}
+   tetrisCandles=!tetrisCandles;try{localStorage.setItem("shz_tetris_candles_v2",tetrisCandles?"1":"0");localStorage.setItem("shz_tetris_candles",tetrisCandles?"1":"0")}catch(e){}render()},
+  tetMember?"Tetris block candles: color by candle body size blue to red, brighter shade up, darker shade down":"Tetris block candles are members-only — sign up free to unlock","tog tetrisToggle");
+ tetBtn.setAttribute("aria-pressed",tetActive?"true":"false");tetBtn.setAttribute("aria-label",tetMember?"Tetris candles toggle, currently "+(tetrisCandles?"on":"off"):"Tetris candles, members only, sign up free to unlock");el.appendChild(tetBtn);
  const liqBtn=chip(showLiq?"💧 LIQUIDITY ON":"💧 LIQUIDITY OFF",showLiq,()=>{showLiq=!showLiq;render()},"Toggle liquidity levels on the chart","liqToggle");
  liqBtn.setAttribute("aria-pressed",showLiq?"true":"false");liqBtn.setAttribute("aria-label","Liquidity toggle, currently "+(showLiq?"on":"off"));el.appendChild(liqBtn);
  const clock=document.createElement("span");clock.className="chip clock";clock.textContent="🕐 —";el.appendChild(clock);
@@ -1604,12 +1611,6 @@ function controls(el,big){const c=chartEntry();el.innerHTML="";
   if(!avail)b.disabled=true;el.appendChild(b)});
  [["RSI 14",showRSI,()=>showRSI=!showRSI],["🔵 Blue Dot",showBlue,()=>showBlue=!showBlue]]
   .forEach(([t,on,fn])=>el.appendChild(chip(t,on,()=>{fn();render()},null,"tog")));
- const tetMember=tetrisMember(),tetActive=tetrisOn();
- const tetBtn=chip(tetMember?(tetrisCandles?"🧱 Tetris ON":"🧱 Tetris"):"🧱 Tetris 🔒 Sign up free",tetActive,()=>{
-   if(!tetrisMember()){openAuth("signup","🧱 Tetris block candles are for signed-up members — sign up free with your email to unlock them (paid members: log in with the same email). Guests keep normal green/red candles.");return}
-   tetrisCandles=!tetrisCandles;try{localStorage.setItem("shz_tetris_candles_v2",tetrisCandles?"1":"0");localStorage.setItem("shz_tetris_candles",tetrisCandles?"1":"0")}catch(e){}render()},
-  tetMember?"Tetris block candles: color by candle body size blue to red, brighter shade up, darker shade down":"Tetris block candles are members-only — sign up free to unlock","tog tetrisToggle");
- tetBtn.setAttribute("aria-pressed",tetActive?"true":"false");tetBtn.setAttribute("aria-label",tetMember?"Tetris candles toggle, currently "+(tetrisCandles?"on":"off"):"Tetris candles, members only, sign up free to unlock");el.appendChild(tetBtn);
  if(tetActive){const lg=document.createElement("div");lg.className="tetrisLegend";lg.setAttribute("aria-label","Tetris candle size legend");
   const row=(dir,name,col)=>`<span style="width:100%"><b style="color:${col}">${name}</b> `+TETRIS_TIERS.map(t=>`<span title="${name} ${t.label}"><i style="background:${t[dir][0]}"></i>${t.label}</span>`).join(" ")+"</span>";
   lg.innerHTML="<span>🧱 Tetris blocks — color = body size blue→teal→green→yellow→orange→pink→purple→red (small → huge):</span>"+row("up","⬆ UP brighter","#2ee6a8")+row("down","⬇ DOWN darker","#ff4d5e");el.appendChild(lg)}
