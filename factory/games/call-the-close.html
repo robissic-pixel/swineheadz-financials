@@ -157,6 +157,16 @@ body[data-screen="play"] .layer .tw{animation:none}
 body[data-screen="play"] .hud{backdrop-filter:none;background:rgba(8,8,16,.93)}
 #timerBar{transition:none}
 #cityFar,#street{filter:none}
+/* TOP SCORES public board (Robissic 2026-12-31: viewable by members or anyone) */
+body[data-screen="board"] #boardScreen{display:flex}
+#boardList{display:flex;flex-direction:column;gap:7px;max-height:52dvh;overflow:auto}
+.boardRow{display:grid;grid-template-columns:44px 1fr auto;gap:8px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,214,10,.28);border-radius:13px;padding:9px 11px}
+.boardRow.me{border-color:#ffd60a;background:rgba(255,214,10,.14)}
+.boardRank{font-size:21px;font-weight:1000;text-align:center}
+.boardName{font-weight:1000;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.boardMeta{font-size:12px;color:#cfd3e6}
+.boardScore{font-size:21px;font-weight:1000;color:#ffd60a;text-align:right}
+#boardNote{text-align:center}
 </style></head><body data-screen="menu">
 <div id="paintBg"></div><div id="sky"></div><canvas id="stars"></canvas>
 <svg class="layer" id="cityFar" viewBox="0 0 1000 300" preserveAspectRatio="none"></svg>
@@ -169,6 +179,7 @@ body[data-screen="play"] .hud{backdrop-filter:none;background:rgba(8,8,16,.93)}
 <button class="bigBtn" id="playBtn">▶️ PLAY</button>
 <button class="menuBtn" id="howBtn">📖 How to Play</button>
 <button class="menuBtn" id="statsBtn">📊 My Stats</button>
+<button class="menuBtn" id="boardBtn">🏆 Top Scores</button>
 <div class="row"><button id="mode">📅 Daily deck</button><button id="sound">🔊 Sound on</button><button id="timerTgl">⏱️ Timer on</button></div>
 <p class="note" id="planNote">👀 Guest play is FREE — sign up free with email in the Factory to save your score, streak + stats.</p>
 <p class="note">Real historical candles · ticker hidden until reveal.<br>Educational game only — NFA, DYOR.</p>
@@ -197,6 +208,14 @@ body[data-screen="play"] .hud{backdrop-filter:none;background:rgba(8,8,16,.93)}
 <p id="stExtra" style="text-align:center"></p><p class="note" id="planNote2" style="text-align:center"></p></div>
 <button class="bigBtn" id="statsPlayBtn">▶️ PLAY</button>
 <div class="row"><button class="backBtn">⬅️ Menu</button><button id="reset">↺ Reset stats</button></div>
+</section>
+<section class="screen panelScreen" id="boardScreen">
+<div class="card"><h2>🏆 Top Scores</h2>
+<p class="note" style="text-align:left">Public board — anyone can view it. Sign in free in the Factory and your best score posts here automatically.</p>
+<div id="boardList"><p class="note">Loading the board…</p></div>
+<p class="note" id="boardNote"></p></div>
+<button class="bigBtn" id="boardPlayBtn">▶️ PLAY</button>
+<div class="row"><button class="backBtn">⬅️ Menu</button><button id="boardRefreshBtn">↺ Refresh board</button></div>
 </section>
 <main class="screen" id="playScreen">
 <div id="hud">
@@ -553,5 +572,56 @@ document.addEventListener("keydown",e=>{if(document.body.dataset.screen!=="play"
  if(e.key==="ArrowUp"){e.preventDefault();makeCall("UP")}
  else if(e.key==="ArrowDown"){e.preventDefault();makeCall("DOWN")}
  else if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();makeCall("SIDEWAYS")}});
+
+/* ===== 🏆 TOP SCORES — public leaderboard (Robissic 2026-12-31) =====
+   Anyone (guest/free/paid) can VIEW. Signed-in Factory members post
+   their best automatically; guests keep local/session score + prompt. */
+const CTC_SB_URL="https://iuboqtzacnbudrmtkcyx.supabase.co";
+const CTC_SB_KEY="sb_publishable_YCLsiiDITl0wnlJRWbRGMg_5IOMoaF5";
+function ctcCloud(){try{return JSON.parse(localStorage.getItem("shz_cloud_session_v1")||"null")}catch(e){return null}}
+function ctcName(){try{var e=localStorage.getItem("shz_fd_session_v1");var u=JSON.parse(localStorage.getItem("shz_fd_users_v1")||"{}");
+ var n=(e&&u[e]&&u[e].name)||(e?e.split("@")[0]:"Player");return String(n).split("@")[0].trim().slice(0,40)||"Player"}catch(e){return "Player"}}
+function ctcEsc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+let ctcLastPosted=-1,ctcPostTimer=null;
+function ctcSubmitScore(){
+ const s=ctcCloud();if(!s||!s.access_token||!s.user||!s.user.id)return;
+ if(!stats.calls||stats.score<=ctcLastPosted)return;
+ clearTimeout(ctcPostTimer);
+ ctcPostTimer=setTimeout(()=>{
+  const body={user_id:s.user.id,display_name:ctcName(),score:Math.floor(stats.score),
+   best_streak:Math.floor(stats.best),hits:Math.floor(stats.wins),rounds:Math.floor(stats.calls)};
+  fetch(CTC_SB_URL+"/rest/v1/call_close_scores?on_conflict=user_id",{method:"POST",
+   headers:{apikey:CTC_SB_KEY,Authorization:"Bearer "+s.access_token,"Content-Type":"application/json",
+    Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify(body)})
+  .then(r=>{if(r.ok)ctcLastPosted=body.score}).catch(()=>{});
+ },1200);
+}
+function ctcLoadBoard(){
+ const list=$("boardList"),note=$("boardNote");if(!list)return;
+ const s=ctcCloud();
+ const local=stats.calls?("Your score: "+stats.score+" · best streak "+stats.best+" · "+Math.round(stats.wins/stats.calls*100)+"% hit rate"):"Play a round and put a score up.";
+ note.textContent=s&&s.access_token?local+" · signed in — your best posts automatically.":local+" · 👀 guests can view the board — sign in free to post your score.";
+ list.innerHTML='<p class="note">Loading the board…</p>';
+ fetch(CTC_SB_URL+"/rest/v1/call_close_scores?select=display_name,score,best_streak,hits,rounds,updated_at,user_id&order=score.desc,best_streak.desc,updated_at.asc&limit=25",
+  {headers:{apikey:CTC_SB_KEY,Authorization:"Bearer "+CTC_SB_KEY}})
+ .then(r=>r.text().then(t=>{let d=null;try{d=JSON.parse(t)}catch(e){}
+   if(!r.ok)throw new Error((d&&(d.code||d.message))||("HTTP "+r.status));return d}))
+ .then(rows=>{
+  if(!Array.isArray(rows)||!rows.length){list.innerHTML='<p class="note">No scores posted yet — be the first name on the board. 👑</p>';return}
+  const myId=s&&s.user?s.user.id:null;
+  list.innerHTML=rows.map((r,i)=>{
+   const hit=r.rounds?Math.round(r.hits/r.rounds*100)+"%":"—";
+   const when=r.updated_at?new Date(r.updated_at).toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"America/Chicago"}):"";
+   return '<div class="boardRow'+(myId&&r.user_id===myId?" me":"")+'"><div class="boardRank">'+(i===0?"👑":(i+1))+'</div>'+
+    '<div><div class="boardName">'+ctcEsc(r.display_name)+'</div><div class="boardMeta">🔥 best streak '+r.best_streak+' · '+hit+' hit rate · '+r.rounds+' calls'+(when?" · "+when:"")+'</div></div>'+
+    '<div class="boardScore">'+Number(r.score).toLocaleString()+'</div></div>'}).join("");
+ })
+ .catch(()=>{list.innerHTML='<p class="note">🏆 The public board lights up once its backend switch is flipped — your score still saves on this device meanwhile.</p>'});
+}
+$("boardBtn").onclick=()=>{save();showScreen("board");ctcLoadBoard()};
+$("boardRefreshBtn").onclick=ctcLoadBoard;
+$("boardPlayBtn").onclick=enterPlay;
+const _ctcSave=save;save=function(){_ctcSave();ctcSubmitScore()};
+
 makeOrder();save();showScreen("menu");
 </script></body></html>
