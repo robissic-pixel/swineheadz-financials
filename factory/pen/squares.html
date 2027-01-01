@@ -178,6 +178,21 @@ body.admin-mode .shell,body.admin-mode .confetti{display:none!important}
 .card-foot{padding:10px 8px;font-size:7px}.join{padding:10px 9px;font-size:10px;white-space:nowrap}.icon{width:34px;height:34px}.brand b{font-size:15px}.board-wrap{padding:10px 8px 12px}
 .hrow,.brow{grid-template-columns:22px repeat(10,minmax(0,1fr));gap:2px}.num{font-size:11px;min-height:20px}.cell{font-size:9px;min-height:30px}.cell .n{font-size:7px}
 .axis-away{font-size:10px;margin-left:30px}.axis-home{min-width:16px}.axis-home span{font-size:10px}.footer span{font-size:14px}}
+
+/* SECRET COMPARTMENT PAY (Super Bowl $25 hidden) */
+body[data-theme="superbowl"] .switcher{display:none}
+.secretDrawer{position:fixed;inset:0;z-index:40;background:#020903c9;display:none;place-items:end center;padding:16px;backdrop-filter:blur(7px)}
+.secretDrawer.open{display:grid}
+.secretBox{width:min(460px,100%);border:2px solid #e6cf7e;border-radius:20px 20px 14px 14px;background:linear-gradient(180deg,#14532d,#04150b);padding:24px 20px 20px;text-align:center;box-shadow:0 -18px 60px #000c,0 0 36px #ffd94d44}
+@keyframes drawerUp{from{transform:translateY(60px);opacity:0}}
+.secretBox .lock{font-size:42px}.secretBox h2{font-size:32px;font-weight:400;letter-spacing:1px;color:#ffe9a8}
+.secretBox p{font-family:"Trebuchet MS",sans-serif;color:#d9ffd9;font-size:13px;line-height:1.55;margin-top:8px}
+.secretPrice{font-size:54px;color:#fff;margin:10px 0 2px;text-shadow:0 0 24px #ffd94d88}
+.secretTotal{font-family:"Trebuchet MS",sans-serif;color:#ffe9a8;font-weight:800}
+.secretPay{display:block;width:100%;margin-top:16px;padding:15px;border:1px solid #fff3b0;border-radius:12px;background:linear-gradient(180deg,#fff3b0,#e6c65c 50%,#a67c24);color:#241a04;font-weight:900;letter-spacing:.06em;text-decoration:none}
+.secretPay[aria-disabled="true"]{opacity:.55;pointer-events:none}
+.secretClose{margin-top:10px;background:none;border:0;color:#b8c3ac;font-family:"Trebuchet MS",sans-serif;font-weight:800}
+.medallion,.champ .trophy{cursor:pointer}
 </style><meta name="shz-build" content="2026-12-31-v49-squares-pen"></head><body data-theme="superbowl">
 <div class="field"></div><div class="confetti" id="confetti"></div><div class="endzones"><div class="endzone"><span>SWINEHEADZ</span></div><div class="endzone"><span>NETWORK</span></div></div><div class="fifty">50</div>
 <main class="shell">
@@ -188,7 +203,7 @@ body.admin-mode .shell,body.admin-mode .confetti{display:none!important}
 <button class="join" id="joinBtn" disabled>JOIN THE BOARD</button></div></header>
 <span class="draft" id="draftLabel">🏆 SUPER BOWL LXI THEME · BACKEND PAUSED — SAMPLE-SAFE</span>
 <nav class="themebar" aria-label="Board theme"><button id="theme-superbowl" class="active">🏆 SUPER BOWL LXI</button><button id="theme-classic">🏈 CLASSIC SILVER / GOLD</button><button disabled title="Future boards">✨ NEXT BOARD — COMING SOON</button></nav>
-<section class="champ"><div class="trophy">🏆</div><h2>SUPER BOWL LXI</h2><p>CHAMPIONSHIP BOARD · SUN FEB 14, 2027 · SoFi STADIUM · KICKOFF 5:30 PM CT</p><p>Same Silver $10 / Gold $20 boards &amp; Whop claim links — dressed for the big game.</p><div class="count" id="count"></div></section>
+<section class="champ"><div class="trophy">🏆</div><h2>SUPER BOWL LXI</h2><p>CHAMPIONSHIP BOARD · SUN FEB 14, 2027 · SoFi STADIUM · KICKOFF 5:30 PM CT</p><p>One championship board. Winner every quarter.</p><div class="count" id="count"></div></section>
 
 <div class="switcher">
 <button class="ticket silver-ticket active" id="tab-silver"><span>Silver Board</span><small id="sub-silver">TAP TO UNLOCK</small></button>
@@ -199,8 +214,8 @@ body.admin-mode .shell,body.admin-mode .confetti{display:none!important}
 <p class="eyebrow" id="eyebrow">SWINEHEADZ NETWORK<b>•</b>100 SQUARES<b>•</b>WINNER EVERY QUARTER</p>
 <h1 id="heroTitle">SUPER BOWL SQUARES</h1><p class="caption">Secure your square. Support the network. Win every quarter.</p></section>
 
-<div class="marquee"><div>🏈 SWINEHEADZ NETWORK • 100 SQUARES • WINNER EVERY QUARTER • SILVER $10 • GOLD $20 • 🏈 SWINEHEADZ NETWORK • 100 SQUARES • WINNER EVERY QUARTER • SILVER $10 • GOLD $20 •&nbsp;</div></div>
-<div class="rail" id="rail"><span>🔒&nbsp; Tap the secret squares to unlock prices &amp; the live board</span><div class="dots" id="dots"></div></div>
+<div class="marquee"><div>🏈 SWINEHEADZ NETWORK • 100 SQUARES • WINNER EVERY QUARTER • SUPER BOWL LXI • 🏈 SWINEHEADZ NETWORK • 100 SQUARES • WINNER EVERY QUARTER • SUPER BOWL LXI •&nbsp;</div></div>
+<div class="rail" id="rail"><span>🔒&nbsp; Tap the secret squares to unlock the live board</span><div class="dots" id="dots"></div></div>
 
 <section class="card" id="lockedCard" aria-label="locked board">
 <div class="card-head"><div class="mini"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""></div><span class="card-brand">SWINEHEADZ</span><span class="card-title">LOCKED BOARD</span><span class="card-price">LOCKED</span></div>
@@ -209,13 +224,13 @@ body.admin-mode .shell,body.admin-mode .confetti{display:none!important}
 </section>
 
 <section class="card" id="liveCard" style="display:none" aria-label="live board">
-<div class="card-head"><div class="mini"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""></div><span class="card-brand">SWINEHEADZ</span><span class="card-title" id="liveTitle">SILVER BOARD</span><span class="card-price" id="livePrice">$10 / SQ</span></div>
+<div class="card-head"><div class="mini"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""></div><span class="card-brand">SWINEHEADZ</span><span class="card-title" id="liveTitle">SUPER BOWL BOARD</span><span class="card-price" id="livePrice">🏆</span></div>
 <div class="panel"><label>Your name</label><input id="name" placeholder="Type your name to pick squares" maxlength="24">
-<p class="hint" id="matchup">HOME vs AWAY · $10 per square · digits drawn across the top and down the side when the board fills</p></div>
+<p class="hint" id="matchup">SUPER BOWL LXI · HOME vs AWAY · digits drawn across the top and down the side when the board fills</p></div>
 <div class="board-wrap"><div class="axis-away">AWAY →</div><div class="outer">
 <div class="axis-home"><span>HOME ↓</span></div><div class="plate" id="plate"></div></div></div>
-<a class="whop" id="whop" href="https://whop.com/checkout/plan_JOoTJCwOlBcD7" target="_blank" rel="noopener">CLAIM ON WHOP — SILVER $10</a>
-<div class="card-foot"><span>QUARTERLY DRAW</span><span id="footPrice">$10 PER SQUARE</span><span>100 TOTAL SQUARES</span></div>
+<a class="whop" id="whop" href="https://whop.com/checkout/plan_JOoTJCwOlBcD7" target="_blank" rel="noopener">🔐 SECRET COMPARTMENT</a>
+<div class="card-foot"><span>QUARTERLY DRAW</span><span id="footPrice">CHAMPIONSHIP BOARD</span><span>100 TOTAL SQUARES</span></div>
 </section>
 <div class="winners" id="winners" style="display:none"><h3>HOME vs AWAY — Winners</h3><p class="hint">No winners yet. Backend paused: taps show the reserve flow on this device only — live claims load from the original board once its backend is awake. Nothing resets a real claim, and no square is claimed until Whop checkout + owner confirmation.</p></div>
 
@@ -463,6 +478,61 @@ if(params.get('demo')==='1')openPanel();else setTimeout(()=>$('admPin').focus(),
 renderAdmin();
 })();
 </script><script>(function(){var s=document.querySelector(".brand img");if(!s)return;document.querySelectorAll("img").forEach(function(i){if(i!==s&&i.src.indexOf("data:image/gif")===0)i.src=s.src})})();</script>
+
+<div class="secretDrawer" id="secretDrawer" role="dialog" aria-modal="true" aria-label="Secret compartment">
+<div class="secretBox"><div class="lock">🔐</div><h2>SECRET COMPARTMENT</h2>
+<p>Super Bowl LXI Championship Board — payment lives in here, never on the board.</p>
+<div class="secretPrice">$25</div><p style="margin:0">per square</p>
+<p class="secretTotal" id="secretTotal">Pick your square(s) on the board first.</p>
+<a class="secretPay" id="secretPay" href="#" aria-disabled="true">WHOP CHECKOUT — SETUP PENDING (ADMIN)</a>
+<p>Checkout opens here once the $25 Whop plan is created. No square is claimed until checkout + owner confirmation.</p>
+<button class="secretClose" id="secretClose">✕ CLOSE COMPARTMENT</button></div></div>
+
+<script>
+(function(){
+const SB_PRICE=25; /* hidden Super Bowl price — drawer only */
+const $=id=>document.getElementById(id);
+function isSB(){return document.body.dataset.theme==='superbowl'}
+function pickedCount(){try{return (picked[board]||new Set()).size}catch(e){return 0}}
+function openDrawer(){const n=pickedCount();$('secretTotal').textContent=n?('You picked '+n+' square'+(n>1?'s':'')+' · total $'+(n*SB_PRICE)):'Pick your square(s) on the board first.';$('secretDrawer').classList.add('open')}
+function closeDrawer(){$('secretDrawer').classList.remove('open')}
+$('secretClose').onclick=closeDrawer;
+$('secretDrawer').addEventListener('click',e=>{if(e.target.id==='secretDrawer')closeDrawer()});
+/* whop button becomes secret compartment opener in Super Bowl theme */
+document.addEventListener('click',e=>{
+ if(e.target.id==='whop'&&isSB()){e.preventDefault();openDrawer()}
+},true);
+/* hold medallion / trophy to reveal */
+let holdT=null;
+document.querySelectorAll('.medallion,.champ .trophy').forEach(el=>{
+ el.title='Hold for a secret…';
+ const start=()=>{if(isSB())holdT=setTimeout(openDrawer,650)};
+ const end=()=>clearTimeout(holdT);
+ el.addEventListener('pointerdown',start);el.addEventListener('pointerup',end);el.addEventListener('pointerleave',end);
+});
+/* scrub visible prices in Super Bowl theme, restore in Classic */
+function scrub(){
+ const sb=isSB();
+ const champP=document.querySelector('.champ p:nth-of-type(2)');
+ if(champP)champP.textContent=sb?'One championship board. Winner every quarter.':'Same Silver $10 / Gold $20 boards & Whop claim links.';
+ const mq=document.querySelector('.marquee div');
+ if(mq)mq.textContent=sb?'🏈 SWINEHEADZ NETWORK • 100 SQUARES • WINNER EVERY QUARTER • SUPER BOWL LXI • 🏈 SWINEHEADZ NETWORK • 100 SQUARES • WINNER EVERY QUARTER • SUPER BOWL LXI • ':'🏈 SWINEHEADZ NETWORK • 100 SQUARES • WINNER EVERY QUARTER • SILVER $10 • GOLD $20 • 🏈 SWINEHEADZ NETWORK • 100 SQUARES • WINNER EVERY QUARTER • SILVER $10 • GOLD $20 • ';
+ const rail=document.querySelector('#rail span');
+ if(rail)rail.innerHTML=sb?'🔒&nbsp; Tap the secret squares to unlock the live board':'🔒&nbsp; Tap the secret squares to unlock prices & the live board';
+ if(sb){
+  if($('liveTitle'))$('liveTitle').textContent='SUPER BOWL BOARD';
+  if($('livePrice'))$('livePrice').textContent='🏆';
+  if($('footPrice'))$('footPrice').textContent='CHAMPIONSHIP BOARD';
+  if($('matchup'))$('matchup').textContent='SUPER BOWL LXI · HOME vs AWAY · digits drawn across the top and down the side when the board fills';
+  const w=$('whop');if(w){w.textContent='🔐 SECRET COMPARTMENT';w.removeAttribute('target')}
+ }
+}
+new MutationObserver(scrub).observe(document.body,{attributes:true,attributeFilter:['data-theme']});
+document.addEventListener('click',()=>setTimeout(scrub,30));
+setInterval(scrub,800);scrub();
+if(new URLSearchParams(location.search).get('secret')==='1')setTimeout(openDrawer,300);
+})();
+</script>
 <style>#shzExitBtn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:10px;z-index:2147483647;min-height:48px;padding:10px 16px;border:2px solid #ffe9a3;border-radius:999px;background:rgba(10,10,16,.92);color:#ffe9a3;font:900 16px Archivo,system-ui,sans-serif;box-shadow:0 6px 22px rgba(0,0,0,.65);cursor:pointer;touch-action:manipulation}#shzExitBtn:active{transform:scale(.96)}</style>
 <button id="shzExitBtn" type="button" aria-label="Exit game, back to site">✕ EXIT</button>
 <script>(function(){var b=document.getElementById('shzExitBtn');b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen()}catch(_){}if(window.self!==window.top){try{window.parent.postMessage({shzExitGame:true},'*')}catch(_){}}else if(history.length>1){history.back()}else{location.href='../#gameroom'}},true)})();</script>
