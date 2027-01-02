@@ -180,7 +180,7 @@ body.admin-mode .shell,body.admin-mode .confetti{display:none!important}
 .axis-away{font-size:10px;margin-left:30px}.axis-home{min-width:16px}.axis-home span{font-size:10px}.footer span{font-size:14px}}
 
 /* SECRET COMPARTMENT PAY (Super Bowl $50 hidden) */
-body[data-theme="superbowl"] .switcher{display:none}
+body[data-theme="superbowl"] .switcher{display:flex;pointer-events:auto}
 .secretDrawer{position:fixed;inset:0;z-index:40;background:#020903c9;display:none;place-items:end center;padding:16px;backdrop-filter:blur(7px)}
 .secretDrawer.open{display:grid}
 .secretBox{width:min(460px,100%);border:2px solid #e6cf7e;border-radius:20px 20px 14px 14px;background:linear-gradient(180deg,#14532d,#04150b);padding:24px 20px 20px;text-align:center;box-shadow:0 -18px 60px #000c,0 0 36px #ffd94d44}
@@ -206,8 +206,8 @@ body[data-theme="superbowl"] .switcher{display:none}
 <section class="champ"><div class="trophy">🏆</div><h2>SUPER BOWL LXI</h2><p>CHAMPIONSHIP BOARD · SUN FEB 14, 2027 · SoFi STADIUM · KICKOFF 5:30 PM CT</p><p>One championship board. Winner every quarter.</p><div class="count" id="count"></div></section>
 
 <div class="switcher">
-<button class="ticket silver-ticket active" id="tab-silver"><span>Silver Board</span><small id="sub-silver">TAP TO UNLOCK</small></button>
-<button class="ticket gold-ticket" id="tab-gold"><span>Gold Board</span><small id="sub-gold">TAP TO UNLOCK</small></button>
+<button class="ticket silver-ticket active" id="tab-silver"><span id="tab-silver-label">Silver Board</span><small id="sub-silver">TAP TO UNLOCK</small></button>
+<button class="ticket gold-ticket" id="tab-gold"><span id="tab-gold-label">Gold Board</span><small id="sub-gold">TAP TO UNLOCK</small></button>
 </div>
 
 <section class="hero"><div class="medallion"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""></div>
@@ -327,16 +327,21 @@ if(tapped.length===SECRET.length)setTimeout(unlock,220)}
 function dots(){[...$('dots').children].forEach((d,i)=>d.classList.toggle('filled',i<tapped.length))}
 function unlock(){unlocked=true;$('rail').style.display='none';$('lockedCard').style.display='none';
 $('liveCard').style.display='block';$('winners').style.display='block';$('joinBtn').disabled=false;
-$('sub-silver').textContent='$10 / square';$('sub-gold').textContent='$20 / square';setBoard(board)}
+$('sub-silver').textContent=(document.body.dataset.theme==='superbowl'?'TAP TO SELECT':'$10 / square');$('sub-gold').textContent=(document.body.dataset.theme==='superbowl'?'TAP TO SELECT':'$20 / square');setBoard(board)}
 function lock(){unlocked=false;tapped=[];dots();document.querySelectorAll('.square.tapped').forEach(x=>x.classList.remove('tapped'));
 $('rail').style.display='flex';$('lockedCard').style.display='block';$('liveCard').style.display='none';
 $('winners').style.display='none';$('joinBtn').disabled=true;
 $('sub-silver').textContent='TAP TO UNLOCK';$('sub-gold').textContent='TAP TO UNLOCK'}
 $('lockBtn').onclick=lock;
 function setBoard(k){board=k;$('tab-silver').classList.toggle('active',k==='silver');$('tab-gold').classList.toggle('active',k==='gold');
-const B=BOARDS[k];$('liveTitle').textContent=B.label+' BOARD';$('livePrice').textContent='$'+B.price+' / SQ';
-$('footPrice').textContent='$'+B.price+' PER SQUARE';$('matchup').textContent=(theme==='superbowl'?'SUPER BOWL LXI · ':'')+'HOME vs AWAY · $'+B.price+' per square · digits drawn across the top and down the side when the board fills';
-const w=$('whop');w.href=B.url;w.textContent='CLAIM ON WHOP — '+B.label+' $'+B.price;if(unlocked)render()}
+const B=BOARDS[k];const sb=document.body.dataset.theme==='superbowl';
+if(sb){$('liveTitle').textContent='FAMILY SQUARES · SUPER BOWL BOARD '+(k==='silver'?'1':'2');$('livePrice').textContent='🏆';
+$('footPrice').textContent='CHAMPIONSHIP BOARD';$('matchup').textContent='SUPER BOWL LXI · HOME vs AWAY · digits drawn across the top and down the side when the board fills';
+const w=$('whop');w.removeAttribute('href');w.textContent='🔐 SECRET COMPARTMENT'}
+else{$('liveTitle').textContent=B.label+' BOARD';$('livePrice').textContent='$'+B.price+' / SQ';
+$('footPrice').textContent='$'+B.price+' PER SQUARE';$('matchup').textContent='HOME vs AWAY · $'+B.price+' per square · digits drawn across the top and down the side when the board fills';
+const w=$('whop');w.href=B.url;w.textContent='CLAIM ON WHOP — '+B.label+' $'+B.price}
+if(unlocked)render()}
 $('tab-silver').onclick=()=>setBoard('silver');$('tab-gold').onclick=()=>setBoard('gold');
 function render(){const p=$('plate');p.innerHTML='';
 const hr=document.createElement('div');hr.className='hrow';hr.innerHTML='<div class="num"></div>'+'<div class="num">–</div>'.repeat(10);p.appendChild(hr);
@@ -485,16 +490,17 @@ renderAdmin();
 <div class="secretPrice">$50</div><p style="margin:0">per square</p>
 <p class="secretTotal" id="secretTotal">Pick your square(s) on the board first.</p>
 <a class="secretPay" id="secretPay" href="#" aria-disabled="true">WHOP CHECKOUT — SETUP PENDING (ADMIN)</a>
-<p>Checkout opens here once the $50 Whop plan is created. No square is claimed until checkout + owner confirmation.</p>
+<p>Checkout opens here once this board's Whop plan is created. No square is claimed until checkout + owner confirmation.</p>
 <button class="secretClose" id="secretClose">✕ CLOSE COMPARTMENT</button></div></div>
 
 <script>
 (function(){
-const SB_PRICE=50; /* hidden Super Bowl price — drawer only */
+const SB_PRICES={silver:25,gold:50}; /* hidden Super Bowl prices — drawer only, per board */
+function sbPrice(){return SB_PRICES[board]||50}
 const $=id=>document.getElementById(id);
 function isSB(){return document.body.dataset.theme==='superbowl'}
 function pickedCount(){try{return (picked[board]||new Set()).size}catch(e){return 0}}
-function openDrawer(){const n=pickedCount();$('secretTotal').textContent=n?('You picked '+n+' square'+(n>1?'s':'')+' · total $'+(n*SB_PRICE)):'Pick your square(s) on the board first.';$('secretDrawer').classList.add('open')}
+function openDrawer(){const n=pickedCount();document.querySelector('.secretPrice').textContent='$'+sbPrice();$('secretTotal').textContent=n?('You picked '+n+' square'+(n>1?'s':'')+' · total $'+(n*sbPrice())):'Pick your square(s) on the board first.';$('secretDrawer').classList.add('open')}
 function closeDrawer(){$('secretDrawer').classList.remove('open')}
 $('secretClose').onclick=closeDrawer;
 $('secretDrawer').addEventListener('click',e=>{if(e.target.id==='secretDrawer')closeDrawer()});
@@ -517,6 +523,10 @@ function scrub(){
  if(champP)champP.textContent=sb?'One championship board. Winner every quarter.':'Same Silver $10 / Gold $20 boards & Whop claim links.';
  const mq=document.querySelector('.marquee div');
  if(mq)mq.textContent=sb?'🏈 SWINEHEADZ NETWORK • 100 SQUARES • WINNER EVERY QUARTER • SUPER BOWL LXI • 🏈 SWINEHEADZ NETWORK • 100 SQUARES • WINNER EVERY QUARTER • SUPER BOWL LXI • ':'🏈 SWINEHEADZ NETWORK • 100 SQUARES • WINNER EVERY QUARTER • SILVER $10 • GOLD $20 • 🏈 SWINEHEADZ NETWORK • 100 SQUARES • WINNER EVERY QUARTER • SILVER $10 • GOLD $20 • ';
+ const sl=$('tab-silver-label'),gl=$('tab-gold-label');
+ if(sl)sl.textContent=sb?'🏆 Super Bowl Board 1':'Silver Board';
+ if(gl)gl.textContent=sb?'🏆 Super Bowl Board 2':'Gold Board';
+ if(sb){if($('sub-silver'))$('sub-silver').textContent='TAP TO SELECT';if($('sub-gold'))$('sub-gold').textContent='TAP TO SELECT'}
  const rail=document.querySelector('#rail span');
  if(rail)rail.innerHTML=sb?'🔒&nbsp; Tap the secret squares to unlock the live board':'🔒&nbsp; Tap the secret squares to unlock prices & the live board';
  if(sb){
