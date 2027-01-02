@@ -179,7 +179,7 @@ body.admin-mode .shell,body.admin-mode .confetti{display:none!important}
 .hrow,.brow{grid-template-columns:22px repeat(10,minmax(0,1fr));gap:2px}.num{font-size:11px;min-height:20px}.cell{font-size:9px;min-height:30px}.cell .n{font-size:7px}
 .axis-away{font-size:10px;margin-left:30px}.axis-home{min-width:16px}.axis-home span{font-size:10px}.footer span{font-size:14px}}
 
-/* SECRET COMPARTMENT PAY (Super Bowl $25 hidden) */
+/* SECRET COMPARTMENT PAY (Super Bowl $50 hidden) */
 body[data-theme="superbowl"] .switcher{display:none}
 .secretDrawer{position:fixed;inset:0;z-index:40;background:#020903c9;display:none;place-items:end center;padding:16px;backdrop-filter:blur(7px)}
 .secretDrawer.open{display:grid}
@@ -482,15 +482,15 @@ renderAdmin();
 <div class="secretDrawer" id="secretDrawer" role="dialog" aria-modal="true" aria-label="Secret compartment">
 <div class="secretBox"><div class="lock">🔐</div><h2>SECRET COMPARTMENT</h2>
 <p>Super Bowl LXI Championship Board — payment lives in here, never on the board.</p>
-<div class="secretPrice">$25</div><p style="margin:0">per square</p>
+<div class="secretPrice">$50</div><p style="margin:0">per square</p>
 <p class="secretTotal" id="secretTotal">Pick your square(s) on the board first.</p>
 <a class="secretPay" id="secretPay" href="#" aria-disabled="true">WHOP CHECKOUT — SETUP PENDING (ADMIN)</a>
-<p>Checkout opens here once the $25 Whop plan is created. No square is claimed until checkout + owner confirmation.</p>
+<p>Checkout opens here once the $50 Whop plan is created. No square is claimed until checkout + owner confirmation.</p>
 <button class="secretClose" id="secretClose">✕ CLOSE COMPARTMENT</button></div></div>
 
 <script>
 (function(){
-const SB_PRICE=25; /* hidden Super Bowl price — drawer only */
+const SB_PRICE=50; /* hidden Super Bowl price — drawer only */
 const $=id=>document.getElementById(id);
 function isSB(){return document.body.dataset.theme==='superbowl'}
 function pickedCount(){try{return (picked[board]||new Set()).size}catch(e){return 0}}
