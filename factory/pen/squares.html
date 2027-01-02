@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>SwineHeadz Squares — Super Bowl LXI · The Pen</title>
+<title>Family Squares — Super Bowl LXI · The Pen</title>
 <style>
 *{box-sizing:border-box;margin:0}button{font:inherit;cursor:pointer}
 body{font-family:Impact,Haettenschweiler,"Arial Narrow Bold","Trebuchet MS",sans-serif;color:#f4f5ec;min-height:100dvh;overflow-x:hidden;
@@ -212,7 +212,7 @@ body[data-theme="superbowl"] .switcher{display:none}
 
 <section class="hero"><div class="medallion"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""></div>
 <p class="eyebrow" id="eyebrow">SWINEHEADZ NETWORK<b>•</b>100 SQUARES<b>•</b>WINNER EVERY QUARTER</p>
-<h1 id="heroTitle">SUPER BOWL SQUARES</h1><p class="caption">Secure your square. Support the network. Win every quarter.</p></section>
+<h1 id="heroTitle">FAMILY SQUARES</h1><p class="caption">Secure your square. Support the network. Win every quarter.</p></section>
 
 <div class="marquee"><div>🏈 SWINEHEADZ NETWORK • 100 SQUARES • WINNER EVERY QUARTER • SUPER BOWL LXI • 🏈 SWINEHEADZ NETWORK • 100 SQUARES • WINNER EVERY QUARTER • SUPER BOWL LXI •&nbsp;</div></div>
 <div class="rail" id="rail"><span>🔒&nbsp; Tap the secret squares to unlock the live board</span><div class="dots" id="dots"></div></div>
@@ -238,7 +238,7 @@ body[data-theme="superbowl"] .switcher{display:none}
 </main>
 <section class="adm" id="adminApp" hidden aria-label="Squares admin preview">
 <header class="adm-top">
-<div class="adm-brand"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="SwineHeadz Network"><div><div class="adm-kicker">SWINEHEADZ SQUARES · BACKEND</div><h1>ADMIN CONTROL</h1><p class="adm-sub">Board operations preview for Robissic — backend paused, sample data only, nothing live changes here.</p></div></div>
+<div class="adm-brand"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="SwineHeadz Network"><div><div class="adm-kicker">FAMILY SQUARES · BACKEND</div><h1>ADMIN CONTROL</h1><p class="adm-sub">Board operations preview for Robissic — backend paused, sample data only, nothing live changes here.</p></div></div>
 <button class="adm-exit" id="admExit">← BOARD</button>
 </header>
 
@@ -353,8 +353,8 @@ $('joinBtn').onclick=()=>{if(unlocked)$('name').focus()};
 $('howBtn').onclick=()=>$('howModal').classList.add('open');
 $('howClose').onclick=$('howOk').onclick=()=>$('howModal').classList.remove('open');
 
-const THEMES={superbowl:{title:'SUPER BOWL SQUARES',label:'🏆 SUPER BOWL LXI THEME · BACKEND PAUSED — SAMPLE-SAFE',match:'SUPER BOWL LXI · HOME vs AWAY'},
-classic:{title:'SWINEHEADZ SQUARES',label:'🏈 CLASSIC SILVER / GOLD · BACKEND PAUSED — SAMPLE-SAFE',match:'HOME vs AWAY'}};
+const THEMES={superbowl:{title:'FAMILY SQUARES',label:'🏆 SUPER BOWL LXI THEME · BACKEND PAUSED — SAMPLE-SAFE',match:'SUPER BOWL LXI · HOME vs AWAY'},
+classic:{title:'FAMILY SQUARES',label:'🏈 CLASSIC SILVER / GOLD · BACKEND PAUSED — SAMPLE-SAFE',match:'HOME vs AWAY'}};
 let theme='superbowl';
 function setTheme(t){theme=t;document.body.dataset.theme=t;
 $('theme-superbowl').classList.toggle('active',t==='superbowl');$('theme-classic').classList.toggle('active',t==='classic');
@@ -472,7 +472,7 @@ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=
 admToast(boardName()+' preview CSV exported.')};
 $('admCopy').onclick=async()=>{
 const list=claims[admBoard],confirmed=list.filter(c=>c.status==='confirmed').length,pending=list.filter(c=>c.status==='pending').length;
-const text=`SwineHeadz Squares Admin Preview\nBoard: ${boardName()} · Theme: ${themeName()}\nClaimed: ${list.length}/100 · Confirmed: ${confirmed} · Pending: ${pending} · Open: ${100-list.length}\nStatus: ${locked[admBoard]?'LOCKED':'OPEN'}\nNote: Preview samples only — live backend paused.`;
+const text=`Family Squares Admin Preview\nBoard: ${boardName()} · Theme: ${themeName()}\nClaimed: ${list.length}/100 · Confirmed: ${confirmed} · Pending: ${pending} · Open: ${100-list.length}\nStatus: ${locked[admBoard]?'LOCKED':'OPEN'}\nNote: Preview samples only — live backend paused.`;
 try{await navigator.clipboard.writeText(text);admToast('Admin summary copied.')}catch(e){admToast('Copy blocked by this preview browser.')}};
 if(params.get('demo')==='1')openPanel();else setTimeout(()=>$('admPin').focus(),50);
 renderAdmin();
